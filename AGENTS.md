@@ -8,7 +8,11 @@ Namespace: `@ily2a` (`"registries": { "@ily2a": "https://ui.ily2a.net/r/{name}.j
 
 ## Test an install
 
-`C:\Users\ily\Desktop\ily2a-ui-sandbox` is a stock Next + shadcn app (default theme, not ours), outside this repo. Its components.json maps `@ily2a` to `http://localhost:3000/r/{name}.json`. Run `npm run registry:build` and `npm run dev` here, then in the sandbox `npx shadcn add @ily2a/<name>` and run it on port 3001. A component passes when it installs with no manual fixes, animates, and follows the sandbox's theme. Change `--primary` there to check.
+`C:\Users\ily\Desktop\ily2a-ui-sandbox` is a stock Next + shadcn 4 app (`base-nova` style, Base UI, default theme: not ours), outside this repo. Its components.json maps `@ily2a` to `http://localhost:3100/r/{name}.json`. Run `npm run registry:build` and `npm run dev` here, then in the sandbox `npx shadcn add @ily2a/<name>` and `npm run dev`. A component passes when it installs with no manual fixes, builds, animates, and follows the sandbox's theme. Change `--primary` there to check. Afterwards remove it from the sandbox (`rm` the file, `npm uninstall` its dependencies) so the next test starts stock.
+
+Ports: this repo runs on **3100**, the sandbox on **3101**. 3000 belongs to the portfolio: never stop it. On Windows a stopped `next dev` can stay alive; check the port's process command line before killing anything.
+
+The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/lib/utils` rewrite, Motion + UI SDK in a stock app) was proven with a throwaway item on 2026-12-09.
 
 ## Rules for library components (`src/registry/**`)
 
@@ -18,7 +22,8 @@ Namespace: `@ily2a` (`"registries": { "@ily2a": "https://ui.ily2a.net/r/{name}.j
 - **No bundled font.** Components inherit `font-sans`. Only the docs site loads Satoshi.
 - **Icons:** Hugeicons (the owner's licensed set), inlined as SVG, 1.5 stroke, round caps. No icon package in a registry item.
 - **Behaviour comes from UI SDK** (below). Style it with Tailwind; animate it with Motion through `render={<motion.button … />}`.
-- Every npm package a component imports goes in its item's `dependencies` in `registry.json`, or `shadcn add` won't install it. The registry test checks this.
+- Every npm package a component imports goes in its item's `dependencies` in `registry.json`, or `shadcn add` won't install it. The registry test checks this. Write versions (`motion@^15.0.2`, `@ui-sdk/react@0.1.0-beta.24`); npm saves them in the user's app with a caret either way.
+- **`cn` only from `@/lib/utils`,** never `clsx` or `tailwind-merge` directly. shadcn rewrites the path to the app's own utils, which new shadcn apps build on shadcn's `cn` package and older ones on clsx + tailwind-merge.
 
 ## Add a component
 
@@ -34,6 +39,7 @@ Before using ui-sdk, follow the ui-sdk skill if it's installed (`.claude/skills/
 - Pinned at `0.1.0-beta.24` (beta). Bump on purpose, reading the docs for the new version.
 - `globals.css` imports `@ui-sdk/core/layer.css` first, above Tailwind, so our styles win over its few defaults. We don't use its `web.css` look.
 - Import each component from its own entry: `@ui-sdk/react/dialog`. There is no root import.
+- **Popup components (dialog, popover, menu, tooltip, drawer…) need `layer.css` above `@import "tailwindcss"` in the user's app.** Layers rank by first declaration; declared after Tailwind, the `ui-sdk` layer outranks Tailwind's utilities and its runtime resets beat classes like `p-4` and `border` on popup content. Stock shadcn apps don't import it. Give such items `"css": { "@import \"@ui-sdk/core/layer.css\"": {} }` (shadcn adds the import, but after Tailwind: tested 2026-12-09), and their docs page tells users to move that line to the top. Non-popup components don't need it.
 - Popups and dialogs open in the browser's top layer by default, above any `fixed` element with a high z-index (like the portfolio's SmoothCursor). Use `inline` when that matters.
 - Its modules already include `"use client"`, so server pages can render them directly.
 
@@ -50,3 +56,21 @@ The portfolio runs Motion 14; this repo runs 15. Most code ports unchanged. Watc
 - Node 26, npm. TypeScript runs twice on purpose: `npm run typecheck` uses TS7 native (`@typescript/native`); `typescript` is the TS6 API shim that typescript-eslint and `next build` need. Don't merge the two aliases.
 - ESLint is held at 9 (the plugins don't support 10 yet).
 - Tests: Vitest, `src/**/__tests__/**/*.test.{ts,tsx}`, Node by default; add `// @vitest-environment jsdom` for component tests. On Windows, run them from an uppercase `C:\` path (PowerShell does this itself); a lowercase `c:` cwd makes Vitest fail with "failed to find the runner".
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

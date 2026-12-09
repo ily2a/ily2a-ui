@@ -7,15 +7,15 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3100",
     "build": "shadcn build && next build",
-    "start": "next start",
+    "start": "next start -p 3100",
     "lint": "eslint",
     "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "registry:build": "shadcn build",
-    "a11y": "axe http://localhost:3000 --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit"
+    "a11y": "axe http://localhost:3100 --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.24",

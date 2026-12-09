@@ -43,7 +43,7 @@ Components use shadcn's colour variables (`--primary`, `--muted-foreground`, `--
 
 ```bash
 npm install
-npm run dev             # http://localhost:3000
+npm run dev             # http://localhost:3100
 npm run registry:build  # writes public/r/<name>.json from registry.json
 ```
 
