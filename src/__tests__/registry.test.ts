@@ -1,0 +1,80 @@
+import { existsSync, readFileSync, readdirSync, statSync } from 'fs'
+import path from 'path'
+import { describe, expect, it } from 'vitest'
+
+// Rules for what `shadcn build` publishes. Each one guards something that only
+// breaks in someone else's app, after `npx shadcn add`, where we'd never see it.
+
+type RegistryFile = { path: string; type: string; target?: string }
+type RegistryItem = { name: string; type: string; files?: RegistryFile[]; dependencies?: string[] }
+
+const ROOT = process.cwd()
+const REGISTRY_DIR = path.join(ROOT, 'src', 'registry')
+const registry = JSON.parse(readFileSync(path.join(ROOT, 'registry.json'), 'utf8')) as { items: RegistryItem[] }
+
+/** Every source file under src/registry, tests excluded, as repo-relative posix paths. */
+function sourceFiles(dir: string): string[] {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir).flatMap(entry => {
+    const full = path.join(dir, entry)
+    if (statSync(full).isDirectory()) return entry === '__tests__' ? [] : sourceFiles(full)
+    return /\.(tsx?|css)$/.test(entry) ? [path.relative(ROOT, full).split(path.sep).join('/')] : []
+  })
+}
+
+/** `motion/react` → `motion`, `@ui-sdk/react/dialog` → `@ui-sdk/react`. */
+function packageName(specifier: string) {
+  const parts = specifier.split('/')
+  return specifier.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0]!
+}
+
+/** Drop a version range: `motion@^15` → `motion`, `@ui-sdk/react@0.1.0` → `@ui-sdk/react`. */
+function withoutVersion(dependency: string) {
+  const at = dependency.lastIndexOf('@')
+  return at > 0 ? dependency.slice(0, at) : dependency
+}
+
+// Every app has these, so items never list them.
+const PROVIDED = new Set(['react', 'react-dom'])
+
+const files = registry.items.flatMap(item => (item.files ?? []).map(file => ({ item, file })))
+
+describe('registry.json', () => {
+  it('gives every item a unique name and at least one file', () => {
+    const names = registry.items.map(item => item.name)
+    expect(new Set(names).size).toBe(names.length)
+    for (const item of registry.items) expect(item.files?.length, item.name).toBeGreaterThan(0)
+  })
+
+  it('points every file at a real file under src/registry', () => {
+    for (const { item, file } of files) {
+      expect(file.path.startsWith('src/registry/'), `${item.name}: ${file.path}`).toBe(true)
+      expect(existsSync(path.join(ROOT, file.path)), `${item.name}: ${file.path} is missing`).toBe(true)
+    }
+  })
+
+  it('leaves no file under src/registry out of an item', () => {
+    const listed = new Set(files.map(({ file }) => file.path))
+    const orphans = sourceFiles(REGISTRY_DIR).filter(file => !listed.has(file))
+    expect(orphans).toEqual([])
+  })
+})
+
+describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path))))('$file.path', ({ item, file }) => {
+  const source = readFileSync(path.join(ROOT, file.path), 'utf8')
+
+  it('uses shadcn colour variables, never raw colours', () => {
+    // bg-primary, text-muted-foreground, var(--ring)… pick up the installing app's theme.
+    const raw = source.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/gi) ?? []
+    expect(raw).toEqual([])
+  })
+
+  it('lists every npm package it imports in the item’s dependencies', () => {
+    const specifiers = [...source.matchAll(/(?:from\s+|import\s+|import\()["']([^"']+)["']/g)].map(match => match[1]!)
+    const packages = new Set(
+      specifiers.filter(spec => !spec.startsWith('.') && !spec.startsWith('@/')).map(packageName).filter(name => !PROVIDED.has(name)),
+    )
+    const declared = new Set((item.dependencies ?? []).map(withoutVersion))
+    expect([...packages].filter(name => !declared.has(name))).toEqual([])
+  })
+})

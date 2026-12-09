@@ -1,0 +1,13 @@
+{
+  // Group root config files under a parent in the Explorer. Display only: nothing moves on disk.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, .npmrc, skills-lock.json",
+    "next.config.ts": "next-env.d.ts, postcss.config.mjs, eslint.config.ts, vitest.config.mts",
+    "tsconfig.json": "tsconfig.tsbuildinfo",
+    "registry.json": "components.json",
+    "README.md": "AGENTS.md, CLAUDE.md, LICENSE",
+    ".gitignore": ".env.local"
+  }
+}

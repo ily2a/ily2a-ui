@@ -1,0 +1,121 @@
+/* First: declares UI SDK's cascade layer before Tailwind's, so every style of
+   ours wins over its few defaults. */
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+
+/* Tailwind builds CSS for every class name it finds in the project's files,
+   the docs' prose included. Skip the docs so their examples never ship. */
+@source not "../../README.md";
+@source not "../../AGENTS.md";
+@source not "../../CLAUDE.md";
+
+/* ══════════════════════════════════════════════════════════════
+   DESIGN TOKENS: the shadcn contract
+   ══════════════════════════════════════════════════════════════
+   Library components only use shadcn's variable names (bg-primary,
+   text-muted-foreground, border-border, ring-ring, rounded-lg…), so they
+   pick up whatever theme the app they're installed into defines. This file
+   is the docs site's own theme, built from ily2a.net's palette:
+   1. Primitives: the portfolio's raw values (amethyst, ink). No utilities.
+   2. shadcn roles: each points at exactly one primitive.
+   3. @theme inline: exposes the roles to Tailwind. */
+
+:root {
+  /* ─── Colour primitives (same values as ily2a.net) ────────── */
+  --color-amethyst-400: #b2adc7;
+  --color-amethyst-950: #2e2937;
+
+  --color-ink-50:  #f3f5f6;
+  --color-ink-400: #95abba;
+  --color-ink-900: #151a1e;
+  --color-ink-950: #0d1012;
+
+  --color-red: #ff2244;
+
+  --color-white-8:  rgba(255, 255, 255, 0.08);
+  --color-white-10: rgba(255, 255, 255, 0.10);
+
+  /* ─── shadcn roles ────────────────────────────────────────── */
+  --background:           var(--color-ink-950);
+  --foreground:           var(--color-ink-50);
+  --card:                 var(--color-ink-900);
+  --card-foreground:      var(--color-ink-50);
+  --popover:              var(--color-ink-900);
+  --popover-foreground:   var(--color-ink-50);
+  --primary:              var(--color-amethyst-400);
+  --primary-foreground:   var(--color-amethyst-950);
+  --secondary:            var(--color-ink-900);
+  --secondary-foreground: var(--color-ink-50);
+  --muted:                var(--color-ink-900);
+  --muted-foreground:     var(--color-ink-400);
+  --accent:               var(--color-ink-900);
+  --accent-foreground:    var(--color-ink-50);
+  --destructive:          var(--color-red);
+  --border:               var(--color-white-8);
+  --input:                var(--color-white-10);
+  --ring:                 var(--color-amethyst-400);
+
+  /* 8px: rounded-lg = controls (8), rounded-xl = cards (12), rounded-md = thumbs (6) */
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  /* see-through, in a form Motion can animate (it can't animate `transparent`) */
+  --color-clear: rgba(0, 0, 0, 0);
+
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* The docs site uses Satoshi; library components only read --font-sans. */
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* bg on html paints the document canvas (overscroll); body keeps the same token for the page. */
+    @apply antialiased bg-background;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Keyboard users get a clear focus ring; mouse/touch users see nothing.
+     In the base layer so any rounded-* utility wins over the 4px corner. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}

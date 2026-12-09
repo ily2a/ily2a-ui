@@ -1,0 +1,53 @@
+import "./globals.css"
+import type { ReactNode } from "react"
+import type { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/constants/site"
+
+const satoshi = localFont({
+  src: [
+    { path: "./fonts/Satoshi-Light.woff2",   weight: "300", style: "normal" },
+    { path: "./fonts/Satoshi-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Satoshi-Medium.woff2",  weight: "500", style: "normal" },
+    { path: "./fonts/Satoshi-Bold.woff2",    weight: "700", style: "normal" },
+  ],
+  variable: "--font-satoshi",
+  display: "swap",
+})
+
+export const viewport: Viewport = {
+  themeColor: "#0d1012", // --color-ink-950, the page background
+}
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s : ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  // Kept out of search results until the first components ship.
+  robots: { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: "/favicons/favicon.ico" },
+      { url: "/favicons/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicons/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: { url: "/favicons/apple-touch-icon.png", sizes: "180x180" },
+  },
+}
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en-GB" className={satoshi.variable}>
+      <body>
+        {children}
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
+  )
+}
