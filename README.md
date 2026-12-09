@@ -6,6 +6,22 @@ React components from [ily2a.net](https://ily2a.net), installed with the shadcn 
 npx shadcn add https://ui.ily2a.net/r/<name>.json
 ```
 
+Or add the `@ily2a` registry to your `components.json` once:
+
+```json
+{
+  "registries": {
+    "@ily2a": "https://ui.ily2a.net/r/{name}.json"
+  }
+}
+```
+
+then install by name:
+
+```bash
+npx shadcn add @ily2a/<name>
+```
+
 Components use shadcn's colour variables (`--primary`, `--muted-foreground`, `--ring`…), so they take your theme. They animate with [Motion](https://motion.dev) and get their keyboard, focus and ARIA behaviour from [UI SDK](https://www.npmjs.com/package/@ui-sdk/react).
 
 ## Stack

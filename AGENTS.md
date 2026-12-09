@@ -4,6 +4,12 @@ A public React component library built from ily2a.net's components, served at `u
 
 Components are copied from the portfolio (`C:\Users\ily\Desktop\ily2a-net`) and reworked, never linked live. The portfolio stays untouched. The internal design file is `ily2a-net/ily2a-ui.pen`.
 
+Namespace: `@ily2a` (`"registries": { "@ily2a": "https://ui.ily2a.net/r/{name}.json" }` in an app's components.json → `npx shadcn add @ily2a/<name>`). Submit it to shadcn's registry directory at launch. No custom CLI, no npm package.
+
+## Test an install
+
+`C:\Users\ily\Desktop\ily2a-ui-sandbox` is a stock Next + shadcn app (default theme, not ours), outside this repo. Its components.json maps `@ily2a` to `http://localhost:3000/r/{name}.json`. Run `npm run registry:build` and `npm run dev` here, then in the sandbox `npx shadcn add @ily2a/<name>` and run it on port 3001. A component passes when it installs with no manual fixes, animates, and follows the sandbox's theme. Change `--primary` there to check.
+
 ## Rules for library components (`src/registry/**`)
 
 - **`motion`, not `m`.** Import `motion` from `motion/react`. The portfolio's `m` only animates inside its LazyMotion provider, which other apps don't have. ESLint blocks `m` here.
