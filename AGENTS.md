@@ -8,9 +8,9 @@ Namespace: `@ily2a` (`"registries": { "@ily2a": "https://ui.ily2a.net/r/{name}.j
 
 ## Test an install
 
-`C:\Users\ily\Desktop\ily2a-ui-sandbox` is a stock Next + shadcn 4 app (`base-nova` style, Base UI, default theme: not ours), outside this repo. Its components.json maps `@ily2a` to `http://localhost:3100/r/{name}.json`. Run `npm run registry:build` and `npm run dev` here, then in the sandbox `npx shadcn add @ily2a/<name>` and `npm run dev`. A component passes when it installs with no manual fixes, builds, animates, and follows the sandbox's theme. Change `--primary` there to check. Afterwards remove it from the sandbox (`rm` the file, `npm uninstall` its dependencies) so the next test starts stock.
+Test in a **throwaway** stock app, never kept on the Desktop (the owner deleted the old one): in a temp/scratch folder, `npx create-next-app@latest <dir> --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --disable-git --yes`, then `npx shadcn@latest init --defaults --yes` (stock shadcn 4: `base-nova` style, Base UI, default theme, not ours). In its components.json add `"registries": { "@ily2a": "http://localhost:3100/r/{name}.json" }` and set its dev script to `next dev -p 3101`. Run `npm run registry:build` and `npm run dev` here, then in the test app `npx shadcn add @ily2a/<name>` and build or run it. A component passes when it installs with no manual fixes, builds, animates, and follows the test app's theme. Change `--primary` there to check. Delete the test app afterwards.
 
-Ports: this repo runs on **3100**, the sandbox on **3101**. 3000 belongs to the portfolio: never stop it. On Windows a stopped `next dev` can stay alive; check the port's process command line before killing anything.
+Ports: this repo runs on **3100**, the test app on **3101**. 3000 belongs to the portfolio: never stop it. On Windows a stopped `next dev` can stay alive; check the port's process command line before killing anything.
 
 The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/lib/utils` rewrite, Motion + UI SDK in a stock app) was proven with a throwaway item on 2026-12-09.
 
