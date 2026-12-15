@@ -52,6 +52,16 @@ describe("Button", () => {
     expect(link.getAttribute("href")).toBe("/projects")
   })
 
+  it("renders a link passed from a server component, which arrives lazy", () => {
+    // eslint-disable-next-line jsx-a11y/anchor-has-content -- UI SDK fills the link with the button's children
+    const element = <a href="/projects" />
+    // React's Flight client wraps a server-passed element like this.
+    const lazy = { $$typeof: Symbol.for("react.lazy"), _payload: element, _init: (payload: unknown) => payload }
+    render(<Button render={lazy as unknown as typeof element}>View all projects</Button>)
+    const link = screen.getByRole("link", { name: "View all projects" })
+    expect(link.getAttribute("href")).toBe("/projects")
+  })
+
   it("stays pending while onClick's promise runs", async () => {
     let finish = () => {}
     render(<Button onClick={() => new Promise<void>((resolve) => { finish = resolve })}>Send</Button>)
@@ -97,5 +107,27 @@ describe("Button", () => {
     expect(button.className).toContain("bg-(--surface-blur)")
     expect(button.className).toContain("w-full")
     expect(button.className).toContain("mt-4")
+  })
+
+  it("sizes the navbar button 104 × 44", () => {
+    render(<Button size="nav">Contact</Button>)
+    const button = screen.getByRole("button", { name: "Contact" })
+    expect(button.className).toContain("w-26")
+    expect(button.className).toContain("h-11")
+  })
+
+  it("fills back-to-top from its own variables", () => {
+    render(<Button variant="back-to-top" size="icon" aria-label="Back to top" />)
+    const button = screen.getByRole("button", { name: "Back to top" })
+    expect(button.className).toContain("bg-(--back-to-top)")
+    expect(button.className).toContain("text-(--on-back-to-top)")
+  })
+
+  it("draws the sweep from its five stops and slides it on a fine-pointer hover only", () => {
+    render(<Button variant="sweep">Unlock</Button>)
+    const classes = screen.getByRole("button", { name: "Unlock" }).className.split(" ")
+    for (const stop of [1, 2, 3, 4, 5]) expect(classes.some((c) => c.includes(`var(--sweep-button-${stop})`))).toBe(true)
+    expect(classes).toContain("[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-position-[100%_0%]")
+    expect(classes.some((c) => c.startsWith("hover:"))).toBe(false)
   })
 })

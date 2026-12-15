@@ -9,9 +9,11 @@ const ContentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://vercel.live https://va.vercel-scripts.com`,
   // unsafe-inline also covers the styles UI SDK injects at runtime.
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://vercel.com https://vercel.live",
+  // GitHub avatars: the GitHub link's card (github.com/<handle>.png redirects to avatars.githubusercontent.com).
+  "img-src 'self' data: blob: https://vercel.com https://vercel.live https://github.com https://avatars.githubusercontent.com",
   "font-src 'self' https://vercel.live",
-  "frame-src https://vercel.live",
+  // Cal.com: the booking button's dialog.
+  "frame-src https://vercel.live https://cal.com https://app.cal.com",
   // Vercel Analytics and Speed Insights report to this origin (/_vercel/...);
   // va.vercel-scripts.com only serves their dev-mode debug scripts.
   "connect-src 'self' https://va.vercel-scripts.com",

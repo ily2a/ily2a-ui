@@ -63,6 +63,13 @@ describe('registry.json', () => {
 describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path))))('$file.path', ({ item, file }) => {
   const source = readFileSync(path.join(ROOT, file.path), 'utf8')
 
+  it('writes data-[selected]:, not data-selected:', () => {
+    // shadcn/tailwind.css redefines these names as its own variants in every app
+    // it sets up. Its data-selected only matches ="true"; UI SDK writes "".
+    const named = source.match(/\bdata-(?:selected|open|closed|checked|unchecked|active|disabled|horizontal|vertical)(?:\/[\w-]+)?:[^\s"'`]+/g) ?? []
+    expect(named).toEqual([])
+  })
+
   it('uses shadcn colour variables, never raw colours', () => {
     // bg-primary, text-muted-foreground, var(--ring)… pick up the installing app's theme.
     const raw = source.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/gi) ?? []

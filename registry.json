@@ -7,9 +7,19 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "ily2a.net's button: primary, dark, cta, glass, surface, ghost and close, with a snap press or a 1px lift, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
-      "dependencies": ["motion@^15.0.2", "@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "files": [{ "path": "src/registry/button/button.tsx", "type": "registry:ui", "target": "components/ily2a/button.tsx" }],
+      "description": "ily2a.net's button: primary, dark, cta, glass, surface, back-to-top, sweep, ghost and close, with a snap press or a 1px lift, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/button.tsx"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-clear": "rgba(0, 0, 0, 0)"
@@ -39,7 +49,15 @@
           "close-button-pressed": "color-mix(in oklab, var(--primary) 60%, black)",
           "close-button-border-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
           "on-close-button-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
-          "close-button-shade": "color-mix(in oklab, black 25%, transparent)"
+          "close-button-shade": "color-mix(in oklab, black 25%, transparent)",
+          "back-to-top": "color-mix(in oklab, var(--primary) 30%, black)",
+          "on-back-to-top": "color-mix(in oklab, var(--primary) 15%, white)",
+          "sweep-button-1": "color-mix(in oklab, var(--primary) 25%, white)",
+          "sweep-button-2": "color-mix(in oklab, var(--primary) 65%, white)",
+          "sweep-button-3": "var(--primary)",
+          "sweep-button-4": "color-mix(in oklab, var(--primary) 60%, black)",
+          "sweep-button-5": "color-mix(in oklab, var(--primary) 20%, black)",
+          "on-sweep-button-hover": "color-mix(in oklab, var(--primary) 8%, white)"
         },
         "dark": {
           "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
@@ -66,9 +84,681 @@
           "close-button-pressed": "color-mix(in oklab, var(--primary) 60%, black)",
           "close-button-border-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
           "on-close-button-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
-          "close-button-shade": "color-mix(in oklab, black 25%, transparent)"
+          "close-button-shade": "color-mix(in oklab, black 25%, transparent)",
+          "back-to-top": "color-mix(in oklab, var(--primary) 30%, black)",
+          "on-back-to-top": "color-mix(in oklab, var(--primary) 15%, white)",
+          "sweep-button-1": "color-mix(in oklab, var(--primary) 25%, white)",
+          "sweep-button-2": "color-mix(in oklab, var(--primary) 65%, white)",
+          "sweep-button-3": "var(--primary)",
+          "sweep-button-4": "color-mix(in oklab, var(--primary) 60%, black)",
+          "sweep-button-5": "color-mix(in oklab, var(--primary) 20%, black)",
+          "on-sweep-button-hover": "color-mix(in oklab, var(--primary) 8%, white)"
         }
       }
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back to top",
+      "description": "ily2a.net's back-to-top button: rises in once the page scrolls past a threshold and glides the page back up, stopping if the visitor scrolls. Built on the ily2a Button.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/back-to-top/back-to-top.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/back-to-top.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-link",
+      "type": "registry:ui",
+      "title": "Text link",
+      "description": "ily2a.net's text links in three kinds: action, content (fades on hover) and nav (turns primary on hover and press). Renders any link through render.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/registry/text-link/text-link.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/text-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "ily2a.net's \"Email me\": a press copies text, the label rolls to Copied, the copy glyph erases as a tick draws on, and a ring runs out from the edge. Built on the ily2a Button.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-button",
+      "type": "registry:ui",
+      "title": "Contact button",
+      "description": "ily2a.net's navbar Contact button: a conic primary edge that sweeps round on hover, or a surface fill with a ripple from the press. Built on the ily2a Button.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/contact-button/contact-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/contact-button.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "ripple": "color-mix(in oklab, var(--primary) 30%, white)"
+        },
+        "dark": {
+          "ripple": "color-mix(in oklab, var(--primary) 30%, white)"
+        }
+      }
+    },
+    {
+      "name": "booking-button",
+      "type": "registry:ui",
+      "title": "Booking button",
+      "description": "ily2a.net's Book a call: a link to your booking page that opens it in a dialog, with a loading state, a way out if it fails, and Cal.com's close and height messages handled. Built on UI SDK's Dialog and the ily2a Button.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/booking-button/booking-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/booking-button.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "spinner-track": "color-mix(in oklab, var(--foreground) 20%, transparent)"
+        },
+        "dark": {
+          "spinner-track": "color-mix(in oklab, var(--foreground) 20%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "github-link",
+      "type": "registry:ui",
+      "title": "GitHub link",
+      "description": "ily2a.net's GitHub link: hover or focus it for a card with your avatar, a count-up of the year's contributions and the weeks of squares. Built on UI SDK's Hover Card, with a fetch helper for the data.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/github-link/github-link.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/github-link.tsx"
+        },
+        {
+          "path": "src/registry/github-link/github-activity.ts",
+          "type": "registry:lib",
+          "target": "components/ily2a/github-activity.ts"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-border": "var(--border)",
+          "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "contribution-1": "color-mix(in oklab, var(--primary) 50%, black)",
+          "contribution-2": "var(--primary)",
+          "contribution-3": "color-mix(in oklab, var(--primary) 50%, white)",
+          "contribution-4": "color-mix(in oklab, var(--primary) 15%, white)"
+        },
+        "dark": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-border": "var(--border)",
+          "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "contribution-1": "color-mix(in oklab, var(--primary) 50%, black)",
+          "contribution-2": "var(--primary)",
+          "contribution-3": "color-mix(in oklab, var(--primary) 50%, white)",
+          "contribution-4": "color-mix(in oklab, var(--primary) 15%, white)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "ily2a.net's text field: a label that floats into a notch in the outline, and a password field with a show and hide toggle. Built on UI SDK's Field, Input and Password Input, with Motion.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/input.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "field-border-focus": "var(--primary)"
+        },
+        "dark": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "field-border-focus": "var(--primary)"
+        }
+      }
+    },
+    {
+      "name": "glass-card",
+      "type": "registry:ui",
+      "title": "Glass card",
+      "description": "ily2a.net's glass card: frosted, with lit edges, and an optional glow in your primary colour that follows the mouse or lights where a finger lands.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/registry/glass-card/glass-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/glass-card.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "brand-glow": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "glass-highlight": "color-mix(in oklab, white 60%, transparent)",
+          "glass-shade": "color-mix(in oklab, black 5%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "brand-glow": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "glass-highlight": "color-mix(in oklab, white 12%, transparent)",
+          "glass-shade": "color-mix(in oklab, black 20%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "project-card",
+      "type": "registry:ui",
+      "title": "Project card",
+      "description": "ily2a.net's project card: on hover the picture blurs in steps from the bottom up while the title, text and tags rise over it. On touch they sit below.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/registry/project-card/project-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/project-card.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "scrim": "color-mix(in oklab, black 70%, transparent)",
+          "on-scrim": "white",
+          "image-outline": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "scrim": "color-mix(in oklab, black 70%, transparent)",
+          "on-scrim": "white",
+          "image-outline": "color-mix(in oklab, white 10%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "device-frame",
+      "type": "registry:ui",
+      "title": "Device frame",
+      "description": "ily2a.net's phone and browser frames: a live screen inside, scaled to fit, with a Web / Mobile switch and full screen. Switching never remounts what's inside.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/device-frame/device-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/device-frame.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)",
+          "shadow-strong": "color-mix(in oklab, black 15%, transparent)",
+          "image-outline": "color-mix(in oklab, black 10%, transparent)",
+          "browser-dot": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)",
+          "shadow-strong": "color-mix(in oklab, black 40%, transparent)",
+          "image-outline": "color-mix(in oklab, white 10%, transparent)",
+          "browser-dot": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of contents",
+      "description": "ily2a.net's On this page list: marks the section being read, down to the last short one, and glides to the one you click.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/registry/table-of-contents/table-of-contents.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/table-of-contents.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "smooth-cursor",
+      "type": "registry:ui",
+      "title": "Smooth cursor",
+      "description": "ily2a.net's cursor: a small glass square on a spring that opens into a label over the elements you name. Mouse only, off with reduced motion.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/registry/smooth-cursor/smooth-cursor.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/smooth-cursor.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "cursor": "color-mix(in oklab, color-mix(in oklab, var(--primary) 20%, var(--background)) 80%, transparent)",
+          "cursor-border": "color-mix(in oklab, var(--primary) 40%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "cursor": "color-mix(in oklab, color-mix(in oklab, var(--primary) 20%, var(--background)) 80%, transparent)",
+          "cursor-border": "color-mix(in oklab, var(--primary) 40%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "The ily2a Input's floating label and notched outline on a text area that grows with what's typed. Built on UI SDK's Textarea.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/textarea/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "The ily2a Input's floating label and notched outline on a select whose list unrolls from the field, with a tick that draws itself. Built on UI SDK's Select.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/select/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/select.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox whose tick draws itself on and erases itself off, with a mixed state, a label, a description and groups. Built on UI SDK's Checkbox and Field.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/checkbox.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        },
+        "dark": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice out of a few, with a dot that pops in. Built on UI SDK's Radio Group and Field.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/radio-group/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/radio-group.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        },
+        "dark": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A switch whose thumb stretches while it's held, slides over, and draws a tick once it's on. Built on UI SDK's Switch and Field.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/switch.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        },
+        "dark": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with a thumb that slides to the picked one, whatever its width, across or down. Built on UI SDK's Tabs.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/tabs.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Rows that open and close smoothly to the height of what's in them. Built on UI SDK's Accordion.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/accordion/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/accordion.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A menu that grows out of its button, with icons, shortcuts, submenus, and settings that tick themselves. Built on UI SDK's Menu.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/dropdown-menu.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Saved, sent, failed: a message that draws the copy button's tick and sends its ring out from the edge. Stacks, swipes away, and follows a promise. Built on UI SDK's Toast.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/toast.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)",
+          "spinner-track": "color-mix(in oklab, var(--foreground) 20%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)",
+          "spinner-track": "color-mix(in oklab, var(--foreground) 20%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "floating-nav",
+      "type": "registry:ui",
+      "title": "Floating nav",
+      "description": "ily2a.net's navbar: a glass bar that slides up from the bottom, marks the section on screen and glides to the one you pick. Built on the ily2a Button.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/floating-nav/floating-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/floating-nav.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "surface-glass": "color-mix(in oklab, var(--card) 60%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "surface-glass": "color-mix(in oklab, var(--card) 60%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "password-page",
+      "type": "registry:ui",
+      "title": "Password page",
+      "description": "ily2a.net's page for private projects: a lock that shakes on a wrong password and turns into a tick on the right one. Built on the ily2a Input and Button.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/password-page/password-page.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/password-page.tsx"
+        }
+      ]
     }
   ]
 }

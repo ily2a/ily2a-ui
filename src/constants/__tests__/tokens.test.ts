@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AMETHYST, BACKGROUND, BREAKPOINTS, INK, RADII } from '@/constants/tokens'
+import { AMETHYST, BACKGROUND, BREAKPOINTS, HERO_BG, INK, RADII } from '@/constants/tokens'
 import { PRIMITIVES, THEME, resolveToken, tokenNames } from './globals-css'
 
 // tokens.ts hand-copies some globals.css values for places CSS can't reach.
@@ -28,6 +28,10 @@ describe('tokens.ts mirrors globals.css', () => {
 
   it('BACKGROUND', () => {
     expect(lower(BACKGROUND)).toBe(lower(resolveToken('--background')))
+  })
+
+  it.each(HERO_BG.map((hex, i) => [i + 1, hex] as const))('HERO_BG stop %i', (stop, hex) => {
+    expect(lower(hex)).toBe(lower(resolveToken(`--hero-bg-${stop}`)))
   })
 
   it.each(Object.entries(RADII).filter(([key]) => key !== 'FULL'))('RADII.%s', (key, value) => {

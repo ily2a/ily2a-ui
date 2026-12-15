@@ -150,6 +150,7 @@
   --scrollbar-hover:   var(--color-white-15);
   --spotlight:         var(--color-white-30);        /* cursor-follow highlight on buttons */
   --scrim:             var(--color-black-70);
+  --on-scrim:          var(--color-ink-50);          /* text over a scrim */
   --shadow:            var(--color-black-25);
   --shadow-deep:       var(--color-black-30);
   --shadow-strong:     var(--color-black-40);
@@ -194,6 +195,7 @@
   --sweep-button-3: var(--color-amethyst-500);
   --sweep-button-4: var(--color-amethyst-700);
   --sweep-button-5: var(--color-amethyst-950);
+  --on-sweep-button-hover: var(--color-ink-50); /* the label while swept */
   /* ContactButton's compact tap ripple */
   --ripple: var(--color-amethyst-100);
   /* SmoothCursor */
@@ -207,6 +209,7 @@
   --spinner-track: var(--color-ink-600); /* spinner; its head is primary */
   --browser-dot:   var(--color-ink-600); /* browser frame's three dots */
   --switch-thumb:  var(--color-white-8); /* Web / Mobile switch */
+  --item-highlight: var(--color-white-8); /* the row under the pointer, in a select or a menu */
   /* GitHub hover card: contribution squares, none to busiest */
   --contribution-0: var(--color-white-8);
   --contribution-1: var(--color-amethyst-600);
@@ -234,6 +237,15 @@
   --veil-1:        var(--color-amethyst-950);
   --veil-2:        var(--color-amethyst-700);
   --veil-3:        var(--color-amethyst-900);
+
+  /* Docs site: code blocks (Shiki's css-variables theme, see .code-block) */
+  --code-text:     var(--color-ink-50);
+  --code-muted:    var(--color-ink-400);  /* punctuation */
+  --code-comment:  var(--color-ink-600);
+  --code-keyword:  var(--color-amethyst-400);
+  --code-string:   var(--color-amethyst-200);
+  --code-function: var(--color-amethyst-100);
+  --code-constant: var(--color-amethyst-300);
 }
 
 @theme inline {
@@ -277,6 +289,7 @@
   --color-scrollbar-hover:   var(--scrollbar-hover);
   --color-spotlight:         var(--spotlight);
   --color-scrim:             var(--scrim);
+  --color-on-scrim:          var(--on-scrim);
   --color-shadow:            var(--shadow);
   --color-shadow-deep:       var(--shadow-deep);
   --color-shadow-strong:     var(--shadow-strong);
@@ -309,6 +322,7 @@
   --color-sweep-button-3:              var(--sweep-button-3);
   --color-sweep-button-4:              var(--sweep-button-4);
   --color-sweep-button-5:              var(--sweep-button-5);
+  --color-on-sweep-button-hover:       var(--on-sweep-button-hover);
   --color-ripple:                      var(--ripple);
   --color-cursor:                      var(--cursor);
   --color-cursor-border:               var(--cursor-border);
@@ -318,6 +332,7 @@
   --color-spinner-track:               var(--spinner-track);
   --color-browser-dot:                 var(--browser-dot);
   --color-switch-thumb:                var(--switch-thumb);
+  --color-item-highlight:              var(--item-highlight);
   --color-contribution-0:              var(--contribution-0);
   --color-contribution-1:              var(--contribution-1);
   --color-contribution-2:              var(--contribution-2);
@@ -342,6 +357,13 @@
   --color-veil-1:                      var(--veil-1);
   --color-veil-2:                      var(--veil-2);
   --color-veil-3:                      var(--veil-3);
+  --color-code-text:                   var(--code-text);
+  --color-code-muted:                  var(--code-muted);
+  --color-code-comment:                var(--code-comment);
+  --color-code-keyword:                var(--code-keyword);
+  --color-code-string:                 var(--code-string);
+  --color-code-function:               var(--code-function);
+  --color-code-constant:               var(--code-constant);
 
   /* ─── Radius: shadcn's steps, then ily2a's roles ──────────── */
   /* The steps follow --radius, as in a shadcn app; library components use
@@ -527,6 +549,23 @@
 ::-webkit-scrollbar-track { background: none; }
 ::-webkit-scrollbar-thumb { @apply rounded-full bg-scrollbar; }
 ::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
+
+/* ─── Code blocks ──────────────────────────────────────────────── */
+/* Shiki's css-variables theme writes var(--shiki-…) on each token; the
+   code roles fill them, so highlighting follows the theme. */
+.code-block {
+  --shiki-foreground: var(--color-code-text);
+  --shiki-background: var(--color-clear);
+  --shiki-token-constant: var(--color-code-constant);
+  --shiki-token-string: var(--color-code-string);
+  --shiki-token-string-expression: var(--color-code-string);
+  --shiki-token-comment: var(--color-code-comment);
+  --shiki-token-keyword: var(--color-code-keyword);
+  --shiki-token-parameter: var(--color-code-text);
+  --shiki-token-function: var(--color-code-function);
+  --shiki-token-punctuation: var(--color-code-muted);
+  --shiki-token-link: var(--color-code-string);
+}
 
 /* ─── Image Outline ───────────────────────────────────────────── */
 /* A 1px inset edge, pure white at 10%: a tinted neutral would read as dirt

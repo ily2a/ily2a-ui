@@ -33,6 +33,8 @@ export const INK = {
 // ─── Colour roles ────────────────────────────────────────────────
 // --background: the browser theme colour
 export const BACKGROUND = INK[950]
+// --hero-bg-1…4: the home hero shader's gradient stops (WebGL takes hex, not var())
+export const HERO_BG = [AMETHYST[950], AMETHYST[700], AMETHYST[400], AMETHYST[300]] as const
 
 // ─── Radius roles (px) ───────────────────────────────────────────
 // For geometry worked out in JS.

@@ -30,15 +30,31 @@ const SCALE_TAP = { scale: PRESS_SCALE }
 const sizes = {
   pill: "h-11 px-4",
   icon: "size-11",
+  nav: "h-11 w-26",
   full: "h-11 w-full px-4",
 } as const
+
+// The five stops run light to dark and back, so sliding the 200%-wide
+// gradient sweeps the dark end under the label. Mouse or trackpad only:
+// touch browsers keep :hover on the last tapped element.
+const SWEEP = [
+  "bg-[linear-gradient(to_right,var(--sweep-button-1)_0%,var(--sweep-button-2)_20%,var(--sweep-button-3)_40%,var(--sweep-button-4)_70%,var(--sweep-button-5)_100%,var(--sweep-button-4)_130%,var(--sweep-button-3)_160%,var(--sweep-button-2)_180%,var(--sweep-button-1)_200%)]",
+  "bg-size-[200%_100%] bg-position-[0%_0%] text-primary-foreground",
+  "transition-[background-position,color] duration-[220ms,160ms] ease-[cubic-bezier(0.23,1,0.32,1)]",
+  "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-position-[100%_0%]",
+  "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-(--on-sweep-button-hover)",
+  "active:text-primary-foreground",
+].join(" ")
 
 const variants = {
   primary: "bg-primary text-primary-foreground",
   dark: "bg-(--spotlight-button-dark) text-(--on-spotlight-button-dark)",
   cta: "bg-linear-to-b from-(--cta-1) to-(--cta-2) text-primary-foreground",
-  glass: "border border-(--glass-border) bg-(--surface-blur) text-foreground backdrop-blur-md",
+  // The hover border is CSS, not Motion, which would leave the old theme's colour behind when the theme changes mid-hover.
+  glass: "border border-(--glass-border) bg-(--surface-blur) text-foreground backdrop-blur-md [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",
   surface: "border border-(--glass-border) bg-card text-card-foreground",
+  "back-to-top": "bg-(--back-to-top) text-(--on-back-to-top)",
+  sweep: SWEEP,
   ghost: "border",
   close: "border-2",
 } as const
@@ -55,6 +71,8 @@ const defaultPress: Record<ButtonVariant, ButtonPress> = {
   cta: "lift",
   glass: "lift",
   surface: "scale",
+  "back-to-top": "scale",
+  sweep: "none",
   ghost: "none",
   close: "none",
 }
@@ -181,6 +199,24 @@ function motionTag(type: ElementType): ElementType {
   return tag
 }
 
+// An element passed from a server component, like render={<a href="…" />}
+// on a server page, reaches the client as a lazy wrapper. React unwraps it
+// this way itself: _init returns the element, or throws to suspend.
+const LAZY = Symbol.for("react.lazy")
+interface LazyElement {
+  $$typeof: symbol
+  _payload: unknown
+  _init: (payload: unknown) => unknown
+}
+function unwrap(node: ReactElement<Record<string, unknown>> | undefined) {
+  let value: unknown = node
+  while ((value as LazyElement | undefined)?.$$typeof === LAZY) {
+    const lazy = value as LazyElement
+    value = lazy._init(lazy._payload)
+  }
+  return value as ReactElement<Record<string, unknown>> | undefined
+}
+
 const MOTION_KEYS = [
   "initial", "animate", "exit", "transition", "variants", "custom",
   "whileHover", "whileTap", "whileFocus", "whileInView", "viewport",
@@ -217,11 +253,12 @@ export function Button({
   size = "pill",
   press = defaultPress[variant],
   spotlight = false,
-  render,
+  render: renderProp,
   className,
   children,
   ...rest
 }: ButtonProps) {
+  const render = unwrap(renderProp)
   const { state, handlers } = useButtonState()
   const isTouch = useIsTouch()
   const glow = useSpotlight()
@@ -248,7 +285,6 @@ export function Button({
   } else if (press === "lift") {
     own.whileHover ??= {
       ...HOVER_LIFT,
-      ...(variant === "glass" && { borderColor: "var(--border-hover)" }),
       transition: HOVER_OUT,
     }
     const tap = (caller.whileTap as Record<string, unknown> | undefined) ??
@@ -276,7 +312,7 @@ export function Button({
         "relative inline-flex shrink-0 select-none items-center justify-center gap-2 overflow-hidden rounded-lg",
         "text-base leading-[1.2] font-bold tracking-[-0.01em] whitespace-nowrap no-underline",
         "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         sizes[size],
         variants[variant],
         variant === "close" && "p-1.5",
