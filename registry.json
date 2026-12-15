@@ -2,5 +2,73 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "ily2a",
   "homepage": "https://ui.ily2a.net",
-  "items": []
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "ily2a.net's button: primary, dark, cta, glass, surface, ghost and close, with a snap press or a 1px lift, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
+      "dependencies": ["motion@^15.0.2", "@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "files": [{ "path": "src/registry/button/button.tsx", "type": "registry:ui" }],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "spotlight": "color-mix(in oklab, white 30%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)",
+          "cta-1": "color-mix(in oklab, var(--primary) 25%, white)",
+          "cta-2": "var(--primary)",
+          "spotlight-button-dark": "color-mix(in oklab, var(--primary) 60%, black)",
+          "on-spotlight-button-dark": "color-mix(in oklab, var(--primary) 15%, white)",
+          "on-icon-button": "var(--primary)",
+          "icon-button-border-hover": "color-mix(in oklab, var(--primary) 70%, white)",
+          "on-icon-button-hover": "color-mix(in oklab, var(--primary) 45%, white)",
+          "icon-button-border-pressed": "color-mix(in oklab, var(--primary) 10%, white)",
+          "on-icon-button-pressed": "color-mix(in oklab, var(--primary) 10%, white)",
+          "icon-button-shade": "color-mix(in oklab, var(--primary) 25%, black)",
+          "close-button": "color-mix(in oklab, var(--primary) 8%, white)",
+          "close-button-border": "color-mix(in oklab, var(--primary) 60%, black)",
+          "on-close-button": "color-mix(in oklab, var(--primary) 60%, black)",
+          "close-button-hover": "color-mix(in oklab, var(--primary) 35%, white)",
+          "close-button-border-hover": "color-mix(in oklab, var(--primary) 40%, black)",
+          "on-close-button-hover": "color-mix(in oklab, var(--primary) 40%, black)",
+          "close-button-pressed": "color-mix(in oklab, var(--primary) 60%, black)",
+          "close-button-border-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
+          "on-close-button-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
+          "close-button-shade": "color-mix(in oklab, black 25%, transparent)"
+        },
+        "dark": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "spotlight": "color-mix(in oklab, white 30%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)",
+          "cta-1": "color-mix(in oklab, var(--primary) 25%, white)",
+          "cta-2": "var(--primary)",
+          "spotlight-button-dark": "color-mix(in oklab, var(--primary) 60%, black)",
+          "on-spotlight-button-dark": "color-mix(in oklab, var(--primary) 15%, white)",
+          "on-icon-button": "var(--primary)",
+          "icon-button-border-hover": "color-mix(in oklab, var(--primary) 70%, white)",
+          "on-icon-button-hover": "color-mix(in oklab, var(--primary) 45%, white)",
+          "icon-button-border-pressed": "color-mix(in oklab, var(--primary) 10%, white)",
+          "on-icon-button-pressed": "color-mix(in oklab, var(--primary) 10%, white)",
+          "icon-button-shade": "color-mix(in oklab, var(--primary) 25%, black)",
+          "close-button": "color-mix(in oklab, var(--primary) 8%, white)",
+          "close-button-border": "color-mix(in oklab, var(--primary) 60%, black)",
+          "on-close-button": "color-mix(in oklab, var(--primary) 60%, black)",
+          "close-button-hover": "color-mix(in oklab, var(--primary) 35%, white)",
+          "close-button-border-hover": "color-mix(in oklab, var(--primary) 40%, black)",
+          "on-close-button-hover": "color-mix(in oklab, var(--primary) 40%, black)",
+          "close-button-pressed": "color-mix(in oklab, var(--primary) 60%, black)",
+          "close-button-border-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
+          "on-close-button-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
+          "close-button-shade": "color-mix(in oklab, black 25%, transparent)"
+        }
+      }
+    }
+  ]
 }

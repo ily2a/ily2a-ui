@@ -180,6 +180,7 @@
   --close-button-pressed:        var(--color-amethyst-700);
   --close-button-border-pressed: var(--color-amethyst-50);
   --on-close-button-pressed:     var(--color-amethyst-50);
+  --close-button-shade:          var(--color-black-25); /* pressed inset shadow */
   /* Icon buttons: no fill or border at rest, card fill when pressed */
   --on-icon-button:             var(--color-amethyst-400);
   --icon-button-border-hover:   var(--color-amethyst-300);
@@ -296,6 +297,7 @@
   --color-close-button-pressed:        var(--close-button-pressed);
   --color-close-button-border-pressed: var(--close-button-border-pressed);
   --color-on-close-button-pressed:     var(--on-close-button-pressed);
+  --color-close-button-shade:          var(--close-button-shade);
   --color-on-icon-button:              var(--on-icon-button);
   --color-icon-button-border-hover:    var(--icon-button-border-hover);
   --color-on-icon-button-hover:        var(--on-icon-button-hover);
@@ -455,8 +457,8 @@
     inset 0 4px 4px var(--color-icon-button-shade);
   /* Pressed CloseButton. Read by Motion. */
   --shadow-close-pressed:
-    inset 0 -3px 3px var(--color-shadow),
-    inset 0 2px 3px var(--color-shadow);
+    inset 0 -3px 3px var(--color-close-button-shade),
+    inset 0 2px 3px var(--color-close-button-shade);
   /* "Book a call": resting glow, and the inset press. Read by Motion. */
   --shadow-cta-glow:
     0 10px 30px -10px var(--color-brand-glow-strong),
