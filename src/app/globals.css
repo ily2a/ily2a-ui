@@ -9,33 +9,104 @@
 @source not "../../AGENTS.md";
 @source not "../../CLAUDE.md";
 
+/* A mouse or trackpad is present: the same test as FINE_POINTER_QUERY
+   (constants/tokens.ts). For layouts that only work with hover; touch phones
+   and tablets never match. */
+@custom-variant mouse (@media (any-hover: hover) and (any-pointer: fine));
+
 /* ══════════════════════════════════════════════════════════════
-   DESIGN TOKENS: the shadcn contract
+   DESIGN TOKENS: ily2a.net's design system, in shadcn's shape
    ══════════════════════════════════════════════════════════════
-   Library components only use shadcn's variable names (bg-primary,
-   text-muted-foreground, border-border, ring-ring, rounded-lg…), so they
-   pick up whatever theme the app they're installed into defines. This file
-   is the docs site's own theme, built from ily2a.net's palette:
-   1. Primitives: the portfolio's raw values (amethyst, ink). No utilities.
-   2. shadcn roles: each points at exactly one primitive.
-   3. @theme inline: exposes the roles to Tailwind. */
+   Library components only read shadcn's variable names (bg-primary,
+   text-muted-foreground, border-border, ring-ring, rounded-lg…), plus the
+   extension roles a component ships itself, so they take the theme of the
+   app they're installed into. This file is the docs site's theme: the
+   portfolio's (ily2a-net/src/app/globals.css), same values, same names.
+
+   1. Primitives (first :root): raw values, named by what they are
+      (amethyst-400, ink-900, white-10, radius-8, blur-16). No utility
+      exists for them: only roles point at them.
+   2. Colour roles (second :root): named by the job they do, each pointing
+      at exactly one colour primitive. shadcn's contract first, then
+      ily2a's extension and component roles. A shadcn app keeps its colours
+      here too, so a component's cssVars land the same way.
+   3. @theme inline: exposes every colour role to Tailwind
+      (--color-<role>: var(--<role>)), and holds the other roles and scales.
+   src/constants/__tests__/design-tokens.test.ts enforces every rule here. */
 
 :root {
-  /* ─── Colour primitives (same values as ily2a.net) ────────── */
+  /* ─── Colour primitives ───────────────────────────────────── */
+  /* Amethyst: the brand ramp */
+  --color-amethyst-50:  #f6f6f9;
+  --color-amethyst-100: #eeecf3;
+  --color-amethyst-200: #dedee8;
+  --color-amethyst-300: #cbc9da;
   --color-amethyst-400: #b2adc7;
+  --color-amethyst-500: #9c95b6;
+  --color-amethyst-600: #8479a0;
+  --color-amethyst-700: #6c6284;
+  --color-amethyst-800: #5a516c;
+  --color-amethyst-900: #484257;
   --color-amethyst-950: #2e2937;
 
+  /* Ink: the blue-grey neutrals, lightest to darkest */
   --color-ink-50:  #f3f5f6;
   --color-ink-400: #95abba;
+  --color-ink-600: #5a6874;
   --color-ink-900: #151a1e;
+  --color-ink-925: #121619;
   --color-ink-950: #0d1012;
 
-  --color-red: #ff2244;
+  /* Status hues, and opaque black for mask stops */
+  --color-red:   #ff2244;
+  --color-green: #4ade80;
+  --color-black: #000000;
 
+  /* Translucent steps, named <colour>-<alpha %> */
+  --color-white-4:  rgba(255, 255, 255, 0.04);
   --color-white-8:  rgba(255, 255, 255, 0.08);
   --color-white-10: rgba(255, 255, 255, 0.10);
+  --color-white-12: rgba(255, 255, 255, 0.12);
+  --color-white-15: rgba(255, 255, 255, 0.15);
+  --color-white-25: rgba(255, 255, 255, 0.25);
+  --color-white-30: rgba(255, 255, 255, 0.30);
+  --color-black-20: rgba(0, 0, 0, 0.20);
+  --color-black-25: rgba(0, 0, 0, 0.25);
+  --color-black-30: rgba(0, 0, 0, 0.30);
+  --color-black-40: rgba(0, 0, 0, 0.40);
+  --color-black-70: rgba(0, 0, 0, 0.70);
+  --color-ink-900-35: rgba(21, 26, 30, 0.35);
+  --color-ink-900-50: rgba(21, 26, 30, 0.50);
+  --color-amethyst-400-13: rgba(178, 173, 199, 0.13);
+  --color-amethyst-400-20: rgba(178, 173, 199, 0.20);
+  --color-amethyst-400-40: rgba(178, 173, 199, 0.40);
+  --color-amethyst-400-50: rgba(178, 173, 199, 0.50);
+  --color-amethyst-400-55: rgba(178, 173, 199, 0.55);
 
-  /* ─── shadcn roles ────────────────────────────────────────── */
+  /* ─── Radius primitives, named by px ──────────────────────── */
+  --radius-2:  2px;
+  --radius-4:  4px;
+  --radius-6:  6px;
+  --radius-7:  7px;
+  --radius-8:  8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+
+  /* ─── Blur primitives, named by px ────────────────────────── */
+  --blur-4:  4px;
+  --blur-8:  8px;
+  --blur-12: 12px;
+  --blur-16: 16px;
+  --blur-20: 20px;
+  --blur-32: 32px;
+}
+
+:root {
+  /* ─── shadcn's contract ───────────────────────────────────── */
+  /* The names every shadcn app defines. The portfolio's roles with the
+     same job go by these names here: surface = card, text-primary =
+     foreground, text-secondary = muted-foreground, brand = primary,
+     on-brand = primary-foreground, focus-ring = ring, error = destructive. */
   --background:           var(--color-ink-950);
   --foreground:           var(--color-ink-50);
   --card:                 var(--color-ink-900);
@@ -55,14 +126,120 @@
   --input:                var(--color-white-10);
   --ring:                 var(--color-amethyst-400);
 
-  /* 8px: rounded-lg = controls (8), rounded-xl = cards (12), rounded-md = thumbs (6) */
-  --radius: 0.5rem;
+  /* shadcn's corner base: rounded-lg. rounded-md, -sm and -xl follow it
+     (@theme below), so 8px gives the portfolio's 6 / 4 / 12. */
+  --radius: 8px;
+
+  /* ─── Extension roles: ily2a's jobs shadcn has no name for ── */
+  /* A component that reads one ships it in its registry item's cssVars,
+     with a default built from the contract, so it works in any app. */
+  --surface-blur:      var(--color-ink-900-50);      /* frosted overlays and buttons */
+  --surface-glass:     var(--color-ink-900-35);      /* the navbar's glass */
+  --field:             var(--color-ink-925);         /* text-field fill */
+  --text-subtle:       var(--color-ink-600);         /* the third text tier */
+  --brand-glow:        var(--color-amethyst-400-13); /* a card's cursor glow */
+  --brand-glow-strong: var(--color-amethyst-400-55); /* "Book a call" resting glow */
+  --success:           var(--color-green);
+  --glass-bg:          var(--color-white-4);
+  --glass-border:      var(--color-white-8);
+  --glass-highlight:   var(--color-white-12);
+  --glass-shade:       var(--color-black-20);
+  --border-hover:      var(--color-white-25);
+  --image-outline:     var(--color-white-10);
+  --scrollbar:         var(--color-white-10);
+  --scrollbar-hover:   var(--color-white-15);
+  --spotlight:         var(--color-white-30);        /* cursor-follow highlight on buttons */
+  --scrim:             var(--color-black-70);
+  --shadow:            var(--color-black-25);
+  --shadow-deep:       var(--color-black-30);
+  --shadow-strong:     var(--color-black-40);
+  --mask:              var(--color-black);           /* solid stops in CSS mask-image gradients */
+
+  /* ─── Component roles ─────────────────────────────────────── */
+  /* The portfolio's components, with its values. Grammar: <part> is a
+     fill, on-<part> the text or icon on it, <part>-border its outline;
+     states add -hover / -pressed; gradient stops are numbered in drawing
+     order. Each arrives in a registry item with its component. */
+
+  /* SpotlightButton, dark variant (the default is primary + primary-foreground) */
+  --spotlight-button-dark:    var(--color-amethyst-700);
+  --on-spotlight-button-dark: var(--color-amethyst-100);
+  /* BackToTop */
+  --back-to-top:    var(--color-amethyst-900);
+  --on-back-to-top: var(--color-amethyst-100);
+  /* "Book a call" (BookingButton): fill top to bottom; its text is primary-foreground */
+  --cta-1: var(--color-amethyst-100);
+  --cta-2: var(--color-amethyst-400);
+  /* CloseButton: rest, hover, pressed */
+  --close-button:                var(--color-amethyst-50);
+  --close-button-border:         var(--color-amethyst-700);
+  --on-close-button:             var(--color-amethyst-700);
+  --close-button-hover:          var(--color-amethyst-200);
+  --close-button-border-hover:   var(--color-amethyst-900);
+  --on-close-button-hover:       var(--color-amethyst-900);
+  --close-button-pressed:        var(--color-amethyst-700);
+  --close-button-border-pressed: var(--color-amethyst-50);
+  --on-close-button-pressed:     var(--color-amethyst-50);
+  /* Icon buttons: no fill or border at rest, card fill when pressed */
+  --on-icon-button:             var(--color-amethyst-400);
+  --icon-button-border-hover:   var(--color-amethyst-300);
+  --on-icon-button-hover:       var(--color-amethyst-200);
+  --icon-button-border-pressed: var(--color-amethyst-50);
+  --on-icon-button-pressed:     var(--color-amethyst-50);
+  --icon-button-shade:          var(--color-amethyst-950); /* pressed inset shadow */
+  /* Sweep button: the ramp's five stops, light to dark */
+  --sweep-button-1: var(--color-amethyst-100);
+  --sweep-button-2: var(--color-amethyst-300);
+  --sweep-button-3: var(--color-amethyst-500);
+  --sweep-button-4: var(--color-amethyst-700);
+  --sweep-button-5: var(--color-amethyst-950);
+  /* ContactButton's compact tap ripple */
+  --ripple: var(--color-amethyst-100);
+  /* SmoothCursor */
+  --cursor:        var(--color-amethyst-400-20);
+  --cursor-border: var(--color-amethyst-400-40);
+  /* FloatingLabelInput's outline (the error state uses destructive) */
+  --field-border:       var(--color-amethyst-400-50);
+  --field-border-focus: var(--color-amethyst-400);
+  /* Small parts */
+  --tag-border:    var(--color-ink-600); /* outlined tags */
+  --spinner-track: var(--color-ink-600); /* spinner; its head is primary */
+  --browser-dot:   var(--color-ink-600); /* browser frame's three dots */
+  --switch-thumb:  var(--color-white-8); /* Web / Mobile switch */
+  /* GitHub hover card: contribution squares, none to busiest */
+  --contribution-0: var(--color-white-8);
+  --contribution-1: var(--color-amethyst-600);
+  --contribution-2: var(--color-amethyst-400);
+  --contribution-3: var(--color-amethyst-200);
+  --contribution-4: var(--color-amethyst-50);
+  /* Glass card dividers: three bars, each fading to clear */
+  --divider-light-1: var(--color-amethyst-400);
+  --divider-light-2: var(--color-amethyst-700);
+  --divider-mid-1:   var(--color-amethyst-500);
+  --divider-mid-2:   var(--color-amethyst-900);
+  --divider-deep-1:  var(--color-amethyst-600);
+  --divider-deep-2:  var(--color-amethyst-900);
+  /* WebGL backgrounds' colour stops (a backgrounds pack, later) */
+  --hero-bg-1:     var(--color-amethyst-950);
+  --hero-bg-2:     var(--color-amethyst-700);
+  --hero-bg-3:     var(--color-amethyst-400);
+  --hero-bg-4:     var(--color-amethyst-300);
+  --contact-bg-1:  var(--color-amethyst-950);
+  --contact-bg-2:  var(--color-amethyst-600);
+  --contact-bg-3:  var(--color-amethyst-400);
+  --notfound-bg-1: var(--color-amethyst-400);
+  --notfound-bg-2: var(--color-amethyst-600);
+  --notfound-bg-3: var(--color-amethyst-800);
+  --veil-1:        var(--color-amethyst-950);
+  --veil-2:        var(--color-amethyst-700);
+  --veil-3:        var(--color-amethyst-900);
 }
 
 @theme inline {
-  /* see-through, in a form Motion can animate (it can't animate `transparent`) */
-  --color-clear: rgba(0, 0, 0, 0);
+  /* ─── Keyword ─────────────────────────────────────────────── */
+  --color-clear: rgba(0, 0, 0, 0); /* see-through; Motion can't animate the `transparent` keyword */
 
+  /* ─── Colour roles, exposed to Tailwind ───────────────────── */
   --color-background:           var(--background);
   --color-foreground:           var(--foreground);
   --color-card:                 var(--card);
@@ -82,13 +259,228 @@
   --color-input:                var(--input);
   --color-ring:                 var(--ring);
 
+  --color-surface-blur:      var(--surface-blur);
+  --color-surface-glass:     var(--surface-glass);
+  --color-field:             var(--field);
+  --color-text-subtle:       var(--text-subtle);
+  --color-brand-glow:        var(--brand-glow);
+  --color-brand-glow-strong: var(--brand-glow-strong);
+  --color-success:           var(--success);
+  --color-glass-bg:          var(--glass-bg);
+  --color-glass-border:      var(--glass-border);
+  --color-glass-highlight:   var(--glass-highlight);
+  --color-glass-shade:       var(--glass-shade);
+  --color-border-hover:      var(--border-hover);
+  --color-image-outline:     var(--image-outline);
+  --color-scrollbar:         var(--scrollbar);
+  --color-scrollbar-hover:   var(--scrollbar-hover);
+  --color-spotlight:         var(--spotlight);
+  --color-scrim:             var(--scrim);
+  --color-shadow:            var(--shadow);
+  --color-shadow-deep:       var(--shadow-deep);
+  --color-shadow-strong:     var(--shadow-strong);
+  --color-mask:              var(--mask);
+
+  --color-spotlight-button-dark:       var(--spotlight-button-dark);
+  --color-on-spotlight-button-dark:    var(--on-spotlight-button-dark);
+  --color-back-to-top:                 var(--back-to-top);
+  --color-on-back-to-top:              var(--on-back-to-top);
+  --color-cta-1:                       var(--cta-1);
+  --color-cta-2:                       var(--cta-2);
+  --color-close-button:                var(--close-button);
+  --color-close-button-border:         var(--close-button-border);
+  --color-on-close-button:             var(--on-close-button);
+  --color-close-button-hover:          var(--close-button-hover);
+  --color-close-button-border-hover:   var(--close-button-border-hover);
+  --color-on-close-button-hover:       var(--on-close-button-hover);
+  --color-close-button-pressed:        var(--close-button-pressed);
+  --color-close-button-border-pressed: var(--close-button-border-pressed);
+  --color-on-close-button-pressed:     var(--on-close-button-pressed);
+  --color-on-icon-button:              var(--on-icon-button);
+  --color-icon-button-border-hover:    var(--icon-button-border-hover);
+  --color-on-icon-button-hover:        var(--on-icon-button-hover);
+  --color-icon-button-border-pressed:  var(--icon-button-border-pressed);
+  --color-on-icon-button-pressed:      var(--on-icon-button-pressed);
+  --color-icon-button-shade:           var(--icon-button-shade);
+  --color-sweep-button-1:              var(--sweep-button-1);
+  --color-sweep-button-2:              var(--sweep-button-2);
+  --color-sweep-button-3:              var(--sweep-button-3);
+  --color-sweep-button-4:              var(--sweep-button-4);
+  --color-sweep-button-5:              var(--sweep-button-5);
+  --color-ripple:                      var(--ripple);
+  --color-cursor:                      var(--cursor);
+  --color-cursor-border:               var(--cursor-border);
+  --color-field-border:                var(--field-border);
+  --color-field-border-focus:          var(--field-border-focus);
+  --color-tag-border:                  var(--tag-border);
+  --color-spinner-track:               var(--spinner-track);
+  --color-browser-dot:                 var(--browser-dot);
+  --color-switch-thumb:                var(--switch-thumb);
+  --color-contribution-0:              var(--contribution-0);
+  --color-contribution-1:              var(--contribution-1);
+  --color-contribution-2:              var(--contribution-2);
+  --color-contribution-3:              var(--contribution-3);
+  --color-contribution-4:              var(--contribution-4);
+  --color-divider-light-1:             var(--divider-light-1);
+  --color-divider-light-2:             var(--divider-light-2);
+  --color-divider-mid-1:               var(--divider-mid-1);
+  --color-divider-mid-2:               var(--divider-mid-2);
+  --color-divider-deep-1:              var(--divider-deep-1);
+  --color-divider-deep-2:              var(--divider-deep-2);
+  --color-hero-bg-1:                   var(--hero-bg-1);
+  --color-hero-bg-2:                   var(--hero-bg-2);
+  --color-hero-bg-3:                   var(--hero-bg-3);
+  --color-hero-bg-4:                   var(--hero-bg-4);
+  --color-contact-bg-1:                var(--contact-bg-1);
+  --color-contact-bg-2:                var(--contact-bg-2);
+  --color-contact-bg-3:                var(--contact-bg-3);
+  --color-notfound-bg-1:               var(--notfound-bg-1);
+  --color-notfound-bg-2:               var(--notfound-bg-2);
+  --color-notfound-bg-3:               var(--notfound-bg-3);
+  --color-veil-1:                      var(--veil-1);
+  --color-veil-2:                      var(--veil-2);
+  --color-veil-3:                      var(--veil-3);
+
+  /* ─── Radius: shadcn's steps, then ily2a's roles ──────────── */
+  /* The steps follow --radius, as in a shadcn app; library components use
+     only these. The roles are the docs site's, each on a primitive. */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --radius-control:       var(--radius-8);  /* buttons, the Web / Mobile switch, the skip link */
+  --radius-control-inset: var(--radius-7);  /* a fill 1px inside a control */
+  --radius-thumb:         var(--radius-6);  /* a switch thumb, 2px inside its track */
+  --radius-chip:          var(--radius-8);  /* tags, inline code, the browser URL bar, the cursor label */
+  --radius-skeleton:      var(--radius-8);  /* skeleton lines */
+  --radius-dialog:        var(--radius-8);  /* a dialog's frame */
+  --radius-field:         var(--radius-10); /* text fields */
+  --radius-card:          var(--radius-12); /* cards, panels, windows, the navbar */
+  --radius-image:         var(--radius-12); /* standalone images (covers, figures) */
+  --radius-focus:         var(--radius-4);  /* focus ring on elements with no radius */
+  --radius-contribution:  var(--radius-2);  /* the GitHub card's contribution squares */
+
+  /* ─── Blur: roles (backdrop-blur-*) ───────────────────────── */
+  --blur-glass:      var(--blur-32); /* glass cards and panels */
+  --blur-glass-grid: var(--blur-16); /* grid glass cards below tab, where several are on screen */
+  --blur-bar:        var(--blur-20); /* the navbar and the cursor label */
+  --blur-frosted:    var(--blur-12); /* frosted pills */
+  --blur-dialog:     var(--blur-8);  /* a dialog's frame */
+  --blur-backdrop:   var(--blur-4);  /* the page behind a dialog */
+  --blur-ladder:     var(--blur-32); /* the project card's hover ladder: its deepest layer; the six above halve it */
+
+  /* ─── Layers: z-index roles (z-<role>) ────────────────────── */
+  /* Page-level layers only; a component's own stacking uses steps z-1 … z-10. */
+  --z-index-float:  50;    /* floating navbar, Back to top, hover cards */
+  --z-index-dialog: 9999;  /* dialogs; the skip link when focused */
+  --z-index-cursor: 10000; /* the custom cursor, above dialogs */
+
+  /* ─── Motion: CSS transitions (ease-<role>, duration-<role>) ── */
+  /* Motion runs in JS (constants/animations.ts); these serve CSS exceptions. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); /* = EASE_OUT; a test keeps them equal */
+  --transition-duration-sweep:       220ms; /* the sweep button's gradient slide */
+  --transition-duration-sweep-label: 160ms; /* … and its label colour, which lands first */
+
+  /* ─── Containers (max-w-*, w-*) ───────────────────────────── */
+  --container-column:   600px;  /* content below tab */
+  --container-page:     1440px; /* content at xl */
+  --container-lede:     60ch;   /* a description under a title */
+  --container-floating: calc(100vw - var(--spacing) * 8); /* a floating panel on a phone: the viewport less a 16px gutter each side */
+
+  /* ─── Outlines ────────────────────────────────────────────── */
+  --focus-ring-width:        2px;
+  --focus-ring-offset:       3px;  /* just outside the element */
+  --focus-ring-offset-inset: -4px; /* just inside: a full-width section */
+  --image-outline-width:     1px;
+  --image-outline-offset:    -1px; /* on the image's own edge, inside it, so layout never moves */
+
+  /* ─── Type scale (text-<px>, leading-<%>, tracking-<em × 100>) ── */
+  /* Steps, like spacing: the type classes below are the roles and the only
+     readers. A negative tracking is the utility's minus (-tracking-1). */
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-26: 26px;
+  --text-28: 28px;
+  --text-32: 32px;
+  --text-40: 40px;
+  --text-48: 48px;
+  --text-em-85: 0.85em; /* inline code: 85% of the text around it */
+  --leading-115: 115%;
+  --leading-120: 120%;
+  --leading-130: 130%;
+  --leading-140: 140%;
+  --leading-150: 150%;
+  --leading-160: 160%;
+  --leading-170: 170%;
+  --leading-20px: 20px; /* a notice: 14px type on a 20px line */
+  --tracking-1:  0.01em;
+  --tracking-2:  0.02em;
+  --tracking-4:  0.04em;
+  --tracking-6:  0.06em;
+  --tracking-7:  0.07em;
+  --tracking-8:  0.08em;
+  --tracking-10: 0.1em;
+
+  /* ─── Font ────────────────────────────────────────────────── */
   /* The docs site uses Satoshi; library components only read --font-sans. */
   --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+
+  /* ─── Shadows ─────────────────────────────────────────────── */
+  /* Glass cards and panels: two inset highlights and a deep drop. */
+  --shadow-glass-card:
+    inset 0 1px 0 var(--color-glass-highlight),
+    inset 0 -1px 0 var(--color-glass-shade),
+    0 8px 32px var(--color-shadow-deep);
+  /* Light inset edges only, no drop: the navbar and the custom cursor. */
+  --shadow-glass-edge:
+    inset 0 1px 0 0 var(--color-glass-border),
+    inset 0 -1px 0 0 var(--color-glass-bg);
+  /* Plain lifted frame: device and browser frames. */
+  --shadow-elevated: 0 8px 32px var(--color-shadow-strong);
+  /* Small lift under a switch thumb. */
+  --shadow-thumb: 0 1px 2px var(--color-shadow);
+  /* Pressed icon buttons. Read by Motion. */
+  --shadow-icon-pressed:
+    inset -4px 0 4px var(--color-icon-button-shade),
+    inset 4px 0 4px var(--color-icon-button-shade),
+    inset 0 -4px 4px var(--color-icon-button-shade),
+    inset 0 4px 4px var(--color-icon-button-shade);
+  /* Pressed CloseButton. Read by Motion. */
+  --shadow-close-pressed:
+    inset 0 -3px 3px var(--color-shadow),
+    inset 0 2px 3px var(--color-shadow);
+  /* "Book a call": resting glow, and the inset press. Read by Motion. */
+  --shadow-cta-glow:
+    0 10px 30px -10px var(--color-brand-glow-strong),
+    inset 0 0 0 1px var(--color-spotlight);
+  --shadow-cta-pressed:
+    inset 0 0 0 1px var(--color-primary),
+    inset 0 3px 6px var(--color-primary),
+    inset 0 -3px 6px var(--color-primary),
+    inset 3px 0 6px var(--color-primary),
+    inset -3px 0 6px var(--color-primary);
+
+  /* ─── Breakpoints ─────────────────────────────────────────── */
+  /* The portfolio's set. Tailwind's sm and 2xl are off, so a stray sm: or
+     2xl: can't pick up an off-system width. Library components never use
+     viewport breakpoints (an app's differ): they use container queries.
+     Mirrored in JS as BREAKPOINTS (constants/tokens.ts). */
+  --breakpoint-sm:     initial;
+  --breakpoint-2xl:    initial;
+  --breakpoint-mobile: 600px;
+  --breakpoint-tab:    730px;
+  --breakpoint-md:     810px;
+  --breakpoint-desk:   1088px;
+  --breakpoint-lg:     1200px;
+  --breakpoint-xl:     1440px;
 }
 
 @layer base {
@@ -98,24 +490,100 @@
 
   html {
     /* bg on html paints the document canvas (overscroll); body keeps the same token for the page. */
-    @apply antialiased bg-background;
+    @apply antialiased overflow-x-clip bg-background;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans overflow-x-clip;
   }
 
+  /* Tailwind v4's preflight leaves buttons on the default arrow. */
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 
   /* Keyboard users get a clear focus ring; mouse/touch users see nothing.
-     In the base layer so any rounded-* utility wins over the 4px corner. */
+     In the base layer so any rounded-* utility wins over the soft corner. */
   :focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: var(--focus-ring-width) solid var(--color-ring);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--radius-focus);
   }
+
+  /* 16px stops iOS from zooming the page when a field takes focus. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: --spacing(1.5); }
+::-webkit-scrollbar-track { background: none; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-scrollbar; }
+::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
+
+/* ─── Image Outline ───────────────────────────────────────────── */
+/* A 1px inset edge, pure white at 10%: a tinted neutral would read as dirt
+   on the image. Inside the element, so layout never moves. */
+.img-outline {
+  outline: var(--image-outline-width) solid var(--color-image-outline);
+  outline-offset: var(--image-outline-offset);
+}
+
+/* ─── Typography: the type roles ──────────────────────────────── */
+/* The portfolio's classes, unchanged. Docs-site only: a library component
+   can't count on them (or on the steps above) in someone else's app. */
+
+/* Headings */
+.heading-page    { @apply font-bold -tracking-2 leading-115 text-32 md:text-40 lg:text-48 text-balance; }
+.heading-display { @apply font-bold -tracking-1 leading-130 text-20 md:text-24 lg:text-28 xl:text-32 text-balance; }
+.heading-section { @apply font-bold -tracking-1 leading-130 text-20 xl:text-24; }
+.heading-sub     { @apply font-bold -tracking-1 leading-130 text-18 xl:text-20; }
+.heading-article { @apply font-bold -tracking-1 leading-130 text-16 lg:text-18 xl:text-24 text-balance; }
+.heading-2       { @apply font-bold -tracking-1 leading-130 text-18 md:text-20 lg:text-24 xl:text-28 text-balance; }
+.heading-error   { @apply font-light tracking-6 leading-140 text-24 md:text-26 lg:text-28 xl:text-32 text-balance; }
+
+/* Body */
+.text-md          { @apply font-normal tracking-7 leading-150 text-16 lg:text-18 xl:text-20 text-pretty; }
+.text-intro       { @apply font-medium tracking-6 leading-140 text-24 md:text-28 lg:text-26 xl:text-32 text-pretty; }
+.text-hero-role   { @apply font-medium -tracking-1 leading-130 text-18 md:text-20 lg:text-24 text-balance; }
+.text-hero-lead   { @apply font-light tracking-6 leading-140 text-24 md:text-26 text-balance; }
+.text-body-strong { @apply font-medium tracking-4 leading-170 text-15 lg:text-16; }
+.text-body-card   { @apply text-14 desk:text-15 xl:text-16 leading-160 tracking-2; }
+.text-blockquote  { @apply italic text-16 leading-160 tracking-4; }
+
+/* Labels & captions */
+.text-caption     { @apply font-medium leading-150 text-12 md:text-13 xl:text-14 text-balance tracking-4; }
+.text-meta        { @apply text-15 font-medium -tracking-1 leading-130; }
+.text-eyebrow     { @apply font-medium tracking-7 leading-150 text-11 uppercase; }
+.text-overline    { @apply text-11 font-bold tracking-10 uppercase; }
+.text-tag         { @apply text-13 xl:text-14 font-medium -tracking-1 leading-140; }
+.text-handle      { @apply text-13 font-medium -tracking-1 leading-140; }
+.text-skill-label { @apply text-12 font-bold tracking-8 leading-140 whitespace-nowrap; }
+
+/* UI */
+.btn-label        { @apply font-bold -tracking-1 leading-120 text-16 lg:text-18 text-balance whitespace-nowrap; }
+.link-label       { @apply font-medium -tracking-1 leading-120 text-16 text-balance whitespace-nowrap; }
+.text-toc         { @apply text-13 xl:text-14 font-medium leading-140 -tracking-1; }
+.text-cursor      { @apply text-14 font-medium whitespace-nowrap tracking-2; }
+.text-field-label { @apply text-16 leading-none; }
+.text-field-input { @apply text-16 leading-150; }
+.text-notice      { @apply text-14 leading-20px; }
+.text-form-error  { @apply text-12; }
+
+/* Inline <code>: relative em keeps it in step with the type around it */
+.text-inline-code { @apply rounded-chip border border-glass-border bg-glass-bg px-1.5 py-0.5 font-mono text-em-85 text-foreground wrap-anywhere; }
+
+/* Testimonials */
+.text-testimonial-name { @apply font-bold text-15 -tracking-1 leading-120; }
+.text-testimonial-role { @apply text-13 tracking-2 leading-130; }
+
+/* ─── Button Size ─────────────────────────────────────────────── */
+/* Every pill button: 44px tall, 16px each side. */
+@utility btn-pill {
+  @apply h-11 px-4;
 }

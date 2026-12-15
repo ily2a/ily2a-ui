@@ -5,6 +5,7 @@ import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/constants/site"
+import { BACKGROUND } from "@/constants/tokens"
 
 const satoshi = localFont({
   src: [
@@ -18,7 +19,7 @@ const satoshi = localFont({
 })
 
 export const viewport: Viewport = {
-  themeColor: "#0d1012", // --color-ink-950, the page background
+  themeColor: BACKGROUND,
 }
 
 export const metadata: Metadata = {

@@ -18,6 +18,9 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 
 - **`motion`, not `m`.** Import `motion` from `motion/react`. The portfolio's `m` only animates inside its LazyMotion provider, which other apps don't have. ESLint blocks `m` here.
 - **shadcn colour variables only:** `bg-primary`, `text-muted-foreground`, `border-border`, `ring-ring`, `var(--primary)`… so a component takes the installing app's theme. No hex, `rgb()` or `oklch()` in a component: `src/__tests__/registry.test.ts` fails on them. Radius through `rounded-md/lg/xl` (they follow `--radius`).
+- **ily2a roles shadcn has no name for** (`glass-bg`, `field`, `spotlight`, `close-button-hover`…) go in the item's `cssVars` (`light`/`dark`), with a default built from the contract (`color-mix(in oklab, var(--primary) 13%, var(--color-clear))`), so they work in any app. The docs site already sets them to the portfolio's values.
+- **No viewport breakpoints** (`md:`, `lg:`) in a component: an app's breakpoints aren't ours (the docs site uses the portfolio's, with `sm`/`2xl` off). Use container queries (`@container`, `@md:`).
+- **Type from Tailwind's default scale** (`text-sm`, `tracking-tight`, `leading-snug`…). The docs site's type steps (`text-16`, `leading-130`) and classes (`.btn-label`) don't exist in other apps.
 - **Never `transparent` in Motion values.** Motion can't animate the keyword; use `var(--color-clear)` (or `rgba(0,0,0,0)` written in the app's CSS), and animate `backgroundColor`, not `background`.
 - **No bundled font.** Components inherit `font-sans`. Only the docs site loads Satoshi.
 - **Icons:** Hugeicons (the owner's licensed set), inlined as SVG, 1.5 stroke, round caps. No icon package in a registry item, and none in this repo's `package.json` either: CI and Vercel have no license key. Hugeicons Pro (all 11 styles) lives in the gitignored `.icons/` folder, with its own `package.json` and an `.npmrc` that reads `HUGEICONS_LICENSE_KEY` from the user environment. Copy paths from `.icons/node_modules/@hugeicons-pro/core-stroke-rounded` (the portfolio's style). On a fresh clone, recreate the folder from Hugeicons' React Pro docs.
@@ -31,6 +34,12 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 2. Add an item to `registry.json`: `name`, `type` (`registry:ui` for a component), `title`, `description`, `dependencies`, `files` (`{ "path": "src/registry/<name>/<name>.tsx", "type": "registry:ui" }`).
 3. `npm run registry:build` writes `public/r/<name>.json` (gitignored; `npm run build` regenerates it on every deploy).
 4. `npm test` (registry rules), `npm run lint`, `npm run typecheck`.
+
+## Design tokens
+
+The docs site's theme is the portfolio's design system, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, shadows, breakpoints), `src/constants/animations.ts` (Motion timings, distances, scales), `src/constants/tokens.ts` (JS mirrors). Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. Where a portfolio role has a shadcn twin it goes by the shadcn name: surface = `card`, text-primary = `foreground`, text-secondary = `muted-foreground`, brand = `primary`, on-brand = `primary-foreground`, focus-ring = `ring`, error = `destructive`. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.
+
+When the portfolio's tokens change, copy the change here; the portfolio is the source. Left out on purpose: its page layout tokens (hero lift, capability grid, the demo phone's computed radius) and the password gate's (`z-gate`, gate motion).
 
 ## UI SDK
 
