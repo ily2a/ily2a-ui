@@ -32,6 +32,7 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 
 ## Add a component
 
+0. Name it `ily-<thing>` when shadcn has a component of that name (`ily-button`, export `IlyButton`): every shadcn app already has `components/ui/button.tsx`, and `shadcn add` would offer to overwrite it, breaking the app's own components that import it.
 1. Source in `src/registry/<name>/<name>.tsx` (more files in the same folder if needed). Import `cn` from `@/lib/utils`.
 2. Add an item to `registry.json`: `name`, `type` (`registry:ui` for a component), `title`, `description`, `dependencies`, `files` (`{ "path": "src/registry/<name>/<name>.tsx", "type": "registry:ui" }`).
 3. `npm run registry:build` writes `public/r/<name>.json` (gitignored; `npm run build` regenerates it on every deploy).

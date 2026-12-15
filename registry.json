@@ -4,12 +4,12 @@
   "homepage": "https://ui.ily2a.net",
   "items": [
     {
-      "name": "button",
+      "name": "ily-button",
       "type": "registry:ui",
-      "title": "Button",
+      "title": "Ily Button",
       "description": "ily2a.net's button: primary, dark, cta, glass, surface, ghost and close, with a snap press or a 1px lift, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
       "dependencies": ["motion@^15.0.2", "@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "files": [{ "path": "src/registry/button/button.tsx", "type": "registry:ui" }],
+      "files": [{ "path": "src/registry/ily-button/ily-button.tsx", "type": "registry:ui" }],
       "cssVars": {
         "theme": {
           "color-clear": "rgba(0, 0, 0, 0)"
