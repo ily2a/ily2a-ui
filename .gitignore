@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Pencil design drafts (local only)
 *.pen
+
+# Hugeicons Pro, local only: icon source for copying SVGs (needs HUGEICONS_LICENSE_KEY)
+/.icons/

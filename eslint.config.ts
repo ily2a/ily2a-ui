@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
     ".claude/**",
     ".cursor/**",
     ".context/**",
+    ".icons/**",
   ]),
   {
     rules: {
