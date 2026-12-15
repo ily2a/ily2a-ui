@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest"
-import { IlyButton as Button } from "../ily-button"
+import { Button } from "../button"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
@@ -24,7 +24,7 @@ beforeAll(() => {
 
 afterEach(cleanup)
 
-describe("IlyButton", () => {
+describe("Button", () => {
   it("renders a native button named by its text, and runs onClick", () => {
     const onClick = vi.fn()
     render(<Button onClick={onClick}>Book a call</Button>)

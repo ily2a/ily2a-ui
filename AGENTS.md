@@ -32,9 +32,8 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 
 ## Add a component
 
-0. Name it `ily-<thing>` when shadcn has a component of that name (`ily-button`, export `IlyButton`): every shadcn app already has `components/ui/button.tsx`, and `shadcn add` would offer to overwrite it, breaking the app's own components that import it.
-1. Source in `src/registry/<name>/<name>.tsx` (more files in the same folder if needed). Import `cn` from `@/lib/utils`.
-2. Add an item to `registry.json`: `name`, `type` (`registry:ui` for a component), `title`, `description`, `dependencies`, `files` (`{ "path": "src/registry/<name>/<name>.tsx", "type": "registry:ui" }`).
+1. Source in `src/registry/<name>/<name>.tsx` (more files in the same folder if needed). Import `cn` from `@/lib/utils`. Plain names (`button`, `input`), plain exports (`Button`).
+2. Add an item to `registry.json`: `name`, `type` (`registry:ui` for a component), `title`, `description`, `dependencies`, `files` (`{ "path": "src/registry/<name>/<name>.tsx", "type": "registry:ui", "target": "components/ily2a/<name>.tsx" }`). The `target` installs our components in their own folder (`src/components/ily2a/` in a src app, tested 2026-12-15), so `@ily2a/button` sits beside the app's own shadcn `components/ui/button.tsx` instead of offering to overwrite it, which would break the app's components that import it. Users import `@/components/ily2a/<name>`.
 3. `npm run registry:build` writes `public/r/<name>.json` (gitignored; `npm run build` regenerates it on every deploy).
 4. `npm test` (registry rules), `npm run lint`, `npm run typecheck`.
 

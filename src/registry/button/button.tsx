@@ -196,7 +196,7 @@ export interface ButtonRenderState {
   transition: Transition
 }
 
-export type IlyButtonProps = Omit<
+export type ButtonProps = Omit<
   ComponentProps<typeof ButtonPrimitive>,
   "children" | "render" | "className" | keyof ButtonMotionProps
 > &
@@ -212,7 +212,7 @@ export type IlyButtonProps = Omit<
     children?: ReactNode | ((state: ButtonRenderState) => ReactNode)
   }
 
-export function IlyButton({
+export function Button({
   variant = "primary",
   size = "pill",
   press = defaultPress[variant],
@@ -221,7 +221,7 @@ export function IlyButton({
   className,
   children,
   ...rest
-}: IlyButtonProps) {
+}: ButtonProps) {
   const { state, handlers } = useButtonState()
   const isTouch = useIsTouch()
   const glow = useSpotlight()
