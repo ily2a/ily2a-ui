@@ -249,9 +249,6 @@
   --contact-bg-1:  var(--color-amethyst-950);
   --contact-bg-2:  var(--color-amethyst-600);
   --contact-bg-3:  var(--color-amethyst-400);
-  --notfound-bg-1: var(--color-amethyst-400);
-  --notfound-bg-2: var(--color-amethyst-600);
-  --notfound-bg-3: var(--color-amethyst-800);
   --veil-1:        var(--color-amethyst-950);
   --veil-2:        var(--color-amethyst-700);
   --veil-3:        var(--color-amethyst-900);
@@ -383,9 +380,6 @@
   --color-contact-bg-1:                var(--contact-bg-1);
   --color-contact-bg-2:                var(--contact-bg-2);
   --color-contact-bg-3:                var(--contact-bg-3);
-  --color-notfound-bg-1:               var(--notfound-bg-1);
-  --color-notfound-bg-2:               var(--notfound-bg-2);
-  --color-notfound-bg-3:               var(--notfound-bg-3);
   --color-veil-1:                      var(--veil-1);
   --color-veil-2:                      var(--veil-2);
   --color-veil-3:                      var(--veil-3);

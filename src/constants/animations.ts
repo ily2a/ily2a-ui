@@ -59,11 +59,6 @@ export const CELL_POP         = { duration: 0.25, ease: EASE_OUT }
 export const CELL_WAVE        = { start: 0.1, span: 0.5 }
 // Device frame after a device switch.
 export const DEVICE_SWITCH    = { duration: 0.35, ease: EASE_OUT }
-// Home hero background: the canvas fades in to HERO_BG_OPACITY, and its CSS
-// placeholder fades out on the first painted frame.
-export const HERO_BG_FADE     = { duration: 0.5,  ease: EASE_OUT }
-export const HERO_BG_REVEAL   = { duration: 0.24, ease: EASE_OUT }
-export const HERO_BG_OPACITY  = 0.5
 
 // Confirmation after a press ("Email me" → "Copied"): a state change, not
 // press feedback, so slower than SPRING_SNAP, long enough to be read.
