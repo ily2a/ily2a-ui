@@ -66,7 +66,7 @@ export default async function Home() {
       <main id="content">
         {/* Like the portfolio's hero: a centred column, its text left-aligned. */}
         {/* A full screen under the docs bar (h-16 and its 1px border), like the portfolio's hero. */}
-        <section className="relative isolate mb-20 flex min-h-[calc(100svh-4.0625rem)] overflow-hidden tab:mb-24">
+        <section className="relative isolate mb-6 flex min-h-[calc(100svh-4.0625rem)] overflow-hidden tab:mb-8">
           <DoorBackground />
           <div className={`${GUTTER} relative flex flex-col items-start pt-20 pb-16 tab:items-center tab:justify-center-safe tab:py-16`}>
             <div data-hero-text="" className="flex max-w-170 flex-col">
@@ -88,13 +88,6 @@ export default async function Home() {
             </div>
           </div>
         </section>
-
-        <p className={`${GUTTER} mb-20 tab:mb-24`}>
-          <span className="block max-w-170 text-hero-lead text-foreground">
-            Not just landing-page effects. These are the parts of a real product, with keyboard and screen reader
-            support built in.
-          </span>
-        </p>
 
         <section aria-labelledby="components" className={`${GUTTER} flex flex-col gap-8 pb-20`}>
           <div className="flex flex-col gap-2">
