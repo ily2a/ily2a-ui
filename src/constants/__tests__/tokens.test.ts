@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AMETHYST, BACKGROUND, BREAKPOINTS, HERO_BG, INK, RADII } from '@/constants/tokens'
+import { AMETHYST, BACKGROUND, BREAKPOINTS, HERO_BG, HERO_DOOR, INK, RADII, VIOLET } from '@/constants/tokens'
 import { PRIMITIVES, THEME, resolveToken, tokenNames } from './globals-css'
 
 // tokens.ts hand-copies some globals.css values for places CSS can't reach.
@@ -24,6 +24,14 @@ describe('tokens.ts mirrors globals.css', () => {
   it('mirrors every amethyst and ink step', () => {
     expect(Object.keys(AMETHYST).sort()).toEqual(ramp('amethyst').sort())
     expect(Object.keys(INK).sort()).toEqual(ramp('ink').sort())
+  })
+
+  it('VIOLET', () => {
+    expect(lower(VIOLET)).toBe(lower(resolveToken('--color-violet')))
+  })
+
+  it.each(HERO_DOOR.map((hex, i) => [i + 1, hex] as const))('HERO_DOOR stop %i', (stop, hex) => {
+    expect(lower(hex)).toBe(lower(resolveToken(`--hero-door-${stop}`)))
   })
 
   it('BACKGROUND', () => {

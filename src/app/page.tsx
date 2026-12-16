@@ -37,7 +37,7 @@ import { UploadDemo } from "@/components/demos/upload-demo"
 import { Blueprint } from "@/components/docs/blueprint-card"
 import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
-import { HeroBackground } from "@/components/home/hero-background"
+import { PortalBackground } from "@/components/home/portal-background"
 import { GITHUB_URL } from "@/constants/docs"
 import { SITE_DESCRIPTION, SITE_NAME } from "@/constants/site"
 
@@ -96,9 +96,9 @@ export default async function Home() {
         {/* Like the portfolio's hero: a centred column, its text left-aligned. */}
         {/* A full screen under the docs bar (h-16 and its 1px border), like the portfolio's hero. */}
         <section className="relative isolate mb-20 flex min-h-[calc(100svh-4.0625rem)] overflow-hidden tab:mb-24">
-          <HeroBackground />
+          <PortalBackground />
           <div className={`${GUTTER} relative flex flex-col items-start pt-20 pb-16 tab:items-center tab:justify-center-safe tab:py-16`}>
-            <div className="flex max-w-170 flex-col">
+            <div data-hero-text="" className="flex max-w-170 flex-col">
               <h1 className="heading-page text-foreground">{SITE_NAME}</h1>
               <p className="text-hero-role mt-4 text-muted-foreground md:mt-3.5 lg:mt-2.75">Components from ily2a.net</p>
               <p className="text-hero-lead mt-5.5 text-foreground md:mt-5.25 lg:mt-5">
