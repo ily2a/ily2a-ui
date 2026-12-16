@@ -32,7 +32,7 @@ const GRADIENT = `conic-gradient(from var(--ca, ${REST_ANGLE}deg), var(--color-c
 const GRADIENT_LAYERS = ["", "blur", "rotate-180", "blur rotate-180"]
 const LAYER_VARIANTS = { rest: { opacity: 0 }, hover: { opacity: 1 } }
 
-function EdgeContact({ size = "nav", press = "scale", className, children, onMouseEnter, onMouseLeave, ...rest }: LookProps) {
+function EdgeContact({ press = "scale", className, children, onMouseEnter, onMouseLeave, ...rest }: LookProps) {
   const reduced = useReducedMotion()
   const node = useRef<HTMLElement | null>(null)
   const angle = useRef(REST_ANGLE)
@@ -56,7 +56,6 @@ function EdgeContact({ size = "nav", press = "scale", className, children, onMou
   return (
     <Button
       {...rest}
-      size={size}
       press={press}
       initial="rest"
       whileHover={reduced ? undefined : "hover"}
@@ -70,7 +69,7 @@ function EdgeContact({ size = "nav", press = "scale", className, children, onMou
         turnTo(REST_ANGLE)
         onMouseLeave?.(event)
       }}
-      className={cn("overflow-visible", className)}
+      className={cn("w-26 overflow-visible bg-card px-0 text-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-card", className)}
     >
       <span aria-hidden="true" className={cn(LAYER, "bg-card")} />
       {GRADIENT_LAYERS.map((extra) => (
@@ -103,7 +102,7 @@ interface Ripple {
   key: number
 }
 
-function RippleContact({ size = "full", press = "scale", className, children, onClick, ...rest }: LookProps) {
+function RippleContact({ press = "scale", className, children, onClick, ...rest }: LookProps) {
   const reduced = useReducedMotion()
   const [ripples, setRipples] = useState<Ripple[]>([])
   const next = useRef(0)
@@ -122,7 +121,7 @@ function RippleContact({ size = "full", press = "scale", className, children, on
   }
 
   return (
-    <Button {...rest} variant="surface" size={size} press={press} onClick={handleClick} className={className}>
+    <Button {...rest} variant="surface" press={press} onClick={handleClick} className={cn("w-full", className)}>
       <span className="pointer-events-none relative z-1 text-foreground">{children}</span>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">
         {ripples.map((ripple) => (

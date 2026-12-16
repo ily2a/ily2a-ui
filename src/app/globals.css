@@ -168,6 +168,11 @@
   /* SpotlightButton, dark variant (the default is primary + primary-foreground) */
   --spotlight-button-dark:    var(--color-amethyst-700);
   --on-spotlight-button-dark: var(--color-amethyst-100);
+  /* Button's hovers and destructive text. The library's own: the portfolio's buttons don't have them yet */
+  --primary-hover:               var(--color-amethyst-300);
+  --spotlight-button-dark-hover: var(--color-amethyst-800);
+  --back-to-top-hover:           var(--color-amethyst-800);
+  --on-destructive:              var(--color-ink-950); /* white is under 4.5:1 on this red */
   /* BackToTop */
   --back-to-top:    var(--color-amethyst-900);
   --on-back-to-top: var(--color-amethyst-100);
@@ -342,6 +347,10 @@
   --color-field-border:                var(--field-border);
   --color-field-border-focus:          var(--field-border-focus);
   --color-tag-border:                  var(--tag-border);
+  --color-primary-hover:               var(--primary-hover);
+  --color-spotlight-button-dark-hover: var(--spotlight-button-dark-hover);
+  --color-back-to-top-hover:           var(--back-to-top-hover);
+  --color-on-destructive:              var(--on-destructive);
   --color-spinner-track:               var(--spinner-track);
   --color-browser-dot:                 var(--browser-dot);
   --color-switch-thumb:                var(--switch-thumb);

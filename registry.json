@@ -7,11 +7,14 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "ily2a.net's button: primary, dark, cta, glass, surface, back-to-top, sweep, ghost and close, with a snap press or a 1px lift, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
+      "description": "ily2a.net's button: primary, dark, cta, glass, surface, back-to-top, destructive, sweep, ghost and close, in three heights, with hover, press, focus, disabled and loading states, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
       "dependencies": [
         "motion@^15.0.2",
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@ily2a/spinner"
       ],
       "files": [
         {
@@ -51,6 +54,10 @@
           "on-close-button-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
           "close-button-shade": "color-mix(in oklab, black 25%, transparent)",
           "back-to-top": "color-mix(in oklab, var(--primary) 30%, black)",
+          "primary-hover": "color-mix(in oklab, var(--primary) 85%, var(--background))",
+          "spotlight-button-dark-hover": "color-mix(in oklab, var(--spotlight-button-dark) 88%, white)",
+          "back-to-top-hover": "color-mix(in oklab, var(--back-to-top) 88%, white)",
+          "on-destructive": "oklch(from var(--destructive) clamp(0, (0.6 - l) * 1000, 1) 0 h)",
           "on-back-to-top": "color-mix(in oklab, var(--primary) 15%, white)",
           "sweep-button-1": "color-mix(in oklab, var(--primary) 25%, white)",
           "sweep-button-2": "color-mix(in oklab, var(--primary) 65%, white)",
@@ -86,6 +93,10 @@
           "on-close-button-pressed": "color-mix(in oklab, var(--primary) 8%, white)",
           "close-button-shade": "color-mix(in oklab, black 25%, transparent)",
           "back-to-top": "color-mix(in oklab, var(--primary) 30%, black)",
+          "primary-hover": "color-mix(in oklab, var(--primary) 85%, var(--background))",
+          "spotlight-button-dark-hover": "color-mix(in oklab, var(--spotlight-button-dark) 88%, black)",
+          "back-to-top-hover": "color-mix(in oklab, var(--back-to-top) 88%, white)",
+          "on-destructive": "oklch(from var(--destructive) clamp(0, (0.6 - l) * 1000, 1) 0 h)",
           "on-back-to-top": "color-mix(in oklab, var(--primary) 15%, white)",
           "sweep-button-1": "color-mix(in oklab, var(--primary) 25%, white)",
           "sweep-button-2": "color-mix(in oklab, var(--primary) 65%, white)",
@@ -282,6 +293,35 @@
           "field": "color-mix(in oklab, var(--input) 30%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
           "field-border-focus": "var(--primary)"
+        }
+      }
+    },
+    {
+      "name": "search-bar",
+      "type": "registry:ui",
+      "title": "Search bar",
+      "description": "A search to type in, with a clear button, and a button that looks like it to open a command menu. Three heights. Built on UI SDK's Input.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "src/registry/search-bar/search-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/search-bar.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
         }
       }
     },

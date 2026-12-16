@@ -68,6 +68,7 @@ describe("Button", () => {
     const button = screen.getByRole("button", { name: "Send" })
     fireEvent.click(button)
     expect(button.getAttribute("aria-busy")).toBe("true")
+    expect(button.querySelector(".animate-spin")).toBeTruthy()
     await act(async () => finish())
     expect(button.hasAttribute("aria-busy")).toBe(false)
   })
@@ -102,18 +103,59 @@ describe("Button", () => {
   })
 
   it("applies the variant and size classes, and the caller's", () => {
-    render(<Button variant="glass" size="full" className="mt-4">Echoes about me</Button>)
+    render(<Button variant="glass" size="lg" className="mt-4">Echoes about me</Button>)
     const button = screen.getByRole("button", { name: "Echoes about me" })
     expect(button.className).toContain("bg-(--surface-blur)")
-    expect(button.className).toContain("w-full")
+    expect(button.className).toContain("h-14")
     expect(button.className).toContain("mt-4")
   })
 
-  it("sizes the navbar button 104 × 44", () => {
-    render(<Button size="nav">Contact</Button>)
-    const button = screen.getByRole("button", { name: "Contact" })
-    expect(button.className).toContain("w-26")
-    expect(button.className).toContain("h-11")
+  it("hands its corners on to layers drawn inside it, like Copy's edge and Contact's light", () => {
+    render(<Button><span data-testid="layer" className="absolute inset-0 rounded-[inherit]" /></Button>)
+    const button = screen.getByRole("button")
+    for (let el = screen.getByTestId("layer").parentElement; el && el !== button; el = el.parentElement) {
+      expect(el.className).toContain("rounded-[inherit]")
+    }
+  })
+
+  it("is 44px tall unless it's told otherwise", () => {
+    render(<Button>Contact</Button>)
+    expect(screen.getByRole("button", { name: "Contact" }).className).toContain("h-11")
+  })
+
+  it("shows it's loading without fading, losing its name or taking a press", () => {
+    const onClick = vi.fn()
+    const { rerender } = render(<Button onClick={onClick}>Save</Button>)
+    const button = screen.getByRole("button", { name: "Save" })
+    button.focus()
+    rerender(<Button loading onClick={onClick}>Save</Button>)
+    expect(screen.getByRole("button", { name: "Save" })).toBe(button)
+    expect(button.getAttribute("aria-busy")).toBe("true")
+    expect(button.querySelector(".animate-spin")).toBeTruthy()
+    expect(button.className).not.toContain("opacity-50")
+    fireEvent.click(button)
+    expect(onClick).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(button)
+    rerender(<Button onClick={onClick}>Save</Button>)
+    expect(button.hasAttribute("aria-busy")).toBe(false)
+    expect(button.querySelector(".animate-spin")).toBeNull()
+  })
+
+  it("stays loading when it's also told it isn't disabled", () => {
+    render(<Button loading disabled={false}>Save</Button>)
+    expect(screen.getByRole("button", { name: "Save" }).hasAttribute("data-disabled")).toBe(true)
+  })
+
+  it("changes something on hover in every look", () => {
+    const looks = ["primary", "dark", "cta", "glass", "surface", "destructive", "back-to-top", "sweep", "ghost", "close"] as const
+    // These move or recolour through Motion instead.
+    const moving = new Set(["cta", "ghost", "close"])
+    for (const variant of looks) {
+      const { unmount } = render(<Button variant={variant}>Go</Button>)
+      const hover = screen.getByRole("button").className.includes(":hover:")
+      expect(hover || moving.has(variant), variant).toBe(true)
+      unmount()
+    }
   })
 
   it("fills back-to-top from its own variables", () => {

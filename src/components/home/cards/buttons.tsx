@@ -40,7 +40,7 @@ export function BackToTopCard() {
   return (
     <>
       <BackToTop floating={false} />
-      <BackToTop floating={false} size="pill" className="gap-1.5">
+      <BackToTop floating={false} size="default" className="gap-1.5">
         Back to top
       </BackToTop>
     </>

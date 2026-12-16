@@ -8,6 +8,8 @@ import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { ArrowUpIcon, CloseIcon, MenuIcon } from "@/components/docs/icons"
 import { REGISTRY_URL } from "@/constants/site"
 import { ButtonFamily, FAMILY_SECTIONS } from "./family"
+import { SaveDemo } from "./save-demo"
+import { ButtonStates } from "./states"
 
 const DESCRIPTION =
   "ily2a.net's button: a press that gives, a lift on hover and a light that follows the cursor. Built on UI SDK and Motion, coloured by your app's theme. Below it, the buttons built on it: back to top, booking, contact and copy."
@@ -25,8 +27,9 @@ const SECTIONS: TocItem[] = [
 ]
 
 const PROPS: PropRow[] = [
-  { name: "variant", type: '"primary" | "dark" | "cta" | "glass" | "surface" | "back-to-top" | "sweep" | "ghost" | "close"', default: '"primary"', description: "The look." },
-  { name: "size", type: '"pill" | "icon" | "nav" | "full"', default: '"pill"', description: "All 44px tall. icon is square, nav is 104px wide for a navbar, full spans its container." },
+  { name: "variant", type: '"primary" | "dark" | "cta" | "glass" | "surface" | "destructive" | "back-to-top" | "sweep" | "ghost" | "close"', default: '"primary"', description: "The look." },
+  { name: "size", type: '"sm" | "default" | "lg" | "icon-sm" | "icon" | "icon-lg"', default: '"default"', description: "36, 44 or 56px tall. The icon sizes are square. Pass className=\"w-full\" to span the container." },
+  { name: "loading", type: "boolean", default: "false", description: "A spinner takes the label's place and presses do nothing. Return a promise from onClick and it does this by itself." },
   { name: "press", type: '"scale" | "lift" | "none"', default: "per variant", description: "How it moves on hover and press." },
   { name: "spotlight", type: "boolean", default: "false", description: "A light that follows the cursor." },
   { name: "render", type: "ReactElement", default: "<button>", description: "The element it renders as, like a link." },
@@ -50,6 +53,7 @@ export default function Page() {
 <Button variant="cta">CTA</Button>
 <Button variant="glass">Glass</Button>
 <Button variant="surface">Surface</Button>
+<Button variant="destructive">Destructive</Button>
 <Button variant="back-to-top" size="icon" aria-label="Back to top">
   <ArrowUpIcon />
 </Button>
@@ -60,6 +64,24 @@ export default function Page() {
 <Button variant="close" size="icon" aria-label="Close">
   <CloseIcon />
 </Button>`,
+  states: `<Button>Save</Button>
+<Button disabled>Save</Button>
+<Button loading>Save</Button>`,
+  sizes: `<Button size="sm">Small</Button>
+<Button>Default</Button>
+<Button size="lg">Large</Button>
+
+<Button variant="ghost" size="icon-sm" aria-label="Menu"><MenuIcon /></Button>
+<Button variant="ghost" size="icon" aria-label="Menu"><MenuIcon /></Button>
+<Button variant="ghost" size="icon-lg" aria-label="Menu"><MenuIcon /></Button>
+
+<Button className="w-full">As wide as its container</Button>`,
+  loading: `<Button onClick={async () => { await save() }} pendingAnnouncement="Saving">
+  Save
+</Button>
+
+// In a form, hold it yourself:
+<Button type="submit" loading={sending}>Send</Button>`,
   press: `<Button press="scale">Scale</Button>
 <Button variant="cta" press="lift">Lift</Button>
 <Button variant="surface" press="none">None</Button>`,
@@ -110,7 +132,7 @@ export default function ButtonPage() {
         </Section>
 
         <Section id="examples" title="Examples">
-          <Subsection title="Variants" lead="Nine looks. sweep slides its gradient under the label on a mouse hover. ghost and close also hand their colour to the icon inside, per state.">
+          <Subsection title="Variants" lead="Ten looks. destructive is for the press that can't be undone. sweep slides its gradient under the label on a mouse hover. ghost and close also hand their colour to the icon inside, per state.">
             <Preview label="Variants example" code={<CodeBlock code={CODE.variants} lang="tsx" label="variants.tsx" />}>
               <div className="flex flex-wrap items-start justify-center gap-4">
                 <Cell label="primary"><Button>Primary</Button></Cell>
@@ -118,6 +140,7 @@ export default function ButtonPage() {
                 <Cell label="cta"><Button variant="cta">CTA</Button></Cell>
                 <Cell label="glass"><Button variant="glass">Glass</Button></Cell>
                 <Cell label="surface"><Button variant="surface">Surface</Button></Cell>
+                <Cell label="destructive"><Button variant="destructive">Destructive</Button></Cell>
                 <Cell label="back-to-top">
                   <Button variant="back-to-top" size="icon" aria-label="Back to top">
                     <ArrowUpIcon />
@@ -135,6 +158,36 @@ export default function ButtonPage() {
                   </Button>
                 </Cell>
               </div>
+            </Preview>
+          </Subsection>
+
+          <Subsection title="States" lead="Every look in every state. The default column is live, so hover, hold and tab through it; the others are held still.">
+            <Preview label="States example" className="px-3" code={<CodeBlock code={CODE.states} lang="tsx" label="states.tsx" />}>
+              <ButtonStates />
+            </Preview>
+          </Subsection>
+
+          <Subsection title="Sizes" lead="The size is the height: 36, 44 or 56px, the same three as the Search bar. 56 lines up with the text fields. The width is the label's, or the container's with w-full.">
+            <Preview label="Sizes example" code={<CodeBlock code={CODE.sizes} lang="tsx" label="sizes.tsx" />}>
+              <div className="flex w-full max-w-90 flex-col gap-6">
+                <div className="flex flex-wrap items-end justify-center gap-4">
+                  <Cell label="sm, 36px"><Button size="sm">Small</Button></Cell>
+                  <Cell label="default, 44px"><Button>Default</Button></Cell>
+                  <Cell label="lg, 56px"><Button size="lg">Large</Button></Cell>
+                </div>
+                <div className="flex flex-wrap items-end justify-center gap-4">
+                  <Cell label="icon-sm"><Button variant="close" size="icon-sm" aria-label="Close, small"><CloseIcon /></Button></Cell>
+                  <Cell label="icon"><Button variant="close" size="icon" aria-label="Close"><CloseIcon /></Button></Cell>
+                  <Cell label="icon-lg"><Button variant="close" size="icon-lg" aria-label="Close, large"><CloseIcon /></Button></Cell>
+                </div>
+                <Button className="w-full">As wide as its container</Button>
+              </div>
+            </Preview>
+          </Subsection>
+
+          <Subsection title="Loading" lead="Return a promise from onClick and the button waits for it: a spinner takes the label's place, the width stays, and a second press does nothing. For a form, pass loading.">
+            <Preview label="Loading example" code={<CodeBlock code={CODE.loading} lang="tsx" label="save.tsx" />}>
+              <SaveDemo />
             </Preview>
           </Subsection>
 
@@ -166,14 +219,14 @@ export default function ButtonPage() {
         </Section>
 
         <Section id="api-reference" title="API reference">
-          <Lead>Also takes every UI SDK Button prop (disabled, pending, onClick…) and Motion props (whileHover, transition…).</Lead>
+          <Lead>Also takes every UI SDK Button prop (disabled, pendingAnnouncement, onClick…) and Motion props (whileHover, transition…).</Lead>
           <PropsTable rows={PROPS} />
         </Section>
 
         <Section id="theming" title="Theming">
           <Lead>
             It reads your shadcn theme: primary, card, foreground, ring and your --radius. The roles shadcn has no name
-            for (spotlight, glass-border, cta-1, close-button…) install into your :root with defaults mixed from
+            for (primary-hover, on-destructive, glass-border, cta-1…) install into your :root with defaults mixed from
             --primary. Override any of them there.
           </Lead>
           <CodeBlock code={CODE.theme} lang="css" label="globals.css" />
@@ -183,8 +236,8 @@ export default function ButtonPage() {
           <ul className="flex list-disc flex-col gap-2 pl-5 text-md text-muted-foreground marker:text-muted-foreground">
             <li>A native &lt;button&gt;: Enter and Space press it, and it joins the tab order.</li>
             <li>The focus ring uses your --ring colour, on keyboard focus only.</li>
-            <li>pending sets aria-busy and keeps the button focusable.</li>
-            <li>Icon-only buttons (size=&quot;icon&quot;, ghost, close) need an aria-label.</li>
+            <li>While it loads it sets aria-busy, keeps its name and the focus, and says so after a second when onClick returned the promise.</li>
+            <li>Icon-only buttons need an aria-label.</li>
           </ul>
         </Section>
 

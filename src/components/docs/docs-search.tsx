@@ -13,16 +13,16 @@ import {
   CommandMenuKeys,
   CommandMenuTrigger,
 } from "@/registry/command-menu/command-menu"
+import { SearchBarButton } from "@/registry/search-bar/search-bar"
 
 export function DocsSearch() {
   const [open, setOpen] = useState(false)
   return (
     <>
       <CommandMenu open={open} onOpenChange={setOpen}>
-        <CommandMenuTrigger className="hidden h-9 w-56 cursor-pointer items-center gap-2.5 rounded-control border border-glass-border bg-glass-bg px-3 text-meta text-muted-foreground transition-colors mouse:hover:border-border-hover mouse:hover:text-foreground desk:flex">
-          <SearchIcon width={16} height={16} />
+        <CommandMenuTrigger render={<SearchBarButton size="sm" className="hidden w-56 desk:flex" />}>
           Search the docs
-          <CommandMenuKeys className="ml-auto" />
+          <CommandMenuKeys />
         </CommandMenuTrigger>
         <CommandMenuContent label="Search the docs" placeholder="A component, or a page…" empty="Nothing by that name. Yet.">
           {DOCS_NAV.map((group) => (

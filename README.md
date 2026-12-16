@@ -32,7 +32,7 @@ Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net
 
 ### Actions
 
-- [Button](https://ui.ily2a.net/docs/components/button): Nine looks, a press that gives, a spotlight.
+- [Button](https://ui.ily2a.net/docs/components/button): Ten looks, every state, three heights, a press that gives, a spotlight.
 - [Contact button](https://ui.ily2a.net/docs/components/button#contact-button): An edge that sweeps round, or a ripple.
 - [Booking button](https://ui.ily2a.net/docs/components/button#booking-button): Your calendar in a dialog, not a new tab.
 - [Copy button](https://ui.ily2a.net/docs/components/button#copy-button): Copies, then says so, with a tick.
@@ -43,6 +43,7 @@ Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net
 ### Forms
 
 - [Input](https://ui.ily2a.net/docs/components/input): A label that floats into a notch in the outline, and a password field.
+- [Search bar](https://ui.ily2a.net/docs/components/search-bar): Type in it, or open a command menu with it.
 - [Textarea](https://ui.ily2a.net/docs/components/textarea): Grows with what you type.
 - [Code input](https://ui.ily2a.net/docs/components/code-input): Shakes when it's wrong, ticks when it's right.
 - [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.

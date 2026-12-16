@@ -173,8 +173,7 @@ export function PasswordPage({
           <Button
             type="submit"
             variant="sweep"
-            press="scale"
-            size="full"
+            className="w-full"
             disabled={status === "checking" || status === "unlocked" || status === "limited"}
           >
             {status === "checking" ? checkingLabel : submitLabel}

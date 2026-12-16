@@ -15,6 +15,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
+import { Spinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 const SPRING_SNAP: Transition = { type: "spring", duration: 0.18, bounce: 0 }
@@ -27,12 +28,17 @@ const HOVER_OUT: Transition = { ...INSTANT, out: true }
 const TAP_OUT: Transition = { ...SPRING_SNAP, out: true }
 const SCALE_TAP = { scale: PRESS_SCALE }
 
+// Heights: 36, 44 and 56px. The width is the label's, or the container's with w-full.
 const sizes = {
-  pill: "h-11 px-4",
+  sm: "h-9 px-3 text-sm",
+  default: "h-11 px-4",
+  lg: "h-14 px-5",
+  "icon-sm": "size-9",
   icon: "size-11",
-  nav: "h-11 w-26",
-  full: "h-11 w-full px-4",
+  "icon-lg": "size-14",
 } as const
+
+const spinners: Record<ButtonSize, string> = { sm: "size-4", default: "size-5", lg: "size-5", "icon-sm": "size-4", icon: "size-5", "icon-lg": "size-5" }
 
 // The five stops run light to dark and back, so sliding the 200%-wide
 // gradient sweeps the dark end under the label. Mouse or trackpad only:
@@ -46,14 +52,15 @@ const SWEEP = [
   "active:text-primary-foreground",
 ].join(" ")
 
+// The hover colours are CSS, not Motion, which would leave the old theme's colour behind when the theme changes mid-hover.
 const variants = {
-  primary: "bg-primary text-primary-foreground",
-  dark: "bg-(--spotlight-button-dark) text-(--on-spotlight-button-dark)",
+  primary: "bg-primary text-primary-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-(--primary-hover)",
+  dark: "bg-(--spotlight-button-dark) text-(--on-spotlight-button-dark) [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-(--spotlight-button-dark-hover)",
   cta: "bg-linear-to-b from-(--cta-1) to-(--cta-2) text-primary-foreground",
-  // The hover border is CSS, not Motion, which would leave the old theme's colour behind when the theme changes mid-hover.
   glass: "border border-(--glass-border) bg-(--surface-blur) text-foreground backdrop-blur-md [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",
-  surface: "border border-(--glass-border) bg-card text-card-foreground",
-  "back-to-top": "bg-(--back-to-top) text-(--on-back-to-top)",
+  surface: "border border-(--glass-border) bg-card text-card-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",
+  destructive: "border border-(--color-clear) bg-destructive text-(--on-destructive) [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",
+  "back-to-top": "bg-(--back-to-top) text-(--on-back-to-top) [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-(--back-to-top-hover)",
   sweep: SWEEP,
   ghost: "border",
   close: "border-2",
@@ -71,8 +78,9 @@ const defaultPress: Record<ButtonVariant, ButtonPress> = {
   cta: "lift",
   glass: "lift",
   surface: "scale",
+  destructive: "lift",
   "back-to-top": "scale",
-  sweep: "none",
+  sweep: "scale",
   ghost: "none",
   close: "none",
 }
@@ -238,7 +246,10 @@ export type ButtonProps = Omit<
 > &
   ButtonMotionProps & {
     variant?: ButtonVariant
+    /** 36, 44 or 56px tall; the icon sizes are square. */
     size?: ButtonSize
+    /** Busy: a spinner takes the label's place at the same width, and presses do nothing. A promise returned from onClick does this by itself. */
+    loading?: boolean
     press?: ButtonPress
     /** A radial glow that follows the cursor. */
     spotlight?: boolean
@@ -250,7 +261,8 @@ export type ButtonProps = Omit<
 
 export function Button({
   variant = "primary",
-  size = "pill",
+  size = "default",
+  loading = false,
   press = defaultPress[variant],
   spotlight = false,
   render: renderProp,
@@ -265,7 +277,9 @@ export function Button({
 
   const own: Record<string, unknown> = {}
   const primitive: Record<string, unknown> = {}
+  if (loading) Object.assign(primitive, { disabled: true, focusableWhenDisabled: true, "aria-busy": true })
   for (const [key, value] of Object.entries(rest)) {
+    if (loading && key === "disabled") continue
     ;((MOTION_KEYS as readonly string[]).includes(key) ? own : primitive)[key] = value
   }
   const caller = { ...own }
@@ -312,15 +326,31 @@ export function Button({
         "relative inline-flex shrink-0 select-none items-center justify-center gap-2 overflow-hidden rounded-lg",
         "text-base leading-[1.2] font-bold tracking-[-0.01em] whitespace-nowrap no-underline",
         "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring",
-        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "data-[disabled]:pointer-events-none data-pending:pointer-events-none",
+        !loading && "data-[disabled]:opacity-50",
         sizes[size],
         variants[variant],
         variant === "close" && "p-1.5",
         className,
       )}
     >
-      {spotlight && <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={SPOTLIGHT} />}
-      {spotlight ? <span className="relative inline-flex items-center gap-2">{content}</span> : content}
+      {({ pending }) => {
+        const busy = loading || pending
+        return (
+          <>
+            {spotlight && <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={SPOTLIGHT} />}
+            {/* Always there, so the label keeps its state and, unseen, its width and its name. It hands the button's corners on to layers that inherit them. */}
+            <span className={cn("contents rounded-[inherit]", spotlight && "relative inline-flex items-center gap-2", busy && "inline-flex items-center justify-center gap-[inherit] opacity-0")}>
+              {content}
+            </span>
+            {busy && (
+              <span className="absolute inset-0 grid place-items-center">
+                <Spinner className={cn("text-current [--spinner-track:var(--color-clear)]", spinners[size])} />
+              </span>
+            )}
+          </>
+        )
+      }}
     </ButtonPrimitive>
   )
 }

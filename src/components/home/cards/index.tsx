@@ -36,5 +36,6 @@ export const MenuDemo = dynamic(() => import("@/components/demos/menu-demo").the
 export const SettingsMenuDemo = dynamic(() => import("@/components/demos/menu-demo").then((file) => file.SettingsMenuDemo), { ssr: false })
 export const NavDemo = dynamic(() => import("@/components/demos/nav-demo").then((file) => file.NavDemo), { ssr: false })
 export const PasswordDemo = dynamic(() => import("@/components/demos/password-demo").then((file) => file.PasswordDemo), { ssr: false })
+export const SearchDemo = dynamic(() => import("@/components/demos/search-demo").then((file) => file.SearchDemo), { ssr: false })
 export const ToastDemo = dynamic(() => import("@/components/demos/toast-demo").then((file) => file.ToastDemo), { ssr: false })
 export const UploadDemo = dynamic(() => import("@/components/demos/upload-demo").then((file) => file.UploadDemo), { ssr: false })

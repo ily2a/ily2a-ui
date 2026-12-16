@@ -17,6 +17,7 @@ import { DeviceFrame } from "@/registry/device-frame/device-frame"
 import { GlassCard } from "@/registry/glass-card/glass-card"
 import { Input } from "@/registry/input/input"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
+import { SearchBar } from "@/registry/search-bar/search-bar"
 import { Select } from "@/registry/select/select"
 import { SkeletonText } from "@/registry/skeleton/skeleton"
 import { Slider } from "@/registry/slider/slider"
@@ -42,7 +43,7 @@ interface Card {
 // the two columns end level.
 const CARDS: Record<string, Card> = {
   Button: {
-    note: "Nine looks and a press that gives, plus back to top, booking, contact and copy buttons built on it.",
+    note: "Ten looks, three heights and a press that gives, plus back to top, booking, contact and copy buttons built on it.",
     preview: <Button>Get started</Button>,
     box: "button",
     wide: true,
@@ -56,6 +57,12 @@ const CARDS: Record<string, Card> = {
     note: "A label that floats into a notch in the outline, and a password field that shows and hides.",
     preview: <Input label="Email" type="email" className={FIELD} />,
     box: "input",
+  },
+  "Search bar": {
+    note: "Type in it, or open a command menu with it. Three heights.",
+    preview: <SearchBar label="Search" className="max-w-90" />,
+    box: "div",
+    wide: true,
   },
   Textarea: {
     note: "The Input's floating label on a box that grows with what's typed.",

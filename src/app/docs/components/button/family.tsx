@@ -31,7 +31,7 @@ export function ButtonFamily() {
         preview={
           <>
             <BackToTop floating={false} />
-            <BackToTop floating={false} size="pill" className="gap-1.5">
+            <BackToTop floating={false} size="default" className="gap-1.5">
               <ArrowUpIcon />
               Back to top
             </BackToTop>
@@ -39,7 +39,7 @@ export function ButtonFamily() {
         }
         previewCode={`<BackToTop floating={false} />
 
-<BackToTop floating={false} size="pill" className="gap-1.5">
+<BackToTop floating={false} size="default" className="gap-1.5">
   <ArrowUpIcon />
   Back to top
 </BackToTop>`}
@@ -148,7 +148,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         props={[
           { name: "look", type: '"edge" | "ripple"', default: '"edge"', description: "edge for a desktop navbar, ripple for a compact one." },
           { name: "children", type: "ReactNode", default: '"Contact"', description: "The label, and the accessible name." },
-          { name: "size", type: "Button size", default: '"nav" or "full"', description: "edge is 104px wide; ripple spans its container." },
+          { name: "size", type: "Button size", default: '"default"', description: "The height. edge is 104px wide and ripple spans its container, unless className says otherwise." },
         ]}
         a11y={
           <>

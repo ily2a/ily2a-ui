@@ -25,6 +25,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     title: "Forms",
     items: [
       { title: "Input", href: "/docs/components/input" },
+      { title: "Search bar", href: "/docs/components/search-bar", keywords: ["search field", "filter", "find"] },
       { title: "Textarea", href: "/docs/components/textarea" },
       { title: "Code input", href: "/docs/components/code-input", keywords: ["otp", "pin", "verification"] },
       { title: "Select", href: "/docs/components/select" },

@@ -105,7 +105,7 @@ export default async function Home() {
           {/* A phone gets the first eight: all of them in one column is a very long way down. */}
           <ul className="grid grid-flow-dense grid-cols-1 gap-4 max-tab:[&>li:nth-child(n+9)]:hidden tab:grid-cols-2 xl:grid-cols-3">
             {/* The ones that surprise come first, then the docs' order. */}
-            <Showcase name="Button" note="Nine looks, a press that gives, a spotlight." href="/docs/components/button" box="button" className="tab:col-span-2">
+            <Showcase name="Button" note="Ten looks, a press that gives, a spotlight." href="/docs/components/button" box="button" className="tab:col-span-2">
               <Cards.ButtonCard />
             </Showcase>
 
@@ -156,6 +156,11 @@ export default async function Home() {
 
             <Showcase name="Input" note="A label that floats into a notch in the outline." href="/docs/components/input" box="input">
               <Cards.InputCard />
+            </Showcase>
+
+            {/* As wide as the grid too. */}
+            <Showcase name="Search bar" note="Type in it, or open a command menu with it." href="/docs/components/search-bar" parts={{ box: "[data-slot=input-group]" }} className="tab:col-span-2 xl:col-span-3">
+              <Cards.SearchDemo />
             </Showcase>
 
             <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea" box="textarea">
