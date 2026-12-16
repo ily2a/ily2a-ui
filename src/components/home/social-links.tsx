@@ -1,5 +1,5 @@
-import { IconButton } from "@/components/docs/icon-button"
 import { GITHUB_PROFILE_URL, LINKEDIN_URL, X_URL } from "@/constants/site"
+import { cn } from "@/lib/utils"
 
 interface Shape { d: string; tone?: boolean; edge?: boolean }
 
@@ -24,37 +24,31 @@ const ICONS = {
   ],
 } satisfies Record<string, Shape[]>
 
-// As on the portfolio's contact card. Each glyph is nudged until it looks centred.
+// Each glyph is nudged until it looks centred.
 const PROFILES: { label: string; href: string; handle: string; shapes: Shape[]; nudge?: string }[] = [
   { label: "LinkedIn", href: LINKEDIN_URL, handle: "@ily2a", shapes: ICONS.linkedin, nudge: "-translate-y-0.5" },
   { label: "GitHub", href: GITHUB_PROFILE_URL, handle: "@ily2a", shapes: ICONS.github, nudge: "-translate-x-0.5 translate-y-px" },
   { label: "X", href: X_URL, handle: "@Ily_2A", shapes: ICONS.x },
 ]
 
-/** Where to find the author: the handle links to the profile, and so does the icon beside it. */
+/** Where to find the author: each icon and handle is one link to the profile. */
 export function SocialLinks() {
   return (
-    <ul className="flex flex-col gap-3 tab:flex-row tab:gap-16">
+    <ul className="flex flex-wrap gap-x-6 tab:gap-x-10">
       {PROFILES.map(({ label, href, handle, shapes, nudge }) => (
-        <li key={label} className="flex flex-col tab:w-40">
-          <span className="text-caption text-muted-foreground">{label}</span>
-          <div className="flex items-center justify-between gap-3">
-            <a
-              href={href}
-              aria-label={`${handle} on ${label}`}
-              className="flex flex-1 items-center self-stretch rounded-control text-body-strong text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring mouse:hover:text-primary"
-            >
-              {handle}
-            </a>
-            {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton fills the link with its children */}
-            <IconButton aria-label={`${label} profile`} render={<a href={href} />}>
-              <svg viewBox="0 0 24 24" width={24} height={24} fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={nudge}>
-                {shapes.map(({ d, tone, edge }) => (
-                  <path key={`${d}${tone}`} d={d} opacity={tone ? 0.4 : undefined} fill={tone ? "currentColor" : undefined} stroke={!tone || edge ? "currentColor" : undefined} />
-                ))}
-              </svg>
-            </IconButton>
-          </div>
+        <li key={label}>
+          <a
+            href={href}
+            aria-label={`${handle} on ${label}`}
+            className="group flex min-h-11 items-center gap-2 rounded-control text-body-strong text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <svg viewBox="0 0 24 24" width={24} height={24} fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cn("shrink-0 text-primary transition-colors mouse:group-hover:text-foreground", nudge)}>
+              {shapes.map(({ d, tone, edge }) => (
+                <path key={`${d}${tone}`} d={d} opacity={tone ? 0.4 : undefined} fill={tone ? "currentColor" : undefined} stroke={!tone || edge ? "currentColor" : undefined} />
+              ))}
+            </svg>
+            {handle}
+          </a>
         </li>
       ))}
     </ul>
