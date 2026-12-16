@@ -14,7 +14,8 @@ const MAX_DPR = 1.5
 const MIN_FRAME_MS = 10
 /** This many frames in a row over this long, and the scene stops moving: the page needs the time more. */
 const SLOW_FRAMES = 8
-const SLOW_FRAME_MS = 100
+/** Over 100: Chrome gives any page a frame every 100.7 ms at times (a sleeping screen), however fast the machine. */
+const SLOW_FRAME_MS = 120
 /** What draws WebGL where there's no graphics card: the processor, a few frames a second. */
 const NO_CARD = /swiftshader|llvmpipe|softpipe|basic render|software/i
 /** The room beside the text, in px, from which a scene's subject stands there. */
