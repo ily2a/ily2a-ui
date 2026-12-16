@@ -1,12 +1,16 @@
+[![ily2a/ui: buttons, dialogs, menus and moving backgrounds for your React app](src/app/opengraph-image.jpg)](https://ui.ily2a.net)
+
 # ily2a/ui
 
-React components from [ily2a.net](https://ily2a.net), installed with the shadcn CLI. Each one is copied into your project as source, so you own it and can change it.
+Animated React components, made by [Ily Ameur](https://ily2a.net), design engineer. They started in my portfolio. The shadcn CLI copies each one into your project as source, so it's yours to change, and it takes your theme.
 
-```bash
-npx shadcn add https://ui.ily2a.net/r/<name>.json
-```
+**[See them all live at ui.ily2a.net](https://ui.ily2a.net)**
 
-Or add the `@ily2a` registry to your `components.json` once:
+![The button, code input and slider, each drawn as a blueprint that turns into the real component under the mouse](.github/readme/components.webp)
+
+## Install
+
+Add the registry to your app's `components.json`, once:
 
 ```json
 {
@@ -16,13 +20,74 @@ Or add the `@ily2a` registry to your `components.json` once:
 }
 ```
 
-then install by name:
+Then add components by name:
 
 ```bash
-npx shadcn add @ily2a/<name>
+npx shadcn add @ily2a/button
 ```
 
+Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net/r/button.json`.
+
+## Components
+
+### Actions
+
+- [Button](https://ui.ily2a.net/docs/components/button): Nine looks, a press that gives, a spotlight.
+- [Contact button](https://ui.ily2a.net/docs/components/button#contact-button): An edge that sweeps round, or a ripple.
+- [Booking button](https://ui.ily2a.net/docs/components/button#booking-button): Your calendar in a dialog, not a new tab.
+- [Copy button](https://ui.ily2a.net/docs/components/button#copy-button): Copies, then says so, with a tick.
+- [Back to top](https://ui.ily2a.net/docs/components/button#back-to-top): Rises in on scroll, glides you back up.
+- [Text link](https://ui.ily2a.net/docs/components/link#text-link): A way out, a link in copy, a nav link.
+- [GitHub link](https://ui.ily2a.net/docs/components/link#github-link): Your year of contributions, on hover.
+
+### Forms
+
+- [Input](https://ui.ily2a.net/docs/components/input): A label that floats into a notch in the outline, and a password field.
+- [Textarea](https://ui.ily2a.net/docs/components/textarea): Grows with what you type.
+- [Code input](https://ui.ily2a.net/docs/components/code-input): Shakes when it's wrong, ticks when it's right.
+- [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.
+- [Combobox](https://ui.ily2a.net/docs/components/combobox): The Select, but you can type in it.
+- [Checkbox](https://ui.ily2a.net/docs/components/checkbox): A tick that draws itself, a mixed state, and groups.
+- [Radio group](https://ui.ily2a.net/docs/components/radio-group): A dot that pops into your pick.
+- [Switch](https://ui.ily2a.net/docs/components/switch): Stretches, slides, ticks.
+- [Slider](https://ui.ily2a.net/docs/components/slider): A thumb that opens round its number. Ranges too.
+- [File upload](https://ui.ily2a.net/docs/components/file-upload): A ring that fills, then closes into a tick.
+
+### Navigation
+
+- [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
+- [Tabs](https://ui.ily2a.net/docs/components/tabs): A thumb that slides to your pick.
+- [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
+- [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search with a highlight that glides.
+
+### Popups and feedback
+
+- [Dialog](https://ui.ily2a.net/docs/components/dialog): On a phone, a sheet you drag down.
+- [Dropdown menu](https://ui.ily2a.net/docs/components/dropdown-menu): Grows out of its button: icons, shortcuts, submenus.
+- [Toast](https://ui.ily2a.net/docs/components/toast): Saved, sent, failed, with the same tick.
+- [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring that ends as a tick.
+- [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): A light over what's coming.
+
+### Content
+
+- [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): Frosted, with a glow that follows you.
+- [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
+- [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
+- [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
+
+### Showpieces
+
+- [Backgrounds](https://ui.ily2a.net/docs/components/background): Six WebGL scenes for behind a hero, in your colours: door, fold, black hole, signal, gallery and wall.
+- [Smooth cursor](https://ui.ily2a.net/docs/components/smooth-cursor): Opens into a label over what you name.
+- [Password page](https://ui.ily2a.net/docs/components/password-page): A lock that shakes when it's wrong and ticks when it's right.
+
+![The black hole background, turning behind its install command](.github/readme/black-hole.webp)
+
+## How they're built
+
 Components use shadcn's colour variables (`--primary`, `--muted-foreground`, `--ring`…), so they take your theme. They animate with [Motion](https://motion.dev) and get their keyboard, focus and ARIA behaviour from [UI SDK](https://www.npmjs.com/package/@ui-sdk/react).
+
+They respect reduced motion. Vitest covers how they behave and the rules the registry has to follow.
 
 ## Stack
 

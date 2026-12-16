@@ -12,10 +12,7 @@ export function DocsBar() {
   return (
     <header className="sticky top-0 z-float border-b border-border bg-surface-glass backdrop-blur-bar">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-5 tab:px-8">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="heading-article text-foreground">{SITE_NAME}</Link>
-          <span className="rounded-chip border border-tag-border px-2 py-0.5 text-tag">beta</span>
-        </div>
+        <Link href="/" className="heading-article text-foreground">{SITE_NAME}</Link>
         <div className="flex items-center gap-6">
           <nav aria-label="Site" className="hidden items-center gap-6 desk:flex">
             <Link href="/docs" className={link}>Docs</Link>

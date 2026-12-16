@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/constants/site"
+import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/constants/site"
 import { BACKGROUND } from "@/constants/tokens"
 
 const satoshi = localFont({
@@ -25,10 +25,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: SITE_TITLE,
     template: `%s : ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
   // Each page's own title and description fill in the rest; the picture is opengraph-image.jpg.
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB" },
   twitter: { card: "summary_large_image" },

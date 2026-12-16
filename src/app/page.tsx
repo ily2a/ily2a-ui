@@ -41,9 +41,9 @@ import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
 import { HeroLead } from "@/components/home/hero-lead"
 import { GITHUB_URL } from "@/constants/docs"
-import { SITE_DESCRIPTION, SITE_NAME } from "@/constants/site"
+import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/constants/site"
 
-export const metadata: Metadata = { title: { absolute: SITE_NAME }, description: SITE_DESCRIPTION }
+export const metadata: Metadata = { title: { absolute: SITE_TITLE }, description: SITE_DESCRIPTION }
 
 const INSTALL = "npx shadcn add @ily2a/button"
 const DEMO_BOOKING_URL = "https://cal.com/ily2a/intro"
@@ -124,7 +124,7 @@ export default async function Home() {
           <div className="flex flex-col gap-2">
             <h2 id="components" className="scroll-mt-24 heading-section text-foreground">Try them here</h2>
             <p className="text-md text-muted-foreground">
-              <span className="hidden mouse:inline">Hover a drawing and it turns real.</span>
+              <span className="hidden mouse:inline">Hover a drawing and it turns real.</span>{" "}
               <span className="mouse:hidden">Scroll to a drawing and it turns real.</span> Press it, type in it.
             </p>
           </div>
@@ -348,8 +348,8 @@ export default async function Home() {
       <footer className="border-t border-border">
         <div className={`${GUTTER} flex flex-wrap items-center justify-between gap-4 pt-8 pb-24 text-meta text-muted-foreground`}>
           <p>
-            MIT. Made from{" "}
-            <TextLink variant="content" href="https://ily2a.net">ily2a.net</TextLink>.
+            Made by{" "}
+            <TextLink variant="content" href={AUTHOR_URL}>{AUTHOR_NAME}</TextLink>, design engineer. MIT.
           </p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
             <TextLink variant="nav" render={<Link href="/docs" />}>Docs</TextLink>
