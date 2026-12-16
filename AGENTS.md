@@ -4,6 +4,8 @@ A public React component library built from ily2a.net's components, served at `u
 
 Components are copied from the portfolio (`C:\Users\ily\Desktop\ily2a-net`) and reworked, never linked live. The portfolio stays untouched. The internal design file is `ily2a-net/ily2a-ui.pen`.
 
+**The look is written down in the portfolio's `design.md`** (`C:\Users\ily\Desktop\ily2a-net\design.md`): glass, spacing, motion, component states and sizes, accessibility, voice and copy. Read the part you need before you design or restyle anything here; don't copy it into this repo. Where the two disagree, this file wins, mostly on code: `motion` here (`m` there), shadcn's colour names, Tailwind's default type sizes in components, no viewport breakpoints in components.
+
 Namespace: `@ily2a` (`"registries": { "@ily2a": "https://ui.ily2a.net/r/{name}.json" }` in an app's components.json → `npx shadcn add @ily2a/<name>`). Submit it to shadcn's registry directory at launch. No custom CLI, no npm package.
 
 ## Test an install
@@ -33,7 +35,8 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 - Every npm package a component imports goes in its item's `dependencies` in `registry.json`, or `shadcn add` won't install it. The registry test checks this. Write versions (`motion@^15.0.2`, `@ui-sdk/react@0.1.0-beta.24`); npm saves them in the user's app with a caret either way.
 - **An item built on another item** (copy-button on button) imports it as `@/components/ily2a/<name>`, the path it has in the user's app, and lists `"registryDependencies": ["@ily2a/<name>"]` so `shadcn add` brings it along (tested 2026-12-15). Here that path is a one-line re-export in `src/components/ily2a/<name>.ts`. Files of the same item import each other relatively (`./github-activity`).
 - **A popup that can sit inside a sentence** (a hover card on a link) renders its content as a `span` (`render={<span />}`): UI SDK renders it in place, and a `div` inside the sentence's `<p>` is invalid HTML.
-- **No background effects as items.** The portfolio's WebGL backgrounds come from React Bits, whose licence (MIT + Commons Clause) allows them in a site but not in a component library. The home hero's stays in `src/components/home/`, with its licence beside it. Check the licence of anything that started elsewhere before it becomes an item.
+- **Backgrounds: only shaders written here.** The portfolio's own WebGL backgrounds come from React Bits, whose licence (MIT + Commons Clause) allows them in a site but not in a component library. The one in `src/components/home/` stays there, unused, with its licence beside it. Check the licence of anything that started elsewhere before it becomes an item.
+- **A `*-background` item** is a fragment shader and a `place` function on the `scene` item, which holds the canvas, the shared GLSL (`scene-glsl.ts`), the pointer and the resting; no npm package. A shader writes no colour of its own: it mixes `uInk` to `uLight`, read from `--scene-1` to `--scene-7` (the portfolio's `hero-door-1…7`). Put a big constant array in `uniforms`, not in the shader (slow on Windows), and aim for 7 ms a frame at 1440×900 on built-in graphics. `/heroes` shows them at full size.
 - **`cn` only from `@/lib/utils`,** never `clsx` or `tailwind-merge` directly. shadcn rewrites the path to the app's own utils, which new shadcn apps build on shadcn's `cn` package and older ones on clsx + tailwind-merge.
 
 ## Add a component

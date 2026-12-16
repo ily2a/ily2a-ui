@@ -29,8 +29,6 @@ export const metadata: Metadata = {
     template: `%s : ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  // Kept out of search results until the first components ship.
-  robots: { index: false, follow: false },
   icons: {
     icon: [
       { url: "/favicons/favicon.ico" },

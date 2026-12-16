@@ -9,6 +9,7 @@ import { Combobox } from "@/registry/combobox/combobox"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { ContactButton } from "@/registry/contact-button/contact-button"
 import { CopyButton } from "@/registry/copy-button/copy-button"
+import { DoorBackground } from "@/registry/door-background/door-background"
 import { GitHubLink } from "@/registry/github-link/github-link"
 import { fetchGitHubActivity } from "@/registry/github-link/github-activity"
 import { GlassCard } from "@/registry/glass-card/glass-card"
@@ -22,6 +23,7 @@ import { TableOfContents, type TocItem } from "@/registry/table-of-contents/tabl
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/tabs/tabs"
 import { TextLink } from "@/registry/text-link/text-link"
 import { Textarea } from "@/registry/textarea/textarea"
+import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
 import { CommandDemo } from "@/components/demos/command-demo"
 import { CursorDemo } from "@/components/demos/cursor-demo"
@@ -37,7 +39,6 @@ import { UploadDemo } from "@/components/demos/upload-demo"
 import { Blueprint } from "@/components/docs/blueprint-card"
 import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
-import { PortalBackground } from "@/components/home/portal-background"
 import { GITHUB_URL } from "@/constants/docs"
 import { SITE_DESCRIPTION, SITE_NAME } from "@/constants/site"
 
@@ -96,7 +97,7 @@ export default async function Home() {
         {/* Like the portfolio's hero: a centred column, its text left-aligned. */}
         {/* A full screen under the docs bar (h-16 and its 1px border), like the portfolio's hero. */}
         <section className="relative isolate mb-20 flex min-h-[calc(100svh-4.0625rem)] overflow-hidden tab:mb-24">
-          <PortalBackground />
+          <DoorBackground />
           <div className={`${GUTTER} relative flex flex-col items-start pt-20 pb-16 tab:items-center tab:justify-center-safe tab:py-16`}>
             <div data-hero-text="" className="flex max-w-170 flex-col">
               <h1 className="heading-page text-foreground">{SITE_NAME}</h1>
@@ -129,11 +130,74 @@ export default async function Home() {
           </div>
 
           <ul className="grid grid-flow-dense grid-cols-1 gap-4 tab:grid-cols-2 xl:grid-cols-3">
+            {/* The ones that surprise come first, then the docs' order. */}
             <Showcase name="Button" note="Nine looks, a press that gives, a spotlight." href="/docs/components/button" box="button" className="tab:col-span-2">
               <Button>Get started</Button>
               <Button variant="glass">Read the docs</Button>
               <Button variant="sweep">Sweep</Button>
               <Button variant="dark" spotlight>Spotlight</Button>
+            </Showcase>
+
+            <Showcase name="Code input" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/code-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
+              <CodeDemo />
+            </Showcase>
+
+            {/* As wide as the grid, so it never leaves a hole. */}
+            <Showcase name="Background" note="Six moving worlds for behind a hero, like the one up there." href="/docs/components/background" className="tab:col-span-2 xl:col-span-3">
+              <BackgroundDemo />
+            </Showcase>
+
+            <Showcase name="Slider" note="A thumb that opens round its number." href="/docs/components/slider" parts={{ thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]" }}>
+              <div className="flex w-full max-w-72 flex-col gap-4">
+                <Slider label="Volume" defaultValue={40} />
+                <Slider label="Pages tonight" defaultValue={[20, 60]} thumbLabels={["From page", "To page"]} />
+              </div>
+            </Showcase>
+
+            <Showcase name="Dialog" note="On a phone, a sheet you drag down." href="/docs/components/dialog" box="button">
+              <DialogDemo />
+            </Showcase>
+
+            <Showcase name="Contact button" note="An edge that sweeps round, or a ripple." href="/docs/components/button#contact-button" box="button, a">
+              <ContactButton />
+              <div className="w-48">
+                <ContactButton look="ripple" />
+              </div>
+            </Showcase>
+
+            <Showcase name="File upload" note="A ring that fills, then closes into a tick." href="/docs/components/file-upload" box="[data-slot=file-input-dropzone]" className="tab:col-span-2">
+              <UploadDemo />
+            </Showcase>
+
+            <Showcase name="Booking button" note="Your calendar in a dialog, not a new tab." href="/docs/components/button#booking-button" box="button">
+              <BookingButton url={DEMO_BOOKING_URL} />
+            </Showcase>
+
+            <Showcase name="Copy button" note="Copies, then says so, with a tick." href="/docs/components/button#copy-button" box="button">
+              <CopyButton text={INSTALL} />
+            </Showcase>
+
+            <Showcase name="Back to top" note="Rises in on scroll, glides you back up." href="/docs/components/button#back-to-top" parts={{ button: "button, a" }}>
+              <BackToTop floating={false} />
+              <BackToTop floating={false} size="pill" className="gap-1.5">
+                Back to top
+              </BackToTop>
+            </Showcase>
+
+            <Showcase name="Text link" note="A way out, a link in copy, a nav link." href="/docs/components/link#text-link">
+              <TextLink variant="action" href="#components">Back home</TextLink>
+              <TextLink variant="content" href="#components">a link in copy</TextLink>
+              <TextLink variant="nav" href="#components">View all projects</TextLink>
+            </Showcase>
+
+            <Showcase name="GitHub link" note="Your year of contributions, on hover." href="/docs/components/link#github-link">
+              <p className="text-md text-muted-foreground">
+                I also code on my{" "}
+                <GitHubLink handle={DEMO_HANDLE} activity={activity}>
+                  dark side
+                </GitHubLink>
+                .
+              </p>
             </Showcase>
 
             <Showcase name="Input" note="A label that floats into a notch in the outline." href="/docs/components/input" box="input">
@@ -145,14 +209,6 @@ export default async function Home() {
 
             <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea" box="textarea">
               <Textarea label="Your message" rows={3} className="w-full max-w-80" />
-            </Showcase>
-
-            <Showcase name="Code input" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/code-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
-              <CodeDemo />
-            </Showcase>
-
-            <Showcase name="File upload" note="A ring that fills, then closes into a tick." href="/docs/components/file-upload" box="[data-slot=file-input-dropzone]" className="tab:col-span-2">
-              <UploadDemo />
             </Showcase>
 
             <Showcase name="Select" note="A list that unrolls from the field." href="/docs/components/select" box="button">
@@ -187,11 +243,8 @@ export default async function Home() {
               </div>
             </Showcase>
 
-            <Showcase name="Slider" note="A thumb that opens round its number." href="/docs/components/slider" parts={{ thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]" }}>
-              <div className="flex w-full max-w-72 flex-col gap-4">
-                <Slider label="Volume" defaultValue={40} />
-                <Slider label="Pages tonight" defaultValue={[20, 60]} thumbLabels={["From page", "To page"]} />
-              </div>
+            <Showcase name="Floating nav" note="Slides up, then follows you down the page." href="/docs/components/floating-nav" className="tab:col-span-2">
+              <NavDemo craft="#components" skills="#built-on" />
             </Showcase>
 
             <Showcase name="Tabs" note="A thumb that slides to your pick." href="/docs/components/tabs" parts={{ tab: "[role=tab]" }}>
@@ -207,17 +260,17 @@ export default async function Home() {
               </Tabs>
             </Showcase>
 
-            <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu" box="button">
-              <MenuDemo />
-              <SettingsMenuDemo />
-            </Showcase>
-
-            <Showcase name="Dialog" note="On a phone, a sheet you drag down." href="/docs/components/dialog" box="button">
-              <DialogDemo />
+            <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
+              <TableOfContents items={SECTIONS} className="w-50" />
             </Showcase>
 
             <Showcase name="Command menu" note="A ⌘K search with a highlight that glides." href="/docs/components/command-menu" box="button">
               <CommandDemo />
+            </Showcase>
+
+            <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu" box="button">
+              <MenuDemo />
+              <SettingsMenuDemo />
             </Showcase>
 
             <Showcase name="Toast" note="Saved, sent, failed, with the same tick." href="/docs/components/toast" box="button">
@@ -229,63 +282,6 @@ export default async function Home() {
                 <ProgressDemo />
                 <SkeletonDemo />
               </div>
-            </Showcase>
-
-            <Showcase name="Accordion" note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
-              <Accordion defaultValue={["yours"]} className="max-w-80">
-                <AccordionItem value="yours" title="Is the code mine?" headingLevel={4}>Yes. It&apos;s copied into your project, and it&apos;s MIT.</AccordionItem>
-                <AccordionItem value="theme" title="Will it match my app?" headingLevel={4}>It reads your theme, light and dark.</AccordionItem>
-              </Accordion>
-            </Showcase>
-
-            <Showcase name="GitHub link" note="Your year of contributions, on hover." href="/docs/components/link#github-link">
-              <p className="text-md text-muted-foreground">
-                I also code on my{" "}
-                <GitHubLink handle={DEMO_HANDLE} activity={activity}>
-                  dark side
-                </GitHubLink>
-                .
-              </p>
-            </Showcase>
-
-            <Showcase name="Booking button" note="Your calendar in a dialog, not a new tab." href="/docs/components/button#booking-button" box="button">
-              <BookingButton url={DEMO_BOOKING_URL} />
-            </Showcase>
-
-            <Showcase name="Contact button" note="An edge that sweeps round, or a ripple." href="/docs/components/button#contact-button" box="button, a">
-              <ContactButton />
-              <div className="w-48">
-                <ContactButton look="ripple" />
-              </div>
-            </Showcase>
-
-            <Showcase name="Copy button" note="Copies, then says so, with a tick." href="/docs/components/button#copy-button" box="button">
-              <CopyButton text={INSTALL} />
-            </Showcase>
-
-            <Showcase name="Text link" note="A way out, a link in copy, a nav link." href="/docs/components/link#text-link">
-              <TextLink variant="action" href="#components">Back home</TextLink>
-              <TextLink variant="content" href="#components">a link in copy</TextLink>
-              <TextLink variant="nav" href="#components">View all projects</TextLink>
-            </Showcase>
-
-            <Showcase name="Back to top" note="Rises in on scroll, glides you back up." href="/docs/components/button#back-to-top" parts={{ button: "button, a" }}>
-              <BackToTop floating={false} />
-              <BackToTop floating={false} size="pill" className="gap-1.5">
-                Back to top
-              </BackToTop>
-            </Showcase>
-
-            <Showcase name="Floating nav" note="Slides up, then follows you down the page." href="/docs/components/floating-nav" className="tab:col-span-2">
-              <NavDemo craft="#components" skills="#built-on" />
-            </Showcase>
-
-            <Showcase name="Password page" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/password-page">
-              <PasswordDemo />
-            </Showcase>
-
-            <Showcase name="Device frame" note="A live screen in a phone or a browser window." href="/docs/components/device-frame" className="tab:col-span-2">
-              <DeviceDemo />
             </Showcase>
 
             <Showcase name="Glass card" note="Frosted, with a glow that follows you." href="/docs/components/card#glass-card" box="div">
@@ -308,12 +304,23 @@ export default async function Home() {
               />
             </Showcase>
 
-            <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
-              <TableOfContents items={SECTIONS} className="w-50" />
+            <Showcase name="Accordion" note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
+              <Accordion defaultValue={["yours"]} className="max-w-80">
+                <AccordionItem value="yours" title="Is the code mine?" headingLevel={4}>Yes. It&apos;s copied into your project, and it&apos;s MIT.</AccordionItem>
+                <AccordionItem value="theme" title="Will it match my app?" headingLevel={4}>It reads your theme, light and dark.</AccordionItem>
+              </Accordion>
+            </Showcase>
+
+            <Showcase name="Device frame" note="A live screen in a phone or a browser window." href="/docs/components/device-frame" className="tab:col-span-2">
+              <DeviceDemo />
             </Showcase>
 
             <Showcase name="Smooth cursor" note="Opens into a label over what you name." href="/docs/components/smooth-cursor">
               <CursorDemo />
+            </Showcase>
+
+            <Showcase name="Password page" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/password-page">
+              <PasswordDemo />
             </Showcase>
           </ul>
         </section>

@@ -1002,6 +1002,140 @@
           "target": "components/ily2a/password-page.tsx"
         }
       ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:ui",
+      "title": "Scene",
+      "description": "What the backgrounds run on: a WebGL shader behind your hero that makes room for its text, follows your theme, and rests off-screen and under reduced motion. No package to install.",
+      "files": [
+        {
+          "path": "src/registry/scene/scene.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/scene.tsx"
+        },
+        {
+          "path": "src/registry/scene/scene-glsl.ts",
+          "type": "registry:ui",
+          "target": "components/ily2a/scene-glsl.ts"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "scene-1": "oklch(from var(--primary) 0.17 calc(c * 0.1) h)",
+          "scene-2": "oklch(from var(--primary) 0.29 calc(c * 0.35) h)",
+          "scene-3": "oklch(from var(--primary) 0.52 calc(c * 0.6) h)",
+          "scene-4": "oklch(from var(--primary) 0.56 c h)",
+          "scene-5": "oklch(from var(--primary) 0.76 calc(c * 0.6) h)",
+          "scene-6": "oklch(from var(--primary) 0.73 calc(c * 0.4) calc(h - 55))",
+          "scene-7": "oklch(from var(--primary) 0.97 calc(c * 0.08) h)"
+        },
+        "dark": {
+          "scene-1": "var(--background)",
+          "scene-2": "oklch(from var(--primary) 0.29 calc(c * 0.35) h)",
+          "scene-3": "oklch(from var(--primary) 0.52 calc(c * 0.6) h)",
+          "scene-4": "oklch(from var(--primary) 0.56 c h)",
+          "scene-5": "oklch(from var(--primary) 0.76 calc(c * 0.6) h)",
+          "scene-6": "oklch(from var(--primary) 0.73 calc(c * 0.4) calc(h - 55))",
+          "scene-7": "oklch(from var(--primary) 0.97 calc(c * 0.08) h)"
+        }
+      }
+    },
+    {
+      "name": "door-background",
+      "type": "registry:ui",
+      "title": "Door background",
+      "description": "A glass door on a night horizon. Light runs out of it and splits over glittering ground. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/door-background/door-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/door-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fold-background",
+      "type": "registry:ui",
+      "title": "Fold background",
+      "description": "A river of data that crosses the night in perfect lines, folds straight down and turns to liquid on the ground. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/fold-background/fold-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/fold-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "black-hole-background",
+      "type": "registry:ui",
+      "title": "Black hole background",
+      "description": "A black hole over a glittering plain, its disc made of little interface cards being dragged in. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/black-hole-background/black-hole-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/black-hole-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signal-background",
+      "type": "registry:ui",
+      "title": "Signal background",
+      "description": "A head made of night sky whose signal breaks into waves of split light. It steadies when the pointer comes near. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/signal-background/signal-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/signal-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gallery-background",
+      "type": "registry:ui",
+      "title": "Gallery background",
+      "description": "An endless gallery of tall glass panes on a wet floor, each open on another sky, gliding past your words. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/gallery-background/gallery-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/gallery-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wall-background",
+      "type": "registry:ui",
+      "title": "Wall background",
+      "description": "A curved wall of old screens, each playing its own sky. They rest behind your words and wake round the pointer. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/wall-background/wall-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/wall-background.tsx"
+        }
+      ]
     }
   ]
 }

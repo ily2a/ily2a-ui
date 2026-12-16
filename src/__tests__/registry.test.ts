@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 // breaks in someone else's app, after `npx shadcn add`, where we'd never see it.
 
 type RegistryFile = { path: string; type: string; target?: string }
-type RegistryItem = { name: string; type: string; files?: RegistryFile[]; dependencies?: string[] }
+type RegistryItem = { name: string; type: string; files?: RegistryFile[]; dependencies?: string[]; registryDependencies?: string[] }
 
 const ROOT = process.cwd()
 const REGISTRY_DIR = path.join(ROOT, 'src', 'registry')
@@ -83,5 +83,10 @@ describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path)))
     )
     const declared = new Set((item.dependencies ?? []).map(withoutVersion))
     expect([...packages].filter(name => !declared.has(name))).toEqual([])
+  })
+
+  it('lists every ily2a component it imports in the item’s registryDependencies', () => {
+    const imported = [...source.matchAll(/from\s+["']@\/components\/ily2a\/([\w-]+)["']/g)].map(match => `@ily2a/${match[1]}`)
+    expect(imported.filter(name => !item.registryDependencies?.includes(name))).toEqual([])
   })
 })

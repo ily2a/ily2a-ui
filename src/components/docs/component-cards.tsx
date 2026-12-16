@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
@@ -7,7 +8,7 @@ import { OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenToast } from "@/
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
-import { DOCS_NAV } from "@/constants/docs"
+import { COMPONENT_GROUPS } from "@/constants/docs"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
@@ -37,7 +38,7 @@ interface Card {
   wide?: boolean
 }
 
-// By nav title. Keep an odd number of wide ones for an odd number of cards, so
+// By nav title. Keep the wide ones odd when the cards are odd, even when they're even, so
 // the two columns end level.
 const CARDS: Record<string, Card> = {
   Button: {
@@ -217,11 +218,16 @@ const CARDS: Record<string, Card> = {
     box: "div",
     still: true,
   },
+  Background: {
+    note: "Six moving worlds for behind a hero, in your colours. They make room for your words.",
+    preview: <BackgroundDemo className="h-72" />,
+    wide: true,
+  },
 }
 
 /** Every component as a blueprint that turns real when you point at it. */
 export function ComponentCards() {
-  const items = DOCS_NAV.find((group) => group.title === "Components")?.items ?? []
+  const items = COMPONENT_GROUPS.flatMap((group) => group.items)
   return (
     <ul className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
       {items.map(({ title, href }) => {

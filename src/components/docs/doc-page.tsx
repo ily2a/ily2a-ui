@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { TableOfContents, type TocItem } from "@/registry/table-of-contents/table-of-contents"
 
 interface DocPageProps {
-  /** The group in the side nav, like "Components". */
+  /** What it's part of, like "Components". */
   group: string
   title: string
   description: string

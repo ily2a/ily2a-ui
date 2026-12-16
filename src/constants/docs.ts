@@ -12,6 +12,66 @@ export interface DocsNavGroup {
   items: DocsNavItem[]
 }
 
+/** In the order the side nav, the search and the cards show them: by job, the most used first. */
+export const COMPONENT_GROUPS: DocsNavGroup[] = [
+  {
+    title: "Actions",
+    items: [
+      { title: "Button", href: "/docs/components/button" },
+      { title: "Link", href: "/docs/components/link" },
+    ],
+  },
+  {
+    title: "Forms",
+    items: [
+      { title: "Input", href: "/docs/components/input" },
+      { title: "Textarea", href: "/docs/components/textarea" },
+      { title: "Code input", href: "/docs/components/code-input", keywords: ["otp", "pin", "verification"] },
+      { title: "Select", href: "/docs/components/select" },
+      { title: "Combobox", href: "/docs/components/combobox", keywords: ["autocomplete", "search"] },
+      { title: "Checkbox", href: "/docs/components/checkbox" },
+      { title: "Radio group", href: "/docs/components/radio-group" },
+      { title: "Switch", href: "/docs/components/switch", keywords: ["toggle"] },
+      { title: "Slider", href: "/docs/components/slider", keywords: ["range"] },
+      { title: "File upload", href: "/docs/components/file-upload", keywords: ["dropzone", "attachment", "drag"] },
+    ],
+  },
+  {
+    title: "Navigation",
+    items: [
+      { title: "Floating nav", href: "/docs/components/floating-nav" },
+      { title: "Tabs", href: "/docs/components/tabs" },
+      { title: "Table of contents", href: "/docs/components/table-of-contents" },
+      { title: "Command menu", href: "/docs/components/command-menu", keywords: ["search", "palette"] },
+    ],
+  },
+  {
+    title: "Popups and feedback",
+    items: [
+      { title: "Dialog", href: "/docs/components/dialog", keywords: ["modal", "drawer", "sheet", "popup"] },
+      { title: "Dropdown menu", href: "/docs/components/dropdown-menu" },
+      { title: "Toast", href: "/docs/components/toast", keywords: ["notification"] },
+      { title: "Loading", href: "/docs/components/loading", keywords: ["progress"] },
+    ],
+  },
+  {
+    title: "Content",
+    items: [
+      { title: "Card", href: "/docs/components/card" },
+      { title: "Accordion", href: "/docs/components/accordion" },
+      { title: "Device frame", href: "/docs/components/device-frame" },
+    ],
+  },
+  {
+    title: "Showpieces",
+    items: [
+      { title: "Background", href: "/docs/components/background", keywords: ["hero", "webgl", "shader", "animated"] },
+      { title: "Smooth cursor", href: "/docs/components/smooth-cursor" },
+      { title: "Password page", href: "/docs/components/password-page" },
+    ],
+  },
+]
+
 export const DOCS_NAV: DocsNavGroup[] = [
   {
     title: "Getting started",
@@ -21,36 +81,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { title: "Theming", href: "/docs/theming", keywords: ["colours", "colors", "dark mode", "variables"] },
     ],
   },
-  {
-    title: "Components",
-    items: [
-      { title: "Button", href: "/docs/components/button" },
-      { title: "Link", href: "/docs/components/link" },
-      { title: "Input", href: "/docs/components/input" },
-      { title: "Textarea", href: "/docs/components/textarea" },
-      { title: "Code input", href: "/docs/components/code-input", keywords: ["otp", "pin", "verification"] },
-      { title: "File upload", href: "/docs/components/file-upload", keywords: ["dropzone", "attachment", "drag"] },
-      { title: "Select", href: "/docs/components/select" },
-      { title: "Combobox", href: "/docs/components/combobox", keywords: ["autocomplete", "search"] },
-      { title: "Checkbox", href: "/docs/components/checkbox" },
-      { title: "Radio group", href: "/docs/components/radio-group" },
-      { title: "Switch", href: "/docs/components/switch", keywords: ["toggle"] },
-      { title: "Slider", href: "/docs/components/slider", keywords: ["range"] },
-      { title: "Tabs", href: "/docs/components/tabs" },
-      { title: "Accordion", href: "/docs/components/accordion" },
-      { title: "Dropdown menu", href: "/docs/components/dropdown-menu" },
-      { title: "Dialog", href: "/docs/components/dialog", keywords: ["modal", "drawer", "sheet", "popup"] },
-      { title: "Command menu", href: "/docs/components/command-menu", keywords: ["search", "palette"] },
-      { title: "Toast", href: "/docs/components/toast", keywords: ["notification"] },
-      { title: "Loading", href: "/docs/components/loading", keywords: ["progress"] },
-      { title: "Card", href: "/docs/components/card" },
-      { title: "Device frame", href: "/docs/components/device-frame" },
-      { title: "Floating nav", href: "/docs/components/floating-nav" },
-      { title: "Password page", href: "/docs/components/password-page" },
-      { title: "Table of contents", href: "/docs/components/table-of-contents" },
-      { title: "Smooth cursor", href: "/docs/components/smooth-cursor" },
-    ],
-  },
+  ...COMPONENT_GROUPS,
 ]
 
 /** Components that share a page with their family, for the search. */
@@ -65,4 +96,10 @@ export const DOCS_PARTS = [
   { title: "Skeleton", page: "Loading", href: "/docs/components/loading#skeleton" },
   { title: "Glass card", page: "Card", href: "/docs/components/card#glass-card" },
   { title: "Project card", page: "Card", href: "/docs/components/card#project-card" },
+  { title: "Door background", page: "Background", href: "/docs/components/background#door-background" },
+  { title: "Fold background", page: "Background", href: "/docs/components/background#fold-background" },
+  { title: "Black hole background", page: "Background", href: "/docs/components/background#black-hole-background" },
+  { title: "Signal background", page: "Background", href: "/docs/components/background#signal-background" },
+  { title: "Gallery background", page: "Background", href: "/docs/components/background#gallery-background" },
+  { title: "Wall background", page: "Background", href: "/docs/components/background#wall-background" },
 ]

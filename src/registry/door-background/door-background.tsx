@@ -1,77 +1,12 @@
-// The home hero's scene, written for this site: a glass door on a night
-// horizon, cut at its top corner like the logo's "2", with the logo's small
-// square floating in the gap. Light comes out of it, splits, and runs over
-// dark, glittering ground towards you.
+"use client"
 
-export const PORTAL_VERTEX = `
-attribute vec2 position;
-void main() {
-  gl_Position = vec4(position, 0.0, 1.0);
-}
-`
+import { Scene, type SceneBackgroundProps } from "@/components/ily2a/scene"
 
-export const PORTAL_FRAGMENT = `
-precision highp float;
+// A glass door on a night horizon, cut at its top corner, with a small square
+// floating in the gap. Light comes out of it, splits, and runs over dark,
+// glittering ground towards you.
 
-uniform vec2  uResolution; // drawing buffer, px
-uniform float uPixel;      // drawing buffer px per CSS px
-uniform float uTime;
-uniform float uOpen;       // 0 shut, 1 open: the light's way out on load
-uniform vec2  uPointer;    // in scene units, eased
-uniform float uHover;      // 0 to 1, how close the pointer is to the door
-uniform vec3  uDoor;       // x centre, height, horizon
-uniform float uSweep;      // how far left the light runs
-uniform vec3  uInk;
-uniform vec3  uDeep;
-uniform vec3  uShade;
-uniform vec3  uViolet;
-uniform vec3  uBrand;
-uniform vec3  uCool;
-uniform vec3  uLight;
-
-float hash(vec2 p) {
-  vec3 q = fract(vec3(p.xyx) * 0.1031);
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.x + q.y) * q.z);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 3; i++) {
-    v += a * noise(p);
-    p = p * 2.03 + 17.1;
-    a *= 0.5;
-  }
-  return v / 0.875;
-}
-float box(vec2 p, vec2 b, float r) {
-  vec2 q = abs(p) - b + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-}
-
-// The brand as a loop: the logo's violet, brand, light, cool, dark, and round.
-vec3 ramp(float t) {
-  t = fract(t) * 5.0;
-  vec3 c = mix(uViolet, uBrand, smoothstep(0.0, 1.0, t));
-  c = mix(c, uLight, smoothstep(1.0, 2.0, t));
-  c = mix(c, mix(uCool, uBrand, 0.35), smoothstep(2.0, 3.0, t));
-  c = mix(c, mix(uDeep, uViolet, 0.3), smoothstep(3.0, 4.0, t));
-  return mix(c, uViolet, smoothstep(4.0, 5.0, t));
-}
-// Glass bends each channel by its own amount: where the ramp turns, the edge
-// splits into colour.
-vec3 prism(float t, float split) {
-  vec3 c = ramp(t);
-  return mix(c, vec3(ramp(t + split).r, c.g, ramp(t - split).b), 0.6);
-}
-
+const DOOR = `
 // The door's outline with the logo's notch. x: the slab, y: the square.
 vec2 slab(vec2 q, vec2 b, float lift) {
   float s = b.x * 0.30;
@@ -82,27 +17,15 @@ vec2 slab(vec2 q, vec2 b, float lift) {
   return vec2(body, box(q - corner - vec2(0.35, 1.0) * lift * s, vec2(s), b.x * 0.09));
 }
 
-vec3 stars(vec2 p, float cells, float density) {
-  vec2 g = p * cells;
-  vec2 id = floor(g);
-  float h = hash(id);
-  if (h > density) return vec3(0.0);
-  vec2 at = vec2(hash(id + 7.3), hash(id + 3.1)) * 0.7 + 0.15;
-  vec2 d = fract(g) - at;
-  float size = hash(id + 11.7);
-  float px = cells / uResolution.y * uPixel;
-  float core = smoothstep(px * (0.7 + size * 0.7), 0.0, length(d));
-  float twinkle = 0.65 + 0.35 * sin(uTime * (0.4 + size) + h * 900.0);
-  return mix(uCool, uLight, size) * core * twinkle * (0.25 + 0.75 * size * size);
-}
-
 void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
-  float doorH = uDoor.y;
-  float horizon = uDoor.z;
+  float doorH = uPlace.y;
+  float horizon = uPlace.z;
+  float sweep = uPlace.w;    // how far left the light runs
   vec2 b = vec2(doorH * 0.31, doorH * 0.5);
-  vec2 drift = uPointer * 0.012;
-  float doorX = uDoor.x - drift.x;
+  vec2 drift = uPointer * 0.012 * uAwake;
+  float doorX = uPlace.x - drift.x;
+  float hover = uAwake * max(0.0, 1.0 - length(uPointer - vec2(uPlace.x, horizon + doorH * 0.5)) / doorH);
   float grain = hash(gl_FragCoord.xy + fract(uTime) * 61.0);
 
   // Sky
@@ -152,7 +75,7 @@ void main() {
     float reach = smoothstep(0.0, 0.42, d);
     float bend = sin(depth * 0.36 - 1.1 + 0.55 * sin(uTime * 0.42)) * (0.015 + d * 0.42)
                + sin(d * 17.0 - uTime * 1.15) * d * 0.11;
-    float cx = doorX - uSweep * reach * reach * 1.15 - uSweep * d * 0.55 + bend;
+    float cx = doorX - sweep * reach * reach * 1.15 - sweep * d * 0.55 + bend;
     float wide = b.x * 0.60 + d * 1.15;
     float u = (p.x - cx) / wide;
     float flow = depth * 0.55 + uTime * 0.75;
@@ -177,7 +100,7 @@ void main() {
     float speck = hash(cell);
     float blink = 0.5 + 0.5 * sin(uTime * (1.2 + speck * 3.0) + hash(cell + 5.0) * 40.0);
     float dune = fbm(vec2(p.x * depth * 0.22 + 3.0, depth * 0.7));
-    float near = exp(-dot(p - uPointer, p - uPointer) * 34.0) * uOpen;
+    float near = exp(-dot(p - uPointer, p - uPointer) * 34.0) * uOpen * uAwake;
     float spill = exp(-u * u * 0.55) * fade;
     float spark = smoothstep(0.972, 1.0, speck) * blink;
 
@@ -194,7 +117,7 @@ void main() {
   vec2 q = p - vec2(doorX, foot + b.y);
   q.y -= q.x * 0.10 * (q.y / b.y * 0.5 + 0.5);
   float tick = floor(uTime * 9.0);
-  float burst = step(0.86 - 0.2 * uHover, hash(vec2(floor(uTime * 0.9), 4.0)));
+  float burst = step(0.86 - 0.2 * hover, hash(vec2(floor(uTime * 0.9), 4.0)));
   float row = floor((q.y + 1.0) * 70.0);
   float slip = (hash(vec2(row, tick)) - 0.5) * step(0.80, hash(vec2(row * 0.37, tick + 9.0))) * burst * doorH / 0.42;
 
@@ -272,11 +195,22 @@ void main() {
     col += uCool * glyph * shown * 0.42 * uOpen * above;
   }
 
-  // Film
-  col *= 1.0 - 0.30 * smoothstep(0.55, 1.25, length(p * vec2(0.85, 1.1)));
-  col += (grain - 0.5) * 0.040;
-  // The ground ends in the page's own colour
-  col = mix(uInk, col, smoothstep(0.0, 0.43 * (horizon + 0.5), p.y + 0.5));
-  gl_FragColor = vec4(col, 1.0);
+  finish(col, p, grain, 0.43 * (horizon + 0.5));
 }
 `
+
+export function DoorBackground(props: SceneBackgroundProps) {
+  return (
+    <Scene
+      fragment={DOOR}
+      maxPixels={1_900_000}
+      place={({ half, right, room, beside, under }) => {
+        // Its place across, its height, the horizon, and how far the light runs
+        if (!beside) return [half * 0.4, Math.min(0.3, Math.max(0.12, under * 0.56)), -0.5 + Math.max(0.1, under * 0.34), half * 0.9]
+        const height = Math.min(0.42, room)
+        return [right + Math.min(room / 2, height * 0.55), height, -0.2, half * 0.95]
+      }}
+      {...props}
+    />
+  )
+}

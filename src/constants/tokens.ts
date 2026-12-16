@@ -30,18 +30,11 @@ export const INK = {
   950: '#0d1012',
 } as const
 
-// The logo's violet
-export const VIOLET = '#7b59d7'
-
 // ─── Colour roles ────────────────────────────────────────────────
 // --background: the browser theme colour
 export const BACKGROUND = INK[950]
 // --hero-bg-1…4: the home hero shader's gradient stops (WebGL takes hex, not var())
 export const HERO_BG = [AMETHYST[950], AMETHYST[700], AMETHYST[400], AMETHYST[300]] as const
-// --hero-door-1…7: the hero's door scene (WebGL), dark to light, violet in the middle
-export const HERO_DOOR = [
-  INK[950], AMETHYST[950], AMETHYST[700], VIOLET, AMETHYST[400], INK[400], AMETHYST[50],
-] as const
 
 // ─── Radius roles (px) ───────────────────────────────────────────
 // For geometry worked out in JS.

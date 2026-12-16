@@ -136,7 +136,7 @@ function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefin
     const scale = rect.w / (element.offsetWidth || rect.w)
     // A framed page's own background is nothing to draw: its frame is already there.
     const page = style.backgroundColor === paper && !parseFloat(style.borderTopWidth) && !parseFloat(style.borderBottomWidth)
-    if (!page && (picture || (isPainted(style) && !isCoat(element)))) {
+    if (picture || (!page && isPainted(style) && !isCoat(element))) {
       shapes.push({ ...rect, r: Math.min((parseFloat(style.borderTopLeftRadius) || 0) * scale, rect.h / 2, rect.w / 2), filled, picture })
     } else {
       // Only one side: a divider.
