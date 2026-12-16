@@ -41,8 +41,13 @@ float noise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+  // hash() at the four corners at once: the same numbers, and much less to compile
+  vec4 x = fract((i.x + vec4(0.0, 1.0, 0.0, 1.0)) * 0.1031);
+  vec4 y = fract((i.y + vec4(0.0, 0.0, 1.0, 1.0)) * 0.1031);
+  vec4 d = x * (y + 33.33) + y * (x + 33.33) + x * (x + 33.33);
+  vec4 h = fract((x + y + 2.0 * d) * (x + d));
+  h.xy = mix(h.xz, h.yw, f.x);
+  return mix(h.x, h.y, f.y);
 }
 float fbm(vec2 p) {
   return (noise(p) * 0.5 + noise(p * 2.03 + 17.1) * 0.25 + noise(p * 4.12 + 41.7) * 0.125) / 0.875;

@@ -60,27 +60,35 @@ vec4 panes(vec2 ray, float tall, float px) {
   float passed = floor(go / GAP);
   float side = ray.x < 0.0 ? -1.0 : 1.0;
   float dx = abs(ray.x);
+  // Found first, painted after: Windows unrolls this loop, and whatever is in it
+  bool found = false;
+  float s = 0.0;
+  float y = 0.0;
+  float depth = 0.0;
+  vec2 id = vec2(0.0);
   for (int i = 0; i < 8; i++) {
     float z = float(i) * GAP - fract(go / GAP) * GAP + 0.4;
     vec2 far = vec2(1.55, z + 1.15);
     vec2 span = vec2(1.02, -1.15);
-    float s = (dx * far.y - far.x) / (span.x - dx * span.y);
+    s = (dx * far.y - far.x) / (span.x - dx * span.y);
     if (s < 0.0 || s > 1.0) continue;
-    float depth = far.y + s * span.y;
+    depth = far.y + s * span.y;
     if (depth < 0.15) continue;
-    float y = EYE + ray.y * depth;
+    y = EYE + ray.y * depth;
     if (y < 0.0 || y > tall) continue;
-    vec2 id = vec2(float(i) + passed, side * 3.0 + 7.0);
-    vec3 c = world(id, vec2(side * dx * 1.3, ray.y * 1.1) + 1.0, vec2(s, y / tall));
-    // Up close a pane fills the side of the screen: hold its light back
-    c = c / (1.0 + c * 0.45) * mix(0.70, 1.0, smoothstep(1.2, 3.6, depth));
-    float thin = px * depth * 1.1;
-    float edge = min(min(s, 1.0 - s) * 1.5, min(y, tall - y));
-    vec3 rim = mix(uLight, side > 0.0 ? uBrand : uCool, 0.35);
-    c += rim * (smoothstep(thin * 1.6, thin * 0.4, edge) * 1.1 + 0.30 * exp(-edge * 16.0));
-    return vec4(c, smoothstep(GAP * 7.2, GAP * 3.0, depth) * smoothstep(0.15, 0.9, depth));
+    id = vec2(float(i) + passed, side * 3.0 + 7.0);
+    found = true;
+    break;
   }
-  return vec4(0.0);
+  if (!found) return vec4(0.0);
+  vec3 c = world(id, vec2(side * dx * 1.3, ray.y * 1.1) + 1.0, vec2(s, y / tall));
+  // Up close a pane fills the side of the screen: hold its light back
+  c = c / (1.0 + c * 0.45) * mix(0.70, 1.0, smoothstep(1.2, 3.6, depth));
+  float thin = px * depth * 1.1;
+  float edge = min(min(s, 1.0 - s) * 1.5, min(y, tall - y));
+  vec3 rim = mix(uLight, side > 0.0 ? uBrand : uCool, 0.35);
+  c += rim * (smoothstep(thin * 1.6, thin * 0.4, edge) * 1.1 + 0.30 * exp(-edge * 16.0));
+  return vec4(c, smoothstep(GAP * 7.2, GAP * 3.0, depth) * smoothstep(0.15, 0.9, depth));
 }
 
 void main() {
@@ -98,7 +106,20 @@ void main() {
   vec3 col = mix(uInk * 0.6, mix(uDeep, uViolet, 0.25), exp(-up * 2.6));
   col += mix(uShade, uViolet, 0.5) * 0.40 * exp(-up * 8.0);
 
-  if (p.y > horizon) {
+  // Under the horizon: wet stone, the panes standing in it upside down
+  bool stony = p.y <= horizon;
+  float depth = EYE / max(-ray.y, 0.004);
+  vec2 at = vec2(ray.x * depth, depth + uTime * SPEED);
+  float wet = stony ? fbm(at * vec2(2.2, 1.3)) : 0.0;
+  vec2 look = ray;
+  if (stony) {
+    float ripple = (noise(vec2(at.x * 5.0, at.y * 9.0)) - 0.5) * 0.10 + (wet - 0.5) * 0.08;
+    look = vec2(ray.x * (1.0 + ripple * 0.5) + ripple * 0.3, -ray.y * (1.0 + ripple));
+  }
+  // Once for both, as the function is copied wherever it's called
+  vec4 seen = panes(look, tall, stony ? px * 4.0 : px);
+
+  if (!stony) {
     vec2 high = p + uPointer * 0.006;
     col += stars(high, 34.0, 0.3) + stars(high + 4.7, 13.0, 0.14) * 1.4;
     vec2 m = p - uPlace.xy;
@@ -110,15 +131,8 @@ void main() {
     float band = exp(-pow(bow / 0.030, 2.0)) * smoothstep(horizon, horizon + 0.12, p.y) * smoothstep(-0.25, 0.3, p.x - uPlace.x);
     col += prism(bow * 9.0 + 0.3, 0.16) * band * 0.40 * uOpen;
 
-    vec4 seen = panes(ray, tall, px);
     col = mix(col, seen.rgb, seen.a);
   } else {
-    // The floor: wet stone, the panes standing in it upside down
-    float depth = EYE / max(-ray.y, 0.004);
-    vec2 at = vec2(ray.x * depth, depth + uTime * SPEED);
-    float wet = fbm(at * vec2(2.2, 1.3));
-    float ripple = (noise(vec2(at.x * 5.0, at.y * 9.0)) - 0.5) * 0.10 + (wet - 0.5) * 0.08;
-    vec4 seen = panes(vec2(ray.x * (1.0 + ripple * 0.5) + ripple * 0.3, -ray.y * (1.0 + ripple)), tall, px * 4.0);
     vec3 shine = seen.rgb * seen.a * 0.50 * exp(ray.y * 0.55) * (0.55 + 0.7 * wet);
     col = uInk * 0.55 + uDeep * 0.30 * exp(-(horizon - p.y) * 5.0) + shine;
     col += mix(uShade, uViolet, 0.5) * 0.30 * exp(ray.y * 9.0);

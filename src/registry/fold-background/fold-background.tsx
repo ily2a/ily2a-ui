@@ -122,6 +122,7 @@ void main() {
   vec3 col = mix(uInk * 0.35, mix(uDeep, uViolet, 0.30), exp(-up * 5.2) * 0.85);
   col += mix(uViolet, uBrand, 0.30) * 0.42 * exp(-up * 15.0) * (0.55 + 0.45 * exp(-ray.x * ray.x * 2.5));
   bool ground = ray.y < 0.0;
+  vec4 m = meet(ray);
 
   if (!ground) {
     col += stars(p, 36.0, 0.34) + stars(p + 4.7, 13.0, 0.15) * 1.5;
@@ -141,7 +142,6 @@ void main() {
     float z = LOW / max(-ray.y, 0.001);
     vec2 at = vec2(ray.x * z, z);
     float dune = fbm(at * vec2(0.9, 1.5) + 3.0);
-    vec4 m = meet(ray);
     float reach = exp(-max(abs(m.x) - 0.8, 0.0) * 1.15);
     col = uInk * (0.30 + 0.35 * dune) + mix(uDeep, uViolet, 0.45) * 0.34 * reach * dune * 1.6;
     vec2 cell = floor(gl_FragCoord.xy / (uPixel * 1.25));
@@ -156,7 +156,6 @@ void main() {
   }
 
   // It draws itself in, from the sky to your feet
-  vec4 m = meet(ray);
   float drawn = smoothstep(0.0, 1.4, uOpen * 11.0 - 4.2 - m.y);
   col += stream(m, px, 1.0) * drawn;
   // Where it lands, and the air it lights

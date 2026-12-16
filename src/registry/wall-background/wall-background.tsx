@@ -113,14 +113,19 @@ void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
   float grain = hash(gl_FragCoord.xy + fract(uTime) * 61.0);
   float horizon = uPlace.w;
-  vec3 col;
-  if (p.y > horizon) {
-    col = wall(p) * (0.35 + 0.65 * smoothstep(0.0, 0.10, p.y - horizon));
-  } else {
-    // The floor keeps a long, broken copy of the wall
-    float d = horizon - p.y;
+  // The floor keeps a long, broken copy of the wall. One call for both: Windows
+  // copies a function wherever it's called, and this one is slow to compile.
+  float d = horizon - p.y;
+  vec2 at = p;
+  if (d >= 0.0) {
     float shake = (noise(vec2(p.x * 26.0, d * 210.0 - uTime * 0.6)) - 0.5) * (0.010 + d * 0.16);
-    col = uInk * 0.30 + wall(vec2(p.x + shake, horizon + d * 1.5 + abs(shake) + 0.06)) * 0.42 * exp(-d * 5.5);
+    at = vec2(p.x + shake, horizon + d * 1.5 + abs(shake) + 0.06);
+  }
+  vec3 col = wall(at);
+  if (d < 0.0) {
+    col *= 0.35 + 0.65 * smoothstep(0.0, 0.10, -d);
+  } else {
+    col = uInk * 0.30 + col * 0.42 * exp(-d * 5.5);
     col += mix(uViolet, uBrand, 0.4) * 0.10 * exp(-d * 14.0);
   }
 
