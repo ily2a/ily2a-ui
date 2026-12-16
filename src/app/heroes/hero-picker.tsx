@@ -9,6 +9,7 @@ import { FoldBackground } from "@/registry/fold-background/fold-background"
 import { GalleryBackground } from "@/registry/gallery-background/gallery-background"
 import { SignalBackground } from "@/registry/signal-background/signal-background"
 import { WallBackground } from "@/registry/wall-background/wall-background"
+import { HeroLead } from "@/components/home/hero-lead"
 
 const HEROES = [
   { name: "door", label: "Door", Background: DoorBackground },
@@ -48,11 +49,7 @@ export function HeroPicker() {
         <div className="relative mx-auto flex w-full max-w-360 flex-col items-start px-5 pt-20 pb-24 tab:items-center tab:justify-center-safe tab:py-16">
           <div data-hero-text="" className="flex max-w-170 flex-col">
             <h1 className="heading-page text-foreground">ily2a/ui</h1>
-            <p className="text-hero-role mt-4 text-muted-foreground md:mt-3.5 lg:mt-2.75">Components from ily2a.net</p>
-            <p className="text-hero-lead mt-5.5 text-foreground md:mt-5.25 lg:mt-5">
-              The buttons, links and fields the portfolio is built from, with their motion. One command copies the
-              source into your shadcn app, and it takes your theme.
-            </p>
+            <HeroLead />
             <div className="mt-7 flex flex-wrap gap-3">
               <Button render={<Link href="/docs/components/background" />}>Get this one</Button>
               <Button variant="glass" render={<Link href="/" />}>Back to home</Button>

@@ -39,6 +39,7 @@ import { UploadDemo } from "@/components/demos/upload-demo"
 import { Blueprint } from "@/components/docs/blueprint-card"
 import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
+import { HeroLead } from "@/components/home/hero-lead"
 import { GITHUB_URL } from "@/constants/docs"
 import { SITE_DESCRIPTION, SITE_NAME } from "@/constants/site"
 
@@ -101,11 +102,7 @@ export default async function Home() {
           <div className={`${GUTTER} relative flex flex-col items-start pt-20 pb-16 tab:items-center tab:justify-center-safe tab:py-16`}>
             <div data-hero-text="" className="flex max-w-170 flex-col">
               <h1 className="heading-page text-foreground">{SITE_NAME}</h1>
-              <p className="text-hero-role mt-4 text-muted-foreground md:mt-3.5 lg:mt-2.75">Components from ily2a.net</p>
-              <p className="text-hero-lead mt-5.5 text-foreground md:mt-5.25 lg:mt-5">
-                The buttons, links and fields the portfolio is built from, with their motion. One command copies the
-                source into your shadcn app, and it takes your theme.
-              </p>
+              <HeroLead />
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button render={<Link href="/docs" />}>Get started</Button>
                 <Button variant="glass" render={<Link href="#components" />}>Browse components</Button>
@@ -126,10 +123,14 @@ export default async function Home() {
         <section aria-labelledby="components" className={`${GUTTER} flex flex-col gap-8 pb-20`}>
           <div className="flex flex-col gap-2">
             <h2 id="components" className="scroll-mt-24 heading-section text-foreground">Try them here</h2>
-            <p className="text-md text-muted-foreground">Each drawing turns into the real component when you get to it. Press, hover, type.</p>
+            <p className="text-md text-muted-foreground">
+              <span className="hidden mouse:inline">Hover a drawing and it turns real.</span>
+              <span className="mouse:hidden">Scroll to a drawing and it turns real.</span> Press it, type in it.
+            </p>
           </div>
 
-          <ul className="grid grid-flow-dense grid-cols-1 gap-4 tab:grid-cols-2 xl:grid-cols-3">
+          {/* A phone gets the first eight: all of them in one column is a very long way down. */}
+          <ul className="grid grid-flow-dense grid-cols-1 gap-4 max-tab:[&>li:nth-child(n+9)]:hidden tab:grid-cols-2 xl:grid-cols-3">
             {/* The ones that surprise come first, then the docs' order. */}
             <Showcase name="Button" note="Nine looks, a press that gives, a spotlight." href="/docs/components/button" box="button" className="tab:col-span-2">
               <Button>Get started</Button>
@@ -323,6 +324,7 @@ export default async function Home() {
               <PasswordDemo />
             </Showcase>
           </ul>
+          <Button variant="glass" className="w-full tab:hidden" render={<Link href="/docs#components" />}>All components</Button>
         </section>
 
         <section aria-labelledby="built-on" className={`${GUTTER} flex flex-col gap-8 pb-24`}>

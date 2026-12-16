@@ -103,3 +103,14 @@ export const DOCS_PARTS = [
   { title: "Gallery background", page: "Background", href: "/docs/components/background#gallery-background" },
   { title: "Wall background", page: "Background", href: "/docs/components/background#wall-background" },
 ]
+
+/** Addresses people guess, like /docs/button or /docs/components/copy-button, and the page each one means. */
+export const DOCS_REDIRECTS = [
+  { source: "/components", destination: "/docs#components" },
+  { source: "/docs/components", destination: "/docs#components" },
+  ...COMPONENT_GROUPS.flatMap((group) => group.items).map(({ href }) => ({ source: href.replace("/components", ""), destination: href })),
+  ...DOCS_PARTS.flatMap(({ href }) => {
+    const name = href.split("#")[1]
+    return [`/docs/${name}`, `/docs/components/${name}`].map((source) => ({ source, destination: href }))
+  }),
+]

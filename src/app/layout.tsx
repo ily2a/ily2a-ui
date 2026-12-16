@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     template: `%s : ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  // Each page's own title and description fill in the rest; the picture is opengraph-image.jpg.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/favicons/favicon.ico" },

@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { DOCS_REDIRECTS } from './src/constants/docs'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -29,6 +30,10 @@ const nextConfig: NextConfig = {
   compiler: {
     // Strip console.log in production; keep console.error for monitoring
     removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
+  },
+
+  async redirects() {
+    return DOCS_REDIRECTS.map((redirect) => ({ ...redirect, permanent: false }))
   },
 
   async headers() {
