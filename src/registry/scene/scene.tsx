@@ -10,6 +10,13 @@ const STILL_SECONDS = 6
 const POINTER_DAMPENING = 0.25
 /** A DPR-3 phone would draw 9 times the pixels. */
 const MAX_DPR = 1.5
+/** Keeps a 144 Hz screen to every other frame, and a 60 or 90 Hz one to all of them. */
+const MIN_FRAME_MS = 10
+/** This many frames in a row over this long, and the scene stops moving: the page needs the time more. */
+const SLOW_FRAMES = 8
+const SLOW_FRAME_MS = 100
+/** What draws WebGL where there's no graphics card: the processor, a few frames a second. */
+const NO_CARD = /swiftshader|llvmpipe|softpipe|basic render|software/i
 /** The room beside the text, in px, from which a scene's subject stands there. */
 const MIN_ROOM_BESIDE = 150
 const COLOURS = ["uInk", "uDeep", "uShade", "uViolet", "uBrand", "uCool", "uLight"]
@@ -46,6 +53,13 @@ interface SceneProps extends SceneBackgroundProps {
 
 type SceneSetup = Pick<SceneProps, "fragment" | "maxPixels" | "uniforms" | "place">
 
+function hasNoCard(gl: WebGL2RenderingContext) {
+  const name = String(gl.getParameter(gl.RENDERER))
+  // Chrome and Safari only give the real name to the extension; Firefox warns about the extension.
+  const info = /webkit/i.test(name) ? gl.getExtension("WEBGL_debug_renderer_info") : null
+  return NO_CARD.test(info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : name)
+}
+
 /** The shader on its canvas. It compiles off the main thread where the browser can. */
 function createShader(canvas: HTMLCanvasElement, fragment: string) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false })
@@ -54,6 +68,7 @@ function createShader(canvas: HTMLCanvasElement, fragment: string) {
   const values = new Map<string, readonly number[]>()
   let program: WebGLProgram | null = null
   let places: Map<string, { at: WebGLUniformLocation; type: number }> | null = null
+  let fence: WebGLSync | null = null
 
   const build = () => {
     places = null
@@ -72,6 +87,7 @@ function createShader(canvas: HTMLCanvasElement, fragment: string) {
 
   return {
     build,
+    noCard: hasNoCard(gl),
     set: (name: string, ...value: readonly number[]) => values.set(name, value),
     /** "failed" for good: the canvas stays covered. */
     status(): "ready" | "waiting" | "failed" {
@@ -105,6 +121,15 @@ function createShader(canvas: HTMLCanvasElement, fragment: string) {
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
+    /** Whether the first frame is done, asked without waiting for it. */
+    finished() {
+      if (gl.isContextLost()) return true
+      if (!fence) {
+        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
+        gl.flush()
+      }
+      return !fence || gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED
+    },
     release() {
       gl.deleteProgram(program)
       gl.getExtension("WEBGL_lose_context")?.loseContext()
@@ -130,7 +155,7 @@ function readColours(host: HTMLElement) {
   return colours
 }
 
-/** Runs a scene in `host` until `stop`. Off-screen or in a hidden tab, it doesn't draw. */
+/** Runs a scene in `host` until `stop`. Off-screen or in a hidden tab, it doesn't draw; too slow, it draws one still frame. */
 function runScene(host: HTMLElement, { fragment, maxPixels, uniforms, place }: SceneSetup, onFirstFrame: () => void) {
   const canvas = document.createElement("canvas")
   canvas.className = "block size-full"
@@ -144,13 +169,16 @@ function runScene(host: HTMLElement, { fragment, maxPixels, uniforms, place }: S
   let visible = false
   let paused = false
   let drawn = false
+  let shown = false
+  let slow = false
+  let slowFrames = 0
   let elapsed = 0
   let last = 0
   let mouse: { x: number; y: number } | null = null
   let pointer: [number, number] | null = null
   let awake = 0
 
-  const isStill = () => paused || lessMotion.matches
+  const isStill = () => paused || lessMotion.matches || slow
   const request = () => {
     if (!raf && visible && shader) raf = requestAnimationFrame(tick)
   }
@@ -159,8 +187,23 @@ function runScene(host: HTMLElement, { fragment, maxPixels, uniforms, place }: S
     raf = 0
     const status = shader?.status()
     if (!shader || !status || status === "failed") return
-    if (status === "waiting") return request()
+    if (status === "waiting" || (!isStill() && last && now - last < MIN_FRAME_MS)) return request()
 
+    // On the page sooner, an unfinished canvas would hold everything up: a second, with no graphics card.
+    if (drawn && !shown) {
+      if (!shader.finished()) return request()
+      shown = true
+      host.append(canvas)
+      onFirstFrame()
+      last = 0
+      if (isStill()) return
+    }
+
+    slowFrames = last && now - last > SLOW_FRAME_MS ? slowFrames + 1 : 0
+    if (slowFrames >= SLOW_FRAMES) {
+      slow = true
+      elapsed = STILL_SECONDS
+    }
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0
     last = now
     if (isStill()) {
@@ -187,7 +230,7 @@ function runScene(host: HTMLElement, { fragment, maxPixels, uniforms, place }: S
     shader.draw()
     if (!drawn) {
       drawn = true
-      onFirstFrame()
+      request()
     }
   }
 
@@ -247,7 +290,7 @@ function runScene(host: HTMLElement, { fragment, maxPixels, uniforms, place }: S
   const start = () => {
     shader = createShader(canvas, fragment)
     if (!shader) return
-    host.append(canvas)
+    slow = shader.noCard
     shader.set("uPointer", 0, 0)
     shader.set("uAwake", 0)
     for (const [name, value] of Object.entries(uniforms ?? {})) shader.set(name, ...value)

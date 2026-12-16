@@ -298,6 +298,10 @@ interface BlueprintProps {
   parts?: Record<string, string>
   /** Only to look at: a popup drawn open, which the card can't have you use. */
   still?: boolean
+  /** Loads what's in it only when it's near, draws it once, then leaves it real. */
+  reveal?: boolean
+  /** With `reveal`, the height to keep for it until it's there, in px. */
+  space?: number
   className?: string
   /** What's under the stage. */
   footer: ReactNode
@@ -306,9 +310,11 @@ interface BlueprintProps {
 }
 
 const NO_PARTS = {}
+/** The lines take 700 ms, the measurements come in by 600, then a moment to read them. */
+const REVEAL_MS = 1500
 
-/** A list item that draws what's in it. Point at it, tab into it or scroll to it on a phone, and it's the real one. */
-export function Blueprint({ box, parts = NO_PARTS, still = false, className, footer, children }: BlueprintProps) {
+/** A list item that draws what's in it. Point at it, tab into it or scroll to it on a phone, and it's the real one. With `reveal`, scrolling to it is enough anywhere. */
+export function Blueprint({ box, parts = NO_PARTS, still = false, reveal = false, space, className, footer, children }: BlueprintProps) {
   const card = useRef<HTMLLIElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const subject = useRef<HTMLDivElement>(null)
@@ -319,7 +325,15 @@ export function Blueprint({ box, parts = NO_PARTS, still = false, className, foo
   const touch = useTouch()
   const seen = useInView(card, { once: true, amount: 0.4 })
   const centred = useInView(card, { margin: "-40% 0px -40% 0px" })
-  const live = hovered || focused || opened || (touch && centred)
+  const near = useInView(card, { once: true, margin: "600px 0px" })
+  const [revealed, setRevealed] = useState(false)
+  const live = hovered || focused || opened || (reveal ? revealed : touch && centred)
+
+  useEffect(() => {
+    if (!reveal || !seen) return
+    const drawnFor = setTimeout(() => setRevealed(true), REVEAL_MS)
+    return () => clearTimeout(drawnFor)
+  }, [reveal, seen])
 
   useEffect(() => {
     const [on, what] = [stage.current, subject.current]
@@ -362,12 +376,13 @@ export function Blueprint({ box, parts = NO_PARTS, still = false, className, foo
         <div
           ref={subject}
           inert={still}
+          style={{ minHeight: space }}
           className={cn(
             "relative z-1 flex w-full flex-wrap items-center justify-center gap-3 transition-opacity duration-200 motion-reduce:transition-none noscript:opacity-100",
             !live && "opacity-0",
           )}
         >
-          {children}
+          {(!reveal || near) && children}
         </div>
         {drawing && <Sketch drawing={drawing} drawn={seen && !live} />}
       </div>
