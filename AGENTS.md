@@ -49,9 +49,9 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 
 ## Design tokens
 
-The docs site's theme is the portfolio's design system, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, shadows, breakpoints), `src/constants/animations.ts` (Motion timings, distances, scales), `src/constants/tokens.ts` (JS mirrors). Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. Where a portfolio role has a shadcn twin it goes by the shadcn name: surface = `card`, text-primary = `foreground`, text-secondary = `muted-foreground`, brand = `primary`, on-brand = `primary-foreground`, focus-ring = `ring`, error = `destructive`. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.
+The docs site's theme is the part of the portfolio's design system it uses, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, breakpoints). `src/constants/tokens.ts` mirrors `--background` for Next.js metadata. Motion timings live in each component, since it's copied into other apps. Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. Where a portfolio role has a shadcn twin it goes by the shadcn name: surface = `card`, text-primary = `foreground`, text-secondary = `muted-foreground`, brand = `primary`, on-brand = `primary-foreground`, focus-ring = `ring`, error = `destructive`. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.
 
-When the portfolio's tokens change, copy the change here; the portfolio is the source. Left out on purpose: its page layout tokens (hero lift, capability grid, the demo phone's computed radius) and the password gate's (`z-gate`, gate motion).
+The portfolio is the source. Copy a token or type class from it when something here needs it, not before, and when one that's here changes there, copy the change. shadcn's whole colour contract stays, used or not. `--scene-2` to `--scene-6` look unused but `scene.tsx` reads them by number.
 
 ## UI SDK
 
@@ -66,7 +66,7 @@ Before using ui-sdk, follow the ui-sdk skill if it's installed (`.claude/skills/
 
 ## Motion 15
 
-The portfolio runs Motion 14; this repo runs 15. Most code ports unchanged. Watch for:
+This repo and the portfolio both run Motion 15. Coming from 14, watch for:
 - `AnimatePresence` makes exiting elements `inert`, so tests can't click or find them mid-exit.
 - SVG values (`cx`, `r`, `fill`, `strokeWidth`) are written as inline styles, so a stylesheet can't override an animated one.
 - `layout`, `layoutId` and `drag` load on demand: tests using them need `await preloadFeatures()` from `motion/react` in `beforeAll`.

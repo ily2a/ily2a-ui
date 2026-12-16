@@ -9,9 +9,8 @@
 @source not "../../AGENTS.md";
 @source not "../../CLAUDE.md";
 
-/* A mouse or trackpad is present: the same test as FINE_POINTER_QUERY
-   (constants/tokens.ts). For layouts that only work with hover; touch phones
-   and tablets never match. */
+/* A mouse or trackpad is present: for layouts that only work with
+   hover. Touch phones and tablets never match. */
 @custom-variant mouse (@media (any-hover: hover) and (any-pointer: fine));
 
 /* ══════════════════════════════════════════════════════════════
@@ -21,7 +20,8 @@
    text-muted-foreground, border-border, ring-ring, rounded-lg…), plus the
    extension roles a component ships itself, so they take the theme of the
    app they're installed into. This file is the docs site's theme: the
-   portfolio's (ily2a-net/src/app/globals.css), same values, same names.
+   portfolio's (ily2a-net/src/app/globals.css), same values, same names, and
+   only the tokens something here reads.
 
    1. Primitives (first :root): raw values, named by what they are
       (amethyst-400, ink-900, white-10, radius-8, blur-16). No utility
@@ -60,10 +60,8 @@
   /* The logo's violet: the saturated note in its gradient */
   --color-violet: #7b59d7;
 
-  /* Status hues, and opaque black for mask stops */
+  /* Status hue */
   --color-red:   #ff2244;
-  --color-green: #4ade80;
-  --color-black: #000000;
 
   /* Translucent steps, named <colour>-<alpha %> */
   --color-white-4:  rgba(255, 255, 255, 0.04);
@@ -87,21 +85,12 @@
   --color-amethyst-400-55: rgba(178, 173, 199, 0.55);
 
   /* ─── Radius primitives, named by px ──────────────────────── */
-  --radius-2:  2px;
   --radius-4:  4px;
-  --radius-6:  6px;
-  --radius-7:  7px;
   --radius-8:  8px;
-  --radius-10: 10px;
   --radius-12: 12px;
 
   /* ─── Blur primitives, named by px ────────────────────────── */
-  --blur-4:  4px;
-  --blur-8:  8px;
-  --blur-12: 12px;
-  --blur-16: 16px;
   --blur-20: 20px;
-  --blur-32: 32px;
 }
 
 :root {
@@ -142,7 +131,6 @@
   --text-subtle:       var(--color-ink-600);         /* the third text tier */
   --brand-glow:        var(--color-amethyst-400-13); /* a card's cursor glow */
   --brand-glow-strong: var(--color-amethyst-400-55); /* "Book a call" resting glow */
-  --success:           var(--color-green);
   --glass-bg:          var(--color-white-4);
   --glass-border:      var(--color-white-8);
   --glass-highlight:   var(--color-white-12);
@@ -157,7 +145,6 @@
   --shadow:            var(--color-black-25);
   --shadow-deep:       var(--color-black-30);
   --shadow-strong:     var(--color-black-40);
-  --mask:              var(--color-black);           /* solid stops in CSS mask-image gradients */
 
   /* ─── Component roles ─────────────────────────────────────── */
   /* The portfolio's components, with its values. Grammar: <part> is a
@@ -168,7 +155,7 @@
   /* SpotlightButton, dark variant (the default is primary + primary-foreground) */
   --spotlight-button-dark:    var(--color-amethyst-700);
   --on-spotlight-button-dark: var(--color-amethyst-100);
-  /* Button's hovers and destructive text. The library's own: the portfolio's buttons don't have them yet */
+  /* Button's hovers and destructive text. The portfolio has the hovers; the destructive text is the library's own */
   --primary-hover:               var(--color-amethyst-300);
   --spotlight-button-dark-hover: var(--color-amethyst-800);
   --back-to-top-hover:           var(--color-amethyst-800);
@@ -227,14 +214,8 @@
   --contribution-2: var(--color-amethyst-400);
   --contribution-3: var(--color-amethyst-200);
   --contribution-4: var(--color-amethyst-50);
-  /* Glass card dividers: three bars, each fading to clear */
-  --divider-light-1: var(--color-amethyst-400);
-  --divider-light-2: var(--color-amethyst-700);
-  --divider-mid-1:   var(--color-amethyst-500);
-  --divider-mid-2:   var(--color-amethyst-900);
-  --divider-deep-1:  var(--color-amethyst-600);
-  --divider-deep-2:  var(--color-amethyst-900);
-  /* WebGL backgrounds' colour stops (a backgrounds pack, later) */
+  /* Colour stops: the striped demo art's, then the scene backgrounds',
+     which scene.tsx reads by number */
   --hero-bg-1:     var(--color-amethyst-950);
   --hero-bg-2:     var(--color-amethyst-700);
   --hero-bg-3:     var(--color-amethyst-400);
@@ -246,12 +227,6 @@
   --scene-5:       var(--color-amethyst-400);
   --scene-6:       var(--color-ink-400);
   --scene-7:       var(--color-amethyst-50);
-  --contact-bg-1:  var(--color-amethyst-950);
-  --contact-bg-2:  var(--color-amethyst-600);
-  --contact-bg-3:  var(--color-amethyst-400);
-  --veil-1:        var(--color-amethyst-950);
-  --veil-2:        var(--color-amethyst-700);
-  --veil-3:        var(--color-amethyst-900);
 
   /* Docs site: code blocks (Shiki's css-variables theme, see .code-block) */
   --code-text:     var(--color-ink-50);
@@ -293,7 +268,6 @@
   --color-text-subtle:       var(--text-subtle);
   --color-brand-glow:        var(--brand-glow);
   --color-brand-glow-strong: var(--brand-glow-strong);
-  --color-success:           var(--success);
   --color-glass-bg:          var(--glass-bg);
   --color-glass-border:      var(--glass-border);
   --color-glass-highlight:   var(--glass-highlight);
@@ -308,7 +282,6 @@
   --color-shadow:            var(--shadow);
   --color-shadow-deep:       var(--shadow-deep);
   --color-shadow-strong:     var(--shadow-strong);
-  --color-mask:              var(--mask);
 
   --color-spotlight-button-dark:       var(--spotlight-button-dark);
   --color-on-spotlight-button-dark:    var(--on-spotlight-button-dark);
@@ -360,12 +333,6 @@
   --color-contribution-2:              var(--contribution-2);
   --color-contribution-3:              var(--contribution-3);
   --color-contribution-4:              var(--contribution-4);
-  --color-divider-light-1:             var(--divider-light-1);
-  --color-divider-light-2:             var(--divider-light-2);
-  --color-divider-mid-1:               var(--divider-mid-1);
-  --color-divider-mid-2:               var(--divider-mid-2);
-  --color-divider-deep-1:              var(--divider-deep-1);
-  --color-divider-deep-2:              var(--divider-deep-2);
   --color-hero-bg-1:                   var(--hero-bg-1);
   --color-hero-bg-2:                   var(--hero-bg-2);
   --color-hero-bg-3:                   var(--hero-bg-3);
@@ -377,12 +344,6 @@
   --color-scene-5:                     var(--scene-5);
   --color-scene-6:                     var(--scene-6);
   --color-scene-7:                     var(--scene-7);
-  --color-contact-bg-1:                var(--contact-bg-1);
-  --color-contact-bg-2:                var(--contact-bg-2);
-  --color-contact-bg-3:                var(--contact-bg-3);
-  --color-veil-1:                      var(--veil-1);
-  --color-veil-2:                      var(--veil-2);
-  --color-veil-3:                      var(--veil-3);
   --color-code-text:                   var(--code-text);
   --color-code-muted:                  var(--code-muted);
   --color-code-comment:                var(--code-comment);
@@ -400,50 +361,29 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --radius-control:       var(--radius-8);  /* buttons, the Web / Mobile switch, the skip link */
-  --radius-control-inset: var(--radius-7);  /* a fill 1px inside a control */
-  --radius-thumb:         var(--radius-6);  /* a switch thumb, 2px inside its track */
   --radius-chip:          var(--radius-8);  /* tags, inline code, the browser URL bar, the cursor label */
-  --radius-skeleton:      var(--radius-8);  /* skeleton lines */
-  --radius-dialog:        var(--radius-8);  /* a dialog's frame */
-  --radius-field:         var(--radius-10); /* text fields */
   --radius-card:          var(--radius-12); /* cards, panels, windows, the navbar */
-  --radius-image:         var(--radius-12); /* standalone images (covers, figures) */
   --radius-focus:         var(--radius-4);  /* focus ring on elements with no radius */
-  --radius-contribution:  var(--radius-2);  /* the GitHub card's contribution squares */
 
   /* ─── Blur: roles (backdrop-blur-*) ───────────────────────── */
-  --blur-glass:      var(--blur-32); /* glass cards and panels */
-  --blur-glass-grid: var(--blur-16); /* grid glass cards below tab, where several are on screen */
   --blur-bar:        var(--blur-20); /* the navbar and the cursor label */
-  --blur-frosted:    var(--blur-12); /* frosted pills */
-  --blur-dialog:     var(--blur-8);  /* a dialog's frame */
-  --blur-backdrop:   var(--blur-4);  /* the page behind a dialog */
-  --blur-ladder:     var(--blur-32); /* the project card's hover ladder: its deepest layer; the six above halve it */
 
   /* ─── Layers: z-index roles (z-<role>) ────────────────────── */
   /* Page-level layers only; a component's own stacking uses steps z-1 … z-10. */
   --z-index-float:  50;    /* floating navbar, Back to top, hover cards */
   --z-index-dialog: 9999;  /* dialogs; the skip link when focused */
-  --z-index-cursor: 10000; /* the custom cursor, above dialogs */
 
   /* ─── Motion: CSS transitions (ease-<role>, duration-<role>) ── */
-  /* Motion runs in JS (constants/animations.ts); these serve CSS exceptions. */
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); /* = EASE_OUT; a test keeps them equal */
-  --transition-duration-sweep:       220ms; /* the sweep button's gradient slide */
-  --transition-duration-sweep-label: 160ms; /* … and its label colour, which lands first */
+  /* Motion runs in JS, in each component; this serves CSS exceptions. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); /* = EASE_OUT in the components */
 
   /* ─── Containers (max-w-*, w-*) ───────────────────────────── */
-  --container-column:   600px;  /* content below tab */
   --container-page:     1440px; /* content at xl */
   --container-lede:     60ch;   /* a description under a title */
-  --container-floating: calc(100vw - var(--spacing) * 8); /* a floating panel on a phone: the viewport less a 16px gutter each side */
 
   /* ─── Outlines ────────────────────────────────────────────── */
   --focus-ring-width:        2px;
   --focus-ring-offset:       3px;  /* just outside the element */
-  --focus-ring-offset-inset: -4px; /* just inside: a full-width section */
-  --image-outline-width:     1px;
-  --image-outline-offset:    -1px; /* on the image's own edge, inside it, so layout never moves */
 
   /* ─── Type scale (text-<px>, leading-<%>, tracking-<em × 100>) ── */
   /* Steps, like spacing: the type classes below are the roles and the only
@@ -470,62 +410,22 @@
   --leading-150: 150%;
   --leading-160: 160%;
   --leading-170: 170%;
-  --leading-20px: 20px; /* a notice: 14px type on a 20px line */
   --tracking-1:  0.01em;
   --tracking-2:  0.02em;
   --tracking-4:  0.04em;
   --tracking-6:  0.06em;
   --tracking-7:  0.07em;
-  --tracking-8:  0.08em;
-  --tracking-10: 0.1em;
 
   /* ─── Font ────────────────────────────────────────────────── */
   /* The docs site uses Satoshi; library components only read --font-sans. */
   --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
 
-  /* ─── Shadows ─────────────────────────────────────────────── */
-  /* Glass cards and panels: two inset highlights and a deep drop. */
-  --shadow-glass-card:
-    inset 0 1px 0 var(--color-glass-highlight),
-    inset 0 -1px 0 var(--color-glass-shade),
-    0 8px 32px var(--color-shadow-deep);
-  /* Light inset edges only, no drop: the navbar and the custom cursor. */
-  --shadow-glass-edge:
-    inset 0 1px 0 0 var(--color-glass-border),
-    inset 0 -1px 0 0 var(--color-glass-bg);
-  /* Plain lifted frame: device and browser frames. */
-  --shadow-elevated: 0 8px 32px var(--color-shadow-strong);
-  /* Small lift under a switch thumb. */
-  --shadow-thumb: 0 1px 2px var(--color-shadow);
-  /* Pressed icon buttons. Read by Motion. */
-  --shadow-icon-pressed:
-    inset -4px 0 4px var(--color-icon-button-shade),
-    inset 4px 0 4px var(--color-icon-button-shade),
-    inset 0 -4px 4px var(--color-icon-button-shade),
-    inset 0 4px 4px var(--color-icon-button-shade);
-  /* Pressed CloseButton. Read by Motion. */
-  --shadow-close-pressed:
-    inset 0 -3px 3px var(--color-close-button-shade),
-    inset 0 2px 3px var(--color-close-button-shade);
-  /* "Book a call": resting glow, and the inset press. Read by Motion. */
-  --shadow-cta-glow:
-    0 10px 30px -10px var(--color-brand-glow-strong),
-    inset 0 0 0 1px var(--color-spotlight);
-  --shadow-cta-pressed:
-    inset 0 0 0 1px var(--color-primary),
-    inset 0 3px 6px var(--color-primary),
-    inset 0 -3px 6px var(--color-primary),
-    inset 3px 0 6px var(--color-primary),
-    inset -3px 0 6px var(--color-primary);
-
   /* ─── Breakpoints ─────────────────────────────────────────── */
-  /* The portfolio's set. Tailwind's sm and 2xl are off, so a stray sm: or
-     2xl: can't pick up an off-system width. Library components never use
-     viewport breakpoints (an app's differ): they use container queries.
-     Mirrored in JS as BREAKPOINTS (constants/tokens.ts). */
+  /* The portfolio's, less its 600px one. Tailwind's sm and 2xl are off, so
+     a stray sm: or 2xl: can't pick up an off-system width. Library components never use
+     viewport breakpoints (an app's differ): they use container queries. */
   --breakpoint-sm:     initial;
   --breakpoint-2xl:    initial;
-  --breakpoint-mobile: 600px;
   --breakpoint-tab:    730px;
   --breakpoint-md:     810px;
   --breakpoint-desk:   1088px;
@@ -593,67 +493,35 @@
   --shiki-token-link: var(--color-code-string);
 }
 
-/* ─── Image Outline ───────────────────────────────────────────── */
-/* A 1px inset edge, pure white at 10%: a tinted neutral would read as dirt
-   on the image. Inside the element, so layout never moves. */
-.img-outline {
-  outline: var(--image-outline-width) solid var(--color-image-outline);
-  outline-offset: var(--image-outline-offset);
-}
-
 /* ─── Typography: the type roles ──────────────────────────────── */
 /* The portfolio's classes, unchanged. Docs-site only: a library component
    can't count on them (or on the steps above) in someone else's app. */
 
 /* Headings */
 .heading-page    { @apply font-bold -tracking-2 leading-115 text-32 md:text-40 lg:text-48 text-balance; }
-.heading-display { @apply font-bold -tracking-1 leading-130 text-20 md:text-24 lg:text-28 xl:text-32 text-balance; }
 .heading-section { @apply font-bold -tracking-1 leading-130 text-20 xl:text-24; }
 .heading-sub     { @apply font-bold -tracking-1 leading-130 text-18 xl:text-20; }
 .heading-article { @apply font-bold -tracking-1 leading-130 text-16 lg:text-18 xl:text-24 text-balance; }
 .heading-2       { @apply font-bold -tracking-1 leading-130 text-18 md:text-20 lg:text-24 xl:text-28 text-balance; }
-.heading-error   { @apply font-light tracking-6 leading-140 text-24 md:text-26 lg:text-28 xl:text-32 text-balance; }
 
 /* Body */
 .text-md          { @apply font-normal tracking-7 leading-150 text-16 lg:text-18 xl:text-20 text-pretty; }
-.text-intro       { @apply font-medium tracking-6 leading-140 text-24 md:text-28 lg:text-26 xl:text-32 text-pretty; }
-.text-hero-role   { @apply font-medium -tracking-1 leading-130 text-18 md:text-20 lg:text-24 text-balance; }
 .text-hero-lead   { @apply font-light tracking-6 leading-140 text-24 md:text-26 text-balance; }
 .text-body-strong { @apply font-medium tracking-4 leading-170 text-15 lg:text-16; }
 .text-body-card   { @apply text-14 desk:text-15 xl:text-16 leading-160 tracking-2; }
-.text-blockquote  { @apply italic text-16 leading-160 tracking-4; }
 
 /* Labels & captions */
 .text-caption     { @apply font-medium leading-150 text-12 md:text-13 xl:text-14 text-balance tracking-4; }
 .text-meta        { @apply text-15 font-medium -tracking-1 leading-130; }
 .text-eyebrow     { @apply font-medium tracking-7 leading-150 text-11 uppercase; }
-.text-overline    { @apply text-11 font-bold tracking-10 uppercase; }
 .text-tag         { @apply text-13 xl:text-14 font-medium -tracking-1 leading-140; }
-.text-handle      { @apply text-13 font-medium -tracking-1 leading-140; }
-.text-skill-label { @apply text-12 font-bold tracking-8 leading-140 whitespace-nowrap; }
 
 /* UI */
-.btn-label        { @apply font-bold -tracking-1 leading-120 text-16 lg:text-18 text-balance whitespace-nowrap; }
 .link-label       { @apply font-medium -tracking-1 leading-120 text-16 text-balance whitespace-nowrap; }
 .text-toc         { @apply text-13 xl:text-14 font-medium leading-140 -tracking-1; }
-.text-cursor      { @apply text-14 font-medium whitespace-nowrap tracking-2; }
-.text-field-label { @apply text-16 leading-none; }
-.text-field-input { @apply text-16 leading-150; }
-.text-notice      { @apply text-14 leading-20px; }
-.text-form-error  { @apply text-12; }
 
 /* Inline <code>: relative em keeps it in step with the type around it */
 .text-inline-code { @apply rounded-chip border border-glass-border bg-glass-bg px-1.5 py-0.5 font-mono text-em-85 text-foreground wrap-anywhere; }
-
-/* Testimonials */
-.text-testimonial-name { @apply font-bold text-15 -tracking-1 leading-120; }
-.text-testimonial-role { @apply text-13 tracking-2 leading-130; }
-
-/* ─── Button Size ─────────────────────────────────────────────── */
-/* Every pill button: 44px tall, 16px each side. */
-@utility btn-pill {
-  @apply h-11 px-4;
-}
 
 /* The Skeleton's light. Its registry item ships the same keyframes. */
 @keyframes skeleton-sweep {

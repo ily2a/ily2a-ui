@@ -1,7 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { EASE_OUT } from '@/constants/animations'
 import { GLOBALS_CSS, PRIMITIVES, ROLES, RULES_CSS, THEME, VAR_ONLY, tokenNames } from './globals-css'
 
 // The token rules in globals.css's header, checked against the real sources:
@@ -112,10 +111,6 @@ describe('@theme inline', () => {
       expect(value.match(RAW_COLOR), name).toBeNull()
     }
   })
-
-  it('mirrors EASE_OUT as --ease-out-strong', () => {
-    expect(THEME.get('--ease-out-strong')).toBe(`cubic-bezier(${EASE_OUT.join(', ')})`)
-  })
 })
 
 describe('the docs site reads roles only', () => {
@@ -138,7 +133,6 @@ describe('the docs site reads roles only', () => {
     const primitive = /--(?:color-(?:amethyst|ink|red|green|black|white)|radius-\d|blur-\d)/
     for (const { file, text } of site) expect(text.match(primitive), file).toBeNull()
     expect(RULES_CSS.match(primitive)).toBeNull()
-    for (const { file, text } of site) expect(text.match(/\b(?:AMETHYST|INK)\b/), file).toBeNull()
   })
 
   it('keeps the header that explains the layers', () => {
