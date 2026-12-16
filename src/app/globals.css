@@ -95,10 +95,7 @@
 
 :root {
   /* ─── shadcn's contract ───────────────────────────────────── */
-  /* The names every shadcn app defines. The portfolio's roles with the
-     same job go by these names here: surface = card, text-primary =
-     foreground, text-secondary = muted-foreground, brand = primary,
-     on-brand = primary-foreground, focus-ring = ring, error = destructive. */
+  /* The names every shadcn app defines. The portfolio uses them too. */
   --background:           var(--color-ink-950);
   --foreground:           var(--color-ink-50);
   --card:                 var(--color-ink-900);
