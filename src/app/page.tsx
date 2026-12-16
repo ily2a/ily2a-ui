@@ -40,6 +40,7 @@ import { Blueprint } from "@/components/docs/blueprint-card"
 import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
 import { HeroLead } from "@/components/home/hero-lead"
+import { SocialLinks } from "@/components/home/social-links"
 import { GITHUB_URL } from "@/constants/docs"
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/constants/site"
 
@@ -346,6 +347,9 @@ export default async function Home() {
       </main>
 
       <footer className="border-t border-border">
+        <div className={`${GUTTER} pt-8`}>
+          <SocialLinks />
+        </div>
         <div className={`${GUTTER} flex flex-wrap items-center justify-between gap-4 pt-8 pb-24 text-meta text-muted-foreground`}>
           <p>
             Made by{" "}
@@ -355,7 +359,7 @@ export default async function Home() {
             <TextLink variant="nav" render={<Link href="/docs" />}>Docs</TextLink>
             <TextLink variant="nav" render={<Link href="/docs/installation" />}>Installation</TextLink>
             <TextLink variant="nav" render={<Link href="/docs/theming" />}>Theming</TextLink>
-            <TextLink variant="nav" href={GITHUB_URL}>GitHub</TextLink>
+            <TextLink variant="nav" href={GITHUB_URL}>Source code</TextLink>
           </nav>
         </div>
       </footer>
