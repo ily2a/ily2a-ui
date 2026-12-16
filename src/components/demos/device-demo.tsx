@@ -7,7 +7,7 @@ import { DeviceFrame, DeviceSwitch, type Device } from "@/registry/device-frame/
 const TASKS = ["Pick the type", "Draw the icons", "Fix the focus ring", "Ship the page"]
 
 /** A small live page: what's ticked stays ticked when the device changes. */
-function Checklist() {
+export function Checklist() {
   const [done, setDone] = useState<string[]>(TASKS.slice(0, 1))
   const toggle = (task: string) =>
     setDone((all) => (all.includes(task) ? all.filter((other) => other !== task) : [...all, task]))

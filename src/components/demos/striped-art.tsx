@@ -12,7 +12,7 @@ const STRIPES = [
 /** Stands in for a project's picture: bands like the hero's. */
 export function StripedArt() {
   return (
-    <div aria-hidden="true" className="flex size-full">
+    <div aria-hidden="true" data-picture="" className="flex size-full">
       {STRIPES.map((stripe) => (
         <div key={stripe} className={cn("flex-1 bg-linear-to-b", stripe)} />
       ))}

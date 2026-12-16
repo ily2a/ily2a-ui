@@ -47,6 +47,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // Their separators have only an index to go by. Off here, not in a comment: a disable comment would warn in the apps they're copied into.
+    files: ["src/registry/{select,combobox}/*.tsx"],
+    rules: { "react/no-array-index-key": "off" },
+  },
 ]);
 
 export default eslintConfig;

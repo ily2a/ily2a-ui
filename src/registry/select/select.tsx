@@ -148,7 +148,6 @@ export function Select<Multiple extends boolean | undefined = false>({
               {items.map((entry, index) => {
                 if (typeof entry === "string" || !("type" in entry)) return <Option key={keyOf(entry)} option={entry} />
                 if (entry.type === "separator") {
-                  // eslint-disable-next-line react/no-array-index-key -- a separator has nothing else to go by
                   return <SelectSeparator key={`separator-${index}`} className="mx-2.5 my-1 h-px bg-(--glass-border)" />
                 }
                 return (

@@ -1,3 +1,5 @@
+import Image from "next/image"
+import Link from "next/link"
 import { ContactButton } from "@/registry/contact-button/contact-button"
 import { FloatingNav } from "@/registry/floating-nav/floating-nav"
 
@@ -20,17 +22,40 @@ const SkillsIcon = () => (
   </svg>
 )
 
+const LOGO = {
+  default: "mouse:group-hover:opacity-0 group-active:opacity-0",
+  hover: "opacity-0 mouse:group-hover:opacity-100 group-active:opacity-0!",
+  pressed: "opacity-0 group-active:opacity-100",
+}
+
+/** The portfolio's logo, with its three states. */
+const Logo = () => (
+  <Link
+    href="/"
+    aria-label="ily2a/ui home"
+    className="group relative block h-8 w-16 @max-xs:hidden shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
+  >
+    {Object.entries(LOGO).map(([state, className]) => (
+      <Image key={state} src={`/logo/logo-${state}.svg`} alt="" width={64} height={32} className={`absolute inset-0 transition-opacity duration-80 ease-out ${className}`} />
+    ))}
+  </Link>
+)
+
 /** The bar in place, its two items gliding to sections of the page it's on. */
 export function NavDemo({ craft, skills }: { craft: string; skills: string }) {
   return (
-    <FloatingNav
-      floating={false}
-      aria-label="Example"
-      items={[
-        { label: "Craft", href: craft, icon: <CraftIcon /> },
-        { label: "Skills", href: skills, icon: <SkillsIcon /> },
-      ]}
-      end={<ContactButton />}
-    />
+    // Without its logo where there's no room for it, like a card on a phone.
+    <div className="@container flex w-full justify-center">
+      <FloatingNav
+        floating={false}
+        aria-label="Example"
+        start={<Logo />}
+        items={[
+          { label: "Craft", href: craft, icon: <CraftIcon /> },
+          { label: "Skills", href: skills, icon: <SkillsIcon /> },
+        ]}
+        end={<ContactButton />}
+      />
+    </div>
   )
 }

@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 
-const DESCRIPTION = "ily2a.net's navbar: a glass bar that slides up from the bottom, marks the section on screen and glides to the one you pick."
+const DESCRIPTION = "ily2a.net's navbar: a glass bar that slides up from the bottom and glides to the section you pick."
 
 export const metadata: Metadata = { title: "Floating nav", description: DESCRIPTION }
 
@@ -18,6 +18,7 @@ export default function FloatingNavPage() {
       lead="Held in place here. On your page it floats at the bottom of the window, over everything."
       preview={<NavDemo craft="#installation" skills="#floating-nav" />}
       previewCode={`<FloatingNav
+  start={<Logo />}
   items={[
     { label: "Craft", href: "#craft", icon: <CraftIcon /> },
     { label: "Skills", href: "#skills", icon: <SkillsIcon /> },
@@ -56,7 +57,7 @@ export default function Page() {
       a11y={
         <>
           <li>A navigation with a list of real links, so they open in a new tab and work without JavaScript.</li>
-          <li>The current one has aria-current. Picking a section moves focus there with the page.</li>
+          <li>The current one has aria-current, so a screen reader says where you are. It looks the same as the others. Picking a section moves focus there with the page.</li>
           <li>On a narrow screen an icon stands in for its label, which screen readers still hear. Every tap area is 44px.</li>
           <li>With reduced motion on, it&apos;s simply there, and sections jump into view.</li>
           <li>It covers the bottom of the page, so leave about 112px under your last section.</li>

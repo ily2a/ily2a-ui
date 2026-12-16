@@ -1,0 +1,239 @@
+import Link from "next/link"
+import type { ReactNode } from "react"
+import { CodeDemo } from "@/components/demos/code-demo"
+import { Checklist } from "@/components/demos/device-demo"
+import { NavDemo } from "@/components/demos/nav-demo"
+import { OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenToast } from "@/components/demos/open-popups"
+import { PasswordDemo } from "@/components/demos/password-demo"
+import { UploadDemo } from "@/components/demos/upload-demo"
+import { BlueprintCard } from "@/components/docs/blueprint-card"
+import { DOCS_NAV } from "@/constants/docs"
+import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
+import { Button } from "@/registry/button/button"
+import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
+import { Combobox } from "@/registry/combobox/combobox"
+import { DeviceFrame } from "@/registry/device-frame/device-frame"
+import { GlassCard } from "@/registry/glass-card/glass-card"
+import { Input } from "@/registry/input/input"
+import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
+import { Select } from "@/registry/select/select"
+import { SkeletonText } from "@/registry/skeleton/skeleton"
+import { Slider } from "@/registry/slider/slider"
+import { Spinner } from "@/registry/spinner/spinner"
+import { Switch } from "@/registry/switch/switch"
+import { TableOfContents } from "@/registry/table-of-contents/table-of-contents"
+import { Tabs, TabsList, TabsTab } from "@/registry/tabs/tabs"
+import { TextLink } from "@/registry/text-link/text-link"
+import { Textarea } from "@/registry/textarea/textarea"
+
+const FIELD = "w-full max-w-64"
+
+interface Card {
+  note: string
+  preview: ReactNode
+  box?: string
+  parts?: Record<string, string>
+  still?: boolean
+  wide?: boolean
+}
+
+// By nav title. Keep an odd number of wide ones for an odd number of cards, so
+// the two columns end level.
+const CARDS: Record<string, Card> = {
+  Button: {
+    note: "Nine looks and a press that gives, plus back to top, booking, contact and copy buttons built on it.",
+    preview: <Button>Get started</Button>,
+    box: "button",
+    wide: true,
+  },
+  Link: {
+    note: "Text links in three kinds, and a GitHub link with your year of contributions on hover.",
+    preview: <TextLink variant="action" render={<Link href="/docs/components/link" />}>Back home</TextLink>,
+    box: "a",
+  },
+  Input: {
+    note: "A label that floats into a notch in the outline, and a password field that shows and hides.",
+    preview: <Input label="Email" type="email" className={FIELD} />,
+    box: "input",
+  },
+  Textarea: {
+    note: "The Input's floating label on a box that grows with what's typed.",
+    preview: <Textarea label="Your message" rows={3} className={FIELD} />,
+    box: "textarea",
+  },
+  "Code input": {
+    note: "The boxes for a login code. They shake when it's wrong and tick when it's right.",
+    preview: <CodeDemo />,
+    parts: { box: "[data-slot=otp-input-slot]" },
+  },
+  "File upload": {
+    note: "Drop a file: its ring fills, then closes into a tick.",
+    preview: <UploadDemo />,
+    box: "[data-slot=file-input-dropzone]",
+  },
+  Select: {
+    note: "The Input's outline, with a list that unrolls from it.",
+    preview: <Select label="Role" items={["Designer", "Engineer", "Design engineer"]} className={FIELD} />,
+    box: "button",
+  },
+  Combobox: {
+    note: "The Select, but you can type in it. For the long lists.",
+    preview: <Combobox label="Country" items={["Algeria", "Belgium", "Canada", "France", "Japan", "Morocco", "Portugal"]} defaultValue="Morocco" className={FIELD} />,
+    box: "input",
+  },
+  Checkbox: {
+    note: "A tick that draws itself, a mixed state, and groups.",
+    preview: (
+      <CheckboxGroup aria-label="Email me about" allValues={["replies", "releases", "tips"]} defaultValue={["replies"]}>
+        <Checkbox parent label="Everything" />
+        <Checkbox value="replies" label="Replies" className="ms-8" />
+        <Checkbox value="releases" label="Releases" className="ms-8" />
+        <Checkbox value="tips" label="Tips" className="ms-8" />
+      </CheckboxGroup>
+    ),
+    parts: { box: "[role=checkbox]" },
+  },
+  "Radio group": {
+    note: "One choice out of a few, with a dot that pops in.",
+    preview: (
+      <RadioGroup aria-label="Reply by" defaultValue="email">
+        <Radio value="email" label="Email" />
+        <Radio value="call" label="A call" />
+        <Radio value="pigeon" label="Pigeon" />
+      </RadioGroup>
+    ),
+    parts: { ring: "[role=radio]" },
+  },
+  Switch: {
+    note: "A thumb that stretches, slides over and draws a tick.",
+    preview: (
+      <div className="flex w-full max-w-64 flex-col gap-4">
+        <Switch label="Replies" defaultChecked />
+        <Switch label="Releases" />
+      </div>
+    ),
+    parts: { track: "[role=switch]", thumb: "[data-slot=switch-thumb]" },
+  },
+  Slider: {
+    note: "A thumb that stretches round its number while you hold it. Ranges too.",
+    preview: <Slider label="Volume" defaultValue={40} className="max-w-64" />,
+    parts: { thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]", press: "[data-slot=slider-control]" },
+  },
+  Tabs: {
+    note: "A thumb that slides to the one you pick, across or down.",
+    preview: (
+      <Tabs defaultValue="design" className="w-fit">
+        <TabsList aria-label="Process">
+          <TabsTab value="design">Design</TabsTab>
+          <TabsTab value="build">Build it</TabsTab>
+          <TabsTab value="ship">Ship</TabsTab>
+        </TabsList>
+      </Tabs>
+    ),
+    parts: { tab: "[role=tab]" },
+  },
+  Accordion: {
+    note: "Rows that open to the height of what's in them.",
+    preview: (
+      <Accordion defaultValue={["yours"]} className={FIELD}>
+        <AccordionItem value="yours" title="Is the code mine?" headingLevel={3}>Yes. It&apos;s copied into your project.</AccordionItem>
+        <AccordionItem value="theme" title="Will it match my app?" headingLevel={3}>It reads your theme, light and dark.</AccordionItem>
+      </Accordion>
+    ),
+    parts: { row: "button" },
+  },
+  "Dropdown menu": {
+    note: "Grows out of its button: icons, shortcuts, submenus, settings.",
+    preview: <OpenMenu />,
+    parts: { row: "p" },
+    still: true,
+  },
+  Dialog: {
+    note: "A frosted dialog that turns into a sheet you drag down on phones.",
+    preview: <OpenDialog />,
+    box: "div",
+    still: true,
+  },
+  "Command menu": {
+    note: "A ⌘K search whose highlight glides between results.",
+    preview: <OpenCommandMenu />,
+    parts: { search: "div", row: "p" },
+    still: true,
+  },
+  Toast: {
+    note: "Saved, sent, failed: the copy button's tick and ring, on a message.",
+    preview: <OpenToast />,
+    box: "div",
+    still: true,
+  },
+  Loading: {
+    note: "A spinner that ends as a tick, and skeletons with a light passing over them.",
+    preview: (
+      <div className="flex w-full max-w-64 items-center gap-5">
+        <Spinner className="size-8" />
+        <SkeletonText className="flex-1" />
+      </div>
+    ),
+    parts: { ring: "span" },
+  },
+  Card: {
+    note: "A frosted card with a glow that follows the mouse, and a project card that blurs into its text.",
+    preview: (
+      <GlassCard spotlight className={FIELD}>
+        <p className="heading-sub text-foreground">Move over me</p>
+        <p className="text-body-card text-muted-foreground">The glow follows the pointer.</p>
+      </GlassCard>
+    ),
+    box: "div",
+  },
+  "Device frame": {
+    note: "A phone or browser window around a live screen, with a switch and full screen.",
+    preview: (
+      <div className="w-full max-w-96">
+        <DeviceFrame device="browser" url="ily2a.net/launch"><Checklist /></DeviceFrame>
+      </div>
+    ),
+    wide: true,
+  },
+  "Floating nav": {
+    note: "A glass bar that slides up and glides to the section you pick.",
+    preview: <NavDemo craft="#what-you-get" skills="#built-on" />,
+    wide: true,
+  },
+  "Password page": {
+    note: "A lock that shakes when it's wrong and turns into a tick when it's right.",
+    preview: <PasswordDemo />,
+  },
+  "Table of contents": {
+    note: "Marks the section being read and glides to the one you click.",
+    // Still, or the page would have two that answer to the same name.
+    preview: <TableOfContents items={[{ id: "what-you-get", title: "What you get" }, { id: "components", title: "Components" }, { id: "license", title: "License" }]} className="w-40" />,
+    parts: { row: "a" },
+    still: true,
+  },
+  "Smooth cursor": {
+    note: "A glass square on a spring that opens into a label.",
+    preview: <OpenCursor />,
+    box: "div",
+    still: true,
+  },
+}
+
+/** Every component as a blueprint that turns real when you point at it. */
+export function ComponentCards() {
+  const items = DOCS_NAV.find((group) => group.title === "Components")?.items ?? []
+  return (
+    <ul className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
+      {items.map(({ title, href }) => {
+        const card = CARDS[title]
+        if (!card) throw new Error(`${title} is in the docs nav but has no card in component-cards.tsx`)
+        const { preview, wide, ...rest } = card
+        return (
+          <BlueprintCard key={title} title={title} href={href} {...rest} className={wide ? "tab:col-span-2" : undefined}>
+            {preview}
+          </BlueprintCard>
+        )
+      })}
+    </ul>
+  )
+}

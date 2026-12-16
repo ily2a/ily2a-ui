@@ -2,9 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/registry/button/button"
 import { CodeBlock } from "@/components/docs/code-block"
+import { ComponentCards } from "@/components/docs/component-cards"
 import { Bullets, Code, DocPage, Lead, Section } from "@/components/docs/doc-page"
 import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
-import { DOCS_NAV, GITHUB_URL } from "@/constants/docs"
+import { GITHUB_URL } from "@/constants/docs"
 
 const DESCRIPTION =
   "React components from ily2a.net, rebuilt to drop into any shadcn app. The CLI copies the source into your project, so the code is yours to read and change."
@@ -18,29 +19,6 @@ const SECTIONS: TocItem[] = [
   { id: "built-on", title: "Built on" },
   { id: "license", title: "License" },
 ]
-
-const COMPONENT_NOTES: Record<string, string> = {
-  Button: "Nine looks and a press that gives, plus back to top, booking, contact and copy buttons built on it.",
-  Link: "Text links in three kinds, and a GitHub link with your year of contributions on hover.",
-  Input: "A label that floats into a notch in the outline, and a password field that shows and hides.",
-  Textarea: "The Input's floating label on a box that grows with what's typed.",
-  Select: "The Input's outline, with a list that unrolls from it.",
-  Checkbox: "A tick that draws itself, a mixed state, and groups.",
-  "Radio group": "One choice out of a few, with a dot that pops in.",
-  Switch: "A thumb that stretches, slides over and draws a tick.",
-  Tabs: "A thumb that slides to the one you pick, across or down.",
-  Accordion: "Rows that open to the height of what's in them.",
-  "Dropdown menu": "Grows out of its button: icons, shortcuts, submenus, settings.",
-  Toast: "Saved, sent, failed: the copy button's tick and ring, on a message.",
-  "Floating nav": "A glass bar that slides up and marks the section on screen.",
-  "Password page": "A lock that shakes when it's wrong and turns into a tick when it's right.",
-  Card: "A frosted card with a glow that follows the mouse, and a project card that blurs into its text.",
-  "Device frame": "A phone or browser window around a live screen, with a switch and full screen.",
-  "Table of contents": "Marks the section being read and glides to the one you click.",
-  "Smooth cursor": "A glass square on a spring that opens into a label.",
-}
-
-const components = DOCS_NAV.find((group) => group.title === "Components")?.items ?? []
 
 export default function IntroductionPage() {
   return (
@@ -78,19 +56,7 @@ export default function IntroductionPage() {
       </Section>
 
       <Section id="components" title="Components">
-        <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2">
-          {components.map(({ title, href }) => (
-            <li key={title} className="tab:first:nth-last-[odd]:col-span-2">
-              <Link
-                href={href}
-                className="flex h-full flex-col gap-2 rounded-card border border-glass-border bg-glass-bg p-6 transition-colors mouse:hover:border-border-hover"
-              >
-                <span className="heading-article">{title}</span>
-                <span className="text-meta font-normal leading-150 text-muted-foreground">{COMPONENT_NOTES[title]}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ComponentCards />
       </Section>
 
       <Section id="built-on" title="Built on">

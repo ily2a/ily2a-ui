@@ -93,6 +93,8 @@ function EdgeContact({ size = "nav", press = "scale", className, children, onMou
 
 const RIPPLE_FROM = { scale: 0.4, opacity: 0.35 }
 const RIPPLE_TO = { scale: 4, opacity: 0 }
+// A wider button takes longer, so the ripple crosses every size at the same speed: 0.3s at 110px.
+const rippleFade = (size: number): Transition => ({ ...GLOW_FADE, duration: Math.min(0.6, Math.max(0.3, (size / 110) * 0.3)) })
 
 interface Ripple {
   x: number
@@ -128,7 +130,7 @@ function RippleContact({ size = "full", press = "scale", className, children, on
             key={ripple.key}
             initial={RIPPLE_FROM}
             animate={RIPPLE_TO}
-            transition={GLOW_FADE}
+            transition={rippleFade(ripple.size)}
             onAnimationComplete={() => setRipples((list) => list.filter((r) => r.key !== ripple.key))}
             className="absolute rounded-full bg-(--ripple)"
             style={{ width: ripple.size, height: ripple.size, top: ripple.y, left: ripple.x }}

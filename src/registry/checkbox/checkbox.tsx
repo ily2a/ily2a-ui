@@ -3,28 +3,37 @@
 import { Checkbox as SdkCheckbox, CheckboxGroup as SdkCheckboxGroup } from "@ui-sdk/react/checkbox"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { motion, useReducedMotion } from "motion/react"
-import type { ComponentProps, ReactNode } from "react"
+import { useState, type ComponentProps, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const DRAW = { pathLength: { duration: 0.32, ease: EASE_OUT }, opacity: { duration: 0 } }
-const ERASE = { pathLength: { duration: 0.18, ease: [0.55, 0, 1, 0.45] as const }, opacity: { duration: 0, delay: 0.18 } }
+// Gone before the box has emptied behind it.
+const ERASE = { pathLength: { duration: 0.12, ease: EASE_OUT }, opacity: { duration: 0.12 } }
+const BEND = { duration: 0.24, ease: EASE_OUT }
 
 // Hugeicons tick-02, a third bigger about its centre, and minus-sign.
 const TICK = "M2.667 14.667L7.333 19.333L21.333 4.667"
-const DASH = "M4 12H20"
+// The dash has the tick's three points, so one can bend into the other.
+const DASH = "M4 12L9 12L20 12"
 
 const MESSAGE = "text-xs leading-normal"
+// It reaches over the gap to the box and halfway to the next row, so a click there counts too.
+const LABEL = "-my-1.5 -ms-3 cursor-pointer py-1.5 ps-3 text-base leading-normal text-foreground select-none data-[disabled]:cursor-not-allowed"
 
-/** A stroke that draws itself on, and erases itself off. */
-function Stroke({ d, on }: { d: string; on: boolean }) {
+/** One stroke for both marks: it draws itself on, erases itself off, and bends from dash to tick. */
+function Mark({ checked, indeterminate }: { checked: boolean; indeterminate: boolean }) {
   const reduced = useReducedMotion()
+  const shape = indeterminate ? DASH : checked ? TICK : null
+  const [mark, setMark] = useState({ shape, d: shape ?? TICK, bends: false })
+  // While it erases, it keeps the shape it had.
+  if (shape !== mark.shape) setMark({ shape, d: shape ?? mark.d, bends: shape !== null && mark.shape !== null })
+
   return (
     <motion.path
-      d={d}
       initial={false}
-      animate={{ pathLength: on || reduced ? 1 : 0, pathSpacing: 1, opacity: on ? 1 : 0 }}
-      transition={reduced ? { duration: 0 } : on ? DRAW : ERASE}
+      animate={{ d: mark.d, pathLength: shape || reduced ? 1 : 0, pathSpacing: 1, opacity: shape ? 1 : 0 }}
+      transition={reduced ? { duration: 0 } : { ...(shape ? DRAW : ERASE), d: mark.bends ? BEND : { duration: 0 } }}
     />
   )
 }
@@ -67,7 +76,7 @@ export function Checkbox({ label, description, error, className, disabled, ...re
         {...rest}
         disabled={disabled}
         className={cn(
-          "relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-(--field-border) bg-(--field) text-primary-foreground outline-none after:absolute after:-inset-2",
+          "relative mt-0.5 grid size-5 shrink-0 cursor-pointer place-items-center rounded-md border border-(--field-border) bg-(--field) text-primary-foreground outline-none after:absolute after:-inset-2",
           "transition-[background-color,border-color,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:not-data-[disabled]:not-data-readonly:scale-90 motion-reduce:transition-none",
           "data-[checked]:border-primary data-[checked]:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary data-invalid:border-destructive",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[disabled]:cursor-not-allowed",
@@ -75,15 +84,14 @@ export function Checkbox({ label, description, error, className, disabled, ...re
         render={(props, state) => (
           <button {...props}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-              <Stroke d={TICK} on={state.checked} />
-              <Stroke d={DASH} on={state.indeterminate} />
+              <Mark checked={state.checked} indeterminate={state.indeterminate} />
             </svg>
           </button>
         )}
       />
       {(label || description || error) && (
         <div className="flex min-w-0 flex-col gap-1">
-          {label && <FieldLabel className="text-base leading-normal text-foreground select-none">{label}</FieldLabel>}
+          {label && <FieldLabel className={LABEL}>{label}</FieldLabel>}
           <Messages description={description} error={error} />
         </div>
       )}

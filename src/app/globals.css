@@ -210,6 +210,9 @@
   --browser-dot:   var(--color-ink-600); /* browser frame's three dots */
   --switch-thumb:  var(--color-white-8); /* Web / Mobile switch */
   --item-highlight: var(--color-white-8); /* the row under the pointer, in a select or a menu */
+  --slider-track:  var(--color-white-12); /* a slider's rail, under its primary fill */
+  --skeleton:       var(--color-white-8); /* a loading shape */
+  --skeleton-shine: var(--color-white-8); /* the light that passes over it */
   /* GitHub hover card: contribution squares, none to busiest */
   --contribution-0: var(--color-white-8);
   --contribution-1: var(--color-amethyst-600);
@@ -333,6 +336,9 @@
   --color-browser-dot:                 var(--browser-dot);
   --color-switch-thumb:                var(--switch-thumb);
   --color-item-highlight:              var(--item-highlight);
+  --color-slider-track:                var(--slider-track);
+  --color-skeleton:                    var(--skeleton);
+  --color-skeleton-shine:              var(--skeleton-shine);
   --color-contribution-0:              var(--contribution-0);
   --color-contribution-1:              var(--contribution-1);
   --color-contribution-2:              var(--contribution-2);
@@ -627,4 +633,9 @@
 /* Every pill button: 44px tall, 16px each side. */
 @utility btn-pill {
   @apply h-11 px-4;
+}
+
+/* The Skeleton's light. Its registry item ships the same keyframes. */
+@keyframes skeleton-sweep {
+  to { transform: translateX(200%); }
 }

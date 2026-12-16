@@ -11,6 +11,8 @@ const OUT: Transition = { duration: 0.15, ease: [0.23, 1, 0.32, 1] }
 const INSTANT: Transition = { duration: 0 }
 
 const MESSAGE = "text-xs leading-normal"
+// It reaches over the gap to the box and halfway to the next row, so a click there counts too.
+const LABEL = "-my-1.5 -ms-3 cursor-pointer py-1.5 ps-3 text-base leading-normal text-foreground select-none data-[disabled]:cursor-not-allowed"
 
 export type RadioGroupProps = Omit<ComponentProps<typeof SdkRadioGroup>, "className" | "style" | "render"> & {
   /** Names the group. Without one, give it an aria-label. */
@@ -69,7 +71,7 @@ export function Radio({ label, description, className, disabled, ...rest }: Radi
         {...rest}
         disabled={disabled}
         className={cn(
-          "relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-(--field-border) bg-(--field) outline-none after:absolute after:-inset-2",
+          "relative mt-0.5 grid size-5 shrink-0 cursor-pointer place-items-center rounded-full border border-(--field-border) bg-(--field) outline-none after:absolute after:-inset-2",
           "transition-[background-color,border-color,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:not-data-[disabled]:scale-90 motion-reduce:transition-none",
           "data-[checked]:border-primary data-[checked]:bg-primary",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[disabled]:cursor-not-allowed",
@@ -82,7 +84,7 @@ export function Radio({ label, description, className, disabled, ...rest }: Radi
       />
       {(label || description) && (
         <div className="flex min-w-0 flex-col gap-1">
-          {label && <FieldLabel className="text-base leading-normal text-foreground select-none">{label}</FieldLabel>}
+          {label && <FieldLabel className={LABEL}>{label}</FieldLabel>}
           {description && <FieldDescription className={cn(MESSAGE, "text-muted-foreground")}>{description}</FieldDescription>}
         </div>
       )}

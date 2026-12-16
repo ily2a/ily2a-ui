@@ -5,6 +5,7 @@ import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { BackToTop } from "@/registry/back-to-top/back-to-top"
 import { BookingButton } from "@/registry/booking-button/booking-button"
 import { Button } from "@/registry/button/button"
+import { Combobox } from "@/registry/combobox/combobox"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { ContactButton } from "@/registry/contact-button/contact-button"
 import { CopyButton } from "@/registry/copy-button/copy-button"
@@ -15,18 +16,25 @@ import { Input, PasswordInput } from "@/registry/input/input"
 import { ProjectCard } from "@/registry/project-card/project-card"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { Select } from "@/registry/select/select"
+import { Slider } from "@/registry/slider/slider"
 import { Switch } from "@/registry/switch/switch"
 import { TableOfContents, type TocItem } from "@/registry/table-of-contents/table-of-contents"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/tabs/tabs"
 import { TextLink } from "@/registry/text-link/text-link"
 import { Textarea } from "@/registry/textarea/textarea"
+import { CodeDemo } from "@/components/demos/code-demo"
+import { CommandDemo } from "@/components/demos/command-demo"
 import { CursorDemo } from "@/components/demos/cursor-demo"
 import { DeviceDemo } from "@/components/demos/device-demo"
+import { DialogDemo } from "@/components/demos/dialog-demo"
+import { ProgressDemo, SkeletonDemo } from "@/components/demos/loading-demo"
 import { MenuDemo, SettingsMenuDemo } from "@/components/demos/menu-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { StripedArt } from "@/components/demos/striped-art"
 import { ToastDemo } from "@/components/demos/toast-demo"
+import { UploadDemo } from "@/components/demos/upload-demo"
+import { Blueprint } from "@/components/docs/blueprint-card"
 import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
 import { HeroBackground } from "@/components/home/hero-background"
@@ -50,27 +58,32 @@ interface ShowcaseProps {
   name: string
   note: string
   href: string
+  /** What to measure, as in Blueprint. */
+  box?: string
+  parts?: Record<string, string>
   /** The live component, centred in the card's stage. */
   children: ReactNode
   className?: string
 }
 
-/** A live component over a strip that links to its docs. */
-function Showcase({ name, note, href, children, className }: ShowcaseProps) {
+/** A blueprint that turns into the live component, over a strip that links to its docs. */
+function Showcase({ name, note, href, ...rest }: ShowcaseProps) {
   return (
-    <li className={`flex flex-col overflow-hidden rounded-card border border-glass-border bg-glass-bg ${className ?? ""}`}>
-      <div className="flex min-h-48 flex-1 flex-wrap items-center justify-center gap-3 p-8">{children}</div>
-      <Link
-        href={href}
-        className="group flex items-end justify-between gap-4 rounded-b-card border-t border-glass-border px-6 py-5 -outline-offset-2 transition-colors mouse:hover:bg-glass-bg"
-      >
-        <div className="flex flex-col gap-1">
-          <h3 className="heading-sub text-foreground">{name}</h3>
-          <p className="text-body-card text-muted-foreground">{note}</p>
-        </div>
-        <span className="link-label shrink-0 text-foreground transition-colors mouse:group-hover:text-primary">Docs</span>
-      </Link>
-    </li>
+    <Blueprint
+      {...rest}
+      footer={
+        <Link
+          href={href}
+          className="group flex items-end justify-between gap-4 rounded-b-card border-t border-glass-border px-6 py-5 -outline-offset-2 transition-colors mouse:hover:bg-glass-bg"
+        >
+          <div className="flex flex-col gap-1">
+            <h3 className="heading-sub text-foreground">{name}</h3>
+            <p className="text-body-card text-muted-foreground">{note}</p>
+          </div>
+          <span className="link-label shrink-0 text-foreground transition-colors mouse:group-hover:text-primary">Docs</span>
+        </Link>
+      }
+    />
   )
 }
 
@@ -112,41 +125,54 @@ export default async function Home() {
         <section aria-labelledby="components" className={`${GUTTER} flex flex-col gap-8 pb-20`}>
           <div className="flex flex-col gap-2">
             <h2 id="components" className="scroll-mt-24 heading-section text-foreground">Try them here</h2>
-            <p className="text-md text-muted-foreground">Every one below is the real component. Press, hover, type.</p>
+            <p className="text-md text-muted-foreground">Each drawing turns into the real component when you get to it. Press, hover, type.</p>
           </div>
 
-          <ul className="grid grid-cols-1 gap-4 tab:grid-cols-2 xl:grid-cols-3">
-            <Showcase name="Button" note="Nine looks, a press that gives, a spotlight." href="/docs/components/button" className="xl:col-span-2">
+          <ul className="grid grid-flow-dense grid-cols-1 gap-4 tab:grid-cols-2 xl:grid-cols-3">
+            <Showcase name="Button" note="Nine looks, a press that gives, a spotlight." href="/docs/components/button" box="button" className="tab:col-span-2">
               <Button>Get started</Button>
               <Button variant="glass">Read the docs</Button>
               <Button variant="sweep">Sweep</Button>
               <Button variant="dark" spotlight>Spotlight</Button>
             </Showcase>
 
-            <Showcase name="Input" note="A label that floats into a notch in the outline." href="/docs/components/input">
+            <Showcase name="Input" note="A label that floats into a notch in the outline." href="/docs/components/input" box="input">
               <div className="flex w-full max-w-80 flex-col gap-4">
                 <Input label="Email" type="email" autoComplete="email" />
                 <PasswordInput label="Got the password?" autoComplete="off" />
               </div>
             </Showcase>
 
-            <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea">
+            <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea" box="textarea">
               <Textarea label="Your message" rows={3} className="w-full max-w-80" />
             </Showcase>
 
-            <Showcase name="Select" note="A list that unrolls from the field." href="/docs/components/select">
+            <Showcase name="Code input" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/code-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
+              <CodeDemo />
+            </Showcase>
+
+            <Showcase name="File upload" note="A ring that fills, then closes into a tick." href="/docs/components/file-upload" box="[data-slot=file-input-dropzone]" className="tab:col-span-2">
+              <UploadDemo />
+            </Showcase>
+
+            <Showcase name="Select" note="A list that unrolls from the field." href="/docs/components/select" box="button">
               <Select label="Role" items={["Designer", "Engineer", "Design engineer"]} className="w-full max-w-80" />
             </Showcase>
 
-            <Showcase name="Checkbox" note="A tick that draws itself." href="/docs/components/checkbox">
-              <CheckboxGroup aria-label="Email me about" defaultValue={["replies"]}>
+            <Showcase name="Combobox" note="The Select, but you can type in it." href="/docs/components/combobox" box="input">
+              <Combobox label="Country" items={["Algeria", "Belgium", "Brazil", "Canada", "France", "Japan", "Morocco", "Portugal", "Senegal", "Spain"]} className="w-full max-w-80" />
+            </Showcase>
+
+            <Showcase name="Checkbox" note="A tick that draws itself." href="/docs/components/checkbox" parts={{ box: "[role=checkbox]" }}>
+              <CheckboxGroup aria-label="Email me about" allValues={["replies", "releases", "tips"]} defaultValue={["replies"]}>
                 <Checkbox parent label="Everything" />
-                <Checkbox value="replies" label="Replies" />
-                <Checkbox value="releases" label="Releases" />
+                <Checkbox value="replies" label="Replies" className="ms-8" />
+                <Checkbox value="releases" label="Releases" className="ms-8" />
+                <Checkbox value="tips" label="Tips" className="ms-8" />
               </CheckboxGroup>
             </Showcase>
 
-            <Showcase name="Radio group" note="A dot that pops into your pick." href="/docs/components/radio-group">
+            <Showcase name="Radio group" note="A dot that pops into your pick." href="/docs/components/radio-group" parts={{ ring: "[role=radio]" }}>
               <RadioGroup aria-label="Reply by" defaultValue="email">
                 <Radio value="email" label="Email" />
                 <Radio value="call" label="A call" />
@@ -154,14 +180,21 @@ export default async function Home() {
               </RadioGroup>
             </Showcase>
 
-            <Showcase name="Switch" note="Stretches, slides, ticks." href="/docs/components/switch">
+            <Showcase name="Switch" note="Stretches, slides, ticks." href="/docs/components/switch" parts={{ track: "[role=switch]", thumb: "[data-slot=switch-thumb]" }}>
               <div className="flex w-full max-w-64 flex-col gap-4">
                 <Switch label="Replies" defaultChecked />
                 <Switch label="Releases" />
               </div>
             </Showcase>
 
-            <Showcase name="Tabs" note="A thumb that slides to your pick." href="/docs/components/tabs">
+            <Showcase name="Slider" note="A thumb that opens round its number." href="/docs/components/slider" parts={{ thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]" }}>
+              <div className="flex w-full max-w-72 flex-col gap-4">
+                <Slider label="Volume" defaultValue={40} />
+                <Slider label="Pages tonight" defaultValue={[20, 60]} thumbLabels={["From page", "To page"]} />
+              </div>
+            </Showcase>
+
+            <Showcase name="Tabs" note="A thumb that slides to your pick." href="/docs/components/tabs" parts={{ tab: "[role=tab]" }}>
               <Tabs defaultValue="design" className="w-full max-w-72 items-center text-center">
                 <TabsList aria-label="Process">
                   <TabsTab value="design">Design</TabsTab>
@@ -174,17 +207,32 @@ export default async function Home() {
               </Tabs>
             </Showcase>
 
-            <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu">
+            <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu" box="button">
               <MenuDemo />
               <SettingsMenuDemo />
             </Showcase>
 
-            <Showcase name="Toast" note="Saved, sent, failed, with the same tick." href="/docs/components/toast">
+            <Showcase name="Dialog" note="On a phone, a sheet you drag down." href="/docs/components/dialog" box="button">
+              <DialogDemo />
+            </Showcase>
+
+            <Showcase name="Command menu" note="A ⌘K search with a highlight that glides." href="/docs/components/command-menu" box="button">
+              <CommandDemo />
+            </Showcase>
+
+            <Showcase name="Toast" note="Saved, sent, failed, with the same tick." href="/docs/components/toast" box="button">
               <ToastDemo />
             </Showcase>
 
-            <Showcase name="Accordion" note="Opens to the height of what's inside." href="/docs/components/accordion">
-              <Accordion defaultValue={["yours"]} className="max-w-80 self-start">
+            <Showcase name="Loading" note="A ring that ends as a tick, and a light over what's coming." href="/docs/components/loading" className="tab:col-span-2">
+              <div className="flex w-full flex-wrap items-end justify-center gap-12">
+                <ProgressDemo />
+                <SkeletonDemo />
+              </div>
+            </Showcase>
+
+            <Showcase name="Accordion" note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
+              <Accordion defaultValue={["yours"]} className="max-w-80">
                 <AccordionItem value="yours" title="Is the code mine?" headingLevel={4}>Yes. It&apos;s copied into your project, and it&apos;s MIT.</AccordionItem>
                 <AccordionItem value="theme" title="Will it match my app?" headingLevel={4}>It reads your theme, light and dark.</AccordionItem>
               </Accordion>
@@ -200,18 +248,18 @@ export default async function Home() {
               </p>
             </Showcase>
 
-            <Showcase name="Booking button" note="Your calendar in a dialog, not a new tab." href="/docs/components/button#booking-button">
+            <Showcase name="Booking button" note="Your calendar in a dialog, not a new tab." href="/docs/components/button#booking-button" box="button">
               <BookingButton url={DEMO_BOOKING_URL} />
             </Showcase>
 
-            <Showcase name="Contact button" note="An edge that sweeps round, or a ripple." href="/docs/components/button#contact-button">
+            <Showcase name="Contact button" note="An edge that sweeps round, or a ripple." href="/docs/components/button#contact-button" box="button, a">
               <ContactButton />
               <div className="w-48">
                 <ContactButton look="ripple" />
               </div>
             </Showcase>
 
-            <Showcase name="Copy button" note="Copies, then says so, with a tick." href="/docs/components/button#copy-button">
+            <Showcase name="Copy button" note="Copies, then says so, with a tick." href="/docs/components/button#copy-button" box="button">
               <CopyButton text={INSTALL} />
             </Showcase>
 
@@ -221,7 +269,7 @@ export default async function Home() {
               <TextLink variant="nav" href="#components">View all projects</TextLink>
             </Showcase>
 
-            <Showcase name="Back to top" note="Rises in on scroll, glides you back up." href="/docs/components/button#back-to-top">
+            <Showcase name="Back to top" note="Rises in on scroll, glides you back up." href="/docs/components/button#back-to-top" parts={{ button: "button, a" }}>
               <BackToTop floating={false} />
               <BackToTop floating={false} size="pill" className="gap-1.5">
                 Back to top
@@ -240,7 +288,7 @@ export default async function Home() {
               <DeviceDemo />
             </Showcase>
 
-            <Showcase name="Glass card" note="Frosted, with a glow that follows you." href="/docs/components/card#glass-card">
+            <Showcase name="Glass card" note="Frosted, with a glow that follows you." href="/docs/components/card#glass-card" box="div">
               <GlassCard spotlight className="w-full max-w-80">
                 <p className="heading-sub text-foreground">Move over me</p>
                 <p className="text-body-card text-muted-foreground">The glow follows the pointer and fades when it leaves.</p>
@@ -260,7 +308,7 @@ export default async function Home() {
               />
             </Showcase>
 
-            <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents">
+            <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
               <TableOfContents items={SECTIONS} className="w-50" />
             </Showcase>
 

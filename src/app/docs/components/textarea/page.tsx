@@ -16,7 +16,7 @@ export default function TextareaPage() {
       title="Textarea"
       description={DESCRIPTION}
       tags={["UI SDK","Motion 15","shadcn registry"]}
-      lead={<>The label rests on the first line and floats into the outline, like the Input&apos;s. The box grows with the text, up to 320px, then scrolls.</>}
+      lead={<>The label rests on the first line and floats into the outline, like the Input&apos;s. The box grows with the text, up to 320px, then scrolls. Drag the corner to set the height yourself, and double-click it to go back.</>}
       preview={
         <Textarea label="Your message" className="w-full max-w-90" />
       }
@@ -35,11 +35,13 @@ export default function Page() {
         { name: "error", type: "ReactNode", default: "–", description: "Your own error, like the server's. The field shows as invalid while it's set." },
         { name: "rows", type: "number", default: "4", description: "How many lines it shows when it's empty." },
         { name: "autoResize", type: "boolean", default: "true", description: "Grows and shrinks with the text. false keeps its height and scrolls." },
+        { name: "resizable", type: "boolean", default: "true", description: "The grip in the corner: drag it, with a mouse or a finger, to set the height. Double-click to go back." },
       ]}
       a11y={
         <>
           <li>A native &lt;textarea&gt; named by its &lt;label&gt;; clicking the label focuses it.</li>
           <li>The description and any error describe the field, and your own error is announced when it appears.</li>
+          <li>The grip is for pointers only, and nothing depends on it: the box grows with the text, then scrolls.</li>
           <li>With reduced motion on, the label moves without animating.</li>
         </>
       }

@@ -15,7 +15,7 @@ const subscribe = () => () => {}
 
 export interface FloatingNavItem {
   label: string
-  /** "#work" glides to that section and marks it while it's on screen. Anything else is a plain link. */
+  /** "#work" glides to that section, and has aria-current while it's on screen. Anything else is a plain link. */
   href: string
   /** A 24px icon. On a narrow screen it stands in for the label. */
   icon?: ReactNode
@@ -149,10 +149,10 @@ export function FloatingNav({
                 aria-current={isCurrent ? (item.href.startsWith("#") ? "location" : "page") : undefined}
                 className={item.icon ? "w-11 px-0 @lg:w-auto @lg:px-3" : "px-3"}
               >
-                {({ state, color, transition }) => (
+                {({ color, transition }) => (
                   <motion.span
                     initial={false}
-                    animate={{ color: isCurrent && state === "default" ? "var(--foreground)" : color }}
+                    animate={{ color }}
                     transition={transition}
                     className="inline-flex items-center gap-2"
                   >

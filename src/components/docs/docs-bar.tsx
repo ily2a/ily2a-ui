@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { IconButton } from "@/components/docs/icon-button"
 import { GithubIcon } from "@/components/docs/icons"
+import { DocsSearch } from "@/components/docs/docs-search"
 import { MobileNav } from "@/components/docs/mobile-nav"
 import { GITHUB_URL } from "@/constants/docs"
 import { SITE_NAME } from "@/constants/site"
@@ -21,6 +22,7 @@ export function DocsBar() {
             <Link href="/#components" className={link}>Components</Link>
           </nav>
           <div className="flex items-center gap-1">
+            <DocsSearch />
             {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton fills the link with its children */}
             <IconButton aria-label="GitHub" render={<a href={GITHUB_URL} />}>
               <GithubIcon />

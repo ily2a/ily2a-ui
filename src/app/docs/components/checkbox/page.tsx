@@ -42,16 +42,18 @@ export default function Page() {
         </>
       }
     >
-      <Subsection title="A group" lead="The group's value is the list of checked boxes. One marked parent checks them all, and shows a dash in between.">
-        <Preview label="A group example" code={<CodeBlock code={`<CheckboxGroup label="Email me about" defaultValue={["replies"]}>
+      <Subsection title="A group" lead="Each box is on its own, and the group's value is the list of checked ones. For a select-all, mark one parent: it checks them all, and shows a dash when only some are. Give the group allValues so the parent is right from the first paint.">
+        <Preview label="A group example" code={<CodeBlock code={`<CheckboxGroup label="Email me about" allValues={["replies", "releases", "tips"]} defaultValue={["replies"]}>
   <Checkbox parent label="Everything" />
-  <Checkbox value="replies" label="Replies" />
-  <Checkbox value="releases" label="Releases" description="Once a month at most." />
+  <Checkbox value="replies" label="Replies" className="ms-8" />
+  <Checkbox value="releases" label="Releases" description="Once a month at most." className="ms-8" />
+  <Checkbox value="tips" label="Tips" className="ms-8" />
 </CheckboxGroup>`} lang="tsx" label="notifications.tsx" />}>
-          <CheckboxGroup label="Email me about" defaultValue={["replies"]}>
+          <CheckboxGroup label="Email me about" allValues={["replies", "releases", "tips"]} defaultValue={["replies"]}>
             <Checkbox parent label="Everything" />
-            <Checkbox value="replies" label="Replies" />
-            <Checkbox value="releases" label="Releases" description="Once a month at most." />
+            <Checkbox value="replies" label="Replies" className="ms-8" />
+            <Checkbox value="releases" label="Releases" description="Once a month at most." className="ms-8" />
+            <Checkbox value="tips" label="Tips" className="ms-8" />
           </CheckboxGroup>
         </Preview>
       </Subsection>

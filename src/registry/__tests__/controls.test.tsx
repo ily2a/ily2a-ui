@@ -42,6 +42,27 @@ describe("Textarea", () => {
     act(() => box.blur())
     expect(floated("Message")).toBe(true)
   })
+
+  it("takes the height you drag its corner to, and goes back on a double-click", () => {
+    HTMLElement.prototype.setPointerCapture = () => {}
+    const { container, rerender } = render(<Textarea label="Message" />)
+    const box = screen.getByRole("textbox", { name: "Message" })
+    const grip = () => container.querySelector("[data-slot=textarea-grip]")!
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(150)
+    fireEvent.pointerDown(grip(), { button: 0, clientY: 100 })
+    fireEvent.pointerMove(grip(), { clientY: 180 })
+    expect(box.style.minHeight).toBe("230px")
+    expect(box.style.maxHeight).toBe("230px")
+    fireEvent.pointerMove(grip(), { clientY: -500 })
+    expect(box.style.minHeight).toBe("120px")
+    fireEvent.pointerUp(grip())
+    fireEvent.pointerMove(grip(), { clientY: 400 })
+    expect(box.style.minHeight).toBe("120px")
+    fireEvent.doubleClick(grip())
+    expect(box.style.minHeight).toBe("")
+    rerender(<Textarea label="Message" resizable={false} />)
+    expect(grip()).toBeNull()
+  })
 })
 
 describe("Select", () => {
@@ -91,6 +112,26 @@ describe("Checkbox", () => {
     await waitFor(() => expect(all.getAttribute("aria-checked")).toBe("mixed"))
     fireEvent.click(all)
     expect(screen.getByRole("checkbox", { name: "B" }).getAttribute("aria-checked")).toBe("true")
+  })
+
+  it("turns its dash into a tick, one mark at a time", async () => {
+    render(
+      <CheckboxGroup label="Mail" allValues={["a", "b"]} defaultValue={["a"]}>
+        <Checkbox parent label="All" />
+        <Checkbox value="a" label="A" />
+        <Checkbox value="b" label="B" />
+      </CheckboxGroup>,
+    )
+    const all = screen.getByRole("checkbox", { name: "All" })
+    // Mixed from the first render, not after its boxes report in.
+    expect(all.getAttribute("aria-checked")).toBe("mixed")
+    const marks = all.querySelectorAll("path")
+    expect(marks).toHaveLength(1)
+    const dash = marks[0]?.getAttribute("d")
+    const tick = screen.getByRole("checkbox", { name: "A" }).querySelector("path")?.getAttribute("d")
+    expect(dash).not.toBe(tick)
+    fireEvent.click(all)
+    await waitFor(() => expect(marks[0]?.getAttribute("d")).toBe(tick))
   })
 
   it("shows your error", () => {
