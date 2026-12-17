@@ -180,6 +180,10 @@ export default async function Home() {
               <Cards.SwitchCard />
             </Showcase>
 
+            <Showcase name="Toggle" note="A thumb that slides to your pick, or lets go." href="/docs/components/toggle" parts={{ toggle: "[aria-pressed]" }}>
+              <Cards.AlignDemo />
+            </Showcase>
+
             <Showcase name="Floating nav" note="Slides up, then follows you down the page." href="/docs/components/floating-nav" className="tab:col-span-2">
               <Cards.NavDemo craft="#components" skills="#built-on" />
             </Showcase>
@@ -199,6 +203,18 @@ export default async function Home() {
             <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu" box="button">
               <Cards.MenuDemo />
               <Cards.SettingsMenuDemo />
+            </Showcase>
+
+            <Showcase name="Alert dialog" note="Wants an answer, and nudges until it gets one." href="/docs/components/alert-dialog" box="button">
+              <Cards.AlertDialogDemo />
+            </Showcase>
+
+            <Showcase name="Popover" note="Grows out of its button and holds anything." href="/docs/components/popover" box="button">
+              <Cards.PopoverDemo />
+            </Showcase>
+
+            <Showcase name="Tooltip" note="One hint that glides along a row of buttons." href="/docs/components/tooltip" parts={{ button: "[aria-pressed]" }}>
+              <Cards.TooltipDemo />
             </Showcase>
 
             <Showcase name="Toast" note="Saved, sent, failed, with the same tick." href="/docs/components/toast" box="button">
@@ -222,6 +238,14 @@ export default async function Home() {
 
             <Showcase name="Accordion" space={155} note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
               <Cards.AccordionCard />
+            </Showcase>
+
+            <Showcase name="Badge" note="A status or a tag, with a dot that says it's live." href="/docs/components/badge" box="[data-slot=badge]">
+              <Cards.BadgeCard />
+            </Showcase>
+
+            <Showcase name="Kbd" note="Press the real keys, and these go down." href="/docs/components/kbd" parts={{ key: "[data-slot=kbd-key]" }}>
+              <Cards.KbdCard />
             </Showcase>
 
             <Showcase name="Device frame" space={502} note="A live screen in a phone or a browser window." href="/docs/components/device-frame" className="tab:col-span-2">

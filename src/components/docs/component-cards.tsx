@@ -4,18 +4,21 @@ import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
-import { OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenToast } from "@/components/demos/open-popups"
+import { OpenAlertDialog, OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
 import { PasswordDemo } from "@/components/demos/password-demo"
+import { AlignDemo } from "@/components/demos/toggle-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { COMPONENT_GROUPS } from "@/constants/docs"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
+import { Badge } from "@/registry/badge/badge"
 import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { Combobox } from "@/registry/combobox/combobox"
 import { DeviceFrame } from "@/registry/device-frame/device-frame"
 import { GlassCard } from "@/registry/glass-card/glass-card"
 import { Input } from "@/registry/input/input"
+import { Kbd } from "@/registry/kbd/kbd"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { SearchBar } from "@/registry/search-bar/search-bar"
 import { Select } from "@/registry/select/select"
@@ -52,6 +55,11 @@ const CARDS: Record<string, Card> = {
     note: "Text links in three kinds, and a GitHub link with your year of contributions on hover.",
     preview: <TextLink variant="action" render={<Link href="/docs/components/link" />}>Back home</TextLink>,
     box: "a",
+  },
+  Toggle: {
+    note: "A button that stays on, or a row of them with a thumb that slides to your pick.",
+    preview: <AlignDemo />,
+    parts: { toggle: "[aria-pressed]" },
   },
   Input: {
     note: "A label that floats into a notch in the outline, and a password field that shows and hides.",
@@ -161,6 +169,39 @@ const CARDS: Record<string, Card> = {
     preview: <OpenDialog />,
     box: "div",
     still: true,
+  },
+  "Alert dialog": {
+    note: "A question that nudges when you press outside, and waits for your server.",
+    preview: <OpenAlertDialog />,
+    box: "div",
+    still: true,
+  },
+  Popover: {
+    note: "Grows out of its button and holds anything: a form, a few settings.",
+    preview: <OpenPopover />,
+    box: "div",
+    still: true,
+  },
+  Tooltip: {
+    note: "A glass hint, with its shortcut. In a group, one glides from button to button.",
+    preview: <OpenTooltip />,
+    box: "div",
+    still: true,
+  },
+  Badge: {
+    note: "A status, a tag or a count, with a dot that says it's live.",
+    preview: (
+      <div className="flex flex-wrap justify-center gap-2">
+        <Badge dot="live">Live</Badge>
+        <Badge variant="primary">New</Badge>
+      </div>
+    ),
+    box: "[data-slot=badge]",
+  },
+  Kbd: {
+    note: "The keys of a shortcut. Press the real ones and these go down too.",
+    preview: <Kbd keys="mod+shift+k" />,
+    parts: { key: "[data-slot=kbd-key]" },
   },
   "Command menu": {
     note: "A ⌘K search whose highlight glides between results.",

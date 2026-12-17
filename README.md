@@ -49,6 +49,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Back to top](https://ui.ily2a.net/docs/components/button#back-to-top): Rises in on scroll, glides you back up.
 - [Text link](https://ui.ily2a.net/docs/components/link#text-link): A way out, a link in copy, a nav link.
 - [GitHub link](https://ui.ily2a.net/docs/components/link#github-link): Your year of contributions, on hover.
+- [Toggle](https://ui.ily2a.net/docs/components/toggle): Stays on. In a group, a thumb slides to your pick.
 
 ### Forms
 
@@ -74,7 +75,10 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 ### Popups and feedback
 
 - [Dialog](https://ui.ily2a.net/docs/components/dialog): On a phone, a sheet you drag down.
+- [Alert dialog](https://ui.ily2a.net/docs/components/alert-dialog): Wants an answer, and nudges until it gets one.
 - [Dropdown menu](https://ui.ily2a.net/docs/components/dropdown-menu): Grows out of its button: icons, shortcuts, submenus.
+- [Popover](https://ui.ily2a.net/docs/components/popover): Grows out of its button and holds anything.
+- [Tooltip](https://ui.ily2a.net/docs/components/tooltip): One hint that glides along a row of buttons.
 - [Toast](https://ui.ily2a.net/docs/components/toast): Saved, sent, failed, with the same tick.
 - [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring that ends as a tick.
 - [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): A light over what's coming.
@@ -84,6 +88,8 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): Frosted, with a glow that follows you.
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
 - [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
+- [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
+- [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
 
 ### Showpieces

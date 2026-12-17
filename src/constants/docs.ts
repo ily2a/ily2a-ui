@@ -19,6 +19,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     items: [
       { title: "Button", href: "/docs/components/button" },
       { title: "Link", href: "/docs/components/link" },
+      { title: "Toggle", href: "/docs/components/toggle", keywords: ["toggle group", "segmented control", "toolbar", "pressed"] },
     ],
   },
   {
@@ -50,7 +51,10 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     title: "Popups and feedback",
     items: [
       { title: "Dialog", href: "/docs/components/dialog", keywords: ["modal", "drawer", "sheet", "popup"] },
+      { title: "Alert dialog", href: "/docs/components/alert-dialog", keywords: ["confirm", "delete", "modal"] },
       { title: "Dropdown menu", href: "/docs/components/dropdown-menu" },
+      { title: "Popover", href: "/docs/components/popover", keywords: ["popup", "panel"] },
+      { title: "Tooltip", href: "/docs/components/tooltip", keywords: ["hint", "hover"] },
       { title: "Toast", href: "/docs/components/toast", keywords: ["notification"] },
       { title: "Loading", href: "/docs/components/loading", keywords: ["progress"] },
     ],
@@ -60,6 +64,8 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     items: [
       { title: "Card", href: "/docs/components/card" },
       { title: "Accordion", href: "/docs/components/accordion" },
+      { title: "Badge", href: "/docs/components/badge", keywords: ["tag", "chip", "status", "pill"] },
+      { title: "Kbd", href: "/docs/components/kbd", keywords: ["keyboard", "shortcut", "key"] },
       { title: "Device frame", href: "/docs/components/device-frame" },
     ],
   },

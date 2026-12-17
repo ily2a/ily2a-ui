@@ -77,3 +77,35 @@ export function OpenCursor() {
     </div>
   )
 }
+
+export function OpenAlertDialog() {
+  return (
+    <div className="flex w-full max-w-64 flex-col gap-5 rounded-xl border border-primary bg-surface-blur p-6">
+      <p className="text-xl leading-[1.3] font-bold tracking-[-0.01em]">Delete this project?</p>
+      <p className="-mt-3 text-sm leading-normal text-muted-foreground">There&apos;s no undo.</p>
+      <div className="flex justify-end gap-3">
+        <Button variant="glass">Keep it</Button>
+        <Button variant="destructive">Delete</Button>
+      </div>
+    </div>
+  )
+}
+
+export function OpenPopover() {
+  return (
+    <div className="flex w-full max-w-64 flex-col gap-4 rounded-xl border border-glass-border bg-popover p-4 text-popover-foreground shadow-[0_8px_32px_var(--shadow-deep)]">
+      <p className="text-base leading-[1.3] font-bold tracking-[-0.01em]">Invite somebody</p>
+      <p className="-mt-3 text-sm leading-normal text-muted-foreground">They get a link by email.</p>
+      <Button size="sm">Send it</Button>
+    </div>
+  )
+}
+
+export function OpenTooltip() {
+  return (
+    <div className="flex items-center rounded-lg border border-glass-border bg-surface-blur px-2.5 py-1.5 text-sm leading-[1.4] font-medium shadow-[0_8px_32px_var(--shadow-deep)]">
+      Underline
+      <span className="ml-2.5 text-xs text-muted-foreground">⌘U</span>
+    </div>
+  )
+}

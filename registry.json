@@ -790,6 +790,37 @@
       }
     },
     {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays on, and groups of them: one at a time, with a thumb that slides to the pick, or several at once. Built on UI SDK's Toggle.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/toggle.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -848,6 +879,68 @@
       }
     },
     {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A panel that grows out of its button and holds anything: a form, a few settings, a note. Built on UI SDK's Popover.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/popover.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A glass hint on hover and keyboard focus, with its shortcut. In a group, one tooltip glides from button to button. Built on UI SDK's Tooltip.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/tooltip.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -873,6 +966,37 @@
         "dark": {
           "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
         }
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A question that wants an answer: it nudges when you press outside, spins while it works, and stays open if that fails. Built on UI SDK's Alert Dialog and the ily2a Button.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/alert-dialog.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        },
+        "dark": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
       }
     },
     {
@@ -991,6 +1115,57 @@
           "to": {
             "transform": "translateX(200%)"
           }
+        }
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A status, a tag or a count in four looks, with a dot that can send a ring out while something is live.",
+      "files": [
+        {
+          "path": "src/registry/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/badge.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "tag-border": "color-mix(in oklab, var(--foreground) 35%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "tag-border": "color-mix(in oklab, var(--foreground) 35%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "The keys of a shortcut, as caps that go down when you press the real ones. Mac and Windows names.",
+      "files": [
+        {
+          "path": "src/registry/kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/kbd.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)"
         }
       }
     },

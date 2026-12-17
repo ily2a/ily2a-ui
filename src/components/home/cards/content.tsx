@@ -3,7 +3,9 @@
 import Link from "next/link"
 import { StripedArt } from "@/components/demos/striped-art"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
+import { Badge } from "@/registry/badge/badge"
 import { GlassCard } from "@/registry/glass-card/glass-card"
+import { Kbd } from "@/registry/kbd/kbd"
 import { ProjectCard } from "@/registry/project-card/project-card"
 import { TableOfContents, type TocItem } from "@/registry/table-of-contents/table-of-contents"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/tabs/tabs"
@@ -64,5 +66,26 @@ export function AccordionCard() {
       <AccordionItem value="yours" title="Is the code mine?" headingLevel={4}>Yes. It&apos;s copied into your project, and it&apos;s MIT.</AccordionItem>
       <AccordionItem value="theme" title="Will it match my app?" headingLevel={4}>It reads your theme, light and dark.</AccordionItem>
     </Accordion>
+  )
+}
+
+export function BadgeCard() {
+  return (
+    <div className="flex flex-wrap justify-center gap-2">
+      <Badge dot="live">Live</Badge>
+      <Badge variant="primary">New</Badge>
+      <Badge variant="glass">Draft</Badge>
+      <Badge variant="destructive">Failed</Badge>
+    </div>
+  )
+}
+
+export function KbdCard() {
+  return (
+    <div className="flex flex-wrap justify-center gap-6">
+      <Kbd keys="mod+k" />
+      <Kbd keys="shift+a" />
+      <Kbd keys="escape" />
+    </div>
   )
 }
