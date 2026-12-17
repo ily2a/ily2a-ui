@@ -103,7 +103,7 @@ export function PromptDemo({ upload = false }: { upload?: boolean }) {
     setBusy(true)
     void start((signal) => pause(4000, signal)).then(() => setBusy(false))
   }
-  return <PromptInput onSend={send} busy={busy} onStop={stop} attach onUpload={upload ? pretend : undefined} className="max-w-130" />
+  return <PromptInput onSend={send} busy={busy} onStop={stop} attach maxSize={5_000_000} maxFiles={upload ? 4 : undefined} onUpload={upload ? pretend : undefined} className="max-w-130" />
 }
 
 export function AttachmentDemo() {

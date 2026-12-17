@@ -15,9 +15,9 @@ export default function PromptInputPage() {
       name="prompt-input"
       title="Prompt input"
       description={DESCRIPTION}
-      lead="Send something: the demo pretends to answer for four seconds. Drop a file on it, or paste a picture."
+      lead="Send something: the demo pretends to answer for four seconds. Drop a file on it, or paste a picture: up to 5 MB each, and it says so when one is too big."
       preview={<PromptDemo />}
-      previewCode={`<PromptInput attach busy={busy} onSend={send} onStop={stop} />`}
+      previewCode={`<PromptInput attach maxSize={5_000_000} busy={busy} onSend={send} onStop={stop} />`}
       install="It lands in components/ily2a/prompt-input.tsx, with use-uploads.ts beside it, the Button and the Attachment, and installs UI SDK and Motion for you."
       usage={`import { PromptInput } from "@/components/ily2a/prompt-input"
 
@@ -67,6 +67,7 @@ export function Ask({ busy, onAsk, onStop }: AskProps) {
               code={`<PromptInput
   attach
   maxFiles={4}
+  maxSize={5_000_000}
   onUpload={async (file, { onProgress, signal }) => {
     await upload(file, { onProgress, signal })
   }}
