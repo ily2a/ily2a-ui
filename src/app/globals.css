@@ -207,6 +207,9 @@
   --calendar-range: var(--color-amethyst-400-20); /* the days between a range's ends */
   --carousel-marker: var(--color-white-12); /* the current slide's dot, under the time as it fills */
   --avatar:         var(--color-white-8); /* a face with no picture, under its initials */
+  --message:        var(--color-amethyst-400-13); /* your message's bubble, in a chat */
+  --attachment:     var(--color-white-8); /* behind a file's glyph */
+  --trace-line:     var(--color-white-12); /* the line that joins an assistant's steps */
   --skeleton:       var(--color-white-8); /* a loading shape */
   --skeleton-shine: var(--color-white-8); /* the light that passes over it */
   /* GitHub hover card: contribution squares, none to busiest */
@@ -331,6 +334,9 @@
   --color-calendar-range:              var(--calendar-range);
   --color-carousel-marker:             var(--carousel-marker);
   --color-avatar:                      var(--avatar);
+  --color-message:                     var(--message);
+  --color-attachment:                  var(--attachment);
+  --color-trace-line:                  var(--trace-line);
   --color-skeleton:                    var(--skeleton);
   --color-skeleton-shine:              var(--skeleton-shine);
   --color-contribution-0:              var(--contribution-0);
@@ -528,7 +534,7 @@
 /* Inline <code>: relative em keeps it in step with the type around it */
 .text-inline-code { @apply rounded-chip border border-glass-border bg-glass-bg px-1.5 py-0.5 font-mono text-em-85 text-foreground wrap-anywhere; }
 
-/* The light of a Progress with no value, the time in a Carousel's marker, then the Skeleton's light. Their registry items ship the same keyframes. */
+/* The light of a Progress with no value, the time in a Carousel's marker, the Skeleton's light, then a chat's while it thinks. Their registry items ship the same keyframes. */
 @keyframes progress-sweep {
   from { translate: -100%; }
   to { translate: 250%; }
@@ -541,4 +547,8 @@
 
 @keyframes skeleton-sweep {
   to { transform: translateX(200%); }
+}
+
+@keyframes chat-light {
+  50% { opacity: 0.35; scale: 0.7; }
 }

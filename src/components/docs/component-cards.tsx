@@ -4,6 +4,8 @@ import { TeamDemo } from "@/components/demos/avatar-demo"
 import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CalendarDemo } from "@/components/demos/calendar-demo"
 import { CarouselDemo } from "@/components/demos/carousel-demo"
+import { ChatDemo } from "@/components/demos/chat-demo"
+import { PromptDemo } from "@/components/demos/chat-parts-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
 import { Checklist } from "@/components/demos/device-demo"
@@ -17,6 +19,7 @@ import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { COMPONENT_GROUPS } from "@/constants/docs"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Alert } from "@/registry/alert/alert"
+import { Attachment } from "@/registry/attachment/attachment"
 import { Badge } from "@/registry/badge/badge"
 import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
@@ -25,6 +28,7 @@ import { DeviceFrame } from "@/registry/device-frame/device-frame"
 import { GlassCard } from "@/registry/glass-card/glass-card"
 import { Input } from "@/registry/input/input"
 import { Kbd } from "@/registry/kbd/kbd"
+import { Message } from "@/registry/message/message"
 import { Progress } from "@/registry/progress/progress"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { SearchBar } from "@/registry/search-bar/search-bar"
@@ -37,6 +41,7 @@ import { TableOfContents } from "@/registry/table-of-contents/table-of-contents"
 import { Tabs, TabsList, TabsTab } from "@/registry/tabs/tabs"
 import { TextLink } from "@/registry/text-link/text-link"
 import { Textarea } from "@/registry/textarea/textarea"
+import { Trace, TraceStep } from "@/registry/trace/trace"
 
 const FIELD = "w-full max-w-64"
 
@@ -285,6 +290,41 @@ const CARDS: Record<string, Card> = {
       </div>
     ),
     wide: true,
+  },
+  Conversation: {
+    note: "A chat that follows the answer as it's written, and lets go when you scroll up.",
+    preview: <ChatDemo className="h-110" />,
+    wide: true,
+  },
+  Message: {
+    note: "Your words in a bubble, and an answer that comes in behind a small light.",
+    preview: (
+      <div className="flex w-full max-w-72 flex-col gap-4">
+        <Message from="user">Is it done?</Message>
+        <Message from="assistant">It is. The light went out.</Message>
+      </div>
+    ),
+    parts: { bubble: "[data-slot=message-text]" },
+  },
+  "Prompt input": {
+    note: "Grows with your words, takes files, and its arrow turns into a stop.",
+    preview: <PromptDemo />,
+    box: "[data-slot=file-input-dropzone]",
+  },
+  Attachment: {
+    note: "A file in a chat, with a ring that fills as it goes up and ends as a tick.",
+    preview: <Attachment name="interview.m4a" progress={0.6} />,
+    box: "[data-slot=attachment]",
+  },
+  Trace: {
+    note: "What the assistant did first, step by step, folded into one line.",
+    preview: (
+      <Trace title="Looked in 2 places" defaultOpen className="max-w-64">
+        <TraceStep title="Searched the docs" description="12 pages" />
+        <TraceStep title="Read the closest" description="Button, Toggle" />
+      </Trace>
+    ),
+    parts: { row: "[data-slot=trace-step]" },
   },
   "Floating nav": {
     note: "A glass bar that slides up and glides to the section you pick.",

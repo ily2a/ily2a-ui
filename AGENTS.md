@@ -31,6 +31,8 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 - **A part wrapped in another (a Toggle in a Tooltip) takes the outer one's `data-slot`,** so never find it by its own: the toggle thumb looks for `aria-pressed`.
 - **A thumb that slides under the current one** is `SlidingThumb`, from the `toggle` item (Pagination and Calendar use it; `className` sets its fill). Tabs has its own, which UI SDK measures.
 - **The Date picker's popup is the Calendar's `CalendarMonths`.** Change how days look there, and both follow.
+- **The chat set** (Conversation, Message, Prompt input, Attachment, Trace) shares one light: `bg-primary` with a `--brand-glow-strong` halo, breathing on `chat-light` while it thinks. It's written in `message` and in `trace`, so change both. A Message is `aria-live="off"` and reads its whole answer once, with `announce`, when it ends: the log would read every few words. No Markdown renderer and no AI package in an item; the docs' demo is scripted (`src/components/demos/chat-script.ts`).
+- **A UI SDK part keeps `data-slot` for itself,** so a `data-slot` you pass it never lands. Mark it with an attribute of your own, like the Trace's `data-trace`.
 - **`render={<a href="…" />}`** is UI SDK's link idiom; jsx-a11y can't see that the children fill it, so disable `anchor-has-content` on that line with the reason.
 - **Never `transparent` in Motion values.** Motion can't animate the keyword; use `var(--color-clear)` (or `rgba(0,0,0,0)` written in the app's CSS), and animate `backgroundColor`, not `background`.
 - **Reduced motion changes the `transition`, never `initial` or the resting `animate`.** The server can't know about it, so a first render that differs gives a hydration warning. `reduced-motion-hydration.test.tsx` checks this; add a component there when it uses `useReducedMotion`.
@@ -59,6 +61,11 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 The docs site's theme is the part of the portfolio's design system it uses, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, breakpoints). `src/constants/tokens.ts` mirrors `--background` for Next.js metadata. Motion timings live in each component, since it's copied into other apps. Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. The portfolio uses the same colour names since 2026-12-16 (`card`, `foreground`, `primary`, `scene-1…7`…), as `--color-<role>` in its one `@theme` block. The Pencil file still has the older ones (`surface`, `brand`…); the portfolio's `design.md` lists them. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.
 
 The portfolio is the source. Copy a token or type class from it when something here needs it, not before, and when one that's here changes there, copy the change. shadcn's whole colour contract stays, used or not. `--scene-2` to `--scene-6` look unused but `scene.tsx` reads them by number. `drift.test.ts` (in `npm test`, or alone with `npm run drift`) compares the two projects' tokens and type classes when both folders are on this computer. When it fails, ask which side is right, then change the other or list the difference in the test.
+
+**Drift or new usage?** They're different things, so name them right when you report one:
+- **Drift** is the same name with two values, one in each project. It's a mistake: ask which side is right.
+- **A new usage** is a name only the library has (`message`, `avatar`, `popover`), pointing at a value the portfolio already has (`amethyst-400-13`, `white-8`). It's fine: add it to `LIBRARY_ONLY` in the test. All of them were new usages on 2026-12-17. The portfolio needs the name only if it starts using that component.
+- **A new raw value** (a hex or an opacity the portfolio doesn't have) is neither. Use one it has, or ask first, since it would have to go in the portfolio too.
 
 ## UI SDK
 

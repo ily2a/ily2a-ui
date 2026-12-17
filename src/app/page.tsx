@@ -277,6 +277,27 @@ export default async function Home() {
               <Cards.KbdCard />
             </Showcase>
 
+            {/* As wide as the grid, like the Background. */}
+            <Showcase name="Conversation" space={520} note="Follows the answer as it's written, and lets go when you scroll up." href="/docs/components/conversation" className="tab:col-span-2 xl:col-span-3">
+              <Cards.ChatDemo />
+            </Showcase>
+
+            <Showcase name="Message" space={290} note="An answer that comes in behind a small light." href="/docs/components/message" parts={{ bubble: "[data-slot=message-text]" }} className="tab:col-span-2">
+              <Cards.MessageDemo />
+            </Showcase>
+
+            <Showcase name="Trace" space={268} note="A light that moves down the steps, then folds them." href="/docs/components/trace" parts={{ row: "[data-slot=trace-step]" }}>
+              <Cards.TraceDemo />
+            </Showcase>
+
+            <Showcase name="Prompt input" space={110} note="An arrow that turns into a stop." href="/docs/components/prompt-input" box="[data-slot=file-input-dropzone]">
+              <Cards.PromptDemo />
+            </Showcase>
+
+            <Showcase name="Attachment" space={110} note="A ring that fills, then ends as a tick." href="/docs/components/attachment" box="[data-slot=attachment]" className="tab:col-span-2">
+              <Cards.AttachmentDemo />
+            </Showcase>
+
             <Showcase name="Device frame" space={502} note="A live screen in a phone or a browser window." href="/docs/components/device-frame" className="tab:col-span-2">
               <Cards.DeviceDemo />
             </Showcase>

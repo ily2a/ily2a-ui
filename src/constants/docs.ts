@@ -82,6 +82,16 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     ],
   },
   {
+    title: "Chat",
+    items: [
+      { title: "Conversation", href: "/docs/components/conversation", keywords: ["ai", "chat", "chatbot", "assistant", "messages", "auto-scroll", "log"] },
+      { title: "Message", href: "/docs/components/message", keywords: ["ai", "chat", "bubble", "streaming", "answer"] },
+      { title: "Prompt input", href: "/docs/components/prompt-input", keywords: ["ai", "chat", "composer", "send", "stop", "textarea"] },
+      { title: "Attachment", href: "/docs/components/attachment", keywords: ["ai", "chat", "file", "upload"] },
+      { title: "Trace", href: "/docs/components/trace", keywords: ["ai", "chat", "reasoning", "thinking", "tool calls", "steps"] },
+    ],
+  },
+  {
     title: "Showpieces",
     items: [
       { title: "Background", href: "/docs/components/background", keywords: ["hero", "webgl", "shader", "animated"] },

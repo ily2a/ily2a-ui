@@ -1,0 +1,72 @@
+import type { TraceStatus } from "@/registry/trace/trace"
+
+// What the chat demo says. It's all written here: no model, no network.
+
+export interface Step {
+  title: string
+  description?: string
+  status: TraceStatus
+}
+
+export interface Script {
+  question: string
+  steps?: { title: string; found: string }[]
+  /** The trace's line once it's done. */
+  looked?: string
+  answer: string
+  /** Breaks the first time, after this many words. */
+  breaksAt?: number
+}
+
+export const GREETING = "Ask me about the library. I only know the questions below: I'm a script, not a model."
+
+export const SCRIPTS: Script[] = [
+  {
+    question: "What should I use for a login code?",
+    steps: [
+      { title: "Read the component list", found: "Two of them take a code or a password" },
+      { title: "Compared Code input and Password page", found: "One is a field, the other a whole page" },
+      { title: "Checked what Code input installs", found: "UI SDK and Motion" },
+    ],
+    looked: "Looked in 3 places",
+    answer:
+      "The Code input. It has a box for each digit, takes a pasted code in one go, shakes when the code is wrong and draws a tick when it's right.\n\nAdd it with: npx shadcn add @ily2a/code-input\n\nThe Password page is for something else: it locks a whole page behind one password.",
+  },
+  {
+    question: "Will it match my theme?",
+    answer:
+      "Yes. Every colour is one of your shadcn variables, so a component takes your --primary, your --border and your --radius from the first install, in light and dark.\n\nThis chat does it too. The light you're following is your --primary.",
+  },
+  {
+    question: "Can you fail on purpose?",
+    answer:
+      "I can, and I just did. The words that had arrived stayed where they were, the message said what happened, and one press asked again.\n\nThat's all an error should do: keep what you have, and offer a way on.",
+    breaksAt: 12,
+  },
+]
+
+export const NO_IDEA = "I'm a script, so I only know the questions below. In your app, your model answers here."
+
+export const pause = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    if (signal.aborted) return reject(new Error("Stopped"))
+    const timer = setTimeout(resolve, ms)
+    signal.addEventListener("abort", () => {
+      clearTimeout(timer)
+      reject(new Error("Stopped"))
+    }, { once: true })
+  })
+
+/** As long as a step takes. */
+export const work = (signal: AbortSignal) => pause(900 + Math.random() * 700, signal)
+
+/** Hands the text over in uneven bursts, the way a model does. */
+export async function* stream(text: string, signal: AbortSignal) {
+  const words = text.match(/\S+\s*/g) ?? []
+  for (let at = 0; at < words.length; ) {
+    const burst = 1 + Math.floor(Math.random() * 6)
+    await pause(60 + Math.random() * 260, signal)
+    at = Math.min(words.length, at + burst)
+    yield { text: words.slice(0, at).join(""), words: at }
+  }
+}

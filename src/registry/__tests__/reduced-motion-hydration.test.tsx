@@ -3,10 +3,12 @@ import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { Checkbox } from "@/registry/checkbox/checkbox"
 import { CodeInput } from "@/registry/code-input/code-input"
+import { Conversation } from "@/registry/conversation/conversation"
 import { CopyButton } from "@/registry/copy-button/copy-button"
 import { PasswordPage } from "@/registry/password-page/password-page"
 import { Progress } from "@/registry/progress/progress"
 import { ProjectCard } from "@/registry/project-card/project-card"
+import { PromptInput } from "@/registry/prompt-input/prompt-input"
 import { Spinner } from "@/registry/spinner/spinner"
 import { Switch } from "@/registry/switch/switch"
 
@@ -27,12 +29,15 @@ describe("first render with reduced motion", () => {
   it.each<[string, ReactNode]>([
     ["Checkbox", <Checkbox key="ui" label="Releases" />],
     ["CodeInput", <CodeInput key="ui" label="Code" defaultValue="123" />],
+    ["Conversation", <Conversation key="ui">Hi</Conversation>],
     ["CopyButton", <CopyButton key="ui" text="text" />],
     ["CopyButton, icon only", <CopyButton key="ui" text="text" iconOnly />],
     ["PasswordPage", <PasswordPage key="ui" onUnlock={async () => true} />],
     ["Progress", <Progress key="ui" label="Export" value={100} />],
     ["Progress, no value", <Progress key="ui" label="Export" />],
     ["ProjectCard", <ProjectCard key="ui" title="Title" image={<span />} tags={["Tag"]} />],
+    ["PromptInput", <PromptInput key="ui" onSend={() => {}} />],
+    ["PromptInput, busy", <PromptInput key="ui" busy onSend={() => {}} />],
     ["Spinner", <Spinner key="ui" />],
     ["Switch", <Switch key="ui" label="Music" />],
   ])("%s matches the server's", (_, ui) => {

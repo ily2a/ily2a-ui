@@ -102,6 +102,14 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
 
+### Chat
+
+- [Conversation](https://ui.ily2a.net/docs/components/conversation): Follows the answer as it's written, and lets go when you scroll up.
+- [Message](https://ui.ily2a.net/docs/components/message): An answer that comes in evenly, behind a small light.
+- [Prompt input](https://ui.ily2a.net/docs/components/prompt-input): Grows, takes files, and its arrow turns into a stop.
+- [Attachment](https://ui.ily2a.net/docs/components/attachment): A file, with a ring that fills and ends as a tick.
+- [Trace](https://ui.ily2a.net/docs/components/trace): The steps before the answer, folded into one line.
+
 ### Showpieces
 
 - [Backgrounds](https://ui.ily2a.net/docs/components/background): Nine WebGL scenes for behind a hero, in your colours: door, fold, black hole, signal, gallery, wall, event horizon, beams and city.

@@ -1402,6 +1402,190 @@
       }
     },
     {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "A log of messages that follows its end while an answer is written, lets go when you scroll up, and has a button back down with a dot when something new arrived. Built on UI SDK's stick-to-bottom.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/conversation/conversation.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/conversation.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        },
+        "dark": {
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One message in a chat: yours in a bubble, the assistant's as text whose words fade in evenly behind a small light. It stops, fails and tries again without losing a word.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/message/message.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/message.tsx"
+        },
+        {
+          "path": "src/registry/message/use-even-text.ts",
+          "type": "registry:ui",
+          "target": "components/ily2a/use-even-text.ts"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "message": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        },
+        "dark": {
+          "message": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        }
+      },
+      "css": {
+        "@keyframes chat-light": {
+          "50%": {
+            "opacity": "0.35",
+            "scale": "0.7"
+          }
+        }
+      }
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "Where you write to the assistant: a glass box that grows with your words, takes files from a button, a drop or a paste, and turns its arrow into a stop. Built on UI SDK's Textarea and File Input.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/attachment"
+      ],
+      "files": [
+        {
+          "path": "src/registry/prompt-input/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/prompt-input.tsx"
+        },
+        {
+          "path": "src/registry/prompt-input/use-uploads.ts",
+          "type": "registry:ui",
+          "target": "components/ily2a/use-uploads.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "field-border-focus": "var(--primary)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "field-border-focus": "var(--primary)"
+        }
+      }
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file in a chat: its picture or a glyph, its name, and a ring that fills as it goes up and ends as a tick. Built on the ily2a Spinner.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/attachment/attachment.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/attachment.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "attachment": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "attachment": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "What an assistant did before it answered: a light moves down the steps, ticks draw behind it, and the list folds into one line when it's done. Built on UI SDK's Collapsible.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/trace/trace.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/trace.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        },
+        "dark": {
+          "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        }
+      },
+      "css": {
+        "@keyframes chat-light": {
+          "50%": {
+            "opacity": "0.35",
+            "scale": "0.7"
+          }
+        }
+      }
+    },
+    {
       "name": "floating-nav",
       "type": "registry:ui",
       "title": "Floating nav",
