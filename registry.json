@@ -59,11 +59,12 @@
           "back-to-top-hover": "color-mix(in oklab, var(--back-to-top) 88%, white)",
           "on-destructive": "oklch(from var(--destructive) clamp(0, (0.6 - l) * 1000, 1) 0 h)",
           "on-back-to-top": "color-mix(in oklab, var(--primary) 15%, white)",
-          "sweep-button-1": "color-mix(in oklab, var(--primary) 25%, white)",
-          "sweep-button-2": "color-mix(in oklab, var(--primary) 65%, white)",
-          "sweep-button-3": "var(--primary)",
-          "sweep-button-4": "color-mix(in oklab, var(--primary) 60%, black)",
-          "sweep-button-5": "color-mix(in oklab, var(--primary) 20%, black)",
+          "sweep-button-1": "color-mix(in oklab, var(--sweep-button-3) 25%, white)",
+          "sweep-button-2": "color-mix(in oklab, var(--sweep-button-3) 65%, white)",
+          "sweep-button-3": "oklch(from var(--primary) clamp(0.72, l, 0.8) c h)",
+          "sweep-button-4": "color-mix(in oklab, oklch(from var(--primary) min(l, 0.5) c h) 60%, black)",
+          "sweep-button-5": "color-mix(in oklab, oklch(from var(--primary) min(l, 0.5) c h) 20%, black)",
+          "on-sweep-button": "var(--sweep-button-5)",
           "on-sweep-button-hover": "color-mix(in oklab, var(--primary) 8%, white)"
         },
         "dark": {
@@ -98,11 +99,12 @@
           "back-to-top-hover": "color-mix(in oklab, var(--back-to-top) 88%, white)",
           "on-destructive": "oklch(from var(--destructive) clamp(0, (0.6 - l) * 1000, 1) 0 h)",
           "on-back-to-top": "color-mix(in oklab, var(--primary) 15%, white)",
-          "sweep-button-1": "color-mix(in oklab, var(--primary) 25%, white)",
-          "sweep-button-2": "color-mix(in oklab, var(--primary) 65%, white)",
-          "sweep-button-3": "var(--primary)",
-          "sweep-button-4": "color-mix(in oklab, var(--primary) 60%, black)",
-          "sweep-button-5": "color-mix(in oklab, var(--primary) 20%, black)",
+          "sweep-button-1": "color-mix(in oklab, var(--sweep-button-3) 25%, white)",
+          "sweep-button-2": "color-mix(in oklab, var(--sweep-button-3) 65%, white)",
+          "sweep-button-3": "oklch(from var(--primary) clamp(0.72, l, 0.8) c h)",
+          "sweep-button-4": "color-mix(in oklab, oklch(from var(--primary) min(l, 0.5) c h) 60%, black)",
+          "sweep-button-5": "color-mix(in oklab, oklch(from var(--primary) min(l, 0.5) c h) 20%, black)",
+          "on-sweep-button": "var(--sweep-button-5)",
           "on-sweep-button-hover": "color-mix(in oklab, var(--primary) 8%, white)"
         }
       }

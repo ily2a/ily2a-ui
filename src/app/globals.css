@@ -187,6 +187,7 @@
   --sweep-button-3: var(--color-amethyst-500);
   --sweep-button-4: var(--color-amethyst-700);
   --sweep-button-5: var(--color-amethyst-950);
+  --on-sweep-button: var(--color-amethyst-950);
   --on-sweep-button-hover: var(--color-ink-50); /* the label while swept */
   /* ContactButton's compact tap ripple */
   --ripple: var(--color-amethyst-100);
@@ -307,6 +308,7 @@
   --color-sweep-button-3:              var(--sweep-button-3);
   --color-sweep-button-4:              var(--sweep-button-4);
   --color-sweep-button-5:              var(--sweep-button-5);
+  --color-on-sweep-button:             var(--on-sweep-button);
   --color-on-sweep-button-hover:       var(--on-sweep-button-hover);
   --color-ripple:                      var(--ripple);
   --color-cursor:                      var(--cursor);

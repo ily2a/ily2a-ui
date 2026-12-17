@@ -40,16 +40,18 @@ const sizes = {
 
 const spinners: Record<ButtonSize, string> = { sm: "size-4", default: "size-5", lg: "size-5", "icon-sm": "size-4", icon: "size-5", "icon-lg": "size-5" }
 
+// Dark text on the light end at rest, light text on the dark end on hover. The
+// registry's defaults hold both ends in range, so the label reads on any primary.
 // The five stops run light to dark and back, so sliding the 200%-wide
 // gradient sweeps the dark end under the label. Mouse or trackpad only:
 // touch browsers keep :hover on the last tapped element.
 const SWEEP = [
   "bg-[linear-gradient(to_right,var(--sweep-button-1)_0%,var(--sweep-button-2)_20%,var(--sweep-button-3)_40%,var(--sweep-button-4)_70%,var(--sweep-button-5)_100%,var(--sweep-button-4)_130%,var(--sweep-button-3)_160%,var(--sweep-button-2)_180%,var(--sweep-button-1)_200%)]",
-  "bg-size-[200%_100%] bg-position-[0%_0%] text-primary-foreground",
+  "bg-size-[200%_100%] bg-position-[0%_0%] text-(--on-sweep-button)",
   "transition-[background-position,color] duration-[220ms,160ms] ease-[cubic-bezier(0.23,1,0.32,1)]",
   "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-position-[100%_0%]",
   "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-(--on-sweep-button-hover)",
-  "active:text-primary-foreground",
+  "active:text-(--on-sweep-button)",
 ].join(" ")
 
 // The hover colours are CSS, not Motion, which would leave the old theme's colour behind when the theme changes mid-hover.
