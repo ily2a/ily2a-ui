@@ -41,7 +41,7 @@ export function Switch({ label, description, error, className, disabled, ...rest
     <Field
       disabled={disabled}
       invalid={error ? true : undefined}
-      className={cn("flex items-start justify-between gap-6 data-[disabled]:opacity-50", className)}
+      className={cn("relative flex items-start justify-between gap-6 data-[disabled]:opacity-50", className)}
     >
       {(label || description || error) && (
         <div className="flex min-w-0 flex-col gap-1">

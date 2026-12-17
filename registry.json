@@ -10,8 +10,8 @@
       "description": "ily2a.net's button: primary, dark, cta, glass, surface, back-to-top, destructive, sweep, ghost and close, in three heights, with hover, press, focus, disabled and loading states, and an optional cursor spotlight. Built on UI SDK's Button and Motion.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -197,8 +197,8 @@
       "description": "ily2a.net's Book a call: a link to your booking page that opens it in a dialog, with a loading state, a way out if it fails, and Cal.com's close and height messages handled. Built on UI SDK's Dialog and the ily2a Button.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/button"
@@ -229,8 +229,8 @@
       "description": "ily2a.net's GitHub link: hover or focus it for a card with your avatar, a count-up of the year's contributions and the weeks of squares. Built on UI SDK's Hover Card, with a fetch helper for the data.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -275,8 +275,8 @@
       "description": "ily2a.net's text field: a label that floats into a notch in the outline, and a password field with a show and hide toggle. Built on UI SDK's Field, Input and Password Input, with Motion.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -304,8 +304,8 @@
       "title": "Search bar",
       "description": "A search to type in, with a clear button, and a button that looks like it to open a command menu. Three heights. Built on UI SDK's Input.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -495,8 +495,8 @@
       "title": "Textarea",
       "description": "The ily2a Input's floating label and notched outline on a text area that grows with what's typed, or to the height you drag it to. Built on UI SDK's Textarea.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -516,8 +516,8 @@
       "description": "The boxes for a login code: they shake when it's wrong, and light up with a tick when it's right. Paste and autofill work. Built on UI SDK's OTP Input and Field.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -548,8 +548,8 @@
       "title": "File upload",
       "description": "A place to drop files, with a ring per file that fills as it goes up and turns into a tick, and another try if it fails. Built on UI SDK's File Input and Field.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -581,8 +581,8 @@
       "description": "The ily2a Input's floating label and notched outline on a select whose list unrolls from the field, with a tick that draws itself. Built on UI SDK's Select.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -617,8 +617,8 @@
       "description": "The ily2a Select you can type in, for long lists: the letters that match light up. Built on UI SDK's Combobox.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -653,8 +653,8 @@
       "description": "A checkbox whose tick draws itself on and erases itself off, with a mixed state, a label, a description and groups. Built on UI SDK's Checkbox and Field.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -681,8 +681,8 @@
       "description": "One choice out of a few, with a dot that pops in. Built on UI SDK's Radio Group and Field.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -709,8 +709,8 @@
       "description": "A switch whose thumb stretches while it's held, slides over, and draws a tick once it's on. Built on UI SDK's Switch and Field.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -737,8 +737,8 @@
       "description": "A slider whose thumb stretches round its number while it's held, and whose track gives when you pull past its ends, for one value or a range, with a label, a format and an error. Built on UI SDK's Slider and Field.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -764,8 +764,8 @@
       "title": "Tabs",
       "description": "Tabs with a thumb that slides to the picked one, whatever its width, across or down. Built on UI SDK's Tabs.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -795,8 +795,8 @@
       "title": "Accordion",
       "description": "Rows that open and close smoothly to the height of what's in them. Built on UI SDK's Accordion.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -821,8 +821,8 @@
       "description": "A menu that grows out of its button, with icons, shortcuts, submenus, and settings that tick themselves. Built on UI SDK's Menu.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -853,8 +853,8 @@
       "title": "Dialog",
       "description": "A frosted dialog that becomes a sheet on phones, where you drag it down to close, with a body that scrolls between its title and its buttons. Built on UI SDK's Dialog.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -881,8 +881,8 @@
       "title": "Command menu",
       "description": "A ⌘K search over the page, for pages and actions: the highlight glides between results and the letters that match light up. Built on UI SDK's Command and Dialog.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {
@@ -914,8 +914,8 @@
       "description": "Saved, sent, failed: a message that draws the copy button's tick and sends its ring out from the edge. Stacks, swipes away, and follows a promise. Built on UI SDK's Toast.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "files": [
         {

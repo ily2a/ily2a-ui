@@ -142,7 +142,7 @@ export function FileUpload({
           onReject?.(files, details)
           setRejected(files.map(({ file, reasons }) => rejectMessage(file, reasons[0] ?? "")))
         }}
-        className="flex flex-col gap-2"
+        className="relative flex flex-col gap-2"
       >
         <FileInputDropzone
           className={cn(

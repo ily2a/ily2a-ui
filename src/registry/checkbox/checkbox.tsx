@@ -70,7 +70,7 @@ export function Checkbox({ label, description, error, className, disabled, ...re
     <Field
       disabled={disabled}
       invalid={error ? true : undefined}
-      className={cn("flex items-start gap-3 data-[disabled]:opacity-50", className)}
+      className={cn("relative flex items-start gap-3 data-[disabled]:opacity-50", className)}
     >
       <SdkCheckbox
         {...rest}
@@ -104,7 +104,7 @@ export type CheckboxGroupProps = Omit<ComponentProps<typeof SdkCheckboxGroup>, "
 /** Checkboxes under one name. Its value is the list of the ones that are checked. */
 export function CheckboxGroup({ label, description, error, className, disabled, children, ...rest }: CheckboxGroupProps) {
   return (
-    <Field disabled={disabled} invalid={error ? true : undefined} className={cn("flex flex-col gap-3", className)}>
+    <Field disabled={disabled} invalid={error ? true : undefined} className={cn("relative flex flex-col gap-3", className)}>
       {label && <FieldLabel className={cn("text-sm leading-normal font-medium text-foreground", disabled && "opacity-50")}>{label}</FieldLabel>}
       <SdkCheckboxGroup {...rest} disabled={disabled} className="flex flex-col gap-3">
         {children}

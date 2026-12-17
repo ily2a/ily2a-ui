@@ -66,7 +66,7 @@ export type RadioProps = Omit<ComponentProps<typeof SdkRadio>, "className" | "st
 /** One choice. Without a label, give it an aria-label. */
 export function Radio({ label, description, className, disabled, ...rest }: RadioProps) {
   return (
-    <Field disabled={disabled} className={cn("flex items-start gap-3 has-data-[disabled]:opacity-50", className)}>
+    <Field disabled={disabled} className={cn("relative flex items-start gap-3 has-data-[disabled]:opacity-50", className)}>
       <SdkRadio
         {...rest}
         disabled={disabled}
