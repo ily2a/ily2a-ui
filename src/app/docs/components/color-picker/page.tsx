@@ -23,6 +23,7 @@ export default function ColorPickerPage() {
   presets={["thistle", "mediumpurple", "royalblue", "seagreen"]}
 />`}
       install="It lands in components/ily2a/color-picker.tsx with the Button, the Input and the Popover, and installs UI SDK and Motion for you."
+      popup
       usage={`"use client"
 
 import { useState } from "react"

@@ -32,7 +32,11 @@ const PRESSED = {
   onBlur: (event: FocusEvent<HTMLElement>) => void delete event.currentTarget.dataset.pressed,
 }
 // Every hue at full strength. UI SDK draws the rail in the colour's own strength, so on black it's all black.
-const HUES = "bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)] rtl:bg-[linear-gradient(to_left,red,yellow,lime,cyan,blue,magenta,red)]"
+const HUES = {
+  even: "bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)] rtl:bg-[linear-gradient(to_left,red,yellow,lime,cyan,blue,magenta,red)]",
+  // The same hues, where OKLCH puts them.
+  oklch: "bg-[linear-gradient(to_right,deeppink,red_8%,orange_20%,yellow_30%,lime_40%,cyan_54%,blue_73%,magenta_91%,deeppink)] rtl:bg-[linear-gradient(to_left,deeppink,red_8%,orange_20%,yellow_30%,lime_40%,cyan_54%,blue_73%,magenta_91%,deeppink)]",
+}
 // Shows through a see-through colour.
 const CHECKS = "bg-[repeating-conic-gradient(var(--slider-track)_0_25%,var(--field)_0_50%)] bg-size-[8px_8px]"
 
@@ -56,12 +60,12 @@ type Shared = Omit<SdkProps, "className" | "style" | "render" | "children" | "sp
 const named = (label?: string) => (label ? { "aria-label": label } : {})
 
 /** A rail of colours. Its ring stretches round its number while it's held, like the Slider's thumb. */
-function Rail({ channel, label, rainbow }: { channel: "hue" | "alpha"; label?: string; rainbow?: boolean }) {
+function Rail({ channel, label, fill }: { channel: "hue" | "alpha"; label?: string; fill: string }) {
   return (
     // The rail is wider than the part that counts, so the ring stays inside it at both ends.
     <ColorPickerSlider channel={channel} {...PRESSED} className="group/rail mx-2.5 flex h-6 cursor-pointer items-center data-[disabled]:cursor-not-allowed pointer-coarse:h-11">
       <span aria-hidden="true" className={cn("absolute -inset-x-2.5 h-3 overflow-hidden rounded-full", channel === "alpha" && CHECKS)}>
-        <span className={cn("block size-full", rainbow ? HUES : "[background:var(--color-slider-background)]")} />
+        <span className={cn("block size-full", fill)} />
       </span>
       <ColorPickerSliderThumb
         {...named(label)}
@@ -103,7 +107,7 @@ function Controls({ space = "hsv", alpha, areaLabel, hueLabel, alphaLabel, dropp
           className={cn(
             THUMB,
             // A drop of the colour. Held, it swells and glows.
-            "size-5 -translate-1/2 rounded-full bg-(--color-picker-color)",
+            "size-5 -translate-1/2 rounded-full bg-(--color-picker-color) rtl:translate-x-1/2",
             "transition-[left,right,top,bottom,width,height,box-shadow] group-active/area:transition-[width,height,box-shadow]",
             "group-active/area:not-data-[disabled]:size-8 group-active/area:not-data-[disabled]:shadow-[0_0_0_1px_color-mix(in_oklab,var(--scrim)_40%,transparent),inset_0_0_0_1px_color-mix(in_oklab,var(--scrim)_40%,transparent),0_0_32px_var(--color-picker-color)]",
             "group-not-data-pressed/area:focus-visible:ring-2 group-not-data-pressed/area:focus-visible:ring-ring group-not-data-pressed/area:focus-visible:ring-offset-2 group-not-data-pressed/area:focus-visible:ring-offset-background",
@@ -121,8 +125,8 @@ function Controls({ space = "hsv", alpha, areaLabel, hueLabel, alphaLabel, dropp
           </svg>
         </ColorPickerEyeDropper>
         <div className="min-w-0 flex-1">
-          <Rail channel="hue" label={hueLabel} rainbow={space !== "oklch"} />
-          {alpha && <Rail channel="alpha" label={alphaLabel} />}
+          <Rail channel="hue" label={hueLabel} fill={space === "oklch" ? HUES.oklch : HUES.even} />
+          {alpha && <Rail channel="alpha" label={alphaLabel} fill="[background:var(--color-slider-background)]" />}
         </div>
       </div>
     </>

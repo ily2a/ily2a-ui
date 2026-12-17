@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 // breaks in someone else's app, after `npx shadcn add`, where we'd never see it.
 
 type RegistryFile = { path: string; type: string; target?: string }
-type RegistryItem = { name: string; type: string; files?: RegistryFile[]; dependencies?: string[]; registryDependencies?: string[] }
+type RegistryItem = { name: string; type: string; files?: RegistryFile[]; dependencies?: string[]; registryDependencies?: string[]; css?: Record<string, unknown> }
 
 const ROOT = process.cwd()
 const REGISTRY_DIR = path.join(ROOT, 'src', 'registry')
@@ -57,6 +57,21 @@ describe('registry.json', () => {
     const listed = new Set(files.map(({ file }) => file.path))
     const orphans = sourceFiles(REGISTRY_DIR).filter(file => !listed.has(file))
     expect(orphans).toEqual([])
+  })
+})
+
+// shadcn adds UI SDK's layer below Tailwind's, where a popup loses its padding.
+describe('docs pages', () => {
+  const pages = path.join(ROOT, 'src', 'app', 'docs', 'components')
+  const sections = readdirSync(pages, { recursive: true, encoding: 'utf8' })
+    .filter(file => file.endsWith('.tsx'))
+    .flatMap(file => readFileSync(path.join(pages, file), 'utf8').split(/<Item(?:Page|Section)\b/).slice(1))
+
+  it('tell people to move the layer for every item that adds it', () => {
+    const adds = registry.items.filter(item => Object.keys(item.css ?? {}).some(rule => rule.includes('layer.css')))
+    expect(adds.length).toBeGreaterThan(0)
+    const silent = adds.filter(({ name }) => !sections.some(text => text.includes(`name="${name}"`) && /^\s+popup\s*$/m.test(text)))
+    expect(silent.map(item => item.name)).toEqual([])
   })
 })
 
