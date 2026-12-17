@@ -28,7 +28,7 @@ const POPUP = [
   "z-50 max-h-(--available-height) min-w-48 overflow-y-auto overscroll-contain rounded-lg border border-(--glass-border) bg-popover p-1 text-popover-foreground shadow-[0_8px_32px_var(--shadow-deep)] outline-none",
   // It grows out of its trigger, and leaves faster than it came.
   "origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-  "data-ending-style:scale-97 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-95 data-starting-style:opacity-0",
+  "data-ending-style:scale-97 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-97 data-starting-style:opacity-0",
   "motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
 ].join(" ")
 

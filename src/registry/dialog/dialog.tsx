@@ -96,7 +96,7 @@ export function DialogBody({ className, ...props }: ComponentProps<"div">) {
 export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div className="@container shrink-0">
-      <div {...props} className={cn("flex flex-col-reverse gap-3 @xs:flex-row @xs:justify-end", className)} />
+      <div {...props} className={cn("flex flex-col gap-3 @xs:flex-row @xs:justify-end", className)} />
     </div>
   )
 }
