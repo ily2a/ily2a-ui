@@ -59,8 +59,8 @@ export function Toggle({ size = "default", className, ...props }: ToggleProps) {
   )
 }
 
-/** Slides under the pressed toggle. It fades in where it's needed when nothing was pressed, and out when the pressed one is let go. Pagination slides it too, under the current page. */
-export function SlidingThumb({ on = "aria-pressed", value = "true" }: { on?: string; value?: string }) {
+/** Slides under the pressed toggle. It fades in where it's needed when nothing was pressed, and out when the pressed one is let go. Pagination and Calendar slide it too. */
+export function SlidingThumb({ on = "aria-pressed", value = "true", className }: { on?: string; value?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
@@ -110,6 +110,7 @@ export function SlidingThumb({ on = "aria-pressed", value = "true" }: { on?: str
         "pointer-events-none absolute -z-10 rounded-md bg-(--switch-thumb) opacity-0 shadow-[0_1px_2px_var(--shadow-deep)]",
         "transition-opacity data-sliding:transition-[opacity,left,top,width,height] motion-reduce:data-sliding:transition-none data-visible:opacity-100",
         EASE,
+        className,
       )}
     />
   )

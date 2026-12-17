@@ -54,8 +54,8 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 ### Forms
 
 - [Input](https://ui.ily2a.net/docs/components/input): A label that floats into a notch in the outline, and a password field.
-- [Search bar](https://ui.ily2a.net/docs/components/search-bar): Type in it, or open a command menu with it.
 - [Textarea](https://ui.ily2a.net/docs/components/textarea): Grows with what you type.
+- [Search bar](https://ui.ily2a.net/docs/components/search-bar): Type in it, or open a command menu with it.
 - [Code input](https://ui.ily2a.net/docs/components/code-input): Shakes when it's wrong, ticks when it's right.
 - [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.
 - [Combobox](https://ui.ily2a.net/docs/components/combobox): The Select, but you can type in it.
@@ -63,36 +63,42 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Radio group](https://ui.ily2a.net/docs/components/radio-group): A dot that pops into your pick.
 - [Switch](https://ui.ily2a.net/docs/components/switch): Stretches, slides, ticks.
 - [Slider](https://ui.ily2a.net/docs/components/slider): A thumb that opens round its number. Ranges too.
+- [Date picker](https://ui.ily2a.net/docs/components/date-picker): Type a date, or pick it. A start and an end too.
+- [Calendar](https://ui.ily2a.net/docs/components/calendar): A fill that slides to your day.
 - [File upload](https://ui.ily2a.net/docs/components/file-upload): A ring that fills, then closes into a tick.
 
 ### Navigation
 
-- [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
 - [Tabs](https://ui.ily2a.net/docs/components/tabs): A thumb that slides to your pick.
 - [Pagination](https://ui.ily2a.net/docs/components/pagination): Slides to your page, and shortens to fit.
-- [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
 - [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search with a highlight that glides.
+- [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
+- [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
 
-### Popups and feedback
+### Popups
 
 - [Dialog](https://ui.ily2a.net/docs/components/dialog): On a phone, a sheet you drag down.
 - [Alert dialog](https://ui.ily2a.net/docs/components/alert-dialog): Wants an answer, and nudges until it gets one.
 - [Dropdown menu](https://ui.ily2a.net/docs/components/dropdown-menu): Grows out of its button: icons, shortcuts, submenus.
 - [Popover](https://ui.ily2a.net/docs/components/popover): Grows out of its button and holds anything.
 - [Tooltip](https://ui.ily2a.net/docs/components/tooltip): One hint that glides along a row of buttons.
+
+### Feedback
+
 - [Toast](https://ui.ily2a.net/docs/components/toast): Saved, sent, failed, with the same tick.
 - [Alert](https://ui.ily2a.net/docs/components/alert): Stays on the page, and draws its glyph.
-- [Progress](https://ui.ily2a.net/docs/components/progress): A bar whose number ends as a tick.
 - [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring that ends as a tick.
 - [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): A light over what's coming.
+- [Progress](https://ui.ily2a.net/docs/components/progress): A bar whose number ends as a tick.
 
 ### Content
 
 - [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): Frosted, with a glow that follows you.
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
-- [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
 - [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
 - [Avatar](https://ui.ily2a.net/docs/components/avatar): A row that steps aside for the one you point at.
+- [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
+- [Carousel](https://ui.ily2a.net/docs/components/carousel): A marker that follows your finger.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
 

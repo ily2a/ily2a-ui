@@ -17,6 +17,8 @@ describe("llms.txt", () => {
   it("flags the popups that need the CSS line moved", () => {
     expect(text).toContain("`@ily2a/dialog` (popup)")
     expect(text).not.toContain("`@ily2a/button` (popup)")
+    // Its CSS is only keyframes.
+    expect(text).not.toContain("`@ily2a/carousel` (popup)")
   })
 })
 

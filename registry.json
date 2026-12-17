@@ -759,6 +759,74 @@
       }
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month of days with a fill that slides to the one you pick, and a band for a range. Built on UI SDK's Calendar and the ily2a Toggle.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/registry/calendar/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/calendar.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "calendar-range": "color-mix(in oklab, var(--primary) 20%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "calendar-range": "color-mix(in oklab, var(--primary) 20%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "The ily2a Input's floating label on a field you type a date in, with a calendar that grows out of it. One date, or a start and an end. Built on UI SDK's Date Picker and the ily2a Calendar.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/calendar",
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/date-picker/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/date-picker.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -876,6 +944,45 @@
         },
         "dark": {
           "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides you swipe, drag or step through, with a marker that follows your finger and fills with the time when they turn on their own. Built on UI SDK's Carousel.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carousel/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/carousel.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "carousel-marker": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "carousel-marker": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        }
+      },
+      "css": {
+        "@keyframes carousel-fill": {
+          "from": {
+            "scale": "0 1"
+          },
+          "to": {
+            "scale": "1 1"
+          }
         }
       }
     },

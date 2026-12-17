@@ -19,7 +19,7 @@ const LIBRARY_ONLY = new Set([
   'card-foreground', 'popover', 'popover-foreground', 'secondary', 'secondary-foreground',
   'muted', 'text-subtle', 'accent', 'accent-foreground', 'border', 'input',
   'on-scrim', 'close-button-shade', 'on-sweep-button', 'on-sweep-button-hover', 'on-destructive',
-  'item-highlight', 'slider-track', 'skeleton', 'skeleton-shine', 'avatar',
+  'item-highlight', 'slider-track', 'skeleton', 'skeleton-shine', 'avatar', 'calendar-range', 'carousel-marker',
   'hero-bg-1', 'hero-bg-2', 'hero-bg-3', 'hero-bg-4',
   'code-text', 'code-muted', 'code-comment', 'code-keyword', 'code-string', 'code-function', 'code-constant',
 ].map((role) => `--color-${role}`).concat('--radius-sm', '--radius-md', '--radius-lg', '--radius-xl'))

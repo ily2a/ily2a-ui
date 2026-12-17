@@ -2,7 +2,10 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { TeamDemo } from "@/components/demos/avatar-demo"
 import { BackgroundDemo } from "@/components/demos/background-demo"
+import { CalendarDemo } from "@/components/demos/calendar-demo"
+import { CarouselDemo } from "@/components/demos/carousel-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
+import { DatePickerDemo } from "@/components/demos/date-picker-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
 import { OpenAlertDialog, OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
@@ -90,6 +93,21 @@ const CARDS: Record<string, Card> = {
     note: "Drop a file: its ring fills, then closes into a tick.",
     preview: <UploadDemo />,
     box: "[data-slot=file-input-dropzone]",
+  },
+  "Date picker": {
+    note: "A field you type a date in, with a calendar to pick it from. One date, or a start and an end.",
+    preview: <DatePickerDemo />,
+    box: "input",
+  },
+  Calendar: {
+    note: "A month of days, with a fill that slides to the one you pick.",
+    preview: <CalendarDemo />,
+    parts: { arrow: "button", grid: "table" },
+  },
+  Carousel: {
+    note: "Slides you swipe, drag or step through, with a marker that follows your finger.",
+    preview: <CarouselDemo className="max-w-64" />,
+    parts: { slides: "[data-slot=carousel-viewport]", button: "button:not([role=tab])" },
   },
   Select: {
     note: "The Input's outline, with a list that unrolls from it.",

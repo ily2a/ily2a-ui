@@ -147,17 +147,21 @@ export default async function Home() {
               <Cards.GitHubCard handle={DEMO_HANDLE} activity={activity} />
             </Showcase>
 
+            <Showcase name="Toggle" note="A thumb that slides to your pick, or lets go." href="/docs/components/toggle" parts={{ toggle: "[aria-pressed]" }}>
+              <Cards.AlignDemo />
+            </Showcase>
+
             <Showcase name="Input" note="A label that floats into a notch in the outline." href="/docs/components/input" box="input">
               <Cards.InputCard />
+            </Showcase>
+
+            <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea" box="textarea">
+              <Cards.TextareaCard />
             </Showcase>
 
             {/* As wide as the grid too. */}
             <Showcase name="Search bar" note="Type in it, or open a command menu with it." href="/docs/components/search-bar" parts={{ box: "[data-slot=input-group]" }} className="tab:col-span-2 xl:col-span-3">
               <Cards.SearchDemo />
-            </Showcase>
-
-            <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea" box="textarea">
-              <Cards.TextareaCard />
             </Showcase>
 
             <Showcase name="Select" note="A list that unrolls from the field." href="/docs/components/select" box="button">
@@ -180,12 +184,17 @@ export default async function Home() {
               <Cards.SwitchCard />
             </Showcase>
 
-            <Showcase name="Toggle" note="A thumb that slides to your pick, or lets go." href="/docs/components/toggle" parts={{ toggle: "[aria-pressed]" }}>
-              <Cards.AlignDemo />
+            {/* The tall ones share a row, so the Carousel comes early. */}
+            <Showcase name="Date picker" space={400} note="Type a date, or pick it." href="/docs/components/date-picker" box="input">
+              <Cards.DatePickerDemo />
             </Showcase>
 
-            <Showcase name="Floating nav" note="Slides up, then follows you down the page." href="/docs/components/floating-nav" className="tab:col-span-2">
-              <Cards.NavDemo craft="#components" skills="#built-on" />
+            <Showcase name="Calendar" space={400} note="A fill that slides to your day." href="/docs/components/calendar" parts={{ arrow: "button", grid: "table" }}>
+              <Cards.CalendarDemo />
+            </Showcase>
+
+            <Showcase name="Carousel" space={400} note="A marker that follows your finger." href="/docs/components/carousel" parts={{ slides: "[data-slot=carousel-viewport]", button: "button:not([role=tab])" }}>
+              <Cards.CarouselDemo />
             </Showcase>
 
             <Showcase name="Tabs" note="A thumb that slides to your pick." href="/docs/components/tabs" parts={{ tab: "[role=tab]" }}>
@@ -196,21 +205,25 @@ export default async function Home() {
               <Cards.PaginationDemo size="sm" />
             </Showcase>
 
+            <Showcase name="Command menu" note="A ⌘K search with a highlight that glides." href="/docs/components/command-menu" box="button">
+              <Cards.CommandDemo />
+            </Showcase>
+
+            <Showcase name="Floating nav" note="Slides up, then follows you down the page." href="/docs/components/floating-nav" className="tab:col-span-2">
+              <Cards.NavDemo craft="#components" skills="#built-on" />
+            </Showcase>
+
             <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
               <Cards.ContentsCard />
             </Showcase>
 
-            <Showcase name="Command menu" note="A ⌘K search with a highlight that glides." href="/docs/components/command-menu" box="button">
-              <Cards.CommandDemo />
+            <Showcase name="Alert dialog" note="Wants an answer, and nudges until it gets one." href="/docs/components/alert-dialog" box="button">
+              <Cards.AlertDialogDemo />
             </Showcase>
 
             <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu" box="button">
               <Cards.MenuDemo />
               <Cards.SettingsMenuDemo />
-            </Showcase>
-
-            <Showcase name="Alert dialog" note="Wants an answer, and nudges until it gets one." href="/docs/components/alert-dialog" box="button">
-              <Cards.AlertDialogDemo />
             </Showcase>
 
             <Showcase name="Popover" note="Grows out of its button and holds anything." href="/docs/components/popover" box="button">
@@ -229,15 +242,15 @@ export default async function Home() {
               <Cards.ClosingAlertDemo />
             </Showcase>
 
-            <Showcase name="Progress" space={110} note="A bar whose number ends as a tick." href="/docs/components/progress" parts={{ track: "[data-slot=progress-track]" }}>
-              <Cards.ProgressBarDemo />
-            </Showcase>
-
             <Showcase name="Loading" space={160} note="A ring that ends as a tick, and a light over what's coming." href="/docs/components/loading" className="tab:col-span-2">
               <div className="flex w-full flex-wrap items-end justify-center gap-12">
                 <Cards.ProgressDemo />
                 <Cards.SkeletonDemo />
               </div>
+            </Showcase>
+
+            <Showcase name="Progress" space={110} note="A bar whose number ends as a tick." href="/docs/components/progress" parts={{ track: "[data-slot=progress-track]" }}>
+              <Cards.ProgressBarDemo />
             </Showcase>
 
             <Showcase name="Glass card" note="Frosted, with a glow that follows you." href="/docs/components/card#glass-card" box="div">
@@ -248,16 +261,16 @@ export default async function Home() {
               <Cards.ProjectCardCard />
             </Showcase>
 
-            <Showcase name="Accordion" space={155} note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
-              <Cards.AccordionCard />
-            </Showcase>
-
             <Showcase name="Badge" note="A status or a tag, with a dot that says it's live." href="/docs/components/badge" box="[data-slot=badge]">
               <Cards.BadgeCard />
             </Showcase>
 
             <Showcase name="Avatar" note="A row that steps aside for the one you point at." href="/docs/components/avatar" parts={{ face: "[data-slot=avatar]" }}>
               <Cards.TeamDemo />
+            </Showcase>
+
+            <Showcase name="Accordion" space={155} note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
+              <Cards.AccordionCard />
             </Showcase>
 
             <Showcase name="Kbd" note="Press the real keys, and these go down." href="/docs/components/kbd" parts={{ key: "[data-slot=kbd-key]" }}>

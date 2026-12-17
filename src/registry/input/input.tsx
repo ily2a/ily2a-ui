@@ -212,12 +212,17 @@ export function FloatingField({
   disabled,
   className,
   error,
+  invalid,
   ...body
-}: Omit<BodyProps, "invalid"> & { disabled?: boolean }) {
+}: Omit<BodyProps, "invalid"> & {
+  disabled?: boolean
+  /** Invalid with the reason said elsewhere, like under a pair of fields. */
+  invalid?: boolean
+}) {
   return (
     <Field
       disabled={disabled}
-      invalid={error ? true : undefined}
+      invalid={error || invalid ? true : undefined}
       className={cn("flex flex-col gap-2 data-[disabled]:opacity-50", className)}
       render={(props, state) => (
         <div {...props}>

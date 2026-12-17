@@ -18,7 +18,7 @@ export function docsHref(item: Pick<Item, "title">): string | undefined {
 }
 
 /** Popups bring a CSS import that has to sit above Tailwind's. */
-const isPopup = (item: Item) => "css" in item
+const isPopup = (item: Item) => Object.keys(item.css ?? {}).some((rule) => rule.includes("layer.css"))
 
 function line(item: Item) {
   return `- [${item.title}](${SITE_URL}${docsHref(item)}): \`@ily2a/${item.name}\`${isPopup(item) ? " (popup)" : ""}. ${item.description}`
