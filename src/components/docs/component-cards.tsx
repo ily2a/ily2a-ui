@@ -8,6 +8,7 @@ import { ChatDemo } from "@/components/demos/chat-demo"
 import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
 import { PromptDemo } from "@/components/demos/chat-parts-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
+import { ColorPickerDemo } from "@/components/demos/color-picker-demo"
 import { CropperDemo } from "@/components/demos/cropper-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
 import { Checklist } from "@/components/demos/device-demo"
@@ -97,6 +98,11 @@ const CARDS: Record<string, Card> = {
     note: "The boxes for a login code. They shake when it's wrong and tick when it's right.",
     preview: <CodeDemo />,
     parts: { box: "[data-slot=otp-input-slot]" },
+  },
+  "Color picker": {
+    note: "Drag to a colour, or type one. The thumb is a drop of it, and swells while you hold it.",
+    preview: <ColorPickerDemo />,
+    parts: { area: "[data-slot=color-picker-area]" },
   },
   "File upload": {
     note: "Drop a file: its ring fills, then closes into a tick.",

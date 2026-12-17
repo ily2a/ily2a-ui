@@ -306,12 +306,19 @@ export default async function Home() {
               <Cards.AttachmentDemo />
             </Showcase>
 
-            <Showcase name="Questionnaire" space={330} note="The assistant asks, you tap, the light moves on." href="/docs/components/questionnaire" box="[data-slot=questionnaire]" className="tab:col-span-2">
+            <Showcase name="Questionnaire" space={330} note="The assistant asks, you tap, the light moves on." href="/docs/components/questionnaire" box="[data-slot=questionnaire]" className="tab:col-span-2 xl:col-span-3">
               <Cards.QuestionnaireDemo />
             </Showcase>
 
             <Showcase name="Image cropper" space={330} note="Turn the photo, and your crop turns with it." href="/docs/components/image-cropper" box="[data-slot=image-cropper-viewport]">
               <Cards.CropperDemo />
+            </Showcase>
+
+            <Showcase name="Color picker" space={352} note="A drop of colour that swells while you hold it." href="/docs/components/color-picker" parts={{ area: "[data-slot=color-picker-area]" }} className="tab:col-span-2">
+              <div className="flex w-full flex-wrap items-center justify-center gap-12">
+                <Cards.ColorPickerDemo />
+                <Cards.ColorFieldDemo />
+              </div>
             </Showcase>
 
             <Showcase name="Device frame" space={502} note="A live screen in a phone or a browser window." href="/docs/components/device-frame" className="tab:col-span-2">

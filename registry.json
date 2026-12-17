@@ -575,6 +575,49 @@
       }
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "An area and a hue to drag in, whose thumb is a drop of the color that swells while it's held, with presets, an eyedropper and a field that reads any CSS color. In the page, or behind a field's swatch. Built on UI SDK's Color Picker.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/input",
+        "@ily2a/popover"
+      ],
+      "files": [
+        {
+          "path": "src/registry/color-picker/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/color-picker.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "scrim": "color-mix(in oklab, black 70%, transparent)",
+          "on-scrim": "white",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "glass-border": "var(--border)",
+          "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "scrim": "color-mix(in oklab, black 70%, transparent)",
+          "on-scrim": "white",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "glass-border": "var(--border)",
+          "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
       "name": "image-cropper",
       "type": "registry:ui",
       "title": "Image cropper",
