@@ -40,6 +40,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Date picker", href: "/docs/components/date-picker", keywords: ["date field", "date range", "birthday", "booking"] },
       { title: "Calendar", href: "/docs/components/calendar", keywords: ["month", "date", "days", "range"] },
       { title: "File upload", href: "/docs/components/file-upload", keywords: ["dropzone", "attachment", "drag"] },
+      { title: "Image cropper", href: "/docs/components/image-cropper", keywords: ["crop", "avatar", "photo", "profile picture", "rotate", "zoom"] },
     ],
   },
   {

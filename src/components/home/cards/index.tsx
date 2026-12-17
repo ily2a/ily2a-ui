@@ -54,6 +54,7 @@ export const AlignDemo = dynamic(() => import("@/components/demos/toggle-demo").
 export const TooltipDemo = dynamic(() => import("@/components/demos/tooltip-demo").then((file) => file.TooltipDemo), { ssr: false })
 export const ToastDemo = dynamic(() => import("@/components/demos/toast-demo").then((file) => file.ToastDemo), { ssr: false })
 export const UploadDemo = dynamic(() => import("@/components/demos/upload-demo").then((file) => file.UploadDemo), { ssr: false })
+export const CropperDemo = dynamic(() => import("@/components/demos/cropper-demo").then((file) => file.CropperDemo), { ssr: false })
 export const ChatDemo = dynamic(() => import("@/components/demos/chat-demo").then((file) => file.ChatDemo), { ssr: false })
 export const MessageDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.MessageDemo), { ssr: false })
 export const PromptDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.PromptDemo), { ssr: false })

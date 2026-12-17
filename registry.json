@@ -575,6 +575,46 @@
       }
     },
     {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image cropper",
+      "description": "Pick the part of a photo to keep, by its corners and edges, or move it under a circle that holds still. It turns and flips where it is, with thirds that draw in while you drag. Built on UI SDK's Image Cropper.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/image-cropper/image-cropper.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/image-cropper.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "scrim": "color-mix(in oklab, black 70%, transparent)",
+          "on-scrim": "white",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "glass-border": "var(--border)",
+          "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "scrim": "color-mix(in oklab, black 70%, transparent)",
+          "on-scrim": "white",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "glass-border": "var(--border)",
+          "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",

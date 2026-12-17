@@ -8,6 +8,7 @@ import { ChatDemo } from "@/components/demos/chat-demo"
 import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
 import { PromptDemo } from "@/components/demos/chat-parts-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
+import { CropperDemo } from "@/components/demos/cropper-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
@@ -101,6 +102,11 @@ const CARDS: Record<string, Card> = {
     note: "Drop a file: its ring fills, then closes into a tick.",
     preview: <UploadDemo />,
     box: "[data-slot=file-input-dropzone]",
+  },
+  "Image cropper": {
+    note: "Drag the part to keep. Turn the photo, and the crop turns with it.",
+    preview: <CropperDemo />,
+    box: "[data-slot=image-cropper-viewport]",
   },
   "Date picker": {
     note: "A field you type a date in, with a calendar to pick it from. One date, or a start and an end.",

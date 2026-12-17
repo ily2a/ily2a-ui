@@ -68,6 +68,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Date picker](https://ui.ily2a.net/docs/components/date-picker): Type a date, or pick it. A start and an end too.
 - [Calendar](https://ui.ily2a.net/docs/components/calendar): A fill that slides to your day.
 - [File upload](https://ui.ily2a.net/docs/components/file-upload): A ring that fills, then closes into a tick.
+- [Image cropper](https://ui.ily2a.net/docs/components/image-cropper): A photo that turns under your crop.
 
 ### Navigation
 
