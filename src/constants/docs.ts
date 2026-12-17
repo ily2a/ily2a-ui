@@ -101,6 +101,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     title: "Showpieces",
     items: [
       { title: "Background", href: "/docs/components/background", keywords: ["hero", "webgl", "shader", "animated"] },
+      { title: "Text reveal", href: "/docs/components/text-reveal", keywords: ["text animation", "animated text", "heading", "headline", "split text", "words", "hero"] },
       { title: "Smooth cursor", href: "/docs/components/smooth-cursor" },
       { title: "Password page", href: "/docs/components/password-page" },
     ],

@@ -329,6 +329,10 @@ export default async function Home() {
               <Cards.DeviceDemo />
             </Showcase>
 
+            <Showcase name="Text reveal" space={200} note="Words that come in behind a small light, which stays on as the full stop." href="/docs/components/text-reveal" className="tab:col-span-2 xl:col-span-3">
+              <Cards.RevealDemo />
+            </Showcase>
+
             <Showcase name="Smooth cursor" note="Opens into a label over what you name." href="/docs/components/smooth-cursor">
               <Cards.CursorDemo />
             </Showcase>

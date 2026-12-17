@@ -460,6 +460,79 @@
       }
     },
     {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text reveal",
+      "description": "A heading or a line of text that comes in behind a small light, word by word, when it's scrolled to or with the page. The light can land as the full stop and stay lit. CSS only, no package.",
+      "files": [
+        {
+          "path": "src/registry/text-reveal/text-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/text-reveal.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        },
+        "dark": {
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        }
+      },
+      "css": {
+        "@keyframes text-reveal-wipe": {
+          "from": {
+            "mask": "linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-from) 0 / 220% 100%"
+          },
+          "to": {
+            "mask": "linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-to) 0 / 220% 100%"
+          }
+        },
+        "@keyframes text-reveal-cool": {
+          "from": {
+            "color": "var(--primary)",
+            "filter": "blur(6px)"
+          }
+        },
+        "@keyframes text-reveal-cross": {
+          "from": {
+            "opacity": "1",
+            "inset-inline-start": "0"
+          },
+          "to": {
+            "opacity": "1",
+            "inset-inline-start": "calc(100% + 0.25em)"
+          }
+        },
+        "@keyframes text-reveal-fade": {
+          "from": {
+            "opacity": "1"
+          },
+          "to": {
+            "opacity": "0",
+            "scale": "0.3"
+          }
+        },
+        "@keyframes text-reveal-land": {
+          "from": {
+            "opacity": "1",
+            "inset-inline-start": "0"
+          },
+          "to": {
+            "opacity": "1",
+            "top": "74%",
+            "inset-inline-start": "50%"
+          }
+        },
+        "@keyframes text-reveal-lit": {
+          "from": {
+            "opacity": "0",
+            "text-shadow": "0 0 0.8em var(--primary)"
+          }
+        }
+      }
+    },
+    {
       "name": "smooth-cursor",
       "type": "registry:ui",
       "title": "Smooth cursor",

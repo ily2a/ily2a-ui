@@ -16,6 +16,7 @@ import { NavDemo } from "@/components/demos/nav-demo"
 import { OpenAlertDialog, OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
 import { PaginationDemo } from "@/components/demos/pagination-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
+import { RevealDemo } from "@/components/demos/reveal-demo"
 import { AlignDemo } from "@/components/demos/toggle-demo"
 import { TagDemo } from "@/components/demos/tag-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
@@ -378,6 +379,10 @@ const CARDS: Record<string, Card> = {
     preview: <TableOfContents items={[{ id: "what-you-get", title: "What you get" }, { id: "components", title: "Components" }, { id: "license", title: "License" }]} className="w-40" />,
     parts: { row: "a" },
     still: true,
+  },
+  "Text reveal": {
+    note: "A heading that comes in word by word, behind a small light.",
+    preview: <RevealDemo />,
   },
   "Smooth cursor": {
     note: "A glass square on a spring that opens into a label.",

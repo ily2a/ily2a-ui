@@ -13,6 +13,7 @@ import { Progress } from "@/registry/progress/progress"
 import { ProjectCard } from "@/registry/project-card/project-card"
 import { PromptInput } from "@/registry/prompt-input/prompt-input"
 import { Spinner } from "@/registry/spinner/spinner"
+import { TextReveal } from "@/registry/text-reveal/text-reveal"
 import { Switch } from "@/registry/switch/switch"
 import { TagInput } from "@/registry/tag-input/tag-input"
 
@@ -48,6 +49,7 @@ describe("first render with reduced motion", () => {
     ["PromptInput, busy", <PromptInput key="ui" busy onSend={() => {}} />],
     ["Spinner", <Spinner key="ui" />],
     ["TagInput", <TagInput key="ui" label="Skills" defaultValue={["Motion"]} suggestions={["React"]} />],
+    ["TextReveal", <TextReveal key="ui" lit>One small light.</TextReveal>],
     ["Switch", <Switch key="ui" label="Music" />],
   ])("%s matches the server's", (_, ui) => {
     expect(html(ui, true)).toBe(html(ui, false))

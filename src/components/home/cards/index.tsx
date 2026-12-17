@@ -56,6 +56,7 @@ export const ToastDemo = dynamic(() => import("@/components/demos/toast-demo").t
 export const ColorPickerDemo = dynamic(() => import("@/components/demos/color-picker-demo").then((file) => file.ColorPickerDemo), { ssr: false })
 export const ColorFieldDemo = dynamic(() => import("@/components/demos/color-picker-demo").then((file) => file.ColorFieldDemo), { ssr: false })
 export const TagDemo = dynamic(() => import("@/components/demos/tag-demo").then((file) => file.TagDemo), { ssr: false })
+export const RevealDemo = dynamic(() => import("@/components/demos/reveal-demo").then((file) => file.RevealDemo), { ssr: false })
 export const UploadDemo = dynamic(() => import("@/components/demos/upload-demo").then((file) => file.UploadDemo), { ssr: false })
 export const CropperDemo = dynamic(() => import("@/components/demos/cropper-demo").then((file) => file.CropperDemo), { ssr: false })
 export const ChatDemo = dynamic(() => import("@/components/demos/chat-demo").then((file) => file.ChatDemo), { ssr: false })
