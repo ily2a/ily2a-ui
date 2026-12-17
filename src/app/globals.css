@@ -204,6 +204,7 @@
   --switch-thumb:  var(--color-white-8); /* Web / Mobile switch */
   --item-highlight: var(--color-white-8); /* the row under the pointer, in a select or a menu */
   --slider-track:  var(--color-white-12); /* a slider's rail, under its primary fill */
+  --avatar:         var(--color-white-8); /* a face with no picture, under its initials */
   --skeleton:       var(--color-white-8); /* a loading shape */
   --skeleton-shine: var(--color-white-8); /* the light that passes over it */
   /* GitHub hover card: contribution squares, none to busiest */
@@ -325,6 +326,7 @@
   --color-switch-thumb:                var(--switch-thumb);
   --color-item-highlight:              var(--item-highlight);
   --color-slider-track:                var(--slider-track);
+  --color-avatar:                      var(--avatar);
   --color-skeleton:                    var(--skeleton);
   --color-skeleton-shine:              var(--skeleton-shine);
   --color-contribution-0:              var(--contribution-0);
@@ -522,7 +524,12 @@
 /* Inline <code>: relative em keeps it in step with the type around it */
 .text-inline-code { @apply rounded-chip border border-glass-border bg-glass-bg px-1.5 py-0.5 font-mono text-em-85 text-foreground wrap-anywhere; }
 
-/* The Skeleton's light. Its registry item ships the same keyframes. */
+/* The light of a Progress with no value, then the Skeleton's. Their registry items ship the same keyframes. */
+@keyframes progress-sweep {
+  from { translate: -100%; }
+  to { translate: 250%; }
+}
+
 @keyframes skeleton-sweep {
   to { transform: translateX(200%); }
 }

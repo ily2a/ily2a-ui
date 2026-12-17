@@ -821,6 +821,40 @@
       }
     },
     {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pages of something, as buttons or links, with a thumb that slides to the one you're on. Where there's no room it says Page 3 of 10. Built on UI SDK's Pagination and the ily2a Toggle.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/registry/pagination/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/pagination.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -1065,6 +1099,67 @@
       }
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page: info, success, warning or error, with a glyph that draws itself on, and room for an action and a close button.",
+      "files": [
+        {
+          "path": "src/registry/alert/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/alert.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that fills with your task and ends as a tick, sweeps when nobody knows how far it is, and stops in red when it fails. Built on UI SDK's Progress.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/progress.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        },
+        "dark": {
+          "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        }
+      },
+      "css": {
+        "@keyframes progress-sweep": {
+          "from": {
+            "translate": "-100%"
+          },
+          "to": {
+            "translate": "250%"
+          }
+        }
+      }
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1143,6 +1238,36 @@
           "tag-border": "color-mix(in oklab, var(--foreground) 35%, transparent)",
           "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
           "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Somebody's picture, or their initials until it loads, and groups that overlap and step aside for the one you point at. Built on UI SDK's Avatar.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/avatar.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "avatar": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "image-outline": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "avatar": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "image-outline": "color-mix(in oklab, white 10%, transparent)"
         }
       }
     },

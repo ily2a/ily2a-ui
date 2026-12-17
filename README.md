@@ -69,6 +69,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 
 - [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
 - [Tabs](https://ui.ily2a.net/docs/components/tabs): A thumb that slides to your pick.
+- [Pagination](https://ui.ily2a.net/docs/components/pagination): Slides to your page, and shortens to fit.
 - [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
 - [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search with a highlight that glides.
 
@@ -80,6 +81,8 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Popover](https://ui.ily2a.net/docs/components/popover): Grows out of its button and holds anything.
 - [Tooltip](https://ui.ily2a.net/docs/components/tooltip): One hint that glides along a row of buttons.
 - [Toast](https://ui.ily2a.net/docs/components/toast): Saved, sent, failed, with the same tick.
+- [Alert](https://ui.ily2a.net/docs/components/alert): Stays on the page, and draws its glyph.
+- [Progress](https://ui.ily2a.net/docs/components/progress): A bar whose number ends as a tick.
 - [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring that ends as a tick.
 - [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): A light over what's coming.
 
@@ -89,6 +92,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
 - [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
 - [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
+- [Avatar](https://ui.ily2a.net/docs/components/avatar): A row that steps aside for the one you point at.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
 

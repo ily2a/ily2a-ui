@@ -1,16 +1,19 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { TeamDemo } from "@/components/demos/avatar-demo"
 import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
 import { OpenAlertDialog, OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
+import { PaginationDemo } from "@/components/demos/pagination-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { AlignDemo } from "@/components/demos/toggle-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { COMPONENT_GROUPS } from "@/constants/docs"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
+import { Alert } from "@/registry/alert/alert"
 import { Badge } from "@/registry/badge/badge"
 import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
@@ -19,6 +22,7 @@ import { DeviceFrame } from "@/registry/device-frame/device-frame"
 import { GlassCard } from "@/registry/glass-card/glass-card"
 import { Input } from "@/registry/input/input"
 import { Kbd } from "@/registry/kbd/kbd"
+import { Progress } from "@/registry/progress/progress"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { SearchBar } from "@/registry/search-bar/search-bar"
 import { Select } from "@/registry/select/select"
@@ -187,6 +191,26 @@ const CARDS: Record<string, Card> = {
     preview: <OpenTooltip />,
     box: "div",
     still: true,
+  },
+  Alert: {
+    note: "A message that stays until it's dealt with, with room for an action.",
+    preview: <Alert role="note" type="success" title="Your domain is connected" className={FIELD} />,
+    box: "[data-slot=alert]",
+  },
+  Progress: {
+    note: "Fills with your task and ends as a tick. It can fail, or not know how far it is.",
+    preview: <Progress label="Exporting video" value={60} className="max-w-64" />,
+    parts: { track: "[data-slot=progress-track]" },
+  },
+  Pagination: {
+    note: "A thumb that slides to the page you're on. Where there's no room, Page 2 of 10.",
+    preview: <PaginationDemo />,
+    parts: { arrow: "button" },
+  },
+  Avatar: {
+    note: "A picture or initials, and a row that steps aside for the one you point at.",
+    preview: <TeamDemo />,
+    parts: { face: "[data-slot=avatar]" },
   },
   Badge: {
     note: "A status, a tag or a count, with a dot that says it's live.",

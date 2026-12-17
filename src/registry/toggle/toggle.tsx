@@ -59,9 +59,8 @@ export function Toggle({ size = "default", className, ...props }: ToggleProps) {
   )
 }
 
-// Slides under the pressed toggle. It fades in where it's needed when nothing
-// was pressed, and out when the pressed one is let go.
-function Thumb() {
+/** Slides under the pressed toggle. It fades in where it's needed when nothing was pressed, and out when the pressed one is let go. Pagination slides it too, under the current page. */
+export function SlidingThumb({ on = "aria-pressed", value = "true" }: { on?: string; value?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
@@ -71,7 +70,7 @@ function Thumb() {
 
     // By aria-pressed: a Tooltip around a toggle gives it another data-slot.
     const place = (move: "slide" | "jump") => {
-      const pressed = group.querySelector<HTMLElement>("[aria-pressed=true]")
+      const pressed = group.querySelector<HTMLElement>(`[${on}=${value}]`)
       thumb.toggleAttribute("data-sliding", move === "slide" && !!pressed && thumb.hasAttribute("data-visible"))
       thumb.toggleAttribute("data-visible", !!pressed)
       if (!pressed) return
@@ -88,7 +87,7 @@ function Thumb() {
     thumb.style.transition = ""
 
     const presses = new MutationObserver(() => place("slide"))
-    presses.observe(group, { subtree: true, attributeFilter: ["aria-pressed"] })
+    presses.observe(group, { subtree: true, childList: true, attributeFilter: [on] })
     let first = true
     const resizes = new ResizeObserver(() => {
       // It reports once on its own, as it starts.
@@ -100,7 +99,7 @@ function Thumb() {
       presses.disconnect()
       resizes.disconnect()
     }
-  }, [])
+  }, [on, value])
 
   return (
     <span
@@ -136,7 +135,7 @@ export function ToggleGroup({ size = "default", multiple = false, className, chi
           className,
         )}
       >
-        {!multiple && <Thumb />}
+        {!multiple && <SlidingThumb />}
         {children}
       </SdkToggleGroup>
     </Group>

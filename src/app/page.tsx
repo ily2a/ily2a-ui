@@ -192,6 +192,10 @@ export default async function Home() {
               <Cards.TabsCard />
             </Showcase>
 
+            <Showcase name="Pagination" note="Slides to your page, and shortens to fit." href="/docs/components/pagination" parts={{ arrow: "button" }}>
+              <Cards.PaginationDemo size="sm" />
+            </Showcase>
+
             <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
               <Cards.ContentsCard />
             </Showcase>
@@ -221,6 +225,14 @@ export default async function Home() {
               <Cards.ToastDemo />
             </Showcase>
 
+            <Showcase name="Alert" space={130} note="Stays on the page, and draws its glyph." href="/docs/components/alert" box="[data-slot=alert]">
+              <Cards.ClosingAlertDemo />
+            </Showcase>
+
+            <Showcase name="Progress" space={110} note="A bar whose number ends as a tick." href="/docs/components/progress" parts={{ track: "[data-slot=progress-track]" }}>
+              <Cards.ProgressBarDemo />
+            </Showcase>
+
             <Showcase name="Loading" space={160} note="A ring that ends as a tick, and a light over what's coming." href="/docs/components/loading" className="tab:col-span-2">
               <div className="flex w-full flex-wrap items-end justify-center gap-12">
                 <Cards.ProgressDemo />
@@ -242,6 +254,10 @@ export default async function Home() {
 
             <Showcase name="Badge" note="A status or a tag, with a dot that says it's live." href="/docs/components/badge" box="[data-slot=badge]">
               <Cards.BadgeCard />
+            </Showcase>
+
+            <Showcase name="Avatar" note="A row that steps aside for the one you point at." href="/docs/components/avatar" parts={{ face: "[data-slot=avatar]" }}>
+              <Cards.TeamDemo />
             </Showcase>
 
             <Showcase name="Kbd" note="Press the real keys, and these go down." href="/docs/components/kbd" parts={{ key: "[data-slot=kbd-key]" }}>
