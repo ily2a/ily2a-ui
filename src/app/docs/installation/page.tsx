@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Bullets, Code, DocPage, Lead, Section, Step, Steps } from "@/components/docs/doc-page"
 import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
+import { TextLink } from "@/registry/text-link/text-link"
 import { REGISTRY_URL } from "@/constants/site"
 
 const DESCRIPTION = "Point the shadcn CLI at the @ily2a registry once, then add components by name."
@@ -33,7 +35,17 @@ export default function Page() {
 
 export default function InstallationPage() {
   return (
-    <DocPage group="Getting started" title="Installation" description={DESCRIPTION} sections={SECTIONS}>
+    <DocPage
+      group="Getting started"
+      title="Installation"
+      description={DESCRIPTION}
+      sections={SECTIONS}
+      intro={
+        <Lead>
+          Using a coding agent? <TextLink variant="content" render={<Link href="/docs/agents" />}>It can do this for you</TextLink>.
+        </Lead>
+      }
+    >
       <Section id="requirements" title="Requirements">
         <Bullets>
           <li>React 19.</li>

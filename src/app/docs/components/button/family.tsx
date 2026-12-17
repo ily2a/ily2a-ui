@@ -185,7 +185,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           { name: "iconOnly", type: "boolean", default: "false", description: "Just the icon and its animation, like over a code block. label becomes the accessible name." },
           { name: "copiedLabel", type: "string", default: '"Copied"', description: "The label for 1.2s after a copy." },
           { name: "copiedMessage", type: "string", default: '"Copied to the clipboard"', description: "What screen readers hear once copied." },
-          { name: "failedMessage", type: "string", default: '"Couldn\'t copy it: …"', description: "What they hear when the clipboard is blocked; the label then shows the text." },
+          { name: "failedMessage", type: "string", default: '"Couldn\'t copy it: …"', description: "What they hear when the clipboard is blocked." },
+          { name: "failedLabel", type: "string", default: "text", description: "The label when the clipboard is blocked. It shows the text, to copy by hand; set it when the text is long." },
           { name: "onCopy", type: "(copied: boolean) => void", default: "–", description: "Runs after each press." },
         ]}
         a11y={

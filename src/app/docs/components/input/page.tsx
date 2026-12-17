@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Input, InputClear, PasswordInput } from "@/registry/input/input"
+import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
 import { A11yList, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
 import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
@@ -47,6 +48,17 @@ const CODE = {
 export default function Page() {
   return <Input label="Email" name="email" type="email" autoComplete="email" />
 }`,
+  // Both fields, so an agent knows the password one is there.
+  agents: `import { Input, PasswordInput } from "@/components/ily2a/input"
+
+export default function Page() {
+  return (
+    <form className="flex flex-col gap-4">
+      <Input label="Email" name="email" type="email" autoComplete="email" />
+      <PasswordInput label="Password" name="password" autoComplete="current-password" />
+    </form>
+  )
+}`,
   hero: `<Input label="Email" type="email" />
 <PasswordInput label="Got the password?" />`,
   password: `import { PasswordInput } from "@/components/ily2a/input"
@@ -90,7 +102,7 @@ export default function InputPage() {
       sections={SECTIONS}
       intro={<Tags tags={["UI SDK", "Motion 15", "shadcn registry"]} />}
     >
-      <Preview label="Input preview" className="min-h-70" code={<CodeBlock code={CODE.hero} lang="tsx" label="page.tsx" />}>
+      <Preview label="Input preview" className="min-h-70" code={<CodeBlock code={CODE.hero} lang="tsx" label="page.tsx" />} agents={<AgentPrompt name="input" usage={CODE.agents} />}>
         <div className="flex w-full max-w-90 flex-col gap-4">
           <Input label="Email" type="email" autoComplete="email" />
           <PasswordInput label="Got the password?" autoComplete="off" />

@@ -7,16 +7,19 @@ interface PreviewProps {
   label: string
   /** The rendered code block for the Code tab. */
   code: ReactNode
+  /** The Agents tab, an AgentPrompt. Only on a component's main preview: it would be the same on each example. */
+  agents?: ReactNode
   className?: string
   children: ReactNode
 }
 
-export function Preview({ label, code, className, children }: PreviewProps) {
+export function Preview({ label, code, agents, className, children }: PreviewProps) {
   return (
     <Tabs defaultValue="preview" className="items-stretch">
       <TabsList aria-label={label}>
         <TabsTab value="preview">Preview</TabsTab>
         <TabsTab value="code">Code</TabsTab>
+        {agents && <TabsTab value="agents">Agents</TabsTab>}
       </TabsList>
       <TabsPanel
         value="preview"
@@ -28,6 +31,7 @@ export function Preview({ label, code, className, children }: PreviewProps) {
         {children}
       </TabsPanel>
       <TabsPanel value="code">{code}</TabsPanel>
+      {agents && <TabsPanel value="agents">{agents}</TabsPanel>}
     </Tabs>
   )
 }

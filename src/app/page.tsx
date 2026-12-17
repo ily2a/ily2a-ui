@@ -13,6 +13,7 @@ import * as Cards from "@/components/home/cards"
 import { HeroLead } from "@/components/home/hero-lead"
 import { SocialLinks } from "@/components/home/social-links"
 import { GITHUB_URL } from "@/constants/docs"
+import { AGENT_PROMPT } from "@/lib/agents"
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/constants/site"
 
 export const metadata: Metadata = { title: { absolute: SITE_TITLE }, description: SITE_DESCRIPTION }
@@ -77,13 +78,12 @@ export default async function Home() {
                 <Button variant="glass" render={<Link href="#components" />}>Browse components</Button>
               </div>
               <div className="mt-6 flex w-fit max-w-full items-center gap-2 rounded-control border border-glass-border bg-surface-blur py-1 pr-1 pl-4 backdrop-blur-bar">
-                <code className="truncate font-mono text-14 text-foreground">{INSTALL}</code>
-                <IconCopyButton text={INSTALL} label="Copy the install command" />
+                <code className="font-mono text-14 text-foreground">{AGENT_PROMPT}</code>
+                <IconCopyButton text={AGENT_PROMPT} label="Copy the prompt for your agent" />
               </div>
               <p className="mt-3 text-meta text-foreground">
-                First time?{" "}
-                <TextLink variant="content" className="text-foreground" render={<Link href="/docs/installation" />}>Add the registry</TextLink>{" "}
-                to your app, once.
+                Paste it to your coding agent, or{" "}
+                <TextLink variant="content" className="text-foreground" render={<Link href="/docs/installation" />}>install it yourself</TextLink>.
               </p>
             </div>
           </div>

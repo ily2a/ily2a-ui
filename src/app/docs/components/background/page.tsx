@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { MiniHero } from "@/components/demos/background-demo"
+import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
 import { A11yList, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
 import { Code, DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
@@ -61,6 +62,9 @@ export function Hero() {
   )
 }`
 
+/** The hero example, with another background in it. */
+const usageOf = (background: Background) => USAGE.replaceAll("FoldBackground", background.component).replace("fold-background", item(background))
+
 const COLOURS = `.dark {
   --scene-1: var(--background);  /* the dark it starts and ends in */
   --scene-2: …;                  /* night */
@@ -94,7 +98,8 @@ export default function BackgroundPage() {
           <Preview
             label={`${background.title} preview`}
             className="overflow-hidden p-0"
-            code={<CodeBlock code={USAGE.replaceAll("FoldBackground", background.component).replace("fold-background", item(background))} lang="tsx" label="hero.tsx" />}
+            code={<CodeBlock code={usageOf(background)} lang="tsx" label="hero.tsx" />}
+            agents={<AgentPrompt name={item(background)} usage={usageOf(background)} />}
           >
             <MiniHero title={background.title}>{background.scene}</MiniHero>
           </Preview>

@@ -28,6 +28,16 @@ npx shadcn add @ily2a/button
 
 Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net/r/button.json`.
 
+### With a coding agent
+
+Paste this to Claude Code, Grok Build, Codex, or any agent that can open a web page and run commands:
+
+```
+Set up ily2a/ui from ui.ily2a.net/llms.txt
+```
+
+Each component's docs also have an Agents tab with a prompt to copy. For the shadcn MCP server, see [Agents](https://ui.ily2a.net/docs/agents).
+
 ## Components
 
 ### Actions

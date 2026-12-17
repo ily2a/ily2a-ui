@@ -79,7 +79,9 @@ export type CopyButtonProps = Omit<ButtonProps, "children" | "onCopy"> & {
   copiedLabel?: string
   /** What screen readers hear once copied. */
   copiedMessage?: string
-  /** What screen readers hear when the clipboard is blocked. The label shows `text` instead. */
+  /** The label when the clipboard is blocked. `text` unless you set it, so it can be copied by hand. */
+  failedLabel?: string
+  /** What screen readers hear when the clipboard is blocked. */
   failedMessage?: string
   onCopy?: (copied: boolean) => void
 }
@@ -89,6 +91,7 @@ export function CopyButton({
   label = "Copy",
   copiedLabel = "Copied",
   copiedMessage = "Copied to the clipboard",
+  failedLabel = text,
   failedMessage = `Couldn't copy it: ${text}`,
   onCopy,
   onClick,
@@ -182,7 +185,7 @@ export function CopyButton({
             <span className="invisible col-start-1 row-start-1">{copiedLabel}</span>
             <AnimatePresence initial={false}>
               <motion.span key={state} {...swap} transition={CONFIRM_LABEL} className="col-start-1 row-start-1 text-center">
-                {state === "failed" ? text : state === "copied" ? copiedLabel : label}
+                {state === "failed" ? failedLabel : state === "copied" ? copiedLabel : label}
               </motion.span>
             </AnimatePresence>
           </span>

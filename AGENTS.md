@@ -47,6 +47,8 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 3. `npm run registry:build` writes `public/r/<name>.json` (gitignored; `npm run build` regenerates it on every deploy).
 4. `npm test` (registry rules), `npm run lint`, `npm run typecheck`.
 
+`/llms.txt` (written by `src/lib/agents.ts`, with the prompts in the Agents tabs) is what the home hero's prompt sends coding agents to. It lists components from `registry.json` and finds their docs pages by title in `src/constants/docs.ts`, so a new item needs its title there. Change the setup steps there and on the Installation and Agents pages together. A component's main `Preview` takes `agents={<AgentPrompt … />}`; `ItemSection` does it for you.
+
 ## Design tokens
 
 The docs site's theme is the part of the portfolio's design system it uses, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, breakpoints). `src/constants/tokens.ts` mirrors `--background` for Next.js metadata. Motion timings live in each component, since it's copied into other apps. Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. The portfolio uses the same colour names since 2026-12-16 (`card`, `foreground`, `primary`, `scene-1…7`…), as `--color-<role>` in its one `@theme` block. The Pencil file still has the older ones (`surface`, `brand`…); the portfolio's `design.md` lists them. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.

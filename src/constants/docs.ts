@@ -79,6 +79,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
     items: [
       { title: "Introduction", href: "/docs" },
       { title: "Installation", href: "/docs/installation", keywords: ["setup", "cli", "registry"] },
+      { title: "Agents", href: "/docs/agents", keywords: ["ai", "mcp", "prompt", "llms.txt", "claude", "grok build", "cursor"] },
       { title: "Theming", href: "/docs/theming", keywords: ["colours", "colors", "dark mode", "variables"] },
     ],
   },
@@ -109,6 +110,7 @@ export const DOCS_PARTS = [
 export const DOCS_REDIRECTS = [
   { source: "/components", destination: "/docs#components" },
   { source: "/docs/components", destination: "/docs#components" },
+  { source: "/agents", destination: "/docs/agents" },
   ...COMPONENT_GROUPS.flatMap((group) => group.items).map(({ href }) => ({ source: href.replace("/components", ""), destination: href })),
   ...DOCS_PARTS.flatMap(({ href }) => {
     const name = href.split("#")[1]

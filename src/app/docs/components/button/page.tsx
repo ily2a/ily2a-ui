@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Button } from "@/registry/button/button"
+import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Cell, Preview } from "@/components/docs/preview"
 import { PropsTable, type PropRow } from "@/components/docs/props-table"
@@ -110,7 +111,7 @@ export default function ButtonPage() {
         </ul>
       }
     >
-        <Preview label="Button preview" className="min-h-70" code={<CodeBlock code={CODE.hero} lang="tsx" label="page.tsx" />}>
+        <Preview label="Button preview" className="min-h-70" code={<CodeBlock code={CODE.hero} lang="tsx" label="page.tsx" />} agents={<AgentPrompt name="button" usage={CODE.usage} />}>
           <Button>Get started</Button>
           <Button variant="glass">Read the docs</Button>
           <Button variant="cta">Book a call</Button>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
@@ -69,7 +70,12 @@ export function ItemSection({
   return (
     <Section id={name} title={title}>
       <Lead>{lead}</Lead>
-      <Preview label={`${title} preview`} className={previewClassName} code={<CodeBlock code={previewCode} lang="tsx" label="example.tsx" />}>
+      <Preview
+        label={`${title} preview`}
+        className={previewClassName}
+        code={<CodeBlock code={previewCode} lang="tsx" label="example.tsx" />}
+        agents={<AgentPrompt name={name} usage={usage} />}
+      >
         {preview}
       </Preview>
       <Subsection title="Installation" lead={install}>
