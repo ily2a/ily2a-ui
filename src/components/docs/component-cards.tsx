@@ -17,6 +17,7 @@ import { OpenAlertDialog, OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, Ope
 import { PaginationDemo } from "@/components/demos/pagination-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { AlignDemo } from "@/components/demos/toggle-demo"
+import { TagDemo } from "@/components/demos/tag-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { COMPONENT_GROUPS } from "@/constants/docs"
@@ -98,6 +99,11 @@ const CARDS: Record<string, Card> = {
     note: "The boxes for a login code. They shake when it's wrong and tick when it's right.",
     preview: <CodeDemo />,
     parts: { box: "[data-slot=otp-input-slot]" },
+  },
+  "Tag input": {
+    note: "What you type closes into a tag. Take one away, and the others slide over.",
+    preview: <TagDemo />,
+    box: "[data-slot=combobox-chips]",
   },
   "Color picker": {
     note: "Drag to a colour, or type one. The thumb is a drop of it, and swells while you hold it.",

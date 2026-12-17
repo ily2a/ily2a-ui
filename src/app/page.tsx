@@ -160,8 +160,12 @@ export default async function Home() {
             </Showcase>
 
             {/* As wide as the grid too. */}
-            <Showcase name="Search bar" note="Type in it, or open a command menu with it." href="/docs/components/search-bar" parts={{ box: "[data-slot=input-group]" }} className="tab:col-span-2 xl:col-span-3">
+            <Showcase name="Search bar" note="Type in it, or open a command menu with it." href="/docs/components/search-bar" parts={{ box: "[data-slot=input-group]" }} className="tab:col-span-2">
               <Cards.SearchDemo />
+            </Showcase>
+
+            <Showcase name="Tag input" space={48} note="What you type closes into a tag." href="/docs/components/tag-input" box="[data-slot=combobox-chips]" className="tab:col-span-2 xl:col-span-1">
+              <Cards.TagDemo />
             </Showcase>
 
             <Showcase name="Select" note="A list that unrolls from the field." href="/docs/components/select" box="button">

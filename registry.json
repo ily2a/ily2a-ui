@@ -730,6 +730,48 @@
       }
     },
     {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "A field whose text closes into tags, on Enter, a comma or a paste, with suggestions, a check for each one and a maximum. It can take only what's in the list. Built on UI SDK's Combobox.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/tag-input/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/tag-input.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",

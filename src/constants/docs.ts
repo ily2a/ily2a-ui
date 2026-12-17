@@ -31,6 +31,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Code input", href: "/docs/components/code-input", keywords: ["otp", "pin", "verification"] },
       { title: "Select", href: "/docs/components/select" },
       { title: "Combobox", href: "/docs/components/combobox", keywords: ["autocomplete", "search"] },
+      { title: "Tag input", href: "/docs/components/tag-input", keywords: ["tags", "tags input", "token input", "chips", "multi-select", "multiselect", "emails", "skills"] },
       { title: "Checkbox", href: "/docs/components/checkbox" },
       { title: "Radio group", href: "/docs/components/radio-group" },
       { title: "Switch", href: "/docs/components/switch", keywords: ["toggle"] },

@@ -59,6 +59,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Code input](https://ui.ily2a.net/docs/components/code-input): Shakes when it's wrong, ticks when it's right.
 - [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.
 - [Combobox](https://ui.ily2a.net/docs/components/combobox): The Select, but you can type in it.
+- [Tag input](https://ui.ily2a.net/docs/components/tag-input): What you type closes into a tag.
 - [Checkbox](https://ui.ily2a.net/docs/components/checkbox): A tick that draws itself, a mixed state, and groups.
 - [Radio group](https://ui.ily2a.net/docs/components/radio-group): A dot that pops into your pick.
 - [Switch](https://ui.ily2a.net/docs/components/switch): Stretches, slides, ticks.

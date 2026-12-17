@@ -14,6 +14,7 @@ import { ProjectCard } from "@/registry/project-card/project-card"
 import { PromptInput } from "@/registry/prompt-input/prompt-input"
 import { Spinner } from "@/registry/spinner/spinner"
 import { Switch } from "@/registry/switch/switch"
+import { TagInput } from "@/registry/tag-input/tag-input"
 
 const motion = vi.hoisted(() => ({ reduced: false }))
 vi.mock("motion/react", async (original) => ({
@@ -46,6 +47,7 @@ describe("first render with reduced motion", () => {
     ["PromptInput", <PromptInput key="ui" onSend={() => {}} />],
     ["PromptInput, busy", <PromptInput key="ui" busy onSend={() => {}} />],
     ["Spinner", <Spinner key="ui" />],
+    ["TagInput", <TagInput key="ui" label="Skills" defaultValue={["Motion"]} suggestions={["React"]} />],
     ["Switch", <Switch key="ui" label="Music" />],
   ])("%s matches the server's", (_, ui) => {
     expect(html(ui, true)).toBe(html(ui, false))
