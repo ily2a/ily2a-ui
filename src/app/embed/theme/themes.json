@@ -1,0 +1,6 @@
+[
+  { "name": "Blue", "primary": "oklch(0.55 0.21 262)", "primary-foreground": "oklch(0.98 0.01 262)" },
+  { "name": "Green", "primary": "oklch(0.74 0.17 155)", "primary-foreground": "oklch(0.22 0.05 155)" },
+  { "name": "Orange", "primary": "oklch(0.76 0.16 60)", "primary-foreground": "oklch(0.23 0.05 60)" },
+  { "name": "Rose", "primary": "oklch(0.72 0.17 10)", "primary-foreground": "oklch(0.22 0.06 10)" }
+]

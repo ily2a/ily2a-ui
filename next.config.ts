@@ -3,7 +3,10 @@ import { DOCS_REDIRECTS } from './src/constants/docs'
 
 const isDev = process.env.NODE_ENV === 'development'
 
-const ContentSecurityPolicy = [
+// Who may frame the demos in src/app/embed: the portfolio's case study.
+const PORTFOLIO = `https://ily2a.net https://www.ily2a.net${isDev ? ' http://localhost:3000' : ''}`
+
+const contentSecurityPolicy = (frameAncestors: string) => [
   "default-src 'self'",
   // Next.js requires unsafe-inline for its runtime scripts (inline styles/scripts injected by the framework)
   // React dev mode requires unsafe-eval for callstack reconstruction; never used in production
@@ -22,9 +25,17 @@ const ContentSecurityPolicy = [
   "object-src 'none'",
   "base-uri 'self'",
   // Modern equivalent of X-Frame-Options; blocks framing by any other origin.
-  "frame-ancestors 'self'",
+  `frame-ancestors ${frameAncestors}`,
   "form-action 'self'",
 ].join('; ')
+
+const securityHeaders = (frameAncestors: string) => [
+  { key: 'Content-Security-Policy',   value: contentSecurityPolicy(frameAncestors) },
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
+  { key: 'X-Content-Type-Options',    value: 'nosniff' },
+  { key: 'Referrer-Policy',           value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy',        value: 'camera=(), microphone=(), geolocation=()' },
+]
 
 const nextConfig: NextConfig = {
   compiler: {
@@ -49,15 +60,13 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/(.*)',
-        headers: [
-          { key: 'Content-Security-Policy',   value: ContentSecurityPolicy },
-          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
-          { key: 'X-Content-Type-Options',    value: 'nosniff' },
-          { key: 'X-Frame-Options',           value: 'SAMEORIGIN' },
-          { key: 'Referrer-Policy',           value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy',        value: 'camera=(), microphone=(), geolocation=()' },
-        ],
+        source: '/((?!embed/).*)',
+        headers: [...securityHeaders("'self'"), { key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+      },
+      // No X-Frame-Options: it can't name another site, frame-ancestors can.
+      {
+        source: '/embed/(.*)',
+        headers: securityHeaders(`'self' ${PORTFOLIO}`),
       },
     ]
   },
