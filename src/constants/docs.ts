@@ -104,6 +104,9 @@ export const DOCS_PARTS = [
   { title: "Signal background", page: "Background", href: "/docs/components/background#signal-background" },
   { title: "Gallery background", page: "Background", href: "/docs/components/background#gallery-background" },
   { title: "Wall background", page: "Background", href: "/docs/components/background#wall-background" },
+  { title: "Event horizon background", page: "Background", href: "/docs/components/background#event-horizon-background" },
+  { title: "Beams background", page: "Background", href: "/docs/components/background#beams-background" },
+  { title: "City background", page: "Background", href: "/docs/components/background#city-background" },
 ]
 
 /** Addresses people guess, like /docs/button or /docs/components/copy-button, and the page each one means. */

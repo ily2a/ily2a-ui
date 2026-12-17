@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, render } from "@testing-library/react"
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+import { BeamsBackground } from "../beams-background/beams-background"
 import { BlackHoleBackground } from "../black-hole-background/black-hole-background"
+import { CityBackground } from "../city-background/city-background"
 import { DoorBackground } from "../door-background/door-background"
+import { EventHorizonBackground } from "../event-horizon-background/event-horizon-background"
 import { FoldBackground } from "../fold-background/fold-background"
 import { GalleryBackground } from "../gallery-background/gallery-background"
 import { SignalBackground } from "../signal-background/signal-background"
@@ -28,7 +31,7 @@ beforeAll(() => {
 beforeEach(() => vi.clearAllMocks())
 afterEach(cleanup)
 
-describe.each(Object.entries({ BlackHoleBackground, DoorBackground, FoldBackground, GalleryBackground, SignalBackground, WallBackground }))("%s", (_, Background) => {
+describe.each(Object.entries({ BlackHoleBackground, DoorBackground, FoldBackground, GalleryBackground, SignalBackground, WallBackground, EventHorizonBackground, BeamsBackground, CityBackground }))("%s", (_, Background) => {
   it("is hidden from screen readers, and takes a <div>'s props", () => {
     const { container } = render(<Background id="sky" className="opacity-50" />)
     const layer = container.firstElementChild

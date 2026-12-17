@@ -107,7 +107,7 @@ export default async function Home() {
             </Showcase>
 
             {/* As wide as the grid, so it never leaves a hole. */}
-            <Showcase name="Background" space={400} note="Six moving worlds for behind a hero, like the one up there." href="/docs/components/background" className="tab:col-span-2 xl:col-span-3">
+            <Showcase name="Background" space={400} note="Nine moving worlds for behind a hero, like the one up there." href="/docs/components/background" className="tab:col-span-2 xl:col-span-3">
               <Cards.BackgroundDemo />
             </Showcase>
 

@@ -8,8 +8,11 @@ import { A11yList, REGISTRY_CONFIG, Tags } from "@/components/docs/component-pag
 import { Code, DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { PropsTable } from "@/components/docs/props-table"
+import { BeamsBackground } from "@/registry/beams-background/beams-background"
 import { BlackHoleBackground } from "@/registry/black-hole-background/black-hole-background"
+import { CityBackground } from "@/registry/city-background/city-background"
 import { DoorBackground } from "@/registry/door-background/door-background"
+import { EventHorizonBackground } from "@/registry/event-horizon-background/event-horizon-background"
 import { FoldBackground } from "@/registry/fold-background/fold-background"
 import { GalleryBackground } from "@/registry/gallery-background/gallery-background"
 import { SignalBackground } from "@/registry/signal-background/signal-background"
@@ -17,7 +20,7 @@ import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
 import { TextLink } from "@/registry/text-link/text-link"
 import { WallBackground } from "@/registry/wall-background/wall-background"
 
-const DESCRIPTION = "Six moving worlds to put behind a hero. They make room for your words, answer the pointer and take your theme's colours."
+const DESCRIPTION = "Nine moving worlds to put behind a hero. They make room for your words, most answer the pointer, and they take your theme's colours."
 
 export const metadata: Metadata = { title: "Background", description: DESCRIPTION }
 
@@ -36,6 +39,9 @@ const BACKGROUNDS: Background[] = [
   { name: "signal", title: "Signal", component: "SignalBackground", lead: "A head made of night sky whose signal keeps breaking into waves. Move near it and it steadies.", scene: <SignalBackground /> },
   { name: "gallery", title: "Gallery", component: "GalleryBackground", lead: "Tall glass panes on a wet floor, each open on another sky, gliding past on both sides of your words.", scene: <GalleryBackground /> },
   { name: "wall", title: "Wall", component: "WallBackground", lead: "A wall of old screens, each playing its own sky. They rest behind your words and wake round the pointer.", scene: <WallBackground /> },
+  { name: "event-horizon", title: "Event horizon", component: "EventHorizonBackground", lead: "The edge of a black hole, a thin ring of light. The sky bends round it and light orbits it on its own, whatever the pointer does.", scene: <EventHorizonBackground /> },
+  { name: "beams", title: "Beams", component: "BeamsBackground", lead: "Wide beams of light run over a dark plane into a black hole, and curl over its edge. The plane tips with the pointer.", scene: <BeamsBackground /> },
+  { name: "city", title: "City", component: "CityBackground", lead: "A night city hanging upside down over your words, out to a low horizon. Windows light up round the pointer.", scene: <CityBackground /> },
 ]
 
 const item = ({ name }: Background) => `${name === "hole" ? "black-hole" : name}-background`
@@ -121,14 +127,14 @@ export default function BackgroundPage() {
       </Section>
 
       <Section id="api" title="API reference">
-        <Lead>The same for all six. They also take every &lt;div&gt; prop.</Lead>
+        <Lead>The same for all nine. They also take every &lt;div&gt; prop.</Lead>
         <PropsTable
           rows={[
             { name: "paused", type: "boolean", default: "false", description: "Holds the scene still, for a pause button of your own." },
             { name: "className", type: "string", default: "–", description: "On the layer that fills the section, like opacity-50." },
           ]}
         />
-        <Subsection title="Make your own" lead="Scene is what the six run on. Give it a fragment shader and it handles the canvas, the colours, the pointer and the resting. Each background's file is an example." />
+        <Subsection title="Make your own" lead="Scene is what the nine run on. Give it a fragment shader and it handles the canvas, the colours, the pointer and the resting. Each background's file is an example." />
       </Section>
 
       <Section id="accessibility" title="Accessibility">

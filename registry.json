@@ -1178,6 +1178,54 @@
           "target": "components/ily2a/wall-background.tsx"
         }
       ]
+    },
+    {
+      "name": "event-horizon-background",
+      "type": "registry:ui",
+      "title": "Event horizon background",
+      "description": "The edge of a black hole, a thin ring of light. The sky bends round it and light orbits it on its own, whatever the pointer does. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/event-horizon-background/event-horizon-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/event-horizon-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "beams-background",
+      "type": "registry:ui",
+      "title": "Beams background",
+      "description": "Wide beams of light run over a dark plane into a black hole, and curl over its edge. The plane tips with the pointer. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/beams-background/beams-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/beams-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "city-background",
+      "type": "registry:ui",
+      "title": "City background",
+      "description": "A night city hanging upside down over your words, out to a low horizon. Windows light up round the pointer. A hero background, in your theme's colours.",
+      "registryDependencies": [
+        "@ily2a/scene"
+      ],
+      "files": [
+        {
+          "path": "src/registry/city-background/city-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/city-background.tsx"
+        }
+      ]
     }
   ]
 }

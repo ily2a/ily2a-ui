@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { HEROES, type Hero } from "@/app/heroes/heroes"
 
-/** The six scenes behind a small hero. Buttons, not /heroes' links: a frame's addresses would fill the Back button. */
+/** The nine scenes behind a small hero. Buttons, not /heroes' links: a frame's addresses would fill the Back button. */
 export function BackgroundsDemo() {
   const [shown, setShown] = useState<Hero>(HEROES[0])
   return (

@@ -226,7 +226,7 @@ const CARDS: Record<string, Card> = {
     still: true,
   },
   Background: {
-    note: "Six moving worlds for behind a hero, in your colours. They make room for your words.",
+    note: "Nine moving worlds for behind a hero, in your colours. They make room for your words.",
     preview: <BackgroundDemo className="h-72" />,
     wide: true,
   },

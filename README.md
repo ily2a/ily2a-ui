@@ -88,7 +88,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 
 ### Showpieces
 
-- [Backgrounds](https://ui.ily2a.net/docs/components/background): Six WebGL scenes for behind a hero, in your colours: door, fold, black hole, signal, gallery and wall.
+- [Backgrounds](https://ui.ily2a.net/docs/components/background): Nine WebGL scenes for behind a hero, in your colours: door, fold, black hole, signal, gallery, wall, event horizon, beams and city.
 - [Smooth cursor](https://ui.ily2a.net/docs/components/smooth-cursor): Opens into a label over what you name.
 - [Password page](https://ui.ily2a.net/docs/components/password-page): A lock that shakes when it's wrong and ticks when it's right.
 
