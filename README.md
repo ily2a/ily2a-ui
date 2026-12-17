@@ -63,6 +63,8 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Radio group](https://ui.ily2a.net/docs/components/radio-group): A dot that pops into your pick.
 - [Switch](https://ui.ily2a.net/docs/components/switch): Stretches, slides, ticks.
 - [Slider](https://ui.ily2a.net/docs/components/slider): A thumb that opens round its number. Ranges too.
+- [Number input](https://ui.ily2a.net/docs/components/number-input): Digits that roll when you step it.
+- [Rating](https://ui.ily2a.net/docs/components/rating): Stars that draw as you point, and fill when you pick.
 - [Date picker](https://ui.ily2a.net/docs/components/date-picker): Type a date, or pick it. A start and an end too.
 - [Calendar](https://ui.ily2a.net/docs/components/calendar): A fill that slides to your day.
 - [File upload](https://ui.ily2a.net/docs/components/file-upload): A ring that fills, then closes into a tick.
@@ -109,6 +111,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Prompt input](https://ui.ily2a.net/docs/components/prompt-input): Grows, takes files, and its arrow turns into a stop.
 - [Attachment](https://ui.ily2a.net/docs/components/attachment): A file, with a ring that fills and ends as a tick.
 - [Trace](https://ui.ily2a.net/docs/components/trace): The steps before the answer, folded into one line.
+- [Questionnaire](https://ui.ily2a.net/docs/components/questionnaire): The assistant asks, you tap, the light moves on.
 
 ### Showpieces
 

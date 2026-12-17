@@ -5,6 +5,7 @@ import { Checkbox } from "@/registry/checkbox/checkbox"
 import { CodeInput } from "@/registry/code-input/code-input"
 import { Conversation } from "@/registry/conversation/conversation"
 import { CopyButton } from "@/registry/copy-button/copy-button"
+import { NumberInput } from "@/registry/number-input/number-input"
 import { PasswordPage } from "@/registry/password-page/password-page"
 import { Progress } from "@/registry/progress/progress"
 import { ProjectCard } from "@/registry/project-card/project-card"
@@ -32,6 +33,7 @@ describe("first render with reduced motion", () => {
     ["Conversation", <Conversation key="ui">Hi</Conversation>],
     ["CopyButton", <CopyButton key="ui" text="text" />],
     ["CopyButton, icon only", <CopyButton key="ui" text="text" iconOnly />],
+    ["NumberInput", <NumberInput key="ui" label="Guests" defaultValue={2} />],
     ["PasswordPage", <PasswordPage key="ui" onUnlock={async () => true} />],
     ["Progress", <Progress key="ui" label="Export" value={100} />],
     ["Progress, no value", <Progress key="ui" label="Export" />],

@@ -759,6 +759,57 @@
       }
     },
     {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "A number you type or step, with digits that roll when it changes. Prices, percents and units in any locale. Built on UI SDK's Number Input and the ily2a Input.",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/number-input/number-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/number-input.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars that draw themselves as you point and fill when you pick. Half stars, and averages to read. Built on UI SDK's Rating.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/rating/rating.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/rating.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        },
+        "dark": {
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        }
+      }
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -1405,7 +1456,7 @@
       "name": "conversation",
       "type": "registry:ui",
       "title": "Conversation",
-      "description": "A log of messages that follows its end while an answer is written, lets go when you scroll up, and has a button back down with a dot when something new arrived. Built on UI SDK's stick-to-bottom.",
+      "description": "A log of messages that follows its end while an answer is written, lets go when you scroll up, and has a button back down with a dot when something new arrived. Or it pins your question at the top. Built on UI SDK's stick-to-bottom.",
       "dependencies": [
         "motion@^15.0.2",
         "@ui-sdk/core@0.1.0-beta.25"
@@ -1582,6 +1633,51 @@
             "opacity": "0.35",
             "scale": "0.7"
           }
+        }
+      }
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Questions from an assistant, one at a time: a tap answers, a tick draws, and the light moves to the next one. Single or several answers, or your own. Built on UI SDK's Radio and Checkbox.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/questionnaire/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/questionnaire.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "message": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
+          "message": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
         }
       }
     },

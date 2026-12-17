@@ -18,6 +18,8 @@ export const ComboboxCard = dynamic(() => import("./fields").then((file) => file
 export const SliderCard = dynamic(() => import("./choices").then((file) => file.SliderCard), { ssr: false })
 export const CheckboxCard = dynamic(() => import("./choices").then((file) => file.CheckboxCard), { ssr: false })
 export const RadioCard = dynamic(() => import("./choices").then((file) => file.RadioCard), { ssr: false })
+export const NumberCard = dynamic(() => import("./fields").then((file) => file.NumberCard), { ssr: false })
+export const RatingCard = dynamic(() => import("./choices").then((file) => file.RatingCard), { ssr: false })
 export const SwitchCard = dynamic(() => import("./choices").then((file) => file.SwitchCard), { ssr: false })
 export const TabsCard = dynamic(() => import("./content").then((file) => file.TabsCard), { ssr: false })
 export const ContentsCard = dynamic(() => import("./content").then((file) => file.ContentsCard), { ssr: false })
@@ -57,3 +59,4 @@ export const MessageDemo = dynamic(() => import("@/components/demos/chat-parts-d
 export const PromptDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.PromptDemo), { ssr: false })
 export const AttachmentDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.AttachmentDemo), { ssr: false })
 export const TraceDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.TraceDemo), { ssr: false })
+export const QuestionnaireDemo = dynamic(() => import("@/components/demos/questionnaire-demo").then((file) => file.QuestionnaireDemo), { ssr: false })

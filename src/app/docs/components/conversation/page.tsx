@@ -3,12 +3,13 @@ import { ChatDemo } from "@/components/demos/chat-demo"
 import { CodeBlock } from "@/components/docs/code-block"
 import { ItemPage } from "@/components/docs/component-page"
 import { Code, Subsection } from "@/components/docs/doc-page"
+import { Preview } from "@/components/docs/preview"
 
 const DESCRIPTION = "A chat that follows the answer as it's written, and lets go when you scroll up to read."
 
 export const metadata: Metadata = { title: "Conversation", description: DESCRIPTION }
 
-const WHOLE_SET = "npx shadcn add @ily2a/conversation @ily2a/message @ily2a/prompt-input @ily2a/attachment @ily2a/trace"
+const WHOLE_SET = "npx shadcn add @ily2a/conversation @ily2a/message @ily2a/prompt-input @ily2a/attachment @ily2a/trace @ily2a/questionnaire"
 
 const WHOLE_CHAT = `"use client"
 
@@ -61,7 +62,7 @@ export default function ConversationPage() {
       name="conversation"
       title="Conversation"
       description={DESCRIPTION}
-      lead="The whole chat set at work: a Conversation of Messages, with Attachments, a Trace and a Prompt input. This one is scripted, so there's no AI behind it. Try the last question."
+      lead="The whole chat set at work: a Conversation of Messages, with Attachments, a Trace, a Questionnaire and a Prompt input. This one is scripted, so there's no AI behind it. Try the last question."
       preview={<ChatDemo />}
       previewClassName="p-4"
       previewCode={`<Conversation className="h-96">
@@ -88,6 +89,7 @@ export function Log({ messages }: { messages: { id: string; text: string; mine: 
         { name: "children", type: "ReactNode", default: "–", description: "The messages, straight inside." },
         { name: "label", type: "string", default: '"Conversation"', description: "What screen readers call it." },
         { name: "startAtEnd", type: "boolean", default: "true", description: "Opens at the latest message. Set it to false to open at the top." },
+        { name: "pinQuestion", type: "boolean", default: "false", description: "Your message goes to the top when you send it, and the answer fills in under it." },
         { name: "onFollowingChange", type: "(following: boolean) => void", default: "–", description: "Runs when it starts or stops following the end." },
         { name: "jumpLabel", type: "string", default: '"Jump to latest"', description: "The name of the button back to the end." },
         { name: "unseenLabel", type: "string", default: '"new messages"', description: "Added to that name once something arrived below." },
@@ -104,7 +106,7 @@ export function Log({ messages }: { messages: { id: string; text: string; mine: 
         </>
       }
     >
-      <Subsection title="The whole set" lead="Every part works alone. This brings all five.">
+      <Subsection title="The whole set" lead="Every part works alone. This brings all six.">
         <CodeBlock code={WHOLE_SET} lang="bash" label="Terminal" />
       </Subsection>
       <Subsection
@@ -117,6 +119,18 @@ export function Log({ messages }: { messages: { id: string; text: string; mine: 
         title="Where it scrolls"
         lead="Your own message always comes into view. While you read further up, the text stays still, and the button back down gets a dot when something new arrives. Older messages added at the top don't move what you're reading."
       />
+      <Subsection
+        title="Pin the question"
+        lead={<>With <Code>pinQuestion</Code>, what you send glides to the top and the answer fills the room under it, so the words never move while you read. A longer answer goes on below, with the button to get there.</>}
+      >
+        <Preview
+          label="Pinned question example"
+          className="p-4"
+          code={<CodeBlock code={`<Conversation pinQuestion className="h-96">\n  {messages}\n</Conversation>`} lang="tsx" label="chat.tsx" />}
+        >
+          <ChatDemo pinQuestion label="Demo conversation, pinned" />
+        </Preview>
+      </Subsection>
     </ItemPage>
   )
 }

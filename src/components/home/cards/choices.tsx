@@ -2,6 +2,7 @@
 
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
+import { Rating } from "@/registry/rating/rating"
 import { Slider } from "@/registry/slider/slider"
 import { Switch } from "@/registry/switch/switch"
 
@@ -42,4 +43,8 @@ export function SwitchCard() {
       <Switch label="Releases" />
     </div>
   )
+}
+
+export function RatingCard() {
+  return <Rating label="How was it?" defaultValue={3} />
 }

@@ -7,6 +7,8 @@ import { Button } from "@/components/ily2a/button"
 import { cn } from "@/lib/utils"
 
 const MINE = "[data-slot=message][data-from=user]"
+// The room over a pinned question and under the last message: the column's py-6.
+const EDGE = 24
 
 export type ConversationProps = Omit<ComponentProps<"div">, "children"> & {
   /** What screen readers call it. */
@@ -17,6 +19,8 @@ export type ConversationProps = Omit<ComponentProps<"div">, "children"> & {
   unseenLabel?: string
   /** Opens at the end, and follows it. Set it to false to open at the top. */
   startAtEnd?: boolean
+  /** Your message goes to the top when you send it, and the answer fills in under it instead of scrolling by. */
+  pinQuestion?: boolean
   /** Runs when it starts or stops following the end. */
   onFollowingChange?: (following: boolean) => void
   /** The messages, straight inside: each one a Message, or anything else. */
@@ -31,6 +35,7 @@ export function Conversation({
   jumpLabel = "Jump to latest",
   unseenLabel = "new messages",
   startAtEnd = true,
+  pinQuestion = false,
   onFollowingChange,
   children,
   className,
@@ -40,41 +45,93 @@ export function Conversation({
   const [stick] = useState(() => createStickToBottom({ initial: startAtEnd }))
   const { following, atBottom, unseen } = useSyncExternalStore(stick.subscribe, stick.get, stick.get)
   const reduced = useReducedMotion()
+  const calm = useRef(reduced)
   const root = useRef<HTMLDivElement>(null)
   const log = useRef<HTMLDivElement>(null)
   const rows = useRef<HTMLDivElement>(null)
-
-  useEffect(() => (log.current ? stick.connect(log.current) : undefined), [stick])
+  // Between letting go of the end and gliding to your question: not a moment to offer a way back.
+  const [sending, setSending] = useState(false)
 
   useEffect(() => {
+    calm.current = reduced
+  }, [reduced])
+
+  // Comes before the one that follows the end, so the room under the answer is right by the time that one measures.
+  useEffect(() => {
+    const view = log.current
     const list = rows.current
-    if (!list) return
+    if (!view || !list) return
     // Your own message always comes into view, wherever you had scrolled to. Older ones loaded above don't count.
-    const last = () => [...list.querySelectorAll(MINE)].at(-1)
+    const last = () => [...list.querySelectorAll<HTMLElement>(MINE)].at(-1)
     let mine = last()
+    let pinned: HTMLElement | undefined
+    let longer = false
+    let frame = 0
+
+    // Just enough room under the answer for the end of the log to be your question at the top.
+    const makeRoom = () => {
+      const end = list.lastElementChild
+      if (!pinned?.isConnected || !end) return
+      const room = view.clientHeight - EDGE - (end.getBoundingClientRect().bottom - pinned.getBoundingClientRect().top)
+      list.style.paddingBottom = `${Math.max(EDGE, room)}px`
+      // Once the answer is longer than the view, it goes on below and your question stays where it is.
+      // It can get shorter again, when a Trace folds.
+      if (room <= EDGE && !longer) stick.release()
+      longer = room <= EDGE
+    }
+    const sizes = new ResizeObserver(makeRoom)
+
     const added = new MutationObserver(() => {
       const next = last()
       const sent = next && next !== mine && (!mine?.isConnected || mine.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING)
       mine = next
-      if (sent) stick.scrollToBottom()
+      if (pinQuestion) {
+        sizes.disconnect()
+        for (const row of [view, ...list.children]) sizes.observe(row)
+      }
+      if (!sent) return
+      if (pinQuestion) {
+        pinned = next
+        longer = false
+        makeRoom()
+      }
+      if (!pinQuestion || longer) {
+        stick.scrollToBottom()
+        return
+      }
+      // Following the end would jump there. So it lets go, then glides once the new rows have their size.
+      stick.release()
+      setSending(true)
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          stick.scrollToBottom({ behavior: calm.current ? "auto" : "smooth" })
+          setSending(false)
+        })
+      })
     })
     added.observe(list, { childList: true })
     // From here on, a message that's added has just arrived: it may rise in.
-    const frame = requestAnimationFrame(() => root.current?.setAttribute("data-ready", ""))
+    const ready = requestAnimationFrame(() => root.current?.setAttribute("data-ready", ""))
     return () => {
       added.disconnect()
+      sizes.disconnect()
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(ready)
+      list.style.paddingBottom = ""
     }
-  }, [stick])
+  }, [stick, pinQuestion])
+
+  useEffect(() => (log.current ? stick.connect(log.current) : undefined), [stick])
 
   const told = useRef(following)
   useEffect(() => {
-    if (told.current === following) return
+    if (sending || told.current === following) return
     told.current = following
     onFollowingChange?.(following)
-  }, [following, onFollowingChange])
+  }, [following, sending, onFollowingChange])
 
-  const away = !following && !atBottom
+  const away = !following && !atBottom && !sending
   return (
     <div ref={root} data-slot="conversation" {...props} className={cn(
         "group/conversation relative flex min-h-0 w-full flex-col rounded-xl has-[[role=log]:focus-visible]:outline-2 has-[[role=log]:focus-visible]:-outline-offset-2 has-[[role=log]:focus-visible]:outline-ring",

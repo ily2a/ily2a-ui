@@ -35,6 +35,8 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Radio group", href: "/docs/components/radio-group" },
       { title: "Switch", href: "/docs/components/switch", keywords: ["toggle"] },
       { title: "Slider", href: "/docs/components/slider", keywords: ["range"] },
+      { title: "Number input", href: "/docs/components/number-input", keywords: ["stepper", "quantity", "price", "spinner", "counter"] },
+      { title: "Rating", href: "/docs/components/rating", keywords: ["stars", "review", "score", "feedback"] },
       { title: "Date picker", href: "/docs/components/date-picker", keywords: ["date field", "date range", "birthday", "booking"] },
       { title: "Calendar", href: "/docs/components/calendar", keywords: ["month", "date", "days", "range"] },
       { title: "File upload", href: "/docs/components/file-upload", keywords: ["dropzone", "attachment", "drag"] },
@@ -89,6 +91,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Prompt input", href: "/docs/components/prompt-input", keywords: ["ai", "chat", "composer", "send", "stop", "textarea"] },
       { title: "Attachment", href: "/docs/components/attachment", keywords: ["ai", "chat", "file", "upload"] },
       { title: "Trace", href: "/docs/components/trace", keywords: ["ai", "chat", "reasoning", "thinking", "tool calls", "steps"] },
+      { title: "Questionnaire", href: "/docs/components/questionnaire", keywords: ["ai", "chat", "questions", "survey", "quiz", "wizard", "steps"] },
     ],
   },
   {

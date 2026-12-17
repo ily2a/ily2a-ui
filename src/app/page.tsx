@@ -197,6 +197,14 @@ export default async function Home() {
               <Cards.CarouselDemo />
             </Showcase>
 
+            <Showcase name="Number input" space={56} note="Digits that roll when you step it." href="/docs/components/number-input" box="[data-slot=number-input-group]">
+              <Cards.NumberCard />
+            </Showcase>
+
+            <Showcase name="Rating" space={76} note="Stars that draw as you point, and fill when you pick." href="/docs/components/rating" parts={{ star: "[data-slot=rating-item]" }}>
+              <Cards.RatingCard />
+            </Showcase>
+
             <Showcase name="Tabs" note="A thumb that slides to your pick." href="/docs/components/tabs" parts={{ tab: "[role=tab]" }}>
               <Cards.TabsCard />
             </Showcase>
@@ -296,6 +304,10 @@ export default async function Home() {
 
             <Showcase name="Attachment" space={110} note="A ring that fills, then ends as a tick." href="/docs/components/attachment" box="[data-slot=attachment]" className="tab:col-span-2">
               <Cards.AttachmentDemo />
+            </Showcase>
+
+            <Showcase name="Questionnaire" space={330} note="The assistant asks, you tap, the light moves on." href="/docs/components/questionnaire" box="[data-slot=questionnaire]" className="tab:col-span-2 xl:col-span-3">
+              <Cards.QuestionnaireDemo />
             </Showcase>
 
             <Showcase name="Device frame" space={502} note="A live screen in a phone or a browser window." href="/docs/components/device-frame" className="tab:col-span-2">

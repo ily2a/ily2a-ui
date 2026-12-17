@@ -5,6 +5,7 @@ import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CalendarDemo } from "@/components/demos/calendar-demo"
 import { CarouselDemo } from "@/components/demos/carousel-demo"
 import { ChatDemo } from "@/components/demos/chat-demo"
+import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
 import { PromptDemo } from "@/components/demos/chat-parts-demo"
 import { CodeDemo } from "@/components/demos/code-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
@@ -34,6 +35,8 @@ import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { SearchBar } from "@/registry/search-bar/search-bar"
 import { Select } from "@/registry/select/select"
 import { SkeletonText } from "@/registry/skeleton/skeleton"
+import { NumberInput } from "@/registry/number-input/number-input"
+import { Rating } from "@/registry/rating/rating"
 import { Slider } from "@/registry/slider/slider"
 import { Spinner } from "@/registry/spinner/spinner"
 import { Switch } from "@/registry/switch/switch"
@@ -156,6 +159,16 @@ const CARDS: Record<string, Card> = {
       </div>
     ),
     parts: { track: "[role=switch]", thumb: "[data-slot=switch-thumb]" },
+  },
+  "Number input": {
+    note: "Type a number or step it. Its digits roll to the new one.",
+    preview: <NumberInput label="Guests" defaultValue={8} min={1} max={120} className="w-full max-w-64" />,
+    box: "[data-slot=number-input-group]",
+  },
+  Rating: {
+    note: "Stars that draw as you point, and fill when you pick.",
+    preview: <Rating label="How was it?" defaultValue={3} />,
+    parts: { star: "[data-slot=rating-item]" },
   },
   Slider: {
     note: "A thumb that stretches round its number while you hold it. Ranges too.",
@@ -325,6 +338,12 @@ const CARDS: Record<string, Card> = {
       </Trace>
     ),
     parts: { row: "[data-slot=trace-step]" },
+  },
+  Questionnaire: {
+    note: "Questions from the assistant, one at a time. You tap, and the light moves on.",
+    preview: <QuestionnaireDemo />,
+    box: "[data-slot=questionnaire]",
+    wide: true,
   },
   "Floating nav": {
     note: "A glass bar that slides up and glides to the section you pick.",

@@ -7,6 +7,7 @@ import { Conversation } from "@/registry/conversation/conversation"
 import { CopyButton } from "@/registry/copy-button/copy-button"
 import { Message, type MessageStatus } from "@/registry/message/message"
 import { PromptInput, type PromptMessage } from "@/registry/prompt-input/prompt-input"
+import { Questionnaire } from "@/registry/questionnaire/questionnaire"
 import { Trace, TraceStep } from "@/registry/trace/trace"
 import { cn } from "@/lib/utils"
 import { GREETING, NO_IDEA, pause, SCRIPTS, stream, work, type Script, type Step } from "./chat-script"
@@ -20,10 +21,12 @@ interface Turn {
   steps?: Step[]
   looking?: boolean
   script?: Script
+  /** It isn't words: it asks this script's questions. */
+  asks?: boolean
 }
 
 /** The whole set at work. Everything it says is in chat-script.ts, and nothing leaves the page. */
-export function ChatDemo({ className }: { className?: string }) {
+export function ChatDemo({ className, label = "Demo conversation", pinQuestion }: { className?: string; label?: string; pinQuestion?: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([{ id: 0, from: "assistant", text: GREETING }])
   const [busy, setBusy] = useState(false)
   const run = useRef<AbortController | null>(null)
@@ -64,6 +67,11 @@ export function ChatDemo({ className }: { className?: string }) {
         }
       }
       change(id, { status: "done" })
+      if (script.questions) {
+        await pause(500, signal)
+        const asking = nextId.current++
+        setTurns((all) => [...all, { id: asking, from: "assistant", text: "", asks: true, script }])
+      }
     } catch {
       steps = steps.map((step) => (step.status === "running" ? { ...step, status: "error", description: "Stopped" } : step))
       change(id, { status: "stopped", looking: false, ...(steps.length > 0 && { steps }) })
@@ -80,13 +88,30 @@ export function ChatDemo({ className }: { className?: string }) {
     void answer(id + 1, script)
   }
 
+  // Its answer depends on yours, so it's written now.
+  const reply = (text: string) => {
+    const id = nextId.current++
+    const script = { question: "", answer: text }
+    setTurns((all) => [...all, { id, from: "assistant", text: "", status: "thinking", script }])
+    void answer(id, script)
+  }
+
   const asked = new Set(turns.filter(({ from }) => from === "user").map(({ text }) => text))
-  const left = SCRIPTS.filter(({ question }) => !asked.has(question))
+  // While it waits for an answer of yours, it has no questions to offer.
+  const left = turns.at(-1)?.asks ? [] : SCRIPTS.filter(({ question }) => !asked.has(question))
 
   return (
     <div className={cn("flex h-130 w-full max-w-170 flex-col gap-3", className)}>
-      <Conversation label="Demo conversation" className="flex-1">
-        {turns.map(({ id, from, text, status = "done", files = [], steps, looking = false, script }) => (
+      <Conversation label={label} pinQuestion={pinQuestion} className="flex-1">
+        {turns.map(({ id, from, text, status = "done", files = [], steps, looking = false, script, asks }) => asks && script?.questions ? (
+          <Questionnaire
+            key={id}
+            aria-label="Questions from the assistant"
+            questions={script.questions}
+            onDone={(answers) => script.reply && reply(script.reply(answers))}
+            className="max-w-130 shrink-0"
+          />
+        ) : (
           <Message
             key={id}
             from={from}
