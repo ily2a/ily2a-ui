@@ -5,7 +5,7 @@ import { FileUpload, type UploadContext } from "@/registry/file-upload/file-uplo
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // Nothing leaves the page: it only pretends to send.
-async function pretend(file: File, { onProgress, signal }: UploadContext) {
+async function pretend(_file: File, { onProgress, signal }: UploadContext) {
   for (let step = 1; step <= 12; step++) {
     await wait(120 + Math.random() * 120)
     if (signal.aborted) return

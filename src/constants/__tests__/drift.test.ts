@@ -17,7 +17,7 @@ const MAY_DIFFER = new Set(['--font-sans']) // the library adds system fallbacks
 // the portfolio doesn't have.
 const LIBRARY_ONLY = new Set([
   'card-foreground', 'popover', 'popover-foreground', 'secondary', 'secondary-foreground',
-  'muted', 'accent', 'accent-foreground', 'border', 'input',
+  'muted', 'text-subtle', 'accent', 'accent-foreground', 'border', 'input',
   'on-scrim', 'close-button-shade', 'on-sweep-button', 'on-sweep-button-hover', 'on-destructive',
   'item-highlight', 'slider-track', 'skeleton', 'skeleton-shine',
   'hero-bg-1', 'hero-bg-2', 'hero-bg-3', 'hero-bg-4',
