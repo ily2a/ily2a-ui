@@ -49,7 +49,7 @@ export function CommandMenuTrigger({ shortcut = "mod+k", ...props }: ComponentPr
 
 /** The trigger's shortcut, written for the visitor's keyboard. Goes inside the trigger. */
 export function CommandMenuKeys({ className, ...props }: Styled<ComponentProps<typeof DialogShortcut>>) {
-  return <DialogShortcut {...props} className={cn("text-xs leading-normal font-medium opacity-70", className)} />
+  return <DialogShortcut {...props} className={cn("text-xs leading-normal font-medium opacity-80", className)} />
 }
 
 // One highlight for the whole list, moved to the row that's picked out, so it

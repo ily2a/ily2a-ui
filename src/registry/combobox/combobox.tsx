@@ -22,8 +22,8 @@ import { cn } from "@/lib/utils"
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const ICON = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const
-// The icon is the button: no box, and a 44px tap area around it.
-const ICON_BUTTON = "relative cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground"
+// No box: a 24px button that takes no more room than its icon, with a 44px tap area around it.
+const ICON_BUTTON = "relative cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground"
 
 export type ComboboxOption = string | { value: string; label: string; disabled?: boolean; keywords?: string[] }
 export type ComboboxEntry =
@@ -164,12 +164,12 @@ export function Combobox({
             <ComboboxInput placeholder={placeholder} className={cn(FIELD_CONTROL, "pr-11")} />
             {/* One button at a time: the arrow, or the cross once there's something to clear. */}
             <div className="group absolute inset-y-0 right-3 flex items-center">
-              <ComboboxClear aria-label={clearLabel} className={cn(ICON_BUTTON, "peer")}>
+              <ComboboxClear aria-label={clearLabel} className={cn(ICON_BUTTON, "peer -m-0.75 p-0.75")}>
                 <svg {...ICON} aria-hidden="true" className="size-4.5">
                   <path d="M19 5L5 19M5 5L19 19" />
                 </svg>
               </ComboboxClear>
-              <ComboboxTrigger aria-label={openLabel} className={cn(ICON_BUTTON, "peer-data-[slot=combobox-clear]:hidden")}>
+              <ComboboxTrigger aria-label={openLabel} className={cn(ICON_BUTTON, "-m-0.5 p-0.5 peer-data-[slot=combobox-clear]:hidden")}>
                 <svg
                   {...ICON}
                   aria-hidden="true"

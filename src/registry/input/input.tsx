@@ -76,9 +76,9 @@ function useAutofill(ref: RefObject<HTMLElement | null>) {
 }
 
 const END = "absolute inset-y-0 right-3 flex items-center"
-// An 18px icon with a 44px tap area: the ::after reaches 13px past each side. No box: the icon is the button.
+// An 18px icon in a 24px button that takes no more room than the icon, with a 44px tap area: the ::after reaches 10px past each side.
 const ICON_BUTTON =
-  "relative rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3.25 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&_svg]:size-4.5"
+  "relative -m-0.75 rounded-sm p-0.75 text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&_svg]:size-4.5"
 const MESSAGE = "text-xs leading-normal"
 
 type Box = { w: number; h: number; r: number }
