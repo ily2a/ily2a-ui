@@ -30,7 +30,8 @@ function Caret() {
 function Digit({ char }: { char: string }) {
   const reduced = useReducedMotion()
   return (
-    <motion.span initial={reduced ? false : { scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={POP}>
+    // Reduced motion changes the transition, not where it starts: the server can't know about it.
+    <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={reduced ? { duration: 0 } : POP}>
       {char}
     </motion.span>
   )

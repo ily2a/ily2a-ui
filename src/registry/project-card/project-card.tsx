@@ -16,10 +16,17 @@ const secondImage: Variants = {
   rest: { opacity: 0 },
   hover: { opacity: 1, transition: { duration: 0.3, ease: EASE_OUT } },
 }
-const rise = (distance: number): Variants => ({
-  rest: { opacity: 0, y: distance },
-  hover: { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT, delay: 0.1 } },
-})
+const RISE = { duration: 0.2, ease: EASE_OUT, delay: 0.1 }
+const rise: Variants = {
+  rest: { opacity: 0, y: 12 },
+  hover: { opacity: 1, y: 0, transition: RISE },
+}
+// Reduced motion: it only fades, and moves while it's hidden. It rests in the
+// same place, because the server can't know about reduced motion.
+const fade: Variants = {
+  rest: { opacity: 0, y: 12, transition: { duration: 0.2, ease: EASE_OUT, y: { duration: 0, delay: 0.2 } } },
+  hover: { opacity: 1, y: 0, transition: { ...RISE, y: { duration: 0 } } },
+}
 
 // The hover blur: seven bands down the card, each twice as blurred as the one
 // above, from 0.5px to 32px, so the picture melts into the text.
@@ -165,7 +172,7 @@ export function ProjectCard({
           className="absolute inset-0 bg-linear-to-b from-transparent from-20% to-(--scrim)"
         />
         <motion.div
-          variants={rise(reduced ? 0 : 12)}
+          variants={reduced ? fade : rise}
           className="absolute inset-0 flex flex-col justify-end gap-3 p-6 text-(--on-scrim)"
         >
           <TagList tags={tags} />

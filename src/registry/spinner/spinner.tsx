@@ -74,7 +74,7 @@ export function Spinner({ progress, done = false, label, className }: SpinnerPro
         <motion.path
           d="M2.667 14.667L7.333 19.333L21.333 4.667"
           initial={false}
-          animate={{ pathLength: done || reduced ? 1 : 0, pathSpacing: 1, opacity: done ? 1 : 0 }}
+          animate={{ pathLength: done ? 1 : 0, pathSpacing: 1, opacity: done ? 1 : 0 }}
           transition={reduced || !done ? INSTANT : DRAW}
         />
       </svg>

@@ -1,0 +1,38 @@
+import { renderToString } from "react-dom/server"
+import type { ReactNode } from "react"
+import { describe, expect, it, vi } from "vitest"
+import { Checkbox } from "@/registry/checkbox/checkbox"
+import { CodeInput } from "@/registry/code-input/code-input"
+import { CopyButton } from "@/registry/copy-button/copy-button"
+import { PasswordPage } from "@/registry/password-page/password-page"
+import { ProjectCard } from "@/registry/project-card/project-card"
+import { Spinner } from "@/registry/spinner/spinner"
+import { Switch } from "@/registry/switch/switch"
+
+const motion = vi.hoisted(() => ({ reduced: false }))
+vi.mock("motion/react", async (original) => ({
+  ...(await original<typeof import("motion/react")>()),
+  useReducedMotion: () => motion.reduced,
+}))
+
+const html = (ui: ReactNode, reduced: boolean) => {
+  motion.reduced = reduced
+  return renderToString(ui)
+}
+
+// The server can't know about reduced motion, so the first render has to be the
+// same with it on or off, or React warns that the page doesn't match.
+describe("first render with reduced motion", () => {
+  it.each<[string, ReactNode]>([
+    ["Checkbox", <Checkbox key="ui" label="Releases" />],
+    ["CodeInput", <CodeInput key="ui" label="Code" defaultValue="123" />],
+    ["CopyButton", <CopyButton key="ui" text="text" />],
+    ["CopyButton, icon only", <CopyButton key="ui" text="text" iconOnly />],
+    ["PasswordPage", <PasswordPage key="ui" onUnlock={async () => true} />],
+    ["ProjectCard", <ProjectCard key="ui" title="Title" image={<span />} tags={["Tag"]} />],
+    ["Spinner", <Spinner key="ui" />],
+    ["Switch", <Switch key="ui" label="Music" />],
+  ])("%s matches the server's", (_, ui) => {
+    expect(html(ui, true)).toBe(html(ui, false))
+  })
+})

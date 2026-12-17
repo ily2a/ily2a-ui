@@ -32,7 +32,7 @@ function Mark({ checked, indeterminate }: { checked: boolean; indeterminate: boo
   return (
     <motion.path
       initial={false}
-      animate={{ d: mark.d, pathLength: shape || reduced ? 1 : 0, pathSpacing: 1, opacity: shape ? 1 : 0 }}
+      animate={{ d: mark.d, pathLength: shape ? 1 : 0, pathSpacing: 1, opacity: shape ? 1 : 0 }}
       transition={reduced ? { duration: 0 } : { ...(shape ? DRAW : ERASE), d: mark.bends ? BEND : { duration: 0 } }}
     />
   )

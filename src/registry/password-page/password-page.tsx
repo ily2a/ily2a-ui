@@ -35,7 +35,7 @@ function Glyph({ paths, on }: { paths: string[]; on: boolean }) {
   return (
     <motion.g initial={false} animate={{ opacity: on ? 1 : 0 }} transition={transition}>
       {paths.map((d) => (
-        <motion.path key={d} d={d} initial={false} animate={{ pathLength: on || reduced ? 1 : 0, pathSpacing: 1 }} transition={transition} />
+        <motion.path key={d} d={d} initial={false} animate={{ pathLength: on ? 1 : 0, pathSpacing: 1 }} transition={transition} />
       ))}
     </motion.g>
   )
@@ -129,9 +129,10 @@ export function PasswordPage({
     >
       {background && <div aria-hidden="true" className="absolute inset-0 -z-10">{background}</div>}
       <motion.div
-        initial={{ opacity: 0, y: reduced ? 0 : 20 }}
+        // Reduced motion changes the transition, not where it starts: the server can't know about it.
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={RISE}
+        transition={reduced ? { ...RISE, y: { duration: 0 } } : RISE}
         className="flex w-full max-w-110 flex-col items-center gap-4 text-center"
       >
         <motion.div animate={{ x: status === "wrong" && !reduced ? SHAKE_X : 0 }} transition={SHAKE}>

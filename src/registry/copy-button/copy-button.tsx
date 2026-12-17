@@ -10,6 +10,9 @@ const RESET_MS = 1200
 // How far the ring runs out past the edge, in px.
 const RING_PX = 7
 const CONFIRM_SWAP: Transition = { duration: 0.45, ease: EASE_OUT }
+// Reduced motion: the glyphs fade whole. The outline jumps while its glyph is hidden.
+const FADE_IN = { ...CONFIRM_SWAP, pathLength: { duration: 0 } }
+const FADE_OUT = { ...CONFIRM_SWAP, pathLength: { duration: 0, delay: 0.45 } }
 const CONFIRM_RING: Transition = { duration: 0.9, ease: EASE_OUT }
 const CONFIRM_LABEL: Transition = { duration: 0.6, ease: [0.33, 1, 0.68, 1] }
 const STROKE_ERASE = { duration: 0.22, ease: [0.55, 0, 1, 0.45] as const }
@@ -130,21 +133,22 @@ export function CopyButton({
     if (ok || iconOnly) timer.current = window.setTimeout(() => setState("idle"), RESET_MS)
   }
 
-  // Reduced motion: crossfades only, no slide, blur, erase, draw or ring.
-  const swap = reduced
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
-    : {
-        initial: { opacity: 0, y: 12, filter: "blur(4px)" },
-        animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-        exit: { opacity: 0, y: -12, filter: "blur(4px)" },
-      }
+  // Reduced motion: crossfades only, no slide, blur, erase, draw or ring. The
+  // server can't know about it, so everything at rest renders the same with it
+  // on or off; only the way there differs.
+  const settled = { opacity: 1, y: 0, filter: "blur(0px)" }
+  const swap = {
+    initial: reduced ? { ...settled, opacity: 0 } : { opacity: 0, y: 12, filter: "blur(4px)" },
+    animate: settled,
+    exit: reduced ? { ...settled, opacity: 0 } : { opacity: 0, y: -12, filter: "blur(4px)" },
+  }
   // The outgoing glyph erases along its outline and the incoming one draws on
   // as the erase ends; each group drops to 0 once erased, so a round cap
   // doesn't leave a dot behind.
   const shown = { pathLength: 1, pathSpacing: 1 }
-  const gone = { pathLength: reduced ? 1 : 0, pathSpacing: 1 }
-  const erase = reduced ? CONFIRM_SWAP : { pathLength: STROKE_ERASE, opacity: { duration: 0, delay: STROKE_ERASE.duration } }
-  const draw = reduced ? CONFIRM_SWAP : { pathLength: STROKE_DRAW, opacity: { duration: 0, delay: STROKE_DRAW.delay } }
+  const gone = { pathLength: 0, pathSpacing: 1 }
+  const erase = reduced ? FADE_OUT : { pathLength: STROKE_ERASE, opacity: { duration: 0, delay: STROKE_ERASE.duration } }
+  const draw = reduced ? FADE_IN : { pathLength: STROKE_DRAW, opacity: { duration: 0, delay: STROKE_DRAW.delay } }
 
   return (
     <>

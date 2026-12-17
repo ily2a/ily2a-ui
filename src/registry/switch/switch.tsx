@@ -19,7 +19,7 @@ function Tick({ on }: { on: boolean }) {
       <motion.path
         d="M2.667 14.667L7.333 19.333L21.333 4.667"
         initial={false}
-        animate={{ pathLength: on || reduced ? 1 : 0, pathSpacing: 1, opacity: on ? 1 : 0 }}
+        animate={{ pathLength: on ? 1 : 0, pathSpacing: 1, opacity: on ? 1 : 0 }}
         transition={reduced ? { duration: 0 } : on ? DRAW : ERASE}
       />
     </svg>
