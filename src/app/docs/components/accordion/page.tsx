@@ -13,7 +13,7 @@ export default function AccordionPage() {
       title="Accordion"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="Good for questions and answers. One row is open at a time, unless you say otherwise."
+      lead="Good for questions and answers. One row is open at a time, unless you say otherwise. For a single panel, use the Collapsible."
       previewClassName="min-h-80 items-start"
       preview={
         <Accordion defaultValue={["yours"]} className="max-w-110">

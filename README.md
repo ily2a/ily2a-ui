@@ -50,11 +50,14 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Text link](https://ui.ily2a.net/docs/components/link#text-link): A way out, a link in copy, a nav link.
 - [GitHub link](https://ui.ily2a.net/docs/components/link#github-link): Your year of contributions, on hover.
 - [Toggle](https://ui.ily2a.net/docs/components/toggle): Stays on. In a group, a thumb slides to your pick.
+- [Button group](https://ui.ily2a.net/docs/components/button-group): Joins a few buttons into one control.
 
 ### Forms
 
 - [Input](https://ui.ily2a.net/docs/components/input): A label that floats into a notch in the outline, and a password field.
+- [Input group](https://ui.ily2a.net/docs/components/input-group): A field with text or a button in the same frame.
 - [Textarea](https://ui.ily2a.net/docs/components/textarea): Grows with what you type.
+- [Contact form](https://ui.ily2a.net/docs/components/contact-form): A name, an email and a message, with a button that shows it is sending.
 - [Search bar](https://ui.ily2a.net/docs/components/search-bar): Type in it, or open a command menu with it.
 - [Code input](https://ui.ily2a.net/docs/components/code-input): Shakes when it's wrong, ticks when it's right.
 - [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.
@@ -79,13 +82,17 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search with a highlight that glides.
 - [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
 - [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
+- [Breadcrumb](https://ui.ily2a.net/docs/components/breadcrumb): The way back up a page.
 
 ### Popups
 
 - [Dialog](https://ui.ily2a.net/docs/components/dialog): On a phone, a sheet you drag down.
+- [Drawer](https://ui.ily2a.net/docs/components/drawer): A sheet from the edge of the screen. It stays a sheet on a desktop.
 - [Alert dialog](https://ui.ily2a.net/docs/components/alert-dialog): Wants an answer, and nudges until it gets one.
 - [Dropdown menu](https://ui.ily2a.net/docs/components/dropdown-menu): Grows out of its button: icons, shortcuts, submenus.
+- [Context menu](https://ui.ily2a.net/docs/components/context-menu): The same menu, opened with a right-click or a long press.
 - [Popover](https://ui.ily2a.net/docs/components/popover): Grows out of its button and holds anything.
+- [Hover card](https://ui.ily2a.net/docs/components/hover-card): A glass preview of where a link goes.
 - [Tooltip](https://ui.ily2a.net/docs/components/tooltip): One hint that glides along a row of buttons.
 
 ### Feedback
@@ -100,9 +107,12 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 
 - [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): Frosted, with a glow that follows you.
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
+- [Empty](https://ui.ily2a.net/docs/components/empty): What a list shows when there's nothing in it yet.
+- [Table](https://ui.ily2a.net/docs/components/table): Lines things up in columns: a header, the rows, and a total when there is one.
 - [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
 - [Avatar](https://ui.ily2a.net/docs/components/avatar): A row that steps aside for the one you point at.
 - [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
+- [Collapsible](https://ui.ily2a.net/docs/components/collapsible): One panel that opens and closes to the height of what's in it.
 - [Carousel](https://ui.ily2a.net/docs/components/carousel): A marker that follows your finger.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
@@ -111,6 +121,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 
 - [Conversation](https://ui.ily2a.net/docs/components/conversation): Follows the answer as it's written, and lets go when you scroll up.
 - [Message](https://ui.ily2a.net/docs/components/message): An answer that comes in evenly, behind a small light.
+- [Marker](https://ui.ily2a.net/docs/components/marker): A quiet line between messages, for a date or a short note.
 - [Prompt input](https://ui.ily2a.net/docs/components/prompt-input): Grows, takes files, and its arrow turns into a stop.
 - [Attachment](https://ui.ily2a.net/docs/components/attachment): A file, with a ring that fills and ends as a tick.
 - [Trace](https://ui.ily2a.net/docs/components/trace): The steps before the answer, folded into one line.

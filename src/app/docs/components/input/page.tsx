@@ -133,7 +133,7 @@ export default function InputPage() {
           </Preview>
         </Subsection>
 
-        <Subsection title="Something at the end" lead="end holds an icon or a button, and the text stops short of it. InputClear empties the field and puts focus back in it; it shows only while there's text, and Escape does the same. For anything else, InputButton is the same boxless icon button.">
+        <Subsection title="Something at the end" lead="end holds an icon or a button, and the text stops short of it. InputClear empties the field and puts focus back in it; it shows only while there's text, and Escape does the same. For anything else, InputButton is the same boxless icon button. For a prefix in the frame, like https://, use the Input group.">
           <Preview label="End example" code={<CodeBlock code={CODE.end} lang="tsx" label="search.tsx" />}>
             <Input
               label="Search"

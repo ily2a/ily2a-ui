@@ -23,7 +23,7 @@ export type ConversationProps = Omit<ComponentProps<"div">, "children"> & {
   pinQuestion?: boolean
   /** Runs when it starts or stops following the end. */
   onFollowingChange?: (following: boolean) => void
-  /** The messages, straight inside: each one a Message, or anything else. */
+  /** The messages, straight inside: each one a Message, a Marker, or anything else. */
   children?: ReactNode
   /** Classes for the column the messages are in, like its width or its gap. */
   contentClassName?: string

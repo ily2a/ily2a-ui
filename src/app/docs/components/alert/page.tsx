@@ -16,7 +16,7 @@ export default function AlertPage() {
       title="Alert"
       description={DESCRIPTION}
       tags={["shadcn registry"]}
-      lead="For something that stays true until it's dealt with. For news that comes and goes use the Toast, and for a question the Alert dialog."
+      lead="For something that stays true until it's dealt with. For news that comes and goes use the Toast, for a question the Alert dialog, and for a list with nothing in it the Empty."
       preview={<AlertDemo />}
       previewCode={`<Alert title="Editing is off until Monday">
   We're moving the files. You can still read them.

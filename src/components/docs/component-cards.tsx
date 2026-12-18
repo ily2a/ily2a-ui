@@ -11,9 +11,16 @@ import { CodeDemo } from "@/components/demos/code-demo"
 import { ColorPickerDemo } from "@/components/demos/color-picker-demo"
 import { CropperDemo } from "@/components/demos/cropper-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
+import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
+import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
+import { ContactFormDemo } from "@/components/demos/contact-form-demo"
+import { EmptyDemo } from "@/components/demos/empty-demo"
+import { InputGroupDemo } from "@/components/demos/input-group-demo"
+import { MarkerDemo } from "@/components/demos/marker-demo"
+import { TableDemo } from "@/components/demos/table-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
-import { OpenAlertDialog, OpenCommandMenu, OpenCursor, OpenDialog, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
+import { OpenAlertDialog, OpenCommandMenu, OpenContextMenu, OpenCursor, OpenDialog, OpenDrawer, OpenHoverCard, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
 import { PaginationDemo } from "@/components/demos/pagination-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { RevealDemo } from "@/components/demos/reveal-demo"
@@ -26,6 +33,7 @@ import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Alert } from "@/registry/alert/alert"
 import { Attachment } from "@/registry/attachment/attachment"
 import { Badge } from "@/registry/badge/badge"
+import { Breadcrumb, BreadcrumbItem } from "@/registry/breadcrumb/breadcrumb"
 import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { Combobox } from "@/registry/combobox/combobox"
@@ -80,10 +88,20 @@ const CARDS: Record<string, Card> = {
     preview: <AlignDemo />,
     parts: { toggle: "[aria-pressed]" },
   },
+  "Button group": {
+    note: "Joins a few buttons into one control.",
+    preview: <ButtonGroupDemo />,
+    box: "[data-slot=button-group]",
+  },
   Input: {
     note: "A label that floats into a notch in the outline, and a password field that shows and hides.",
     preview: <Input label="Email" type="email" className={FIELD} />,
     box: "input",
+  },
+  "Input group": {
+    note: "A field with text or a button in the frame.",
+    preview: <InputGroupDemo />,
+    box: "[data-slot=input-group]",
   },
   "Search bar": {
     note: "Type in it, or open a command menu with it. Three heights.",
@@ -95,6 +113,11 @@ const CARDS: Record<string, Card> = {
     note: "The Input's floating label on a box that grows with what's typed.",
     preview: <Textarea label="Your message" rows={3} className={FIELD} />,
     box: "textarea",
+  },
+  "Contact form": {
+    note: "A name, an email and a message, with a button that shows it is sending.",
+    preview: <ContactFormDemo />,
+    box: "[data-slot=contact-form]",
   },
   "Code input": {
     note: "The boxes for a login code. They shake when it's wrong and tick when it's right.",
@@ -217,15 +240,32 @@ const CARDS: Record<string, Card> = {
     ),
     parts: { row: "button" },
   },
+  Collapsible: {
+    note: "One panel that opens and closes.",
+    preview: <CollapsibleDemo />,
+    parts: { row: "button" },
+  },
   "Dropdown menu": {
     note: "Grows out of its button: icons, shortcuts, submenus, settings.",
     preview: <OpenMenu />,
     parts: { row: "p" },
     still: true,
   },
+  "Context menu": {
+    note: "The same menu, opened with a right-click or a long press.",
+    preview: <OpenContextMenu />,
+    box: "div",
+    still: true,
+  },
   Dialog: {
     note: "A frosted dialog that turns into a sheet you drag down on phones.",
     preview: <OpenDialog />,
+    box: "div",
+    still: true,
+  },
+  Drawer: {
+    note: "A frosted sheet from the edge of the screen. It stays a sheet on a desktop.",
+    preview: <OpenDrawer />,
     box: "div",
     still: true,
   },
@@ -238,6 +278,12 @@ const CARDS: Record<string, Card> = {
   Popover: {
     note: "Grows out of its button and holds anything: a form, a few settings.",
     preview: <OpenPopover />,
+    box: "div",
+    still: true,
+  },
+  "Hover card": {
+    note: "A glass preview of where a link goes. The link still works.",
+    preview: <OpenHoverCard />,
     box: "div",
     still: true,
   },
@@ -314,6 +360,17 @@ const CARDS: Record<string, Card> = {
     ),
     box: "div",
   },
+  Empty: {
+    note: "What a list shows when there's nothing in it yet.",
+    preview: <EmptyDemo />,
+    box: "[data-slot=empty]",
+  },
+  Table: {
+    note: "Lines things up in columns.",
+    preview: <TableDemo />,
+    box: "[data-slot=table-container]",
+    wide: true,
+  },
   "Device frame": {
     note: "A phone or browser window around a live screen, with a switch and full screen.",
     preview: (
@@ -337,6 +394,11 @@ const CARDS: Record<string, Card> = {
       </div>
     ),
     parts: { bubble: "[data-slot=message-text]" },
+  },
+  Marker: {
+    note: "A quiet line between messages, for a date or a short note.",
+    preview: <MarkerDemo />,
+    box: "[data-slot=marker]",
   },
   "Prompt input": {
     note: "Grows with your words, takes files, and its arrow turns into a stop.",
@@ -379,6 +441,17 @@ const CARDS: Record<string, Card> = {
     preview: <TableOfContents items={[{ id: "what-you-get", title: "What you get" }, { id: "components", title: "Components" }, { id: "license", title: "License" }]} className="w-40" />,
     parts: { row: "a" },
     still: true,
+  },
+  Breadcrumb: {
+    note: "The way back up a page. The last step is where you are.",
+    preview: (
+      <Breadcrumb>
+        <BreadcrumbItem href="/">Home</BreadcrumbItem>
+        <BreadcrumbItem href="/settings">Settings</BreadcrumbItem>
+        <BreadcrumbItem>Billing</BreadcrumbItem>
+      </Breadcrumb>
+    ),
+    box: "nav",
   },
   "Text reveal": {
     note: "A heading that comes in word by word, behind a small light.",

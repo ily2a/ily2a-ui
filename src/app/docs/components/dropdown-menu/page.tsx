@@ -16,7 +16,7 @@ export default function DropdownMenuPage() {
       title="Dropdown menu"
       description={DESCRIPTION}
       popup
-      lead="For actions. To pick a value in a form, use the Select."
+      lead="For actions. To pick a value in a form, use the Select. To open this menu with a right-click, use the Context menu."
       preview={<MenuDemo />}
       previewCode={`<DropdownMenu>
   <DropdownMenuTrigger render={<Button variant="glass" />}>Project</DropdownMenuTrigger>

@@ -18,7 +18,7 @@ export default function MessagePage() {
       title="Message"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="Yours goes in a bubble. The assistant's is plain text, as wide as the chat: it's what people came to read."
+      lead="Yours goes in a bubble. The assistant's is plain text, as wide as the chat: it's what people came to read. For a date or a note between messages, use the Marker."
       preview={<MessageDemo />}
       previewCode={`<Message from="user">How do your answers arrive?</Message>
 <Message from="assistant" status={status}>{text}</Message>`}

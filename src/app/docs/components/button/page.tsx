@@ -130,6 +130,7 @@ export default function ButtonPage() {
 
         <Section id="usage" title="Usage">
           <CodeBlock code={CODE.usage} lang="tsx" label="app/page.tsx" />
+          <Lead>To join a few of them into one control, use the Button group. For a choice that stays on, use the Toggle.</Lead>
         </Section>
 
         <Section id="examples" title="Examples">

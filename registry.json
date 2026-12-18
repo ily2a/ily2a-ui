@@ -226,11 +226,12 @@
       "name": "github-link",
       "type": "registry:ui",
       "title": "GitHub link",
-      "description": "ily2a.net's GitHub link: hover or focus it for a card with your avatar, a count-up of the year's contributions and the weeks of squares. Built on UI SDK's Hover Card, with a fetch helper for the data.",
+      "description": "ily2a.net's GitHub link: hover or focus it for a card with your avatar, a count-up of the year's contributions and the weeks of squares. Built on the Hover card, with a fetch helper for the data.",
       "dependencies": [
-        "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "@ily2a/hover-card"
       ],
       "files": [
         {
@@ -246,8 +247,6 @@
       ],
       "cssVars": {
         "light": {
-          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
-          "glass-border": "var(--border)",
           "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "contribution-1": "color-mix(in oklab, var(--primary) 50%, black)",
           "contribution-2": "var(--primary)",
@@ -255,8 +254,6 @@
           "contribution-4": "color-mix(in oklab, var(--primary) 15%, white)"
         },
         "dark": {
-          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
-          "glass-border": "var(--border)",
           "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "contribution-1": "color-mix(in oklab, var(--primary) 50%, black)",
           "contribution-2": "var(--primary)",
@@ -283,6 +280,35 @@
           "path": "src/registry/input/input.tsx",
           "type": "registry:ui",
           "target": "components/ily2a/input.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "field-border-focus": "var(--primary)"
+        },
+        "dark": {
+          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "field-border-focus": "var(--primary)"
+        }
+      }
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "A field with text or a button in the same frame, like a site address. Built on UI SDK's Input Group.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/input-group/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/input-group.tsx"
         }
       ],
       "cssVars": {
@@ -460,6 +486,19 @@
       }
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The way back up a page. Each earlier step is a link, and the last one is where you are.",
+      "files": [
+        {
+          "path": "src/registry/breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text reveal",
@@ -579,6 +618,24 @@
           "path": "src/registry/textarea/textarea.tsx",
           "type": "registry:ui",
           "target": "components/ily2a/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:ui",
+      "title": "Contact form",
+      "description": "A name, an email and a message. The button shows it is sending, then a quiet line. You do the sending.",
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/input",
+        "@ily2a/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/contact-form/contact-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/contact-form.tsx"
         }
       ]
     },
@@ -1138,6 +1195,27 @@
       }
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Joins a few buttons into one control, with a line between clusters of them.",
+      "files": [
+        {
+          "path": "src/registry/button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/button-group.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -1185,6 +1263,31 @@
           "path": "src/registry/accordion/accordion.tsx",
           "type": "registry:ui",
           "target": "components/ily2a/accordion.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One panel that opens and closes to the height of what's in it. Built on UI SDK's Collapsible.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/collapsible/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/collapsible.tsx"
         }
       ],
       "cssVars": {
@@ -1269,6 +1372,29 @@
       }
     },
     {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The same menu as the dropdown, opened with a right-click or a long press. Built on the Dropdown menu.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "registryDependencies": [
+        "@ily2a/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/registry/context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/context-menu.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -1291,6 +1417,42 @@
         },
         "dark": {
           "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A glass preview of where a link goes, on hover or keyboard focus. The link still works. Built on UI SDK's Hover Card.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/hover-card/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/hover-card.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-highlight": "color-mix(in oklab, white 60%, transparent)",
+          "glass-shade": "color-mix(in oklab, black 5%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "glass-highlight": "color-mix(in oklab, white 12%, transparent)",
+          "glass-shade": "color-mix(in oklab, black 20%, transparent)",
           "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
         }
       },
@@ -1344,6 +1506,34 @@
           "path": "src/registry/dialog/dialog.tsx",
           "type": "registry:ui",
           "target": "components/ily2a/dialog.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      },
+      "cssVars": {
+        "light": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        },
+        "dark": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A frosted sheet from the edge of the screen. It stays a sheet on a desktop, and you can drag it back. Built on UI SDK's Drawer.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/drawer.tsx"
         }
       ],
       "css": {
@@ -1570,6 +1760,42 @@
       }
     },
     {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What a list shows when there's nothing in it yet: a short line, and one way to start.",
+      "files": [
+        {
+          "path": "src/registry/empty/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Lines things up in columns: a header, the rows, and a total when there is one.",
+      "files": [
+        {
+          "path": "src/registry/table/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/table.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -1722,6 +1948,19 @@
           }
         }
       }
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "A quiet line between messages, for a date or a short note. It is not anyone speaking.",
+      "files": [
+        {
+          "path": "src/registry/marker/marker.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/marker.tsx"
+        }
+      ]
     },
     {
       "name": "prompt-input",

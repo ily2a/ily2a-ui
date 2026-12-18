@@ -62,7 +62,7 @@ export default function ConversationPage() {
       name="conversation"
       title="Conversation"
       description={DESCRIPTION}
-      lead="The whole chat set at work: a Conversation of Messages, with Attachments, a Trace, a Questionnaire and a Prompt input. This one is scripted, so there's no AI behind it. Try the last question."
+      lead="The whole chat set at work: a Conversation of Messages, with Attachments, a Trace, a Questionnaire and a Prompt input. A Marker is the date or the note between them. This one is scripted, so there's no AI behind it. Try the last question."
       preview={<ChatDemo />}
       previewClassName="p-4"
       previewCode={`<Conversation className="h-96">
@@ -86,7 +86,7 @@ export function Log({ messages }: { messages: { id: string; text: string; mine: 
       usageLabel="components/log.tsx"
       propsLead="It also takes everything a div does. Give it a height, or flex-1 in a column that has one."
       props={[
-        { name: "children", type: "ReactNode", default: "–", description: "The messages, straight inside." },
+        { name: "children", type: "ReactNode", default: "–", description: "The messages, straight inside. A Marker can sit between them." },
         { name: "label", type: "string", default: '"Conversation"', description: "What screen readers call it." },
         { name: "startAtEnd", type: "boolean", default: "true", description: "Opens at the latest message. Set it to false to open at the top." },
         { name: "pinQuestion", type: "boolean", default: "false", description: "Your message goes to the top when you send it, and the answer fills in under it." },

@@ -13,6 +13,7 @@ import {
 } from "../alert-dialog/alert-dialog"
 import { Badge } from "../badge/badge"
 import { Kbd } from "../kbd/kbd"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../hover-card/hover-card"
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "../popover/popover"
 import { Toggle, ToggleGroup } from "../toggle/toggle"
 import { Tooltip, TooltipGroup } from "../tooltip/tooltip"
@@ -65,6 +66,23 @@ describe("Tooltip", () => {
     await waitFor(() => expect(openTips()[0]?.textContent).toContain("First hint"))
     await focus("Two")
     await waitFor(() => expect(openTips()[0]?.textContent).toBe("Second hint"))
+  })
+})
+
+describe("Hover card", () => {
+  it("stays a link, and its preview is a span of glass", () => {
+    render(
+      <HoverCard defaultOpen>
+        <HoverCardTrigger href="https://ui.ily2a.net">the registry</HoverCardTrigger>
+        <HoverCardContent>ui.ily2a.net</HoverCardContent>
+      </HoverCard>,
+    )
+    const link = screen.getByRole("link", { name: "the registry" })
+    expect(link.getAttribute("href")).toBe("https://ui.ily2a.net")
+    const card = screen.getByText("ui.ily2a.net")
+    expect(card.tagName).toBe("SPAN")
+    expect(card.className).toContain("bg-(--surface-blur)")
+    expect(card.className).toContain("border-(--glass-border)")
   })
 })
 

@@ -17,7 +17,7 @@ export default function DialogPage() {
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
       popup
-      lead="One component for both. With a mouse it opens in the middle; on a small touch screen it slides up and follows your finger."
+      lead="One component for both. With a mouse it opens in the middle; on a small touch screen it slides up and follows your finger. For a panel that stays a sheet, use the Drawer."
       preview={<DialogDemo />}
       previewCode={`<Dialog>
   <DialogTrigger render={<Button variant="glass" />}>Edit profile</DialogTrigger>

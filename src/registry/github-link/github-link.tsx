@@ -1,7 +1,7 @@
 "use client"
 
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/react/hover-card"
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type Transition } from "motion/react"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ily2a/hover-card"
 import { useEffect, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 import type { GitHubActivity } from "./github-activity"
@@ -64,19 +64,7 @@ export function GitHubLink({
   return (
     <HoverCard delay={delay} closeDelay={closeDelay}>
       <HoverCardTrigger {...link}>{label}</HoverCardTrigger>
-      <HoverCardContent
-        // A span: the card renders in place, and the link usually sits inside a sentence's <p>.
-        render={<span />}
-        side="bottom"
-        align="start"
-        sideOffset={8}
-        className={cn(
-          "flex origin-(--transform-origin) flex-col gap-3 rounded-xl border border-(--glass-border) bg-(--surface-blur) p-4 shadow-lg backdrop-blur-xl",
-          "transition-[opacity,scale,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:duration-120",
-          "data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0",
-          "data-[side=bottom]:data-starting-style:-translate-y-2 data-[side=top]:data-starting-style:translate-y-2",
-        )}
-      >
+      <HoverCardContent>
         <ActivityCard handle={handle} avatarUrl={avatarUrl} activity={activity} />
       </HoverCardContent>
     </HoverCard>

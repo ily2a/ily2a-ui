@@ -103,7 +103,7 @@ export default async function LinkPage() {
   </GitHubLink>
   .
 </p>`}
-        install="It lands in components/ily2a/, with github-activity.ts beside it to fetch the data, and installs Motion and UI SDK."
+        install="It lands in components/ily2a/, with github-activity.ts beside it to fetch the data, and brings the Hover card with it."
         popup
         usage={`import { GitHubLink } from "@/components/ily2a/github-link"
 import { fetchGitHubActivity } from "@/components/ily2a/github-activity"

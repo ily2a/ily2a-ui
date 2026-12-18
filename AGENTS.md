@@ -59,6 +59,15 @@ The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/li
 
 `/llms.txt` (written by `src/lib/agents.ts`, with the prompts in the Agents tabs) is what the home hero's prompt sends coding agents to. It lists components from `registry.json` and finds their docs pages by title in `src/constants/docs.ts`, so a new item needs its title there. Change the setup steps there and on the Installation and Agents pages together. A component's main `Preview` takes `agents={<AgentPrompt … />}`; `ItemSection` does it for you.
 
+## Before you call it done
+
+Don't wait to be asked. Before you say a task is finished, check it yourself and include what you checked.
+
+- The rules above that the change touches, and the matching part of the portfolio's `design.md`. Where they disagree, this file wins. Name any behaviour that follows UI SDK instead of `design.md`.
+- Docs, when a component was added or what people are told about it changed: its page (install, usage, props, accessibility, and the Agents tab, which `ItemPage` adds), `src/constants/docs.ts`, the home showcase, `src/components/docs/component-cards.tsx`, and `README.md`. The registry `title` has to match the nav title, or `/llms.txt` drops the page.
+- `npm test`, `npm run lint`, and `npm run typecheck`. Drift runs inside `npm test`. A new colour name, or a raw value the portfolio doesn't have, gets reported in that same message.
+- The portfolio and the Pencil file stay untouched. If the pen is now behind the library, say so.
+
 ## Design tokens
 
 The docs site's theme is the part of the portfolio's design system it uses, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, breakpoints). `src/constants/tokens.ts` mirrors `--background` for Next.js metadata. Motion timings live in each component, since it's copied into other apps. Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. The portfolio uses the same colour names since 2026-12-16 (`card`, `foreground`, `primary`, `scene-1…7`…), as `--color-<role>` in its one `@theme` block. The Pencil file still has the older ones (`surface`, `brand`…); the portfolio's `design.md` lists them. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.

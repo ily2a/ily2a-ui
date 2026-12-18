@@ -17,7 +17,7 @@ export default function TogglePage() {
       title="Toggle"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="For a button that's on or off, like a star or Bold. For a setting use the Switch, and to change what's on the page the Tabs."
+      lead="For a button that's on or off, like a star or Bold. For a setting use the Switch, and to change what's on the page the Tabs. To join actions that do not stay on, use the Button group."
       preview={<AlignDemo />}
       previewCode={`<ToggleGroup aria-label="Align" defaultValue={["left"]}>
   <Toggle value="left" aria-label="Left"><LeftIcon /></Toggle>

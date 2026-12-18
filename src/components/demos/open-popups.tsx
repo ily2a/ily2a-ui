@@ -26,6 +26,31 @@ export function OpenMenu() {
   )
 }
 
+export function OpenContextMenu() {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="flex h-16 w-48 items-center justify-center rounded-xl border border-dashed border-border text-sm text-muted-foreground">Right-click</div>
+      <div className="w-48 rounded-lg border border-glass-border bg-popover p-1 text-popover-foreground shadow-[0_8px_32px_var(--shadow-deep)]">
+        <p className={`${MENU_ITEM} bg-(--item-highlight)`}>Back</p>
+        <p className={`${MENU_ITEM} opacity-50`}>Forward</p>
+        <div className="mx-2.5 my-1 h-px bg-glass-border" />
+        <p className={`${MENU_ITEM} text-destructive`}>Delete</p>
+      </div>
+    </div>
+  )
+}
+
+export function OpenDrawer() {
+  return (
+    <div className="relative flex h-44 w-full max-w-56 flex-col gap-2 rounded-l-xl border border-r-0 border-primary bg-surface-blur p-4 pt-7">
+      <span aria-hidden="true" className="absolute top-1/2 left-3 h-10 w-1 -translate-y-1/2 rounded-full bg-muted-foreground/50" />
+      <p className="text-xl leading-[1.3] font-bold tracking-[-0.01em]">Filters</p>
+      <p className="text-sm leading-normal text-muted-foreground">Drafts and archived.</p>
+      <Cross className="absolute top-3 right-3 size-5 text-muted-foreground" />
+    </div>
+  )
+}
+
 export function OpenDialog() {
   return (
     <div className="relative flex w-full max-w-64 flex-col gap-5 rounded-xl border border-primary bg-surface-blur p-6">
@@ -97,6 +122,15 @@ export function OpenPopover() {
       <p className="text-base leading-[1.3] font-bold tracking-[-0.01em]">Invite somebody</p>
       <p className="-mt-3 text-sm leading-normal text-muted-foreground">They get a link by email.</p>
       <Button size="sm">Send it</Button>
+    </div>
+  )
+}
+
+export function OpenHoverCard() {
+  return (
+    <div className="flex w-full max-w-64 flex-col gap-3 rounded-xl border border-glass-border bg-surface-blur p-4 shadow-[inset_0_1px_0_var(--glass-highlight),inset_0_-1px_0_var(--glass-shade),0_8px_32px_var(--shadow-deep)] backdrop-blur-[32px] backdrop-saturate-[1.8]">
+      <p className="text-base leading-[1.2] font-bold">ui.ily2a.net</p>
+      <p className="text-sm leading-normal text-muted-foreground">The components copy into your project.</p>
     </div>
   )
 }

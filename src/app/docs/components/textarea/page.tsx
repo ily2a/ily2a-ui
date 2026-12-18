@@ -16,7 +16,7 @@ export default function TextareaPage() {
       title="Textarea"
       description={DESCRIPTION}
       tags={["UI SDK","Motion 15","shadcn registry"]}
-      lead={<>The label rests on the first line and floats into the outline, like the Input&apos;s. The box grows with the text, up to 320px, then scrolls. Drag the corner to set the height yourself, and double-click it to go back.</>}
+      lead={<>The label rests on the first line and floats into the outline, like the Input&apos;s. The box grows with the text, up to 320px, then scrolls. Drag the corner to set the height yourself, and double-click it to go back. For a name, an email and a message together, use the Contact form.</>}
       preview={
         <Textarea label="Your message" className="w-full max-w-90" />
       }
