@@ -22,7 +22,9 @@ export default function ButtonGroupPage() {
   <Button variant="surface">Delete</Button>
 </ButtonGroup>`}
       install="It lands in components/ily2a/button-group.tsx. No package to install. The buttons come from the Button."
-      usage={`import { Button } from "@/components/ily2a/button"
+      usage={`"use client"
+
+import { Button } from "@/components/ily2a/button"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ily2a/button-group"
 
 export function InvoiceActions() {
@@ -36,7 +38,7 @@ export function InvoiceActions() {
   )
 }`}
       usageLabel="components/invoice-actions.tsx"
-      propsLead="Name the group. orientation stacks it. The separator sits between buttons."
+      propsLead="Name the group. orientation stacks it. Between buttons with an edge of their own, the separator looks like any place two of them meet. Between buttons without one, like primary ones, it draws the line."
       props={[
         { name: "aria-label", type: "string", default: "–", description: "Names the group for screen readers." },
         { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "A row, or a stack." },

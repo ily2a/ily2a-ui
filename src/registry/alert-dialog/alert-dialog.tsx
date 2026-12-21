@@ -46,14 +46,14 @@ export type AlertDialogContentProps = Omit<Styled<ComponentProps<typeof SdkAlert
 export function AlertDialogContent({ className, ...props }: AlertDialogContentProps) {
   return (
     <>
-      <AlertDialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <AlertDialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <SdkAlertDialogContent
         {...props}
         ref={useContext(Panel)}
         className={cn(
           // Fixed on every side with auto margins and a fitted height: centred, and as tall as what's in it.
           "fixed inset-5 m-auto flex h-fit max-h-[calc(100dvh-2.5rem)] max-w-110 flex-col gap-5 overflow-y-auto overscroll-contain rounded-xl border border-primary bg-(--surface-blur) p-6 text-foreground outline-none backdrop-blur-xl",
-          "transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+          "transition-[opacity,scale] duration-200 data-ending-style:duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
           "data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
           "motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
           className,

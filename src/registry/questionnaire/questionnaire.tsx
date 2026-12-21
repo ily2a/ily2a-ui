@@ -88,7 +88,7 @@ function Recap({ questions, answers, skippedLabel, draws }: { questions: Questio
                       pathLength={1}
                       className={cn(
                         "[stroke-dasharray:1] [stroke-dashoffset:0]",
-                        draws && "transition-[stroke-dashoffset] [transition-delay:calc(var(--row)*80ms)] starting:[stroke-dashoffset:1]",
+                        draws && "transition-[stroke-dashoffset] [transition-delay:min(calc(var(--row)*40ms),300ms)] starting:[stroke-dashoffset:1]",
                         EASE,
                       )}
                     />

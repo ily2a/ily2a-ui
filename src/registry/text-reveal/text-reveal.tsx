@@ -7,9 +7,15 @@ import { cn } from "@/lib/utils"
 const LETTER = 26
 const LONGEST = 1800
 
-// A word, or one character where a language doesn't put spaces between them.
-const TOKENS = /\s+|[\u3040-\u30ff\u3400-\u9fff]|[^\s\u3040-\u30ff\u3400-\u9fff]+/g
+// A word, or one character where a language doesn't put spaces between them. A word ends after a hyphen, a dash or a
+// slash, where a line can break, so a piece is never on two lines.
+const TOKENS = /\s+|[\u3040-\u30ff\u3400-\u9fff]|[^\s\u3040-\u30ff\u3400-\u9fff\u2010\u2013\u2014/-]*[\u2010\u2013\u2014/-]+|[^\s\u3040-\u30ff\u3400-\u9fff\u2010\u2013\u2014/-]+/g
 const FULL_STOP = /[.。]$/
+
+// Firefox never breaks a line beside the light, so it's told where it can: after a hyphen or a slash, and before a
+// character that's a word of its own, unless a bracket opens on it.
+const ALONE = /[\u3040-\u30ff\u3400-\u9fff]/
+const canBreak = (before: string, token: string) => (ALONE.test(token) ? !/[「『（〈《【〔]$/.test(before) : /[\u2010\u2013\u2014/-]$/.test(before))
 
 // What each piece is timed by. `--at` is when the light gets to it, `--for` how long it stays.
 const STILL = "motion-reduce:animate-none noscript:animate-none print:animate-none"
@@ -36,11 +42,13 @@ function lettersIn(children: ReactNode): number {
   return letters
 }
 
-function Piece({ at, letters, last, lit, children }: { at: number; letters: number; last: boolean; lit?: boolean; children: ReactNode }) {
+// Words stay inline: between inline-blocks a line can break anywhere, which leaves a full stop alone on the next line.
+// Something that isn't text needs the box.
+function Piece({ at, letters, last, lit, box, children }: { at: number; letters: number; last: boolean; lit?: boolean; box?: boolean; children: ReactNode }) {
   return (
     <span
       data-slot="text-reveal-word"
-      className="relative inline-block"
+      className={cn("relative", box && "inline-block")}
       style={{ "--at": `calc(var(--delay) + ${at} * var(--letter))`, "--for": `calc(${letters} * var(--letter))` } as CSSProperties}
     >
       <span className={cn(lit ? LIT : WORD, STILL)}>{children}</span>
@@ -57,17 +65,21 @@ function cut(children: ReactNode, from: number, total: number, lit: boolean): Re
     at += lettersIn(child)
     if (isText(child)) {
       let letter = start
-      return (String(child).match(TOKENS) ?? []).flatMap((token) => {
+      const tokens: string[] = String(child).match(TOKENS) ?? []
+      return tokens.flatMap<ReactNode>((token, index) => {
         const own = letter
         letter += token.length
+        // A space stays out of the pieces: at the end of one, Testing Library drops it and reads the words as one.
         if (!token.trim()) return token
         const last = letter === total
+        const gap = canBreak(tokens[index - 1] ?? "", token) && <wbr key={`${own}-break`} />
         if (!lit || !last || !FULL_STOP.test(token)) {
           // The space after it is the light's to cross too.
-          return <Piece key={own} at={own} letters={token.length + (last ? 0 : 1)} last={last}>{token}</Piece>
+          return [gap, <Piece key={own} at={own} letters={token.length + (last ? 0 : 1)} last={last}>{token}</Piece>]
         }
         const word = token.slice(0, -1)
         return [
+          gap,
           word && <Piece key={own} at={own} letters={word.length} last={false}>{word}</Piece>,
           <Piece key="stop" at={letter - 1} letters={1} last lit>{token.slice(-1)}</Piece>,
         ]
@@ -75,7 +87,7 @@ function cut(children: ReactNode, from: number, total: number, lit: boolean): Re
     }
     if (!isValidElement<{ children?: ReactNode }>(child)) return child
     if (child.type === "br") return child
-    if (inside(child) === undefined) return <Piece at={start} letters={2} last={at === total}>{child}</Piece>
+    if (inside(child) === undefined) return <Piece at={start} letters={2} last={at === total} box>{child}</Piece>
     return cloneElement(child, undefined, cut(inside(child), start, total, lit))
   })
 }

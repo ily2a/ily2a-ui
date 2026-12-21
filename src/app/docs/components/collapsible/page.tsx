@@ -41,7 +41,7 @@ export function Files() {
       a11y={
         <>
           <li>The trigger is a button, and it says whether the panel is open.</li>
-          <li>A closed panel cannot be tabbed into, unless keepMounted is set.</li>
+          <li>Tab skips everything in a closed panel, with keepMounted too.</li>
           <li>The chevron is hidden. With reduced motion on, the panel opens at once.</li>
           <li>If the title belongs in the page outline, wrap the trigger in a heading.</li>
         </>

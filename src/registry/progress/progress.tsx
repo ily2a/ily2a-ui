@@ -8,7 +8,7 @@ import {
   ProgressValue,
 } from "@ui-sdk/react/progress"
 import { motion, useReducedMotion } from "motion/react"
-import type { ComponentProps, ReactNode } from "react"
+import { useState, type ComponentProps, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
@@ -48,6 +48,13 @@ export type ProgressProps = Omit<ComponentProps<typeof SdkProgress>, "className"
 /** How far a task has come. Without a value it's under way, but nobody knows how far. */
 export function Progress({ label, error, value = null, className, ...props }: ProgressProps) {
   const failed = error != null && error !== false
+  // The bar only eases forward. A step back, like a reset, jumps there, and so does the first value after an unknown one.
+  const [last, setLast] = useState(value)
+  const [jump, setJump] = useState(false)
+  if (value !== last) {
+    setLast(value)
+    setJump(value === null || last === null || value < last)
+  }
   return (
     <div className={cn("flex w-full flex-col gap-2", className)}>
       <SdkProgress {...props} value={value} className="flex flex-col gap-2.5">
@@ -60,7 +67,10 @@ export function Progress({ label, error, value = null, className, ...props }: Pr
         <ProgressTrack className="h-1.5 overflow-hidden rounded-full bg-(--slider-track)">
           <ProgressIndicator
             className={cn(
-              "h-full rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+              // A full-width fill slides in from the start, rather than growing: a width would lay the page out again every frame.
+              "h-full rounded-full not-data-indeterminate:w-full! translate-x-[calc(var(--progress-value)-100%)] rtl:translate-x-[calc(100%-var(--progress-value))]",
+              "transition-[translate,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+              jump && "transition-[background-color]",
               failed ? "bg-destructive" : "bg-primary",
               // Nobody knows how far: a light crosses the track. Held still, it's a faint full bar, so it doesn't read as a number.
               failed

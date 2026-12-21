@@ -61,7 +61,7 @@ export function SignInCode() {
           <li>Phones offer the code from the message, and password managers fill it.</li>
           <li>Checking, wrong and right are all said out loud, not only shown.</li>
           <li>Focus stays in the field after a wrong code, so you can type straight away.</li>
-          <li>With reduced motion on, nothing shakes or pops.</li>
+          <li>With reduced motion on, nothing shakes and the caret doesn&apos;t blink.</li>
         </>
       }
     >

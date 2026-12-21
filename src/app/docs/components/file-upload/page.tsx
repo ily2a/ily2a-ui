@@ -46,7 +46,7 @@ export function Attachments() {
       propsLead={<>Also takes UI SDK&apos;s File Input props: multiple, minSize, value, onValueChange, name, required, validate…</>}
       props={[
         { name: "label", type: "ReactNode", default: "–", description: "Above the drop zone. Clicking it opens the file picker." },
-        { name: "onUpload", type: "(file, { onProgress, signal }) => Promise", default: "–", description: "Sends one file. Call onProgress with 0 to 1 to fill the ring; without it, the ring spins. signal aborts if the file is removed." },
+        { name: "onUpload", type: "(file, { onProgress, signal }) => Promise", default: "–", description: "Sends one file. A ring shows once it has taken 300ms: call onProgress with 0 to 1 to fill it; without it, the ring spins. signal aborts if the file is removed." },
         { name: "accept", type: "string | string[]", default: "–", description: 'What it takes, like "image/*" or ".pdf".' },
         { name: "maxSize", type: "number", default: "–", description: "The biggest file it takes, in bytes." },
         { name: "maxFiles", type: "number", default: "–", description: "How many it holds, with multiple." },

@@ -15,7 +15,7 @@ import {
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react"
 import { useLayoutEffect, useRef, type ComponentProps, type CSSProperties, type ReactNode } from "react"
 import { Button } from "@/components/ily2a/button"
-import { Spinner } from "@/components/ily2a/spinner"
+import { Spinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 const EASE = "duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
@@ -81,6 +81,16 @@ function Turning({ crop, children }: { crop: Required<ImageCrop> | null; childre
     <motion.div ref={root} className="absolute inset-0" style={{ rotate, scale, scaleX, scaleY }}>
       {children}
     </motion.div>
+  )
+}
+
+/** A spinner once the photo has taken a moment to load. Until it has stayed long enough to be seen, the field's colour holds the photo back, then fades to show it. */
+function Loading({ loading }: { loading: boolean }) {
+  const shown = useShowSpinner(loading)
+  return (
+    <span aria-hidden="true" className={cn("absolute inset-0 grid place-items-center bg-(--field)", !shown && "pointer-events-none opacity-0 transition-opacity duration-300 motion-reduce:transition-none")}>
+      {shown && <Spinner className="size-6" />}
+    </span>
   )
 }
 
@@ -187,7 +197,7 @@ export function ImageCropper({
                     ))}
                 </Turning>
                 {frame && selection}
-                {loading && <Spinner className="absolute inset-0 m-auto size-6" />}
+                <Loading loading={loading} />
               </>
             )}
           </ImageCropperViewport>

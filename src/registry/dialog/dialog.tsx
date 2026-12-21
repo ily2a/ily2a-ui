@@ -21,7 +21,8 @@ const PANEL = [
   // Fixed on every side with auto margins and a fitted height: centred, and
   // as tall as what's in it, up to the screen that's left above a keyboard.
   "data-[presentation=dialog]:fixed data-[presentation=dialog]:inset-5 data-[presentation=dialog]:bottom-[calc(1.25rem+var(--keyboard-inset,0px))] data-[presentation=dialog]:m-auto data-[presentation=dialog]:h-fit data-[presentation=dialog]:max-h-[calc(100dvh-2.5rem-var(--keyboard-inset,0px))] data-[presentation=dialog]:max-w-120 data-[presentation=dialog]:rounded-xl",
-  "data-[presentation=dialog]:transition-[opacity,scale] data-[presentation=dialog]:duration-200 data-[presentation=dialog]:ease-[cubic-bezier(0.23,1,0.32,1)]",
+  // It closes quicker than it opens, as every popup does.
+  "data-[presentation=dialog]:transition-[opacity,scale] data-[presentation=dialog]:duration-200 data-[presentation=dialog]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[presentation=dialog]:data-ending-style:duration-150",
   "data-[presentation=dialog]:data-ending-style:scale-98 data-[presentation=dialog]:data-ending-style:opacity-0 data-[presentation=dialog]:data-starting-style:scale-98 data-[presentation=dialog]:data-starting-style:opacity-0",
   "motion-reduce:data-[presentation=dialog]:data-ending-style:scale-100 motion-reduce:data-[presentation=dialog]:data-starting-style:scale-100",
   // On a phone: full width, stuck to the bottom, over the home bar.
@@ -48,7 +49,7 @@ export type DialogContentProps = Styled<ComponentProps<typeof SdkDialogContent>>
 export function DialogContent({ closeLabel = "Close", className, children, ...props }: DialogContentProps) {
   return (
     <>
-      <DialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 has-[+[data-slot=dialog-viewport]]:transition-none" />
+      <DialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0 has-[+[data-slot=dialog-viewport]]:transition-none" />
       <SdkDialogContent {...props} className={cn("group/dialog", PANEL, className)}>
         <span
           aria-hidden="true"
@@ -57,7 +58,7 @@ export function DialogContent({ closeLabel = "Close", className, children, ...pr
         {children}
         <SdkDialogClose
           aria-label={closeLabel}
-          className="absolute top-4 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[color,scale] duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
+          className="absolute top-4 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[color,scale] duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 5L5 19M5 5L19 19" />

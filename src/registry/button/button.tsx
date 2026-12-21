@@ -11,11 +11,13 @@ import {
   type ComponentProps,
   type CSSProperties,
   type ElementType,
+  type FocusEvent,
+  type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
 } from "react"
-import { Spinner } from "@/components/ily2a/spinner"
+import { Spinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 const SPRING_SNAP: Transition = { type: "spring", duration: 0.18, bounce: 0 }
@@ -142,6 +144,32 @@ function useButtonState() {
   return { state, handlers }
 }
 
+// Motion presses on Enter by sending the button a pointer press. Space gets the
+// same, so a key press looks like a click; UI SDK still reports it as the keyboard.
+function useSpacePress() {
+  const held = useRef(false)
+  const send = (el: HTMLElement, type: "down" | "up" | "cancel") =>
+    el.dispatchEvent(new PointerEvent(`pointer${type}`, { isPrimary: true, bubbles: true }))
+  return {
+    onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+      const el = event.currentTarget
+      if (event.key !== " " || held.current || !el.matches("button, [role=button]") || el.matches(":disabled, [aria-disabled=true]")) return
+      held.current = true
+      send(el, "down")
+    },
+    onKeyUp: (event: KeyboardEvent<HTMLElement>) => {
+      if (event.key !== " " || !held.current) return
+      held.current = false
+      send(event.currentTarget, "up")
+    },
+    onBlur: (event: FocusEvent<HTMLElement>) => {
+      if (!held.current) return
+      held.current = false
+      send(event.currentTarget, "cancel")
+    },
+  }
+}
+
 const FINE_POINTER = "(any-hover: hover) and (any-pointer: fine)"
 
 function useIsTouch() {
@@ -250,7 +278,7 @@ export type ButtonProps = Omit<
     variant?: ButtonVariant
     /** 36, 44 or 56px tall; the icon sizes are square. */
     size?: ButtonSize
-    /** Busy: a spinner takes the label's place at the same width, and presses do nothing. A promise returned from onClick does this by itself. */
+    /** Busy: presses do nothing, and once it has taken 300ms a spinner takes the label's place at the same width, for at least 500ms. A promise returned from onClick does this by itself. */
     loading?: boolean
     press?: ButtonPress
     /** A radial glow that follows the cursor. */
@@ -276,6 +304,7 @@ export function Button({
   const { state, handlers } = useButtonState()
   const isTouch = useIsTouch()
   const glow = useSpotlight()
+  const keys = useSpacePress()
 
   const own: Record<string, unknown> = {}
   const primitive: Record<string, unknown> = {}
@@ -312,6 +341,7 @@ export function Button({
   // motionTag caches one Motion component per element type, so the element
   // keeps its identity across renders.
   const element = createElement(motionTag((render?.type as ElementType | undefined) ?? "button"), {
+    ...keys,
     ...render?.props,
     ...own,
     style: { ...style, ...(render?.props.style as CSSProperties | undefined) },
@@ -336,23 +366,29 @@ export function Button({
         className,
       )}
     >
-      {({ pending }) => {
-        const busy = loading || pending
-        return (
-          <>
-            {spotlight && <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={SPOTLIGHT} />}
-            {/* Always there, so the label keeps its state and, unseen, its width and its name. It hands the button's corners on to layers that inherit them. */}
-            <span className={cn("contents rounded-[inherit]", spotlight && "relative inline-flex items-center gap-2", busy && "inline-flex items-center justify-center gap-[inherit] opacity-0")}>
-              {content}
-            </span>
-            {busy && (
-              <span className="absolute inset-0 grid place-items-center">
-                <Spinner className={cn("text-current [--spinner-track:var(--color-clear)]", spinners[size])} />
-              </span>
-            )}
-          </>
-        )
-      }}
+      {({ pending }) => (
+        <ButtonBody busy={loading || pending} spotlight={spotlight} size={size}>
+          {content}
+        </ButtonBody>
+      )}
     </ButtonPrimitive>
+  )
+}
+
+function ButtonBody({ busy, spotlight, size, children }: { busy: boolean; spotlight: boolean; size: ButtonSize; children: ReactNode }) {
+  const spinning = useShowSpinner(busy)
+  return (
+    <>
+      {spotlight && <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={SPOTLIGHT} />}
+      {/* Always there, so the label keeps its state and, unseen, its width and its name. It hands the button's corners on to layers that inherit them. */}
+      <span className={cn("contents rounded-[inherit]", spotlight && "relative inline-flex items-center gap-2", spinning && "inline-flex items-center justify-center gap-[inherit] opacity-0")}>
+        {children}
+      </span>
+      {spinning && (
+        <span className="absolute inset-0 grid place-items-center">
+          <Spinner className={cn("text-current [--spinner-track:var(--color-clear)]", spinners[size])} />
+        </span>
+      )}
+    </>
   )
 }

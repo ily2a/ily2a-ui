@@ -4,12 +4,11 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/f
 import { OTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input"
 import { motion, useReducedMotion, type Transition } from "motion/react"
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
-import { Spinner } from "@/components/ily2a/spinner"
+import { Spinner, holdSpinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 const SHAKE: Transition = { duration: 0.5, ease: [0.23, 1, 0.32, 1] }
 const SHAKE_X = [0, -8, 8, -6, 6, -3, 3, 0]
-const POP: Transition = { type: "spring", stiffness: 500, damping: 25 }
 // How long the tick stays before the page moves on.
 const HOLD_MS = 900
 const MESSAGE = "text-xs leading-normal"
@@ -24,16 +23,6 @@ function Caret() {
       animate={reduced ? undefined : { opacity: [1, 1, 0, 0] }}
       transition={{ duration: 1.1, times: [0, 0.5, 0.5, 1], repeat: Infinity, ease: "linear" }}
     />
-  )
-}
-
-function Digit({ char }: { char: string }) {
-  const reduced = useReducedMotion()
-  return (
-    // Reduced motion changes the transition, not where it starts: the server can't know about it.
-    <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={reduced ? { duration: 0 } : POP}>
-      {char}
-    </motion.span>
   )
 }
 
@@ -92,7 +81,8 @@ export function CodeInput({
     setStatus("checking")
     let result: Status
     try {
-      result = (await onVerify(full)) ? "verified" : "wrong"
+      // Once a spinner has shown, the answer waits until it has been seen.
+      result = (await holdSpinner(onVerify(full))) ? "verified" : "wrong"
     } catch {
       result = "failed"
     }
@@ -109,12 +99,14 @@ export function CodeInput({
 
   const error = status === "wrong" ? wrongMessage : status === "failed" ? failedMessage : ownError
   const verified = status === "verified"
+  // Unseen until the check has taken a moment; a quick yes still closes the ring into its tick.
+  const spinning = useShowSpinner(status === "checking")
 
   return (
     <Field disabled={disabled} invalid={error ? true : undefined} className={cn("flex w-fit max-w-full flex-col gap-2 data-[disabled]:opacity-50", className)}>
       <div className="flex min-h-6 items-center justify-between gap-4">
         <FieldLabel className="text-base leading-normal text-foreground select-none">{label}</FieldLabel>
-        {(status === "checking" || verified) && <Spinner done={verified} />}
+        {(status === "checking" || verified) && <Spinner done={verified} className={cn(!spinning && !verified && "opacity-0")} />}
       </div>
       <motion.div animate={{ x: status === "wrong" && !reduced ? SHAKE_X : 0 }} transition={SHAKE}>
         <OTPInput
@@ -144,7 +136,7 @@ export function CodeInput({
                   !verified && "data-[active]:border-(--field-border-focus) data-[active]:shadow-[0_0_0_1px_var(--field-border-focus)]",
                 )}
               >
-                {(state) => (state.char ? <Digit key={state.char} char={state.char} /> : state.hasFakeCaret ? <Caret /> : null)}
+                {(state) => (state.char ? state.char : state.hasFakeCaret ? <Caret /> : null)}
               </OTPInputSlot>
             ))}
           </OTPInputGroup>

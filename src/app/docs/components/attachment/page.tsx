@@ -40,7 +40,7 @@ export function Files({ files }: { files: File[] }) {
         { name: "name, size", type: "string, number", default: "the file's", description: "Its name, and its size in bytes." },
         { name: "src", type: "string", default: "–", description: "A picture of it, in place of the glyph." },
         { name: "description", type: "ReactNode", default: "the size", description: "The line under the name." },
-        { name: "progress", type: "number | null", default: "–", description: "It's on its way: from 0 to 1 the ring fills, and null spins it." },
+        { name: "progress", type: "number | null", default: "–", description: "It's on its way. Once that has taken 300ms the ring takes the picture's place: from 0 to 1 it fills, and null spins it." },
         { name: "done", type: "boolean", default: "false", description: "It has arrived: the ring closes into a tick." },
         { name: "error", type: "ReactNode", default: "–", description: "It didn't make it, and why." },
         { name: "onRetry, retryLabel", type: "() => void, string", default: '–, "Try again"', description: "Another try, beside the error." },

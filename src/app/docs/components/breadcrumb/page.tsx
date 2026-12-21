@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Breadcrumb", description: DESCRIPTIO
 
 const trail = (
   <Breadcrumb>
-    <BreadcrumbItem href="/">Home</BreadcrumbItem>
-    <BreadcrumbItem href="/settings">Settings</BreadcrumbItem>
+    <BreadcrumbItem href="#breadcrumb">Home</BreadcrumbItem>
+    <BreadcrumbItem href="#breadcrumb">Settings</BreadcrumbItem>
     <BreadcrumbItem>Billing</BreadcrumbItem>
   </Breadcrumb>
 )
@@ -21,7 +21,7 @@ export default function BreadcrumbPage() {
       title="Breadcrumb"
       description={DESCRIPTION}
       tags={["shadcn registry"]}
-      lead="For a page that sits a few steps in. The steps behind you are links. The last one is the page you're on."
+      lead="For a page that sits a few steps in. The steps behind you are links. The last one is the page you're on. A long trail wraps onto the next line."
       preview={trail}
       previewCode={`<Breadcrumb>
   <BreadcrumbItem href="/">Home</BreadcrumbItem>
@@ -52,7 +52,7 @@ export function SettingsTrail() {
         <>
           <li>A nav named Breadcrumb, so it can be jumped to. The steps are a list.</li>
           <li>Earlier steps are links. The current page is text, with aria-current=&quot;page&quot;.</li>
-          <li>The chevrons are hidden from screen readers.</li>
+          <li>The chevrons are hidden from screen readers, and turn round in right-to-left text.</li>
           <li>The colour change on hover only happens with a mouse or trackpad.</li>
         </>
       }

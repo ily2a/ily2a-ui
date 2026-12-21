@@ -15,6 +15,8 @@ import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
 import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
 import { ContactFormDemo } from "@/components/demos/contact-form-demo"
 import { EmptyDemo } from "@/components/demos/empty-demo"
+import { ScrollAreaDemo } from "@/components/demos/scroll-area-demo"
+import { SeparatorDemo } from "@/components/demos/separator-demo"
 import { InputGroupDemo } from "@/components/demos/input-group-demo"
 import { MarkerDemo } from "@/components/demos/marker-demo"
 import { TableDemo } from "@/components/demos/table-demo"
@@ -371,6 +373,16 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=table-container]",
     wide: true,
   },
+  Separator: {
+    note: "A hairline between two groups. Upright, it takes the height of the row.",
+    preview: <SeparatorDemo />,
+    box: "[data-slot=separator]",
+  },
+  "Scroll area": {
+    note: "A thumb in your theme, while there's more to read.",
+    preview: <ScrollAreaDemo />,
+    box: "[data-slot=scroll-area]",
+  },
   "Device frame": {
     note: "A phone or browser window around a live screen, with a switch and full screen.",
     preview: (
@@ -446,8 +458,8 @@ const CARDS: Record<string, Card> = {
     note: "The way back up a page. The last step is where you are.",
     preview: (
       <Breadcrumb>
-        <BreadcrumbItem href="/">Home</BreadcrumbItem>
-        <BreadcrumbItem href="/settings">Settings</BreadcrumbItem>
+        <BreadcrumbItem href="#components">Home</BreadcrumbItem>
+        <BreadcrumbItem href="#components">Settings</BreadcrumbItem>
         <BreadcrumbItem>Billing</BreadcrumbItem>
       </Breadcrumb>
     ),

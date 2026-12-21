@@ -35,7 +35,9 @@ export default function DropdownMenuPage() {
   </DropdownMenuContent>
 </DropdownMenu>`}
       install="It lands in components/ily2a/dropdown-menu.tsx and installs Motion and UI SDK for you. The trigger takes any button."
-      usage={`import { Button } from "@/components/ily2a/button"
+      usage={`"use client"
+
+import { Button } from "@/components/ily2a/button"
 import {
   DropdownMenu,
   DropdownMenuContent,

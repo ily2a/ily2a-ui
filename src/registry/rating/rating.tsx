@@ -81,7 +81,7 @@ export function Rating({ label, description, error, size = "default", className,
           EASE,
           !readOnly && [
             item,
-            "active:not-data-[disabled]:scale-90 [&_[role=radio]]:z-1 [&_[role=radio]]:cursor-pointer [&_[role=radio]]:touch-manipulation [&_[role=radio]]:outline-none",
+            "active:not-data-[disabled]:scale-95 [&_[role=radio]]:z-1 [&_[role=radio]]:cursor-pointer [&_[role=radio]]:touch-manipulation [&_[role=radio]]:outline-none",
             "data-[disabled]:[&_[role=radio]]:cursor-not-allowed",
           ],
         )}

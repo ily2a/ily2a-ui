@@ -16,6 +16,8 @@ describe("Empty", () => {
     expect(status.textContent).toContain("No projects yet")
     expect(status.textContent).toContain("Start one, and it shows up here.")
     expect(screen.getByRole("button", { name: "New project" })).toBeTruthy()
-    expect(status.querySelector("span[aria-hidden='true'] svg")).toBeTruthy()
+    // The words only: the button isn't read out with them.
+    expect(status.querySelector("button")).toBeNull()
+    expect(document.querySelector("[data-slot=empty] span[aria-hidden='true'] svg")).toBeTruthy()
   })
 })

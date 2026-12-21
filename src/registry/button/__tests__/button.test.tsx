@@ -62,15 +62,64 @@ describe("Button", () => {
     expect(link.getAttribute("href")).toBe("/projects")
   })
 
-  it("stays pending while onClick's promise runs", async () => {
-    let finish = () => {}
-    render(<Button onClick={() => new Promise<void>((resolve) => { finish = resolve })}>Send</Button>)
-    const button = screen.getByRole("button", { name: "Send" })
-    fireEvent.click(button)
-    expect(button.getAttribute("aria-busy")).toBe("true")
-    expect(button.querySelector(".animate-spin")).toBeTruthy()
-    await act(async () => finish())
-    expect(button.hasAttribute("aria-busy")).toBe(false)
+  it("stays pending while onClick's promise runs, and shows a spinner once it has taken 300ms, for at least 500ms", async () => {
+    vi.useFakeTimers()
+    try {
+      let finish = () => {}
+      render(<Button onClick={() => new Promise<void>((resolve) => { finish = resolve })}>Send</Button>)
+      const button = screen.getByRole("button", { name: "Send" })
+      fireEvent.click(button)
+      expect(button.getAttribute("aria-busy")).toBe("true")
+      expect(button.querySelector(".animate-spin")).toBeNull()
+      await act(async () => { await vi.advanceTimersByTimeAsync(300) })
+      expect(button.querySelector(".animate-spin")).toBeTruthy()
+
+      // Done 100ms after it showed: the spinner stays until it has been up 500ms.
+      await act(async () => { await vi.advanceTimersByTimeAsync(100) })
+      await act(async () => finish())
+      expect(button.hasAttribute("aria-busy")).toBe(false)
+      await act(async () => { await vi.advanceTimersByTimeAsync(300) })
+      expect(button.querySelector(".animate-spin")).toBeTruthy()
+      await act(async () => { await vi.advanceTimersByTimeAsync(100) })
+      expect(button.querySelector(".animate-spin")).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("shows no spinner for quick work", async () => {
+    vi.useFakeTimers()
+    try {
+      render(<Button onClick={() => new Promise<void>((resolve) => setTimeout(resolve, 150))}>Send</Button>)
+      const button = screen.getByRole("button", { name: "Send" })
+      fireEvent.click(button)
+      await act(async () => { await vi.advanceTimersByTimeAsync(150) })
+      expect(button.hasAttribute("aria-busy")).toBe(false)
+      await act(async () => { await vi.advanceTimersByTimeAsync(1000) })
+      expect(button.querySelector(".animate-spin")).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("presses on Space as Motion does on Enter, so a key press looks like a click", () => {
+    const { rerender } = render(<Button>Save</Button>)
+    const button = screen.getByRole("button", { name: "Save" })
+    const seen: string[] = []
+    for (const type of ["pointerdown", "pointerup", "pointercancel"]) button.addEventListener(type, () => seen.push(type))
+    fireEvent.keyDown(button, { key: " " })
+    fireEvent.keyDown(button, { key: " " })
+    fireEvent.keyUp(button, { key: " " })
+    expect(seen).toEqual(["pointerdown", "pointerup"])
+
+    // Let go somewhere else, and the press is called off.
+    fireEvent.keyDown(button, { key: " " })
+    fireEvent.blur(button)
+    expect(seen).toEqual(["pointerdown", "pointerup", "pointerdown", "pointercancel"])
+
+    rerender(<Button disabled>Save</Button>)
+    fireEvent.keyDown(button, { key: " " })
+    expect(seen).toHaveLength(4)
   })
 
   it("hands ghost and close children their state colour", () => {
@@ -123,22 +172,29 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Contact" }).className).toContain("h-11")
   })
 
-  it("shows it's loading without fading, losing its name or taking a press", () => {
-    const onClick = vi.fn()
-    const { rerender } = render(<Button onClick={onClick}>Save</Button>)
-    const button = screen.getByRole("button", { name: "Save" })
-    button.focus()
-    rerender(<Button loading onClick={onClick}>Save</Button>)
-    expect(screen.getByRole("button", { name: "Save" })).toBe(button)
-    expect(button.getAttribute("aria-busy")).toBe("true")
-    expect(button.querySelector(".animate-spin")).toBeTruthy()
-    expect(button.className).not.toContain("opacity-50")
-    fireEvent.click(button)
-    expect(onClick).not.toHaveBeenCalled()
-    expect(document.activeElement).toBe(button)
-    rerender(<Button onClick={onClick}>Save</Button>)
-    expect(button.hasAttribute("aria-busy")).toBe(false)
-    expect(button.querySelector(".animate-spin")).toBeNull()
+  it("shows it's loading without fading, losing its name or taking a press", async () => {
+    vi.useFakeTimers()
+    try {
+      const onClick = vi.fn()
+      const { rerender } = render(<Button onClick={onClick}>Save</Button>)
+      const button = screen.getByRole("button", { name: "Save" })
+      button.focus()
+      rerender(<Button loading onClick={onClick}>Save</Button>)
+      expect(screen.getByRole("button", { name: "Save" })).toBe(button)
+      expect(button.getAttribute("aria-busy")).toBe("true")
+      await act(async () => { await vi.advanceTimersByTimeAsync(300) })
+      expect(button.querySelector(".animate-spin")).toBeTruthy()
+      expect(button.className).not.toContain("opacity-50")
+      fireEvent.click(button)
+      expect(onClick).not.toHaveBeenCalled()
+      expect(document.activeElement).toBe(button)
+      rerender(<Button onClick={onClick}>Save</Button>)
+      expect(button.hasAttribute("aria-busy")).toBe(false)
+      await act(async () => { await vi.advanceTimersByTimeAsync(500) })
+      expect(button.querySelector(".animate-spin")).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it("stays loading when it's also told it isn't disabled", () => {

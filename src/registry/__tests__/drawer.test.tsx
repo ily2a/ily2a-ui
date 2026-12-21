@@ -36,6 +36,7 @@ describe("Drawer", () => {
     expect(drawer.getAttribute("data-side")).toBe("right")
     expect(drawer.getAttribute("aria-describedby")).toBe(screen.getByText("Narrow the list.").id)
     expect(drawer.querySelector("span[aria-hidden='true']")).toBeTruthy()
+    expect(document.querySelector("[data-slot=drawer-backdrop]")?.className).toContain("bg-(--surface-blur)")
     fireEvent.click(screen.getByRole("button", { name: "Fermer" }))
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
 

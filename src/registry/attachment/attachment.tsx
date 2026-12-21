@@ -2,7 +2,7 @@
 
 import { formatFileSize } from "@ui-sdk/react/file-input"
 import { Children, useCallback, type ComponentProps, type ReactNode } from "react"
-import { Spinner } from "@/components/ily2a/spinner"
+import { Spinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 const STROKE = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const
@@ -81,6 +81,10 @@ export function Attachment({
   ...props
 }: AttachmentProps) {
   const sending = progress !== undefined && !done && !error
+  // The ring takes the picture's place once sending has taken a moment, and stays long enough to be seen.
+  // It's there unseen before that, so a quick send still closes it into its tick.
+  const spinning = useShowSpinner(sending)
+  const ring = !error && (spinning || done)
   const picture = src ? (
     // eslint-disable-next-line @next/next/no-img-element -- next/image only exists in Next.js apps
     <img src={src} alt="" className="size-full object-cover" />
@@ -98,13 +102,14 @@ export function Attachment({
         className,
       )}
     >
-      <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-md bg-(--attachment) text-muted-foreground">
+      <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-md bg-(--attachment) text-muted-foreground *:col-start-1 *:row-start-1">
         {error ? (
           <svg {...STROKE} aria-hidden="true" className="size-5 text-destructive">{WARNING.map((d) => <path key={d} d={d} />)}</svg>
-        ) : sending || done ? (
-          <Spinner progress={progress ?? undefined} done={done} />
         ) : (
-          picture ?? <svg {...STROKE} aria-hidden="true" className="size-5">{FILE.map((d) => <path key={d} d={d} />)}</svg>
+          <>
+            {!ring && (picture ?? <svg {...STROKE} aria-hidden="true" className="size-5">{FILE.map((d) => <path key={d} d={d} />)}</svg>)}
+            {(sending || ring) && <Spinner progress={progress ?? undefined} done={done} className={cn(!ring && "opacity-0")} />}
+          </>
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">

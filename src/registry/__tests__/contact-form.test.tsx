@@ -1,66 +1,106 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { setupDom } from "./setup-dom"
 import { ContactForm, type ContactValues } from "../contact-form/contact-form"
 
 setupDom()
 afterEach(cleanup)
 
+const field = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name })
+const button = () => screen.getByRole("button", { name: "Send" })
+const readOnly = () => ["Name", "Email", "Message"].map((name) => field(name).readOnly)
+
 function fill() {
-  fireEvent.input(screen.getByRole("textbox", { name: "Name" }), { target: { value: "Ily" } })
-  fireEvent.input(screen.getByRole("textbox", { name: "Email" }), { target: { value: "ily@ily2a.net" } })
-  fireEvent.input(screen.getByRole("textbox", { name: "Message" }), { target: { value: "Hello" } })
+  fireEvent.input(field("Name"), { target: { value: "Ily" } })
+  fireEvent.input(field("Email"), { target: { value: "ily@ily2a.net" } })
+  fireEvent.input(field("Message"), { target: { value: "Hello" } })
 }
 
 function send() {
   fireEvent.submit(document.querySelector("form") as HTMLFormElement)
 }
 
+/** A send that waits until you settle it. */
+function slowSend() {
+  let settle = { resolve: () => {}, reject: () => {} }
+  const onSubmit = vi.fn((_: ContactValues) => new Promise<void>((resolve, reject) => { settle = { resolve, reject } }))
+  return { onSubmit, resolve: () => act(async () => settle.resolve()), reject: () => act(async () => settle.reject()) }
+}
+
 describe("Contact form", () => {
   it("sends the three fields, then says so and leaves them", async () => {
-    let values: ContactValues | undefined
-    render(
-      <ContactForm
-        onSubmit={async (next) => {
-          values = next
-        }}
-      />,
-    )
+    const onSubmit = vi.fn(async (_: ContactValues) => {})
+    render(<ContactForm onSubmit={onSubmit} />)
     fill()
     await act(async () => send())
-    expect(values).toEqual({ name: "Ily", email: "ily@ily2a.net", message: "Hello" })
+    expect(onSubmit.mock.calls).toEqual([[{ name: "Ily", email: "ily@ily2a.net", message: "Hello" }]])
     expect(screen.getByRole("status").textContent).toBe("Sent.")
-    expect((screen.getByRole("textbox", { name: "Name" }) as HTMLInputElement).disabled).toBe(true)
-    expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(true)
+    expect(field("Message").value).toBe("Hello")
+    expect(readOnly()).toEqual([true, true, true])
+    expect(button().getAttribute("aria-disabled")).toBe("true")
   })
 
-  it("keeps the button busy until the send finishes", async () => {
-    let release: () => void = () => {}
-    const pending = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    render(<ContactForm onSubmit={() => pending} />)
+  it("asks for all three, and for a real email", () => {
+    render(<ContactForm onSubmit={() => {}} />)
+    expect(["Name", "Email", "Message"].map((name) => field(name).required)).toEqual([true, true, true])
+    expect(field("Email").type).toBe("email")
+  })
+
+  it("keeps the button busy until the send finishes, and the focus in the field", async () => {
+    const { onSubmit, resolve } = slowSend()
+    render(<ContactForm onSubmit={onSubmit} />)
     fill()
+    field("Email").focus()
     await act(async () => send())
-    expect(screen.getByRole("button", { name: "Send" }).getAttribute("aria-busy")).toBe("true")
-    expect((screen.getByRole("textbox", { name: "Email" }) as HTMLInputElement).disabled).toBe(true)
-    await act(async () => release())
+    expect(button().getAttribute("aria-busy")).toBe("true")
+    expect(readOnly()).toEqual([true, true, true])
+    // A disabled field would drop it.
+    expect(document.activeElement).toBe(field("Email"))
+    await resolve()
     expect(screen.getByRole("status").textContent).toBe("Sent.")
+    expect(document.activeElement).toBe(field("Email"))
+  })
+
+  it("sends once, however many times Enter is pressed", async () => {
+    const { onSubmit, resolve } = slowSend()
+    render(<ContactForm onSubmit={onSubmit} />)
+    fill()
+    // Both before React has drawn the first.
+    await act(async () => { send(); send() })
+    await act(async () => send())
+    await resolve()
+    await act(async () => send())
+    expect(onSubmit).toHaveBeenCalledOnce()
   })
 
   it("says it failed, and leaves the fields ready to try again", async () => {
-    render(
-      <ContactForm
-        onSubmit={async () => {
-          throw new Error("offline")
-        }}
-      />,
-    )
+    const { onSubmit, resolve, reject } = slowSend()
+    render(<ContactForm onSubmit={onSubmit} />)
     fill()
     await act(async () => send())
+    await reject()
     expect(screen.getByRole("status").textContent).toBe("It didn't send. Try again.")
-    expect((screen.getByRole("textbox", { name: "Message" }) as HTMLTextAreaElement).disabled).toBe(false)
-    expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(false)
+    expect(readOnly()).toEqual([false, false, false])
+    expect(button().hasAttribute("aria-disabled")).toBe(false)
+    await act(async () => send())
+    expect(screen.getByRole("status").textContent).toBe("")
+    await resolve()
+    expect(onSubmit).toHaveBeenCalledTimes(2)
+    expect(screen.getByRole("status").textContent).toBe("Sent.")
+  })
+
+  it("has its status in the page before there's anything to say, so screen readers hear it", async () => {
+    render(<ContactForm onSubmit={() => {}} />)
+    const status = screen.getByRole("status")
+    expect(status.textContent).toBe("")
+    fill()
+    await act(async () => send())
+    expect(screen.getByRole("status")).toBe(status)
+  })
+
+  it("never puts the message in the address bar, even before the page's JavaScript has loaded", () => {
+    render(<ContactForm onSubmit={() => {}} />)
+    expect(document.querySelector("form")!.method).toBe("post")
   })
 })

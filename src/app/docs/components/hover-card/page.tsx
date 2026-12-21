@@ -45,7 +45,7 @@ export function Byline() {
     </p>
   )
 }`}
-      usageLabel="byline.tsx"
+      usageLabel="components/byline.tsx"
       propsLead="delay and closeDelay go on HoverCard, the rest on HoverCardContent. Every part takes the props of the UI SDK Hover Card part it's built on."
       props={[
         { name: "open", type: "boolean", default: "–", description: "Controls it, with onOpenChange. Leave both out and it looks after itself." },
@@ -60,6 +60,7 @@ export function Byline() {
         <>
           <li>The trigger stays a link. Enter follows it. Escape closes the card and leaves focus on the link.</li>
           <li>Tab opens it after the same short wait as the pointer, then Tab moves into the card. Tab past the end moves on and closes it.</li>
+          <li>It closes when the page scrolls or the window changes size, so it never sits away from its link. Scrolling inside the card keeps it open.</li>
           <li>A tap follows the link. Anything in the card should also be on the page it goes to.</li>
           <li>It stays 16px clear of the screen. With reduced motion on, it fades instead of moving.</li>
         </>

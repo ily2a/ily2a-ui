@@ -140,7 +140,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   <ContactButton look="ripple" />
 </div>`}
         install={`It lands in components/ily2a/contact-button.tsx ${BRINGS}`}
-        usage={`import { ContactButton } from "@/components/ily2a/contact-button"
+        usage={`"use client"
+
+import { ContactButton } from "@/components/ily2a/contact-button"
 
 <ContactButton onClick={() => setContactOpen(true)} />`}
         usageLabel="navbar.tsx"

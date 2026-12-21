@@ -79,6 +79,26 @@ export default function LoadingPage() {
             <Spinner className="size-12" />
           </Preview>
         </Subsection>
+        <Subsection
+          title="Only when it's slow"
+          lead="Quick work shouldn't flash a spinner. useShowSpinner turns true once the work has taken 300ms, and stays true at least 500ms. Wrap work you start yourself in holdSpinner: it settles with the work, but once a spinner has shown, not before it has stayed, so the result takes its place rather than flashing past it. The Button, Code input, File upload and Contact form do both already."
+        >
+          <CodeBlock
+            code={`import { Spinner, holdSpinner, useShowSpinner } from "@/components/ily2a/spinner"
+
+const [projects, setProjects] = useState<Project[] | null>(null)
+const spinning = useShowSpinner(projects === null)
+
+useEffect(() => {
+  holdSpinner(getProjects()).then(setProjects)
+}, [])
+
+if (!projects) return spinning ? <Spinner label="Loading your projects" /> : null
+return <ProjectList projects={projects} />`}
+            lang="tsx"
+            label="projects.tsx"
+          />
+        </Subsection>
       </ItemSection>
 
       <ItemSection

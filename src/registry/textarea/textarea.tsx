@@ -59,6 +59,7 @@ export function Textarea({
   value,
   defaultValue,
   onValueChange,
+  onFocus,
   rows = 4,
   autoResize = true,
   resizable = true,
@@ -87,6 +88,12 @@ export function Textarea({
             onValueChange={(next, details) => {
               setTyped(next !== "")
               onValueChange?.(next, details)
+            }}
+            // Firefox empties a field nobody wrote to when it redraws just as text lands in one piece (dictation, an
+            // emoji picker), which UI SDK's does. Writing nothing in it first is enough to stop that.
+            onFocus={(event) => {
+              if (!event.currentTarget.value) event.currentTarget.value = ""
+              onFocus?.(event)
             }}
             // Both limits, so a dragged height holds whatever autoResize asks for.
             style={height ? { minHeight: height, maxHeight: height, overflowY: "auto" } : undefined}

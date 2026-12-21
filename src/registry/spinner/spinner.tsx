@@ -1,7 +1,40 @@
 "use client"
 
 import { motion, useReducedMotion } from "motion/react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+
+// A spinner waits this long, so quick work shows none, and once it shows it stays at least HOLD_MS, so it never flashes.
+const WAIT_MS = 300
+const HOLD_MS = 500
+
+/** Whether to show a spinner for work that's under way: once it has taken 300ms, and then for at least 500ms. */
+export function useShowSpinner(busy: boolean) {
+  const [shown, setShown] = useState(false)
+  const since = useRef(0)
+  useEffect(() => {
+    if (busy === shown) return
+    const wait = busy ? WAIT_MS : Math.max(0, since.current + HOLD_MS - performance.now())
+    const timer = window.setTimeout(() => {
+      if (busy) since.current = performance.now()
+      setShown(busy)
+    }, wait)
+    return () => window.clearTimeout(timer)
+  }, [busy, shown])
+  return shown
+}
+
+/** For work you start yourself: settles as it does, but once a spinner has shown, not before it has stayed 500ms, so the result takes its place rather than flashing past it. */
+export async function holdSpinner<T>(work: T | PromiseLike<T>): Promise<Awaited<T>> {
+  const since = performance.now()
+  try {
+    return await work
+  } finally {
+    const elapsed = performance.now() - since
+    const left = WAIT_MS + HOLD_MS - elapsed
+    if (elapsed >= WAIT_MS && left > 0) await new Promise((resolve) => window.setTimeout(resolve, left))
+  }
+}
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const FILL = { duration: 0.3, ease: EASE_OUT }

@@ -21,7 +21,7 @@ const SETTLED = 450 // ms, then the field shows its own text again
 const STEP = [
   "grid h-full w-11 cursor-pointer touch-manipulation place-items-center text-muted-foreground outline-none select-none hover:text-foreground",
   "data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground group-not-data-[disabled]/number:data-[disabled]:opacity-50",
-  "[&_svg]:transition-[scale] [&_svg]:duration-200 [&_svg]:ease-[cubic-bezier(0.23,1,0.32,1)] active:not-data-[disabled]:[&_svg]:scale-80 motion-reduce:[&_svg]:transition-none",
+  "[&_svg]:transition-[scale] [&_svg]:duration-200 [&_svg]:ease-[cubic-bezier(0.23,1,0.32,1)] active:not-data-[disabled]:[&_svg]:scale-95 motion-reduce:[&_svg]:transition-none",
 ].join(" ")
 
 function Glyph({ d }: { d: string }) {

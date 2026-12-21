@@ -87,6 +87,8 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Card", href: "/docs/components/card" },
       { title: "Empty", href: "/docs/components/empty", keywords: ["empty state", "no results", "blank", "nothing"] },
       { title: "Table", href: "/docs/components/table", keywords: ["rows", "columns", "grid", "invoices"] },
+      { title: "Separator", href: "/docs/components/separator", keywords: ["divider", "rule", "hairline", "hr"] },
+      { title: "Scroll area", href: "/docs/components/scroll-area", keywords: ["scrollbar", "overflow", "scroll", "pane"] },
       { title: "Badge", href: "/docs/components/badge", keywords: ["tag", "chip", "status", "pill"] },
       { title: "Avatar", href: "/docs/components/avatar", keywords: ["avatar group", "profile", "picture", "initials", "team", "user"] },
       { title: "Accordion", href: "/docs/components/accordion" },

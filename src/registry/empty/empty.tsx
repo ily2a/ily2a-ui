@@ -13,9 +13,10 @@ export type EmptyProps = Omit<ComponentProps<"div">, "title"> & {
 /** What a list shows when there's nothing in it yet. */
 export function Empty({ title, icon, action, className, children, ...props }: EmptyProps) {
   return (
-    <div role="status" data-slot="empty" {...props} className={cn("flex w-full flex-col items-center gap-4 px-6 py-10 text-center", className)}>
+    <div data-slot="empty" {...props} className={cn("flex w-full flex-col items-center gap-4 px-6 py-10 text-center", className)}>
       {icon && <span aria-hidden="true" className="text-muted-foreground [&_svg]:size-6">{icon}</span>}
-      <div className="flex max-w-sm flex-col gap-1">
+      {/* Only the words are the status, so the button isn't read out with them. */}
+      <div role="status" className="flex max-w-sm flex-col gap-1">
         <p className="text-base leading-normal font-medium text-foreground">{title}</p>
         {children && <div className="text-sm leading-normal text-pretty text-muted-foreground">{children}</div>}
       </div>

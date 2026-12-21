@@ -45,7 +45,7 @@ export function Toggle({ size = "default", className, ...props }: ToggleProps) {
         EASE,
         // The icon dips under the press and springs back past its size.
         "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:transition-[scale,fill] [&_svg]:duration-300 [&_svg]:ease-[cubic-bezier(0.34,1.8,0.64,1)] motion-reduce:[&_svg]:transition-none",
-        "motion-safe:not-data-[disabled]:active:[&_svg]:scale-80 motion-safe:not-data-[disabled]:active:[&_svg]:duration-100",
+        "motion-safe:not-data-[disabled]:active:[&_svg]:scale-95 motion-safe:not-data-[disabled]:active:[&_svg]:duration-100",
         group
           ? ["rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", grouped[group.size], group.multiple && "data-pressed:bg-(--switch-thumb)"]
           : [

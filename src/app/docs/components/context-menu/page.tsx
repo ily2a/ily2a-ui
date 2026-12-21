@@ -28,7 +28,9 @@ export default function ContextMenuPage() {
   </ContextMenuContent>
 </ContextMenu>`}
       install="It lands in components/ily2a/context-menu.tsx and brings the Dropdown menu with it. The area is yours to style. The dashed box in the preview is a class on the trigger."
-      usage={`import {
+      usage={`"use client"
+
+import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,

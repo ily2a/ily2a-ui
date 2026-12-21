@@ -84,6 +84,52 @@ describe("Hover card", () => {
     expect(card.className).toContain("bg-(--surface-blur)")
     expect(card.className).toContain("border-(--glass-border)")
   })
+
+  const openCards = () => document.querySelectorAll("[data-slot=hover-card-content][data-open]")
+  const pause = (ms: number) => act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)))
+
+  it("opens a moment after the keyboard reaches the link", async () => {
+    render(<HoverCard><HoverCardTrigger href="/x">the registry</HoverCardTrigger><HoverCardContent>Words</HoverCardContent></HoverCard>)
+    expect(openCards()).toHaveLength(0)
+    await act(async () => {
+      await Promise.resolve()
+      fireEvent.keyDown(document.body, { key: "Tab" })
+      screen.getByRole("link").focus()
+    })
+    await waitFor(() => expect(openCards()).toHaveLength(1))
+  })
+
+  it("closes when a scroll moves its link, and for no other scroll", async () => {
+    render(
+      <>
+        <div data-testid="chat" />
+        <div data-testid="column">
+          <HoverCard defaultOpen>
+            <HoverCardTrigger href="/x">the registry</HoverCardTrigger>
+            <HoverCardContent><span data-testid="own">Words</span></HoverCardContent>
+          </HoverCard>
+        </div>
+      </>,
+    )
+    // Already under way when it opened, like the glide to a link that Tab has just reached.
+    fireEvent.scroll(document)
+    await pause(200)
+    fireEvent.scroll(screen.getByTestId("chat"))
+    fireEvent.scroll(screen.getByTestId("own"))
+    fireEvent.scroll(openCards()[0]!)
+    await pause(0)
+    expect(openCards()).toHaveLength(1)
+    fireEvent.scroll(screen.getByTestId("column"))
+    await waitFor(() => expect(openCards()).toHaveLength(0))
+  })
+
+  it("closes when the window changes size", async () => {
+    render(<HoverCard defaultOpen><HoverCardTrigger href="/x">the registry</HoverCardTrigger><HoverCardContent>Words</HoverCardContent></HoverCard>)
+    await pause(0)
+    expect(openCards()).toHaveLength(1)
+    fireEvent(window, new Event("resize"))
+    await waitFor(() => expect(openCards()).toHaveLength(0))
+  })
 })
 
 describe("Popover", () => {

@@ -60,6 +60,28 @@ describe('registry.json', () => {
   })
 })
 
+// The previews move on globals.css, an installed component on its item's css.
+describe('keyframes', () => {
+  type Steps = Record<string, Record<string, string>>
+  const site = readFileSync(path.join(ROOT, 'src', 'app', 'globals.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const onSite = (name: string): Steps | undefined => {
+    const body = new RegExp(`@keyframes ${name} \\{((?:[^{}]*\\{[^}]*\\})*)\\s*\\}`).exec(site)?.[1]
+    if (body === undefined) return undefined
+    return Object.fromEntries([...body.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(([, step, rules]) => [
+      step!.trim(),
+      Object.fromEntries(rules!.split(';').filter(rule => rule.trim()).map(rule => [rule.slice(0, rule.indexOf(':')).trim(), rule.slice(rule.indexOf(':') + 1).trim()])),
+    ]))
+  }
+  const installed = registry.items.flatMap(item => Object.entries(item.css ?? {}).flatMap(([rule, steps]) => {
+    const name = /^@keyframes (.+)$/.exec(rule)?.[1]
+    return name ? [{ item: item.name, name, steps: steps as Steps }] : []
+  }))
+
+  it.each(installed)('$item: $name moves here as it does once installed', ({ name, steps }) => {
+    expect(onSite(name)).toEqual(steps)
+  })
+})
+
 // shadcn adds UI SDK's layer below Tailwind's, where a popup loses its padding.
 describe('docs pages', () => {
   const pages = path.join(ROOT, 'src', 'app', 'docs', 'components')
@@ -72,6 +94,28 @@ describe('docs pages', () => {
     expect(adds.length).toBeGreaterThan(0)
     const silent = adds.filter(({ name }) => !sections.some(text => text.includes(`name="${name}"`) && /^\s+popup\s*$/m.test(text)))
     expect(silent.map(item => item.name)).toEqual([])
+  })
+
+  // Next.js can't pass a function from a server file, so a sample pasted without it is an error page.
+  it('start a sample with "use client" when it passes a function or keeps state', () => {
+    const samples = sections.flatMap(text => {
+      const sample = /\busage=\{`([\s\S]*?[^\\])`\}/.exec(text)?.[1]
+      return sample ? [{ name: /\bname="([^"]+)"/.exec(text)?.[1], sample }] : []
+    })
+    expect(samples.length).toBeGreaterThan(40)
+    const server = samples.filter(({ sample }) => /=\{(?:async )?(?:\([^)]*\)|\w+) =>|\buse[A-Z]\w*\(/.test(sample) && !sample.startsWith('"use client"'))
+    expect(server.map(({ name }) => name)).toEqual([])
+  })
+
+  // A sample can link to /settings, but a live example that does sends people to a 404.
+  it('link a live example to a page there is', () => {
+    const app = path.join(ROOT, 'src', 'app')
+    const live = [app, path.join(ROOT, 'src', 'components')]
+      .flatMap(dir => readdirSync(dir, { recursive: true, encoding: 'utf8' }).map(file => path.join(dir, file)))
+      .filter(file => file.endsWith('.tsx'))
+      .flatMap(file => [...readFileSync(file, 'utf8').replace(/`[^`]*`/g, '').matchAll(/\bhref="(\/[^"#]*)/g)].map(match => match[1]!))
+    expect(live.length).toBeGreaterThan(5)
+    expect(live.filter(href => !['page.tsx', 'route.ts'].some(file => existsSync(path.join(app, href, file))))).toEqual([])
   })
 })
 
@@ -103,5 +147,28 @@ describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path)))
   it('lists every ily2a component it imports in the item’s registryDependencies', () => {
     const imported = [...source.matchAll(/from\s+["']@\/components\/ily2a\/([\w-]+)["']/g)].map(match => `@ily2a/${match[1]}`)
     expect(imported.filter(name => !item.registryDependencies?.includes(name))).toEqual([])
+  })
+
+  // design.md › Motion rules: a press never shrinks below 0.95.
+  it('never presses anything smaller than 95%', () => {
+    const css = [...source.matchAll(/\S*active\S*:scale-(\d+)\b/g)].map(match => Number(match[1]) / 100)
+    const motion = [...source.matchAll(/PRESS\w*\s*=\s*(?:\{\s*scale:\s*)?(\d*\.\d+)/g)].map(match => Number(match[1]))
+    expect([...css, ...motion].filter(scale => scale < 0.95)).toEqual([])
+  })
+
+  // design.md › Motion rules: closing is quicker than opening. An accordion,
+  // a collapsible and the Trace's steps take the same time both ways.
+  it('closes a popup quicker than it opens', () => {
+    if (!source.includes('data-ending-style:') || /\/(?:accordion|collapsible|trace)\//.test(file.path)) return
+    const ms = (value: string) => Number(value.replace(/^\[|ms\]$/g, ''))
+    const closes = [...source.matchAll(/data-ending-style:duration-(\[\d+ms\]|\d+)/g)]
+    const opens = [...source.matchAll(/(?<!ending-style:)\bduration-(\[\d+ms\]|\d+)/g)]
+    expect(closes.length).toBeGreaterThan(0)
+    for (const close of closes) {
+      // Its opening is the last duration before it, on its line or the one above.
+      const open = opens.filter(match => match.index < close.index).at(-1)
+      expect(open && source.slice(open.index, close.index).split('\n').length).toBeLessThanOrEqual(2)
+      expect(ms(close[1]!)).toBeLessThan(ms(open![1]!))
+    }
   })
 })

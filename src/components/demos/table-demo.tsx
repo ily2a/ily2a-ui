@@ -1,6 +1,6 @@
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/registry/table/table"
 
-const AMOUNT = "text-right whitespace-nowrap"
+const AMOUNT = "text-end whitespace-nowrap"
 
 export function TableDemo() {
   return (
@@ -16,19 +16,19 @@ export function TableDemo() {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-medium">INV-1042</TableCell>
+          <TableCell className="font-medium whitespace-nowrap">INV-1042</TableCell>
           <TableCell>Atelier</TableCell>
-          <TableCell>Paid</TableCell>
+          <TableCell className="text-muted-foreground">Open</TableCell>
           <TableCell className={AMOUNT}>€1,240</TableCell>
         </TableRow>
-        <TableRow>
-          <TableCell className="font-medium">INV-1043</TableCell>
+        <TableRow data-state="selected">
+          <TableCell className="font-medium whitespace-nowrap">INV-1043</TableCell>
           <TableCell>Northwind</TableCell>
-          <TableCell className="text-muted-foreground">Open</TableCell>
+          <TableCell>Paid</TableCell>
           <TableCell className={AMOUNT}>€860</TableCell>
         </TableRow>
-        <TableRow data-state="selected">
-          <TableCell className="font-medium">INV-1044</TableCell>
+        <TableRow>
+          <TableCell className="font-medium whitespace-nowrap">INV-1044</TableCell>
           <TableCell>Lumen</TableCell>
           <TableCell className="text-destructive">Overdue</TableCell>
           <TableCell className={AMOUNT}>€2,180</TableCell>

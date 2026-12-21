@@ -55,6 +55,35 @@ describe("TextReveal", () => {
     expect(words(container)).toEqual(["One.", "Two"])
   })
 
+  it("ends a word where a line can break, and keeps a full stop on the line of its word", () => {
+    const { container } = render(<TextReveal lit>A word-by-word light and/or not. <svg /></TextReveal>)
+    expect(words(container)).toEqual(["A", "word-", "by-", "word", "light", "and/", "or", "not.", ""])
+    // Between two inline-blocks a line can break anywhere, so only what isn't text gets a box.
+    const boxes = [...container.querySelectorAll("[data-slot=text-reveal-word]")].map((word) => word.classList.contains("inline-block"))
+    expect(boxes).toEqual([false, false, false, false, false, false, false, false, true])
+  })
+
+  it("says where a line can break, which Firefox doesn't see beside the light", () => {
+    const { container, rerender } = render(<TextReveal lit>A word-by-word light and/or not.</TextReveal>)
+    const breaks = () => [...container.querySelectorAll("wbr")].map((wbr) => [wbr.previousSibling?.textContent, wbr.nextSibling?.textContent])
+    expect(breaks()).toEqual([["word-", "by-"], ["by-", "word"], ["and/", "or"]])
+    rerender(<TextReveal lit>「光」の光。</TextReveal>)
+    expect(breaks()).toEqual([["」", "の"], ["の", "光"]])
+    expect(container.textContent).toBe("「光」の光。")
+  })
+
+  it("never takes more than 1.8 seconds unless you say so", () => {
+    const { container } = render(<TextReveal>{"a".repeat(180)}</TextReveal>)
+    expect(container.querySelector<HTMLElement>("[data-slot=text-reveal]")!.style.getPropertyValue("--letter")).toBe("10ms")
+  })
+
+  it("stands still with reduced motion, on paper and without JavaScript", () => {
+    const { container } = render(<TextReveal lit>One small light.</TextReveal>)
+    const moving = [...container.querySelectorAll("[data-slot=text-reveal-word] > span")]
+    expect(moving.length).toBeGreaterThan(5)
+    for (const piece of moving) expect([...piece.classList]).toEqual(expect.arrayContaining(["motion-reduce:animate-none", "print:animate-none", "noscript:animate-none"]))
+  })
+
   it("cuts a language without spaces by character", () => {
     const { container } = render(<TextReveal>起死回生</TextReveal>)
     expect(words(container)).toEqual(["起", "死", "回", "生"])

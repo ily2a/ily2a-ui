@@ -19,7 +19,9 @@ export default function PromptInputPage() {
       preview={<PromptDemo />}
       previewCode={`<PromptInput attach maxSize={5_000_000} busy={busy} onSend={send} onStop={stop} />`}
       install="It lands in components/ily2a/prompt-input.tsx, with use-uploads.ts beside it, the Button and the Attachment, and installs UI SDK and Motion for you."
-      usage={`import { PromptInput } from "@/components/ily2a/prompt-input"
+      usage={`"use client"
+
+import { PromptInput } from "@/components/ily2a/prompt-input"
 
 interface AskProps {
   busy: boolean

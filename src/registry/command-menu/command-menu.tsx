@@ -124,7 +124,7 @@ export function CommandMenuContent({
   const close = use(CloseMenu)
   return (
     <>
-      <DialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <DialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <DialogContent
         {...props}
         className={cn(

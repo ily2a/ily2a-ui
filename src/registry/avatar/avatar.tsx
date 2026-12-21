@@ -111,7 +111,7 @@ export function AvatarGroup({ children, max = Infinity, size = "default", moreLa
         {more > 0 && (
           <li>
             <span className={cn("relative inline-flex shrink-0 rounded-full", sizes[size])}>
-              <span className={cn(FACE, "text-muted-foreground tabular-nums")}>
+              <span className={cn(FACE, "tabular-nums")}>
                 <span aria-hidden="true">+{more}</span>
                 <span className="sr-only">{moreLabel(more)}</span>
               </span>

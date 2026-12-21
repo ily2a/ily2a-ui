@@ -30,7 +30,7 @@ const SECTIONS: TocItem[] = [
 const PROPS: PropRow[] = [
   { name: "variant", type: '"primary" | "dark" | "cta" | "glass" | "surface" | "destructive" | "back-to-top" | "sweep" | "ghost" | "close"', default: '"primary"', description: "The look." },
   { name: "size", type: '"sm" | "default" | "lg" | "icon-sm" | "icon" | "icon-lg"', default: '"default"', description: "36, 44 or 56px tall. The icon sizes are square. Pass className=\"w-full\" to span the container." },
-  { name: "loading", type: "boolean", default: "false", description: "A spinner takes the label's place and presses do nothing. Return a promise from onClick and it does this by itself." },
+  { name: "loading", type: "boolean", default: "false", description: "Presses do nothing, and once it has taken 300ms a spinner takes the label's place, for at least 500ms. Return a promise from onClick and it does this by itself." },
   { name: "press", type: '"scale" | "lift" | "none"', default: "per variant", description: "How it moves on hover and press." },
   { name: "spotlight", type: "boolean", default: "false", description: "A light that follows the cursor." },
   { name: "render", type: "ReactElement", default: "<button>", description: "The element it renders as, like a link." },
@@ -187,7 +187,7 @@ export default function ButtonPage() {
             </Preview>
           </Subsection>
 
-          <Subsection title="Loading" lead="Return a promise from onClick and the button waits for it: a spinner takes the label's place, the width stays, and a second press does nothing. For a form, pass loading.">
+          <Subsection title="Loading" lead="Return a promise from onClick and the button waits for it: a second press does nothing, and if it takes more than 300ms a spinner takes the label's place at the same width, for at least 500ms so it never flashes. For a form, pass loading.">
             <Preview label="Loading example" code={<CodeBlock code={CODE.loading} lang="tsx" label="save.tsx" />}>
               <SaveDemo />
             </Preview>
@@ -195,7 +195,7 @@ export default function ButtonPage() {
 
           <Subsection
             title="Press"
-            lead="scale shrinks to 0.97 while held. lift rises 1px on hover and settles on press; on touch it scales instead. Each variant has a default, and press overrides it."
+            lead="scale shrinks to 0.97 while held, from Enter and Space too. lift rises 1px on hover and settles on press; on touch it scales instead. Each variant has a default, and press overrides it."
           >
             <Preview label="Press example" code={<CodeBlock code={CODE.press} lang="tsx" label="press.tsx" />}>
               <div className="flex flex-wrap items-start justify-center gap-6">

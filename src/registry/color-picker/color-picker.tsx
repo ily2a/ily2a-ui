@@ -148,7 +148,7 @@ function Presets({ presets, presetsLabel = "Presets" }: Surface) {
           >
             {/* Picked, the dot draws in and a ring opens around it. */}
             <span className={cn("absolute size-7 scale-75 rounded-full border-2 border-foreground opacity-0 transition-[scale,opacity] group-data-[selected]/preset:scale-100 group-data-[selected]/preset:opacity-100", EASE)} />
-            <span className={cn("size-7 overflow-hidden rounded-full transition-[scale] group-active/preset:scale-90 group-data-[selected]/preset:scale-65", CHECKS, EASE)}>
+            <span className={cn("size-7 overflow-hidden rounded-full transition-[scale] group-active/preset:scale-95 group-data-[selected]/preset:scale-65", CHECKS, EASE)}>
               <span className="block size-full rounded-full border border-(--glass-border) bg-(--color-picker-color) bg-clip-border" />
             </span>
           </ColorPickerSwatchItem>

@@ -23,6 +23,18 @@ describe("Progress", () => {
     expect(screen.getByRole("progressbar").hasAttribute("aria-valuenow")).toBe(false)
   })
 
+  it("eases forward, and jumps back for a smaller value, like a reset", () => {
+    const { rerender } = render(<Progress label="Export" value={40} />)
+    const fill = document.querySelector<HTMLElement>("[data-slot=progress-indicator]")!
+    rerender(<Progress label="Export" value={70} />)
+    expect(fill.className).toContain("transition-[translate,background-color]")
+    rerender(<Progress label="Export" value={0} />)
+    expect(fill.className).not.toContain("translate,")
+    expect(fill.className).toContain("transition-[background-color]")
+    rerender(<Progress label="Export" value={10} />)
+    expect(fill.className).toContain("transition-[translate,background-color]")
+  })
+
   it("says why it failed outside the bar, where screen readers look, and keeps its value", () => {
     const { rerender } = render(<Progress label="Export" value={40} error={false} />)
     const live = document.querySelector("[aria-live=polite]")!

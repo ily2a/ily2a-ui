@@ -87,7 +87,7 @@ export function SearchBar({ label, size = "default", clearLabel = "Clear search"
         aria-label={clearLabel}
         className={cn(
           "grid h-full shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-          "transition-[opacity,scale,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-90 starting:opacity-0 motion-safe:starting:scale-50",
+          "transition-[opacity,scale,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 starting:opacity-0 motion-safe:starting:scale-50",
           clears[size],
         )}
       >
@@ -116,7 +116,7 @@ export function SearchBarButton({ size = "default", type = "button", className, 
         BAR,
         "cursor-pointer whitespace-nowrap text-muted-foreground select-none [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
         "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
-        "[&>[data-slot=dialog-shortcut]]:ml-auto [&>[data-slot=dialog-shortcut]]:pl-3",
+        "[&>[data-slot=dialog-shortcut]]:ml-auto [&>[data-slot=dialog-shortcut]]:pl-3 [&>[data-slot=dialog-shortcut]]:opacity-100",
         bars[size],
         className,
       )}

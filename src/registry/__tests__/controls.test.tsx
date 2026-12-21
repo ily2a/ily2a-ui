@@ -65,6 +65,17 @@ describe("Textarea", () => {
   })
 })
 
+describe("Textarea in Firefox", () => {
+  it("keeps the first text when it lands in one piece, like dictation or an emoji", () => {
+    render(<Textarea label="Message" />)
+    const box = screen.getByRole<HTMLTextAreaElement>("textbox", { name: "Message" })
+    act(() => box.focus())
+    // Firefox shows the default text again in a field nobody wrote to. React sets that text on each render.
+    box.defaultValue = "Gone"
+    expect(box.value).toBe("")
+  })
+})
+
 describe("Select", () => {
   it("opens, picks, floats its label and submits", async () => {
     const onValueChange = vi.fn()

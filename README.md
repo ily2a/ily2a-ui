@@ -109,6 +109,8 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
 - [Empty](https://ui.ily2a.net/docs/components/empty): What a list shows when there's nothing in it yet.
 - [Table](https://ui.ily2a.net/docs/components/table): Lines things up in columns: a header, the rows, and a total when there is one.
+- [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.
+- [Scroll area](https://ui.ily2a.net/docs/components/scroll-area): A region that scrolls, with a thumb in your theme.
 - [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
 - [Avatar](https://ui.ily2a.net/docs/components/avatar): A row that steps aside for the one you point at.
 - [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.

@@ -28,7 +28,7 @@ export function Export({ percent }: { percent: number }) {
       usageLabel="components/export.tsx"
       props={[
         { name: "label", type: "ReactNode", default: "–", description: "What's under way. Without one, pass aria-label." },
-        { name: "value", type: "number | null", default: "null", description: "How far it has come. null means nobody knows, and a light crosses the track." },
+        { name: "value", type: "number | null", default: "null", description: "How far it has come. The bar eases forward to it, and jumps back for a smaller one, like a reset. null means nobody knows, and a light crosses the track." },
         { name: "min, max", type: "number", default: "0, 100", description: "Where it starts and ends." },
         { name: "error", type: "ReactNode", default: "–", description: "It stopped: the bar turns red where it is, and this says why." },
         { name: "format", type: "Intl.NumberFormatOptions | (value) => string", default: "percent", description: "How the number reads." },

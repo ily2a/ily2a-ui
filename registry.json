@@ -201,7 +201,8 @@
         "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
-        "@ily2a/button"
+        "@ily2a/button",
+        "@ily2a/spinner"
       ],
       "files": [
         {
@@ -284,7 +285,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
           "field-border-focus": "var(--primary)"
         },
@@ -313,7 +314,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
           "field-border-focus": "var(--primary)"
         },
@@ -342,7 +343,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
         },
@@ -373,7 +374,7 @@
           "color-clear": "rgba(0, 0, 0, 0)"
         },
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
           "brand-glow": "color-mix(in oklab, var(--primary) 13%, transparent)",
@@ -440,7 +441,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)",
           "shadow-strong": "color-mix(in oklab, black 15%, transparent)",
@@ -521,9 +522,11 @@
       "css": {
         "@keyframes text-reveal-wipe": {
           "from": {
+            "clip-path": "inset(0 1px)",
             "mask": "linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-from) 0 / 220% 100%"
           },
           "to": {
+            "clip-path": "inset(0 1px)",
             "mask": "linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-to) 0 / 220% 100%"
           }
         },
@@ -588,7 +591,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "cursor": "color-mix(in oklab, color-mix(in oklab, var(--primary) 20%, var(--background)) 80%, transparent)",
           "cursor-border": "color-mix(in oklab, var(--primary) 40%, transparent)"
@@ -629,6 +632,7 @@
       "registryDependencies": [
         "@ily2a/button",
         "@ily2a/input",
+        "@ily2a/spinner",
         "@ily2a/textarea"
       ],
       "files": [
@@ -661,7 +665,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
           "field-border-focus": "var(--primary)"
         },
@@ -693,7 +697,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
           "field-border-focus": "var(--primary)"
         },
@@ -729,7 +733,7 @@
         "light": {
           "scrim": "color-mix(in oklab, black 70%, transparent)",
           "on-scrim": "white",
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "glass-border": "var(--border)",
           "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
@@ -772,7 +776,7 @@
         "light": {
           "scrim": "color-mix(in oklab, black 70%, transparent)",
           "on-scrim": "white",
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "glass-border": "var(--border)",
           "slider-track": "color-mix(in oklab, var(--foreground) 15%, transparent)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
@@ -882,9 +886,9 @@
       "cssVars": {
         "light": {
           "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
         },
@@ -920,7 +924,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
         },
         "dark": {
@@ -948,7 +952,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
         },
         "dark": {
@@ -976,7 +980,7 @@
       ],
       "cssVars": {
         "light": {
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)"
         },
         "dark": {
@@ -1118,7 +1122,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
         },
@@ -1150,7 +1154,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
@@ -1181,7 +1185,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
@@ -1236,7 +1240,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "switch-thumb": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
@@ -1317,7 +1321,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "carousel-marker": "color-mix(in oklab, var(--foreground) 15%, transparent)"
         },
@@ -1658,7 +1662,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)"
         },
@@ -1709,7 +1713,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "A ring that spins, fills with your progress, and closes into a tick when it's done.",
+      "description": "A ring that spins, fills with your progress, and closes into a tick when it's done, with a hook that shows it only for slow work.",
       "dependencies": [
         "motion@^15.0.2"
       ],
@@ -1786,12 +1790,64 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)"
         },
         "dark": {
           "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
           "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline between two groups. Set it upright and it takes the height of the row. Built on UI SDK's Separator.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/separator/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/separator.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "A region that scrolls, with a thumb in your theme. Built on UI SDK's Scroll Area.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
+      ],
+      "files": [
+        {
+          "path": "src/registry/scroll-area/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/scroll-area.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "scrollbar-hover": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        },
+        "dark": {
+          "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "scrollbar-hover": "color-mix(in oklab, var(--foreground) 15%, transparent)"
         }
       }
     },
@@ -1813,7 +1869,7 @@
         },
         "light": {
           "tag-border": "color-mix(in oklab, var(--foreground) 35%, transparent)",
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)"
         },
         "dark": {
@@ -1867,7 +1923,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)"
         },
         "dark": {
@@ -2027,7 +2083,7 @@
       ],
       "cssVars": {
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "attachment": "color-mix(in oklab, var(--foreground) 8%, transparent)"
         },
@@ -2097,11 +2153,11 @@
           "color-clear": "rgba(0, 0, 0, 0)"
         },
         "light": {
-          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
           "glass-border": "var(--border)",
           "border-hover": "color-mix(in oklab, var(--foreground) 25%, transparent)",
           "message": "color-mix(in oklab, var(--primary) 13%, transparent)",
-          "field": "color-mix(in oklab, var(--input) 30%, transparent)",
+          "field": "color-mix(in oklab, var(--input) 20%, transparent)",
           "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
           "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
           "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"

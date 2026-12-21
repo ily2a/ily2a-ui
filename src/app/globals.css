@@ -482,7 +482,7 @@
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────── */
-::-webkit-scrollbar { width: --spacing(1.5); }
+::-webkit-scrollbar { width: --spacing(1.5); height: --spacing(1.5); }
 ::-webkit-scrollbar-track { background: none; }
 ::-webkit-scrollbar-thumb { @apply rounded-full bg-scrollbar; }
 ::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
@@ -553,9 +553,10 @@
   50% { opacity: 0.35; scale: 0.7; }
 }
 
+/* The clip is for Safari: its mask leaves the blur around a word that's still to come. */
 @keyframes text-reveal-wipe {
-  from { mask: linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-from) 0 / 220% 100%; }
-  to { mask: linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-to) 0 / 220% 100%; }
+  from { clip-path: inset(0 1px); mask: linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-from) 0 / 220% 100%; }
+  to { clip-path: inset(0 1px); mask: linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-to) 0 / 220% 100%; }
 }
 
 @keyframes text-reveal-cool {

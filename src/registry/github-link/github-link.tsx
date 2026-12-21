@@ -9,8 +9,8 @@ import type { GitHubActivity } from "./github-activity"
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const COUNT_UP: Transition = { duration: 0.8, ease: EASE_OUT }
 const CELL_POP: Transition = { duration: 0.25, ease: EASE_OUT }
-// The squares pop in a week at a time, left to right, over 0.5s from 0.1s.
-const WAVE = { start: 0.1, span: 0.5 }
+// The squares pop in a week at a time, left to right, over 0.2s from 0.1s: a wave, all started by 0.3s.
+const WAVE = { start: 0.1, span: 0.2 }
 
 const CELL = ["bg-(--contribution-0)", "bg-(--contribution-1)", "bg-(--contribution-2)", "bg-(--contribution-3)", "bg-(--contribution-4)"]
 

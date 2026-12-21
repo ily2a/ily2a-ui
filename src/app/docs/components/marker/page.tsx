@@ -35,7 +35,7 @@ export function Thread() {
       props={[{ name: "children", type: "ReactNode", default: "–", description: "The date, or the note." }]}
       a11y={
         <>
-          <li>The words are ordinary text, so a screen reader reads them with the messages around them. A marker does not announce on its own.</li>
+          <li>The words are ordinary text. In a Conversation, a screen reader reads a new one out once, when it&apos;s done speaking. Anywhere else, it waits until it&apos;s reached.</li>
           <li>The lines on either side are hidden.</li>
         </>
       }

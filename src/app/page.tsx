@@ -8,6 +8,8 @@ import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
 import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
 import { ContactFormDemo } from "@/components/demos/contact-form-demo"
 import { EmptyDemo } from "@/components/demos/empty-demo"
+import { ScrollAreaDemo } from "@/components/demos/scroll-area-demo"
+import { SeparatorDemo } from "@/components/demos/separator-demo"
 import { MarkerDemo } from "@/components/demos/marker-demo"
 import { InputGroupDemo } from "@/components/demos/input-group-demo"
 import { TableDemo } from "@/components/demos/table-demo"
@@ -255,8 +257,8 @@ export default async function Home() {
 
             <Showcase name="Breadcrumb" note="The way back up a page." href="/docs/components/breadcrumb" box="nav">
               <Breadcrumb>
-                <BreadcrumbItem href="/">Home</BreadcrumbItem>
-                <BreadcrumbItem href="/settings">Settings</BreadcrumbItem>
+                <BreadcrumbItem href="#components">Home</BreadcrumbItem>
+                <BreadcrumbItem href="#components">Settings</BreadcrumbItem>
                 <BreadcrumbItem>Billing</BreadcrumbItem>
               </Breadcrumb>
             </Showcase>
@@ -319,6 +321,14 @@ export default async function Home() {
 
             <Showcase name="Table" space={260} note="Lines things up in columns." href="/docs/components/table" box="[data-slot=table-container]" className="tab:col-span-2">
               <TableDemo />
+            </Showcase>
+
+            <Showcase name="Separator" note="A hairline between two groups." href="/docs/components/separator" box="[data-slot=separator]">
+              <SeparatorDemo />
+            </Showcase>
+
+            <Showcase name="Scroll area" space={200} note="A thumb in your theme, while there's more." href="/docs/components/scroll-area" box="[data-slot=scroll-area]">
+              <ScrollAreaDemo />
             </Showcase>
 
             <Showcase name="Badge" note="A status or a tag, with a dot that says it's live." href="/docs/components/badge" box="[data-slot=badge]">

@@ -1,8 +1,9 @@
 "use client"
 
-import { useState, type ComponentProps, type FormEvent, type ReactNode } from "react"
+import { useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from "react"
 import { Button } from "@/components/ily2a/button"
 import { Input } from "@/components/ily2a/input"
+import { holdSpinner } from "@/components/ily2a/spinner"
 import { Textarea } from "@/components/ily2a/textarea"
 import { cn } from "@/lib/utils"
 
@@ -41,37 +42,52 @@ export function ContactForm({
   ...props
 }: ContactFormProps) {
   const [phase, setPhase] = useState<Phase>("idle")
+  // The state alone can't stop a second submit that comes before the next paint.
+  const busy = useRef(false)
   const waiting = phase === "sending"
   const done = phase === "sent"
+  // Read-only, not disabled: a field that turns disabled drops the focus of whoever pressed Enter in it.
+  const locked = waiting || done
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (waiting || done) return
+    if (busy.current) return
+    busy.current = true
     const data = new FormData(event.currentTarget)
     setPhase("sending")
+    let sent = false
     try {
-      await onSubmit({
-        name: String(data.get("name") ?? ""),
-        email: String(data.get("email") ?? ""),
-        message: String(data.get("message") ?? ""),
-      })
-      setPhase("sent")
+      // A spinner that has shown stays long enough to be seen before the answer takes its place.
+      await holdSpinner(
+        onSubmit({
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
+        }),
+      )
+      sent = true
     } catch {
-      setPhase("failed")
+      // It says so below.
     }
+    // Sent, it stays busy: it has gone, and once is enough.
+    if (!sent) busy.current = false
+    setPhase(sent ? "sent" : "failed")
   }
 
   return (
-    <form data-slot="contact-form" data-state={phase} onSubmit={submit} {...props} className={cn("flex w-full flex-col gap-4", className)}>
-      <Input label={nameLabel} name="name" autoComplete="name" required disabled={waiting || done} />
-      <Input label={emailLabel} name="email" type="email" autoComplete="email" required disabled={waiting || done} />
-      <Textarea label={messageLabel} name="message" autoComplete="off" required disabled={waiting || done} />
+    // post: a submit before the page's JavaScript loads must never put the message in the address bar.
+    <form method="post" data-slot="contact-form" data-state={phase} onSubmit={submit} {...props} className={cn("flex w-full flex-col gap-4", className)}>
+      <Input label={nameLabel} name="name" autoComplete="name" required readOnly={locked} />
+      <Input label={emailLabel} name="email" type="email" autoComplete="email" required readOnly={locked} />
+      <Textarea label={messageLabel} name="message" autoComplete="off" required readOnly={locked} />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Button type="submit" loading={waiting} disabled={done}>
+        <Button type="submit" loading={waiting} disabled={done} focusableWhenDisabled>
           {submitLabel}
         </Button>
-        {done && <p role="status" className="text-sm leading-normal text-muted-foreground">{sent}</p>}
-        {phase === "failed" && <p role="status" className="text-sm leading-normal text-destructive">{failed}</p>}
+        {/* Always in the page, so screen readers hear what appears in it. */}
+        <p role="status" className={cn("text-sm leading-normal", phase === "failed" ? "text-destructive" : "text-muted-foreground")}>
+          {done ? sent : phase === "failed" ? failed : null}
+        </p>
       </div>
     </form>
   )

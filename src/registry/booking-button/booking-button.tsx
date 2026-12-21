@@ -3,6 +3,7 @@
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Button, type ButtonProps } from "@/components/ily2a/button"
+import { useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 // Shown when the page hasn't loaded by then, so a flaky network never leaves a
@@ -71,6 +72,8 @@ export function BookingButton({
   const [failed, setFailed] = useState(false)
   const [height, setHeight] = useState(DEFAULT_HEIGHT)
   const frame = useRef<HTMLIFrameElement>(null)
+  // Once the page has taken a moment, and then long enough to be seen.
+  const spinning = useShowSpinner(open && !loaded && !failed)
 
   useEffect(() => {
     if (!open || loaded || failed) return
@@ -121,19 +124,19 @@ export function BookingButton({
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <DialogBackdrop className="fixed inset-0 bg-(--surface-blur) backdrop-blur-sm transition-opacity duration-200 data-ending-style:duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <DialogContent
           className={cn(
             // Fixed on every side with auto margins and a fitted height:
             // centred, and as tall as the page inside it, up to 800px.
             "fixed inset-5 m-auto flex h-fit max-h-200 max-w-280 flex-col overflow-hidden rounded-xl border border-primary bg-(--surface-blur) backdrop-blur-xl",
-            "transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+            "transition-[opacity,scale] duration-200 data-ending-style:duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
             "data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
           )}
         >
           <DialogTitle className="sr-only">{title}</DialogTitle>
 
-          {!loaded && !failed && (
+          {spinning && !failed && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
               <div role="status" aria-label="Loading" className="size-8 animate-spin rounded-full border-2 border-(--spinner-track) border-t-primary" />
             </div>

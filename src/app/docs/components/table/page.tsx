@@ -22,27 +22,33 @@ export default function TablePage() {
       <TableHead>Invoice</TableHead>
       <TableHead>Client</TableHead>
       <TableHead>Status</TableHead>
-      <TableHead className="text-right">Amount</TableHead>
+      <TableHead className="text-end">Amount</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell className="font-medium">INV-1042</TableCell>
+      <TableCell className="font-medium whitespace-nowrap">INV-1042</TableCell>
       <TableCell>Atelier</TableCell>
-      <TableCell>Paid</TableCell>
-      <TableCell className="text-right">€1,240</TableCell>
+      <TableCell className="text-muted-foreground">Open</TableCell>
+      <TableCell className="text-end">€1,240</TableCell>
     </TableRow>
     <TableRow data-state="selected">
-      <TableCell className="font-medium">INV-1044</TableCell>
+      <TableCell className="font-medium whitespace-nowrap">INV-1043</TableCell>
+      <TableCell>Northwind</TableCell>
+      <TableCell>Paid</TableCell>
+      <TableCell className="text-end">€860</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell className="font-medium whitespace-nowrap">INV-1044</TableCell>
       <TableCell>Lumen</TableCell>
       <TableCell className="text-destructive">Overdue</TableCell>
-      <TableCell className="text-right">€2,180</TableCell>
+      <TableCell className="text-end">€2,180</TableCell>
     </TableRow>
   </TableBody>
   <TableFooter>
     <TableRow>
       <TableCell colSpan={3}>Total</TableCell>
-      <TableCell className="text-right">€4,280</TableCell>
+      <TableCell className="text-end">€4,280</TableCell>
     </TableRow>
   </TableFooter>
 </Table>`}
@@ -57,22 +63,22 @@ export function Invoices({ rows, total }: { rows: Invoice[]; total: string }) {
         <TableRow>
           <TableHead>Invoice</TableHead>
           <TableHead>Client</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="text-end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>
-            <TableCell className="font-medium">{row.id}</TableCell>
+            <TableCell className="font-medium whitespace-nowrap">{row.id}</TableCell>
             <TableCell>{row.client}</TableCell>
-            <TableCell className="text-right">{row.amount}</TableCell>
+            <TableCell className="text-end">{row.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={2}>Total</TableCell>
-          <TableCell className="text-right">{total}</TableCell>
+          <TableCell className="text-end">{total}</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -84,11 +90,12 @@ export function Invoices({ rows, total }: { rows: Invoice[]; total: string }) {
         { name: "data-state", type: '"selected"', default: "–", description: "On a TableRow. Marks that row with a tint." },
         { name: "scope", type: '"col" | "row"', default: '"col"', description: "On a TableHead. Use row when the cell names its row." },
         { name: "colSpan", type: "number", default: "–", description: "On a TableCell. The total uses it to cover the other columns." },
-        { name: "className", type: "string", default: "–", description: "On any part. text-right lines up a column of amounts." },
+        { name: "className", type: "string", default: "–", description: "On any part. text-end lines up a column of amounts." },
       ]}
       a11y={
         <>
           <li>A real table. The caption is its name, and each column header has scope=&quot;col&quot;.</li>
+          <li>When the columns don&apos;t fit, Tab stops on the table, by its name, and the arrow keys scroll it. When they fit, Tab goes past it.</li>
           <li>A marked row is data-state=&quot;selected&quot;. It does not move focus. If a row does something, put a button or a link in it.</li>
           <li>The hover tint only happens with a mouse or trackpad.</li>
         </>
