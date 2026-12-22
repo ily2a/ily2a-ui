@@ -79,12 +79,15 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 
 ### Navigation
 
+- [Navigation menu](https://ui.ily2a.net/docs/components/navigation-menu): A site's main links, with panels that slide from one to the next.
+- [Sidebar](https://ui.ily2a.net/docs/components/sidebar): An app's links beside the page. It closes to its icons, and turns into a drawer where there's no room.
 - [Tabs](https://ui.ily2a.net/docs/components/tabs): A thumb that slides to your pick.
 - [Pagination](https://ui.ily2a.net/docs/components/pagination): Slides to your page, and shortens to fit.
 - [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search with a highlight that glides.
 - [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
 - [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
 - [Breadcrumb](https://ui.ily2a.net/docs/components/breadcrumb): The way back up a page.
+- [File tree](https://ui.ily2a.net/docs/components/file-tree): Folders and files from a list of paths. Folders open by their height.
 
 ### Popups
 
@@ -103,22 +106,30 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Alert](https://ui.ily2a.net/docs/components/alert): Stays on the page, and draws its glyph.
 - [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring that ends as a tick.
 - [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): A light over what's coming.
+- [Shimmer](https://ui.ily2a.net/docs/components/shimmer): A light that sweeps across the words while it works.
 - [Progress](https://ui.ily2a.net/docs/components/progress): A bar whose number ends as a tick.
+- [Meter](https://ui.ily2a.net/docs/components/meter): Storage used, or a quota, in a warning colour when it's nearly full.
 
 ### Content
 
 - [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): Frosted, with a glow that follows you.
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
+- [Item](https://ui.ily2a.net/docs/components/item): A row with a picture, a title, a line of text and actions.
 - [Empty](https://ui.ily2a.net/docs/components/empty): What a list shows when there's nothing in it yet.
 - [Table](https://ui.ily2a.net/docs/components/table): Lines things up in columns: a header, the rows, and a total when there is one.
+- [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command or a tool's result, with a title and a copy button.
 - [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.
 - [Scroll area](https://ui.ily2a.net/docs/components/scroll-area): A region that scrolls, with a thumb in your theme.
 - [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
 - [Avatar](https://ui.ily2a.net/docs/components/avatar): A row that steps aside for the one you point at.
 - [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
 - [Collapsible](https://ui.ily2a.net/docs/components/collapsible): One panel that opens and closes to the height of what's in it.
+- [Steps](https://ui.ily2a.net/docs/components/steps): Numbered steps, joined by a line that fills as each one is done.
+- [Timeline](https://ui.ily2a.net/docs/components/timeline): What happened and when, down or across: an order on its way, a changelog, a CV.
 - [Carousel](https://ui.ily2a.net/docs/components/carousel): A marker that follows your finger.
+- [Image zoom](https://ui.ily2a.net/docs/components/image-zoom): A picture that opens to the whole screen from where it sits.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
+- [Middle truncate](https://ui.ily2a.net/docs/components/middle-truncate): Keeps both ends of a long name: invoice-2026…final.pdf.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.
 
 ### Chat

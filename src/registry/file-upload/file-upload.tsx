@@ -11,6 +11,7 @@ import {
   formatFileSize,
 } from "@ui-sdk/react/file-input"
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
+import { MiddleTruncate } from "@/components/ily2a/middle-truncate"
 import { Spinner, holdSpinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
@@ -209,7 +210,7 @@ export function FileUpload({
               return (
                 <>
                   <UploadMark upload={upload} />
-                  <span className="min-w-0 flex-1 truncate text-sm leading-normal text-foreground">{file.name}</span>
+                  <MiddleTruncate text={file.name} className="flex-1 text-sm leading-normal text-foreground" />
                   {upload?.state === "failed" ? (
                     <button
                       type="button"

@@ -7,6 +7,11 @@ import { DOCS_NAV } from "@/constants/docs"
 // src/constants/__tests__/contrast.test.ts, and High Contrast in the registry test.
 const PAGES = ["/", ...new Set(DOCS_NAV.flatMap((group) => group.items.map((item) => item.href.split("#")[0]!)))]
 
+// UI SDK names a tree item by its own row, through aria-labelledby, and an open folder holds its
+// files' rows: axe reads their words as the folder's visible text too. Each row has its own name,
+// so this one check skips an open folder, and nothing else.
+const openFolder = (html: string) => html.includes('role="treeitem"') && html.includes('aria-expanded="true"')
+
 for (const path of PAGES) {
   test(`${path} passes axe`, async ({ page }) => {
     await page.goto(path, { waitUntil: "networkidle" })
@@ -18,6 +23,9 @@ for (const path of PAGES) {
       // Next's dev overlay, when the check runs on the dev server.
       .exclude("nextjs-portal")
       .analyze()
-    expect(violations.map(({ id, help, nodes }) => `${id}: ${help} (${nodes.map((node) => node.target.join(" ")).join(", ")})`)).toEqual([])
+    const found = violations
+      .map((violation) => (violation.id === "label-content-name-mismatch" ? { ...violation, nodes: violation.nodes.filter((node) => !openFolder(node.html)) } : violation))
+      .filter((violation) => violation.nodes.length > 0)
+    expect(found.map(({ id, help, nodes }) => `${id}: ${help} (${nodes.map((node) => node.target.join(" ")).join(", ")})`)).toEqual([])
   })
 }

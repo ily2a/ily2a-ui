@@ -59,6 +59,7 @@ export function Attachments() {
           <li>A real button opens the file picker, so nobody has to drag.</li>
           <li>The files are one stop for Tab: arrow keys move through them and Delete removes one.</li>
           <li>Screen readers hear what was added, left out, and finished.</li>
+          <li>A long name is cut in the middle so its extension stays, and it&apos;s still read and copied whole.</li>
           <li>A failed file says so and offers another try in words, not only in red.</li>
           <li>With reduced motion on, the ring jumps to where it is and the tick just appears.</li>
         </>

@@ -33,7 +33,13 @@ type Place = Pick<ComponentProps<typeof TooltipContent>, "side" | "align" | "sid
 type Options = Pick<ComponentProps<typeof SdkTooltip>, "delay" | "closeDelay" | "type">
 
 function Keys({ shortcut }: { shortcut: string }) {
-  return <TooltipShortcut shortcut={shortcut} className="ml-2.5 shrink-0 text-xs text-muted-foreground" />
+  return (
+    <>
+      {/* The keys are a gap away from the words, which a screen reader can't see: it reads a comma. */}
+      <span className="sr-only">, </span>
+      <TooltipShortcut shortcut={shortcut} className="ml-2.5 shrink-0 text-xs text-muted-foreground" />
+    </>
+  )
 }
 
 function SharedTrigger({ shortcut, ...props }: ComponentProps<typeof TooltipTrigger> & { shortcut: string }) {

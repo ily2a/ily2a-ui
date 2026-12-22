@@ -185,9 +185,9 @@ describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path)))
   })
 
   // design.md › Motion rules: closing is quicker than opening. An accordion,
-  // a collapsible and the Trace's steps take the same time both ways.
+  // a collapsible, the Trace's steps and a file tree's folders take the same time both ways.
   it('closes a popup quicker than it opens', () => {
-    if (!source.includes('data-ending-style:') || /\/(?:accordion|collapsible|trace)\//.test(file.path)) return
+    if (!source.includes('data-ending-style:') || /\/(?:accordion|collapsible|trace|file-tree)\//.test(file.path)) return
     const ms = (value: string) => Number(value.replace(/^\[|ms\]$/g, ''))
     const closes = [...source.matchAll(/data-ending-style:duration-(\[\d+ms\]|\d+)/g)]
     const opens = [...source.matchAll(/(?<!ending-style:)\bduration-(\[\d+ms\]|\d+)/g)]

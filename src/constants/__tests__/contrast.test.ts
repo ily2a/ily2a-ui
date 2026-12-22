@@ -85,6 +85,7 @@ const TEXT_PAIRS: [string, string, string][] = [
   ['code-constant', 'card', "code's constants"],
   ['code-comment', 'card', "code's comments"],
   ['foreground', 'switch-thumb over glass-bg over background', "the picked tab's words, on its thumb"],
+  ['foreground', 'switch-thumb over surface-glass over background', "the Sidebar's current page, its words on the fill"],
   ['foreground', 'calendar-range over popover', 'a day inside a picked range'],
 ]
 
@@ -101,6 +102,10 @@ const EDGE_PAIRS: [string, string, string][] = [
   ['on-icon-button', 'background', "an icon button's glyph"],
   ['switch-thumb', 'glass-bg over background', 'the picked tab, page or toggle in a group: its thumb on the track'],
   ['switch-thumb', 'glass-bg over glass-bg over background', "the same, in a docs preview's glass (or on a card)"],
+  ['switch-thumb', 'surface-glass over background', "the Sidebar's current page, on its glass panel"],
+  ['switch-thumb', 'surface-blur over background', "the Sidebar's current page, in its drawer"],
+  ['switch-thumb', 'card', "the Sidebar's current page on its flat panel, or a File tree's picked row on a card"],
+  ['switch-thumb', 'background', "a File tree's picked row on the page"],
   // A range's violet ends stand 2.4:1 from the days inside. No colour between the popup and the
   // violet clears 3:1 from both; the ends also turn their numbers dark, bold and round.
   ['calendar-range', 'popover', 'the days inside a picked range'],

@@ -4,12 +4,15 @@ import { TeamDemo } from "@/components/demos/avatar-demo"
 import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CalendarDemo } from "@/components/demos/calendar-demo"
 import { CarouselDemo } from "@/components/demos/carousel-demo"
+import { CodeBlockDemo } from "@/components/demos/code-block-demo"
 import { ChatDemo } from "@/components/demos/chat-demo"
 import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
 import { PromptDemo } from "@/components/demos/chat-parts-demo"
 import { OTPDemo } from "@/components/demos/otp-demo"
 import { ColorPickerDemo } from "@/components/demos/color-picker-demo"
 import { CropperDemo } from "@/components/demos/cropper-demo"
+import { ImageZoomDemo } from "@/components/demos/image-zoom-demo"
+import { ItemRowDemo } from "@/components/demos/item-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
 import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
 import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
@@ -22,10 +25,12 @@ import { MarkerDemo } from "@/components/demos/marker-demo"
 import { TableDemo } from "@/components/demos/table-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
+import { NavigationMenuDemo } from "@/components/demos/navigation-menu-demo"
 import { OpenAlertDialog, OpenCommandMenu, OpenContextMenu, OpenCursor, OpenDialog, OpenDrawer, OpenHoverCard, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
 import { PaginationDemo } from "@/components/demos/pagination-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { RevealDemo } from "@/components/demos/reveal-demo"
+import { SidebarWindowDemo } from "@/components/demos/sidebar-demo"
 import { AlignDemo } from "@/components/demos/toggle-demo"
 import { TagDemo } from "@/components/demos/tag-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
@@ -40,24 +45,30 @@ import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { Combobox } from "@/registry/combobox/combobox"
 import { DeviceFrame } from "@/registry/device-frame/device-frame"
+import { FileTree } from "@/registry/file-tree/file-tree"
 import { GlassCard } from "@/registry/glass-card/glass-card"
 import { Input } from "@/registry/input/input"
 import { Kbd } from "@/registry/kbd/kbd"
 import { Message } from "@/registry/message/message"
+import { Meter } from "@/registry/meter/meter"
+import { MiddleTruncate } from "@/registry/middle-truncate/middle-truncate"
 import { Progress } from "@/registry/progress/progress"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { SearchBar } from "@/registry/search-bar/search-bar"
 import { Select } from "@/registry/select/select"
+import { Shimmer } from "@/registry/shimmer/shimmer"
 import { SkeletonText } from "@/registry/skeleton/skeleton"
 import { NumberInput } from "@/registry/number-input/number-input"
 import { Rating } from "@/registry/rating/rating"
 import { Slider } from "@/registry/slider/slider"
 import { Spinner } from "@/registry/spinner/spinner"
+import { Step, Steps } from "@/registry/steps/steps"
 import { Switch } from "@/registry/switch/switch"
 import { TableOfContents } from "@/registry/table-of-contents/table-of-contents"
 import { Tabs, TabsList, TabsTab } from "@/registry/tabs/tabs"
 import { TextLink } from "@/registry/text-link/text-link"
 import { Textarea } from "@/registry/textarea/textarea"
+import { Timeline, TimelineConnector, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from "@/registry/timeline/timeline"
 import { Trace, TraceStep } from "@/registry/trace/trace"
 
 const FIELD = "w-full max-w-64"
@@ -219,6 +230,16 @@ const CARDS: Record<string, Card> = {
     preview: <Slider label="Volume" defaultValue={40} className="max-w-64" />,
     parts: { thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]", press: "[data-slot=slider-control]" },
   },
+  "Navigation menu": {
+    note: "A site's main links in a bar, with panels that slide from one to the next.",
+    preview: <NavigationMenuDemo />,
+    parts: { trigger: "button" },
+  },
+  Sidebar: {
+    note: "An app's links beside the page. It closes to its icons, and in a narrow layout it's a drawer.",
+    preview: <SidebarWindowDemo />,
+    wide: true,
+  },
   Tabs: {
     note: "A thumb that slides to the one you pick, across or down.",
     preview: (
@@ -246,6 +267,42 @@ const CARDS: Record<string, Card> = {
     note: "One panel that opens and closes.",
     preview: <CollapsibleDemo />,
     parts: { row: "button" },
+  },
+  Steps: {
+    note: "Numbered steps joined by a line, which fills as each one is done.",
+    preview: (
+      <Steps aria-label="Setting up" className="w-full max-w-60">
+        <Step title="Create your workspace" status="complete" />
+        <Step title="Invite your team" status="current" />
+        <Step title="Connect your calendar" status="upcoming" />
+      </Steps>
+    ),
+    parts: { step: "[data-slot=step]" },
+  },
+  Timeline: {
+    note: "What happened and when, down or across: a changelog, a CV, an order on its way.",
+    preview: (
+      <Timeline aria-label="Order 4821" className="w-full max-w-60">
+        <TimelineItem value="placed" status="complete">
+          <TimelineMarker />
+          <TimelineConnector />
+          <TimelineTitle>Order placed</TimelineTitle>
+          <TimelineTime dateTime="2026-12-14">14 Dec</TimelineTime>
+        </TimelineItem>
+        <TimelineItem value="shipped" status="current">
+          <TimelineMarker />
+          <TimelineConnector />
+          <TimelineTitle>On its way</TimelineTitle>
+          <TimelineTime dateTime="2026-12-16">16 Dec</TimelineTime>
+        </TimelineItem>
+        <TimelineItem value="delivered" status="upcoming">
+          <TimelineMarker />
+          <TimelineConnector />
+          <TimelineTitle>Delivered</TimelineTitle>
+          <TimelineTime dateTime="2026-12-18">Expected 18 Dec</TimelineTime>
+        </TimelineItem>
+      </Timeline>
+    ),
   },
   "Dropdown menu": {
     note: "Grows out of its button: icons, shortcuts, submenus, settings.",
@@ -305,6 +362,10 @@ const CARDS: Record<string, Card> = {
     preview: <Progress label="Exporting video" value={60} className="max-w-64" />,
     parts: { track: "[data-slot=progress-track]" },
   },
+  Meter: {
+    note: "How much of something is used: storage, seats, a quota.",
+    preview: <Meter label="Storage" value={6.8} max={10} high={9} format={{ style: "unit", unit: "gigabyte", maximumFractionDigits: 1 }} className="w-full max-w-64" />,
+  },
   Pagination: {
     note: "A thumb that slides to the page you're on. Where there's no room, Page 2 of 10.",
     preview: <PaginationDemo />,
@@ -330,6 +391,16 @@ const CARDS: Record<string, Card> = {
     preview: <Kbd keys="mod+shift+k" />,
     parts: { key: "[data-slot=kbd-key]" },
   },
+  "Middle truncate": {
+    note: "A long name that keeps both ends, like invoice-2026…final.pdf.",
+    preview: (
+      <div className="flex w-full max-w-52 flex-col gap-3 text-sm">
+        <MiddleTruncate text="invoice-2026-03-quarterly-summary-final.pdf" className="text-foreground" />
+        <MiddleTruncate text="IMG_20261214_184512_hero_background.png" className="text-muted-foreground" />
+      </div>
+    ),
+    box: "[data-slot=middle-truncate]",
+  },
   "Command menu": {
     note: "A ⌘K search whose highlight glides between results.",
     preview: <OpenCommandMenu />,
@@ -352,6 +423,11 @@ const CARDS: Record<string, Card> = {
     ),
     parts: { ring: "span" },
   },
+  Shimmer: {
+    note: "A light that sweeps across a line while the work it names goes on.",
+    preview: <Shimmer className="text-lg leading-[1.4] font-medium">Drafting a reply…</Shimmer>,
+    box: "[data-slot=shimmer]",
+  },
   Card: {
     note: "A frosted card with a glow that follows the mouse, and a project card that blurs into its text.",
     preview: (
@@ -361,6 +437,11 @@ const CARDS: Record<string, Card> = {
       </GlassCard>
     ),
     box: "div",
+  },
+  Item: {
+    note: "A row with a picture, a title, a line of text and actions.",
+    preview: <ItemRowDemo />,
+    box: "[data-slot=item]",
   },
   Empty: {
     note: "What a list shows when there's nothing in it yet.",
@@ -373,6 +454,12 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=table-container]",
     wide: true,
   },
+  "Code block": {
+    note: "Code, a command or a tool's result, with a title and a copy button.",
+    preview: <CodeBlockDemo />,
+    box: "[data-slot=code-block]",
+    wide: true,
+  },
   Separator: {
     note: "A hairline between two groups. Upright, it takes the height of the row.",
     preview: <SeparatorDemo />,
@@ -382,6 +469,11 @@ const CARDS: Record<string, Card> = {
     note: "A thumb in your theme, while there's more to read.",
     preview: <ScrollAreaDemo />,
     box: "[data-slot=scroll-area]",
+  },
+  "Image zoom": {
+    note: "A picture that opens to the whole screen from where it sits, and goes back there.",
+    preview: <ImageZoomDemo />,
+    box: "img",
   },
   "Device frame": {
     note: "A phone or browser window around a live screen, with a switch and full screen.",
@@ -464,6 +556,17 @@ const CARDS: Record<string, Card> = {
       </Breadcrumb>
     ),
     box: "nav",
+  },
+  "File tree": {
+    note: "Folders and files from a list of paths. Folders open by their height.",
+    preview: (
+      <FileTree
+        aria-label="Project"
+        paths={["app/layout.tsx", "app/page.tsx", "components/ily2a/button.tsx", "lib/utils.ts", "package.json"]}
+        defaultExpanded={["app"]}
+        className="w-full max-w-56"
+      />
+    ),
   },
   "Text reveal": {
     note: "A heading that comes in word by word, behind a small light.",

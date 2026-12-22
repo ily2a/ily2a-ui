@@ -2,6 +2,7 @@
 
 import { formatFileSize } from "@ui-sdk/react/file-input"
 import { Children, useCallback, type ComponentProps, type ReactNode } from "react"
+import { MiddleTruncate } from "@/components/ily2a/middle-truncate"
 import { Spinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
@@ -113,7 +114,7 @@ export function Attachment({
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-sm leading-normal font-medium text-foreground">{name}</span>
+        <MiddleTruncate text={name} className="text-sm leading-normal font-medium text-foreground" />
         <span className={cn("text-xs leading-normal", error ? "text-foreground" : "truncate text-muted-foreground tabular-nums")}>
           {error ||
             (sending && typeof progress === "number"

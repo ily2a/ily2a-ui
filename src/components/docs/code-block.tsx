@@ -15,7 +15,8 @@ interface CodeBlockProps {
 }
 
 export async function CodeBlock({ code, lang, label, copyLabel }: CodeBlockProps) {
-  const html = await codeToHtml(code, { lang, theme })
+  // The region below is the tab stop, so Shiki's <pre> isn't one too.
+  const html = await codeToHtml(code, { lang, theme, tabindex: false })
   return (
     <figure className="min-w-0 overflow-hidden rounded-card border border-glass-border bg-card">
       <figcaption className="flex items-center justify-between border-b border-glass-border py-1 pr-1 pl-4">

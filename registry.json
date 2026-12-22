@@ -515,6 +515,113 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "A site's top nav. A pill follows the pointer along the row, and one panel slides and resizes between the links. Built on UI SDK's Navigation Menu.",
+      "docs": "Import it from `@/components/ily2a/navigation-menu`. Props and examples: https://ui.ily2a.net/docs/components/navigation-menu\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/navigation-menu/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/navigation-menu.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app's panel of links beside the page. It closes to its icons, a thumb slides to the page you're on, and in a narrow layout it's a drawer. Built on UI SDK's Drawer and the ily2a Button, Toggle and Tooltip.",
+      "docs": "Import it from `@/components/ily2a/sidebar`. Props and examples: https://ui.ily2a.net/docs/components/sidebar\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/toggle",
+        "@ily2a/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sidebar/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/sidebar.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "surface-glass": "color-mix(in oklab, var(--card) 60%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 45%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "surface-glass": "color-mix(in oklab, var(--card) 60%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 35%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File tree",
+      "description": "Folders and files from a list of paths. Folders open by their height, and the arrow keys move through it all from one tab stop. Built on UI SDK's Tree.",
+      "docs": "Import it from `@/components/ily2a/file-tree`. Props and examples: https://ui.ily2a.net/docs/components/file-tree",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/file-tree/file-tree.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/file-tree.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 45%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 35%, transparent)"
+        }
+      }
+    },
+    {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text reveal",
@@ -707,7 +814,8 @@
         "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
-        "@ily2a/spinner"
+        "@ily2a/spinner",
+        "@ily2a/middle-truncate"
       ],
       "files": [
         {
@@ -1819,6 +1927,53 @@
       }
     },
     {
+      "name": "shimmer",
+      "type": "registry:ui",
+      "title": "Shimmer",
+      "description": "Text with a light sweeping across it, for a line like Drafting a reply… while the work goes on.",
+      "docs": "Import it from `@/components/ily2a/shimmer`. Props and examples: https://ui.ily2a.net/docs/components/shimmer",
+      "files": [
+        {
+          "path": "src/registry/shimmer/shimmer.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/shimmer.tsx"
+        }
+      ],
+      "css": {
+        "@keyframes shimmer-sweep": {
+          "from": {
+            "background-position": "100% 0"
+          }
+        }
+      }
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A reading within a known range, like storage used or a quota. It turns your destructive colour once it's nearly full. Built on UI SDK's Meter.",
+      "docs": "Import it from `@/components/ily2a/meter`. Props and examples: https://ui.ily2a.net/docs/components/meter",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/meter/meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/meter.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "slider-track": "color-mix(in oklab, var(--foreground) 45%, transparent)"
+        },
+        "dark": {
+          "slider-track": "color-mix(in oklab, var(--foreground) 36%, transparent)"
+        }
+      }
+    },
+    {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
@@ -1909,6 +2064,167 @@
           "scrollbar-hover": "color-mix(in oklab, var(--foreground) 15%, transparent)"
         }
       }
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with a picture or an icon, a title, a line of text and actions. A link in its title makes the whole row a link.",
+      "docs": "Import it from `@/components/ily2a/item`. Props and examples: https://ui.ily2a.net/docs/components/item",
+      "files": [
+        {
+          "path": "src/registry/item/item.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/item.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code, terminal output or a tool's result, with a title and a copy button. Highlighting comes in your theme's colours. Built on the ily2a Copy button.",
+      "docs": "Import it from `@/components/ily2a/code-block`. Props and examples: https://ui.ily2a.net/docs/components/code-block",
+      "registryDependencies": [
+        "@ily2a/copy-button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/code-block/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/code-block.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "light": {
+          "glass-border": "var(--border)",
+          "code-text": "var(--foreground)",
+          "code-muted": "var(--muted-foreground)",
+          "code-comment": "var(--muted-foreground)",
+          "code-keyword": "var(--primary)",
+          "code-string": "color-mix(in oklab, var(--primary) 70%, var(--foreground))",
+          "code-function": "color-mix(in oklab, var(--primary) 35%, var(--foreground))",
+          "code-constant": "color-mix(in oklab, var(--primary) 85%, var(--foreground))"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "code-text": "var(--foreground)",
+          "code-muted": "var(--muted-foreground)",
+          "code-comment": "var(--muted-foreground)",
+          "code-keyword": "var(--primary)",
+          "code-string": "color-mix(in oklab, var(--primary) 70%, var(--foreground))",
+          "code-function": "color-mix(in oklab, var(--primary) 35%, var(--foreground))",
+          "code-constant": "color-mix(in oklab, var(--primary) 85%, var(--foreground))"
+        }
+      }
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Numbered steps joined by a line, for an install guide or onboarding. Done steps fill the line and tick themselves.",
+      "docs": "Import it from `@/components/ily2a/steps`. Props and examples: https://ui.ily2a.net/docs/components/steps",
+      "files": [
+        {
+          "path": "src/registry/steps/steps.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/steps.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order, on a line: a changelog, a CV, an order's progress. The line fills behind what's done. Built on UI SDK's Timeline.",
+      "docs": "Import it from `@/components/ily2a/timeline`. Props and examples: https://ui.ily2a.net/docs/components/timeline",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/timeline/timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/timeline.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "brand-glow": "color-mix(in oklab, var(--primary) 13%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "brand-glow": "color-mix(in oklab, var(--primary) 13%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "image-zoom",
+      "type": "registry:ui",
+      "title": "Image zoom",
+      "description": "A picture that opens full screen when you press it, and flies back to its place when you close it. Built on UI SDK's Dialog.",
+      "docs": "Import it from `@/components/ily2a/image-zoom`. Props and examples: https://ui.ily2a.net/docs/components/image-zoom\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/image-zoom/image-zoom.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/image-zoom.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        },
+        "dark": {
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "middle-truncate",
+      "type": "registry:ui",
+      "title": "Middle truncate",
+      "description": "Cuts a long name in the middle, invoice-2026…final.pdf, so its start and its end both show.",
+      "docs": "Import it from `@/components/ily2a/middle-truncate`. Props and examples: https://ui.ily2a.net/docs/components/middle-truncate",
+      "files": [
+        {
+          "path": "src/registry/middle-truncate/middle-truncate.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/middle-truncate.tsx"
+        }
+      ]
     },
     {
       "name": "badge",
@@ -2139,7 +2455,8 @@
         "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
-        "@ily2a/spinner"
+        "@ily2a/spinner",
+        "@ily2a/middle-truncate"
       ],
       "files": [
         {

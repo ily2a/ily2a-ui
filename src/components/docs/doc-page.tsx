@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import { CopyPage } from "@/components/docs/copy-page"
 import { JsonLd } from "@/components/json-ld"
 import { docJsonLd } from "@/lib/json-ld"
+import { Step as LibraryStep, Steps as LibrarySteps } from "@/registry/steps/steps"
 import { TableOfContents, type TocItem } from "@/registry/table-of-contents/table-of-contents"
 
 interface DocPageProps {
@@ -72,24 +73,16 @@ export function Code({ children }: { children: ReactNode }) {
   return <code className="text-inline-code">{children}</code>
 }
 
-/** A numbered step: its number in a ring, a title, then its content. */
-export function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+/** A numbered step, from the Steps item: its number in a ring, a title, then its content. */
+// n is for the Markdown copy: the list counts on its own.
+export function Step({ title, children }: { n: number; title: string; children: ReactNode }) {
   return (
-    <li className="flex gap-4">
-      <span
-        aria-hidden="true"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-glass-border bg-glass-bg text-meta text-foreground"
-      >
-        {n}
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-3 pt-1">
-        <h3 className="heading-article">{title}</h3>
-        {children}
-      </div>
-    </li>
+    <LibraryStep title={<span className="heading-article">{title}</span>}>
+      {children}
+    </LibraryStep>
   )
 }
 
 export function Steps({ children }: { children: ReactNode }) {
-  return <ol className="flex flex-col gap-8">{children}</ol>
+  return <LibrarySteps>{children}</LibrarySteps>
 }

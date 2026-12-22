@@ -59,6 +59,24 @@ function linesOf(node: Text) {
   return lines
 }
 
+/** A line an ellipsis cuts, as far as it shows. The browser fits the "…" inside the edge, so the words stop its width short of it. */
+function ellipsized(node: Text, element: Element, style: CSSStyleDeclaration) {
+  const context = document.createElement("canvas").getContext("2d")
+  if (context) context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+  const edge = element.getBoundingClientRect().right - parseFloat(style.paddingRight) - (context?.measureText("…").width ?? 0)
+  const range = document.createRange()
+  range.setStart(node, 0)
+  let [low, high] = [0, node.length]
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2)
+    range.setEnd(node, middle)
+    if (range.getBoundingClientRect().right <= edge + 0.5) low = middle
+    else high = middle - 1
+  }
+  range.setEnd(node, node.length)
+  return { text: `${node.data.slice(0, low).trimEnd()}…`, box: range.getBoundingClientRect() }
+}
+
 /** The children with a size, looking through the ones that have no box themselves, like a device frame's closed dialog. */
 function boxesIn(element: Element): Element[] {
   return [...element.children].flatMap((child) => {
@@ -145,6 +163,8 @@ function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefin
     }
     const type: CSSProperties = {
       fontSize: parseFloat(style.fontSize) * scale,
+      // Code is drawn in its own mono, or its words wouldn't fit where they stand.
+      fontFamily: style.fontFamily,
       fontWeight: style.fontWeight,
       letterSpacing: (parseFloat(style.letterSpacing) || 0) * scale,
       fontVariantNumeric: style.fontVariantNumeric,
@@ -157,9 +177,20 @@ function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefin
       }
       continue
     }
+    // Cut off with an ellipsis, like a long file name: only what shows.
+    const cut = style.textOverflow === "ellipsis" && element.scrollWidth > element.clientWidth
+    // Clamped to a few lines: the ones that show, the last ending in "…".
+    const clamp = style.webkitLineClamp && style.webkitLineClamp !== "none" ? element.getBoundingClientRect().bottom : null
     for (const node of element.childNodes) {
       if (!(node instanceof Text)) continue
-      for (const line of linesOf(node)) {
+      let lines = cut ? [ellipsized(node, element, style)] : linesOf(node)
+      if (clamp !== null) {
+        const shown = lines.filter((line) => line.box.top < clamp - 1)
+        const last = shown.at(-1)
+        if (last && shown.length < lines.length) shown[shown.length - 1] = { ...last, text: `${last.text}…` }
+        lines = shown
+      }
+      for (const line of lines) {
         const at = toRect(line.box)
         words.push({ style: type, x: at.x, y: at.y + at.h / 2, text: line.text })
       }

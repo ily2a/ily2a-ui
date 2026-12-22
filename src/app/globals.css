@@ -556,6 +556,11 @@
   50% { opacity: 0.35; scale: 0.7; }
 }
 
+/* From the far side to where the Shimmer rests, with the light out of sight past its end. */
+@keyframes shimmer-sweep {
+  from { background-position: 100% 0; }
+}
+
 /* The clip is for Safari: its mask leaves the blur around a word that's still to come. */
 @keyframes text-reveal-wipe {
   from { clip-path: inset(0 1px); mask: linear-gradient(var(--wipe), black 45.4%, transparent 54.6%) var(--wipe-from) 0 / 220% 100%; }

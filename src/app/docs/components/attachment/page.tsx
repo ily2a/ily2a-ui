@@ -37,7 +37,7 @@ export function Files({ files }: { files: File[] }) {
       propsLead="It also takes everything a div does."
       props={[
         { name: "file", type: "File", default: "–", description: "A file the browser holds. Its name, size and picture come from it, and nothing is sent." },
-        { name: "name, size", type: "string, number", default: "the file's", description: "Its name, and its size in bytes." },
+        { name: "name, size", type: "string, number", default: "the file's", description: "Its name, and its size in bytes. A long name is cut in the middle, so its extension stays." },
         { name: "src", type: "string", default: "–", description: "A picture of it, in place of the glyph." },
         { name: "description", type: "ReactNode", default: "the size", description: "The line under the name." },
         { name: "progress", type: "number | null", default: "–", description: "It's on its way. Once that has taken 300ms the ring takes the picture's place: from 0 to 1 it fills, and null spins it." },
@@ -50,6 +50,7 @@ export function Files({ files }: { files: File[] }) {
       a11y={
         <>
           <li>The name and the state are text, so the picture and the ring are hidden from screen readers.</li>
+          <li>A name that&apos;s cut is still read and copied whole.</li>
           <li>AttachmentGroup is a list. Name it with aria-label.</li>
           <li>Say what went wrong in the error: red alone isn&apos;t enough.</li>
           <li>Both buttons are named after the file, and have a target bigger than they look.</li>

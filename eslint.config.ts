@@ -50,14 +50,14 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // Their separators have only an index to go by. Off here, not in a comment: a disable comment would warn in the apps they're copied into.
-    files: ["src/registry/{select,combobox}/*.tsx"],
+    // Their separators, and a code block's lines, have only an index to go by. Off here, not in a comment: a disable comment would warn in the apps they're copied into.
+    files: ["src/registry/{select,combobox,code-block}/*.tsx"],
     rules: { "react/no-array-index-key": "off" },
   },
   {
     // render={<a href="…" />}: UI SDK fills the link with the component's children, which jsx-a11y can't see.
     // Off here, not in a comment, for the same reason.
-    files: ["src/registry/{booking-button,floating-nav}/*.tsx"],
+    files: ["src/registry/{booking-button,floating-nav,file-tree}/*.tsx"],
     rules: { "jsx-a11y/anchor-has-content": "off" },
   },
 ]);

@@ -57,6 +57,7 @@ export function ShareButton() {
         <>
           <li>The WAI-ARIA tooltip pattern: keyboard focus opens it at once, Escape closes it, and the pointer can move onto it.</li>
           <li>In a group, give each button its own name, with text or an aria-label. Add type=&quot;label&quot; when the tooltips repeat those names, so they aren&apos;t read twice.</li>
+          <li>Screen readers hear a pause between the label and its shortcut.</li>
           <li>Touch screens have no hover, so never put anything in it that people need.</li>
           <li>With reduced motion on, it fades and jumps instead of growing and gliding.</li>
         </>
