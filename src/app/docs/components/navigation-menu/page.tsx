@@ -16,7 +16,6 @@ export default function NavigationMenuPage() {
       popup
       lead="For a site's main links, grouped into panels. For a list of actions, use the Dropdown menu. On a phone, put the same links in a Drawer."
       preview={<NavigationMenuDemo />}
-      previewClassName="min-h-80 items-start pt-12"
       previewCode={`<NavigationMenu aria-label="Main">
   <NavigationMenuList>
     <NavigationMenuItem value="components">

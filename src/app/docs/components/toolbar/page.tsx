@@ -34,7 +34,6 @@ export default function ToolbarPage() {
     </DropdownMenuContent>
   </DropdownMenu>
 </Toolbar>`}
-      previewClassName="min-h-60 items-start"
       install="It lands in components/ily2a/toolbar.tsx, brings the Toggle for its toggle groups, and installs UI SDK for you. For a menu in it, add the Dropdown menu too."
       usage={`"use client"
 

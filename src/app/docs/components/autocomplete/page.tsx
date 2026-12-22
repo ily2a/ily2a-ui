@@ -34,7 +34,6 @@ export default function AutocompletePage() {
       lead="For a city, a search, a tag: anything where the list helps but doesn't decide. The Combobox only takes what's in its list; this one takes what you type."
       preview={<Autocomplete label="City" items={CITIES} className="w-full max-w-80" />}
       previewCode={`<Autocomplete label="City" items={["Amsterdam", "Athens", "Barcelona"]} />`}
-      previewClassName="min-h-100 items-start"
       install="It lands in components/ily2a/autocomplete.tsx, brings the Input for its field, and installs Motion and UI SDK for you."
       usage={`import { Autocomplete } from "@/components/ily2a/autocomplete"
 
@@ -71,7 +70,6 @@ export default function Page() {
       <Subsection title="Groups and other words" lead='keywords find a suggestion by words it doesn&apos;t show: try "theme" or "animation".'>
         <Preview
           label="Groups example"
-          className="min-h-90 items-start"
           code={
             <CodeBlock
               code={`<Autocomplete

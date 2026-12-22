@@ -41,7 +41,6 @@ export default function MenubarPage() {
     </MenubarContent>
   </MenubarMenu>
 </Menubar>`}
-      previewClassName="min-h-90 items-start"
       install="It lands in components/ily2a/menubar.tsx, brings the Dropdown menu for its menus and the Toggle for its thumb, and installs Motion and UI SDK for you."
       usage={`"use client"
 

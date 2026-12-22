@@ -24,7 +24,6 @@ export default function TagInputPage() {
   suggestions={["Branding", "Figma", "Motion", "React"]}
   placeholder="Add a skill"
 />`}
-      previewClassName="min-h-100 items-start"
       install="It lands in components/ily2a/tag-input.tsx, brings the Input for its field, and installs Motion and UI SDK for you."
       usage={`"use client"
 
@@ -89,7 +88,6 @@ export function Skills() {
       <Subsection title="Only from a list" lead={<>With <Code>onlySuggestions</Code>, only what&apos;s in the list goes in. <Code>max</Code> sets how many.</>}>
         <Preview
           label="Topics example"
-          className="min-h-100 items-start"
           code={<CodeBlock code={`<TagInput label="Topics" suggestions={topics} onlySuggestions max={3} />`} lang="tsx" label="topics.tsx" />}
         >
           <TopicsDemo />

@@ -30,7 +30,6 @@ export default function ComboboxPage() {
       lead="Same field and same list as the Select. Type, and the letters that match light up. It only takes what's in its list: for a field that suggests but takes anything, use the Autocomplete."
       preview={<Combobox label="Country" items={COUNTRIES} className="w-full max-w-80" />}
       previewCode={`<Combobox label="Country" items={["Algeria", "Argentina", "Australia"]} />`}
-      previewClassName="min-h-100 items-start"
       install="It lands in components/ily2a/combobox.tsx, brings the Input for its field, and installs Motion and UI SDK for you."
       usage={`import { Combobox } from "@/components/ily2a/combobox"
 
@@ -69,7 +68,6 @@ export default function Page() {
       <Subsection title="Groups and other words" lead='keywords find an option by words it doesn&apos;t show: try "sketch" or "react".'>
         <Preview
           label="Groups example"
-          className="min-h-90 items-start"
           code={
             <CodeBlock
               code={`<Combobox

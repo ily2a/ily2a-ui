@@ -20,7 +20,6 @@ export default function SelectPage() {
       preview={
         <Select label="Role" items={["Designer", "Engineer", "Design engineer"]} className="w-full max-w-90" />
       }
-      previewClassName="min-h-70"
       previewCode={`<Select label="Role" items={["Designer", "Engineer", "Design engineer"]} />`}
       install="It lands in components/ily2a/select.tsx and brings the Input along, whose label and outline it shares."
       usage={`import { Select } from "@/components/ily2a/select"
