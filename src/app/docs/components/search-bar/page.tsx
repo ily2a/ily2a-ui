@@ -43,7 +43,7 @@ export default function SearchBarPage() {
       title="Search bar"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="The glass leans in when you point at the bar or type in it. The ✕ shows once there's something to clear."
+      lead="The glass leans in when you point at the bar or type in it. The ✕ shows once there's something to clear. For a field with a prefix or a button inside it, like https:// and Copy, use the Input group."
       preview={<SearchDemo />}
       previewCode={`const [query, setQuery] = useState("")
 

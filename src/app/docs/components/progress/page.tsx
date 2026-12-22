@@ -6,7 +6,7 @@ import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { Progress } from "@/registry/progress/progress"
 
-const DESCRIPTION = "A bar that fills with your task, then turns its number into a tick."
+const DESCRIPTION = "A bar for how far a task has come. Its number turns into a tick at the end."
 
 export const metadata: Metadata = { title: "Progress", description: DESCRIPTION }
 
@@ -16,7 +16,7 @@ export default function ProgressPage() {
       name="progress"
       title="Progress"
       description={DESCRIPTION}
-      lead="For a task long enough to watch. For a short one, or one inside a button, use the Spinner."
+      lead="For a task long enough to watch. For a short one, or one inside a button, use the Spinner, and for how much of something is used, the Meter."
       preview={<ProgressBarDemo />}
       previewCode={`<Progress label="Exporting video" value={value} />`}
       install="It lands in components/ily2a/progress.tsx and installs UI SDK and Motion for you."

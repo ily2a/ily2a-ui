@@ -115,6 +115,14 @@
   --border:               var(--color-white-8);
   --input:                var(--color-white-10);
   --ring:                 var(--color-amethyst-400);
+  /* A chart's series, in order: the violet first, then amethyst and ink
+     steps that stay apart for every kind of colour blindness. They're
+     near greys, so the Chart names every series beside its marks too. */
+  --chart-1:              var(--color-violet);
+  --chart-2:              var(--color-amethyst-400);
+  --chart-3:              var(--color-ink-500);
+  --chart-4:              var(--color-amethyst-200);
+  --chart-5:              var(--color-amethyst-600);
 
   /* shadcn's corner base: rounded-lg. rounded-md, -sm and -xl follow it
      (@theme below), so 8px gives the portfolio's 6 / 4 / 12. */
@@ -267,6 +275,11 @@
   --color-border:               var(--border);
   --color-input:                var(--input);
   --color-ring:                 var(--ring);
+  --color-chart-1:              var(--chart-1);
+  --color-chart-2:              var(--chart-2);
+  --color-chart-3:              var(--chart-3);
+  --color-chart-4:              var(--chart-4);
+  --color-chart-5:              var(--chart-5);
 
   --color-surface-blur:      var(--surface-blur);
   --color-surface-glass:     var(--surface-glass);

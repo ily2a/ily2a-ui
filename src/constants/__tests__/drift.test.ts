@@ -24,6 +24,7 @@ const LIBRARY_ONLY = new Set([
   'message', 'attachment', 'trace-line',
   'hero-bg-1', 'hero-bg-2', 'hero-bg-3', 'hero-bg-4',
   'code-text', 'code-muted', 'code-comment', 'code-keyword', 'code-string', 'code-function', 'code-constant',
+  'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5',
 ].map((role) => `--color-${role}`).concat('--radius-sm', '--radius-md', '--radius-lg', '--radius-xl'))
 
 function read(file: string) {

@@ -16,7 +16,7 @@ export default function InputGroupPage() {
       title="Input group"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="For a prefix or a button that belongs to the field, like https:// and Copy. The extra text is not submitted. Copy is the Copy button: the label rolls to Copied, a tick draws on, and a ring runs out. For a label that floats, and an icon at the end of it, use the Input."
+      lead="For a prefix or a button that belongs to the field, like https:// and Copy. The extra text is not submitted. Copy is the Copy button: the label rolls to Copied, a tick draws on, and a ring runs out. For a label that floats, and an icon at the end of it, use the Input, and for a search, the Search bar."
       preview={<InputGroupDemo />}
       previewCode={`<InputGroup>
   <InputGroupAddon>https://</InputGroupAddon>

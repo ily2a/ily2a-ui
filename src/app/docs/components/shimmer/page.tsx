@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { ShimmerDemo } from "@/components/demos/shimmer-demo"
 import { ItemPage } from "@/components/docs/component-page"
 
-const DESCRIPTION = "Text with a light sweeping across it, for a line like Drafting a reply… while the work goes on."
+const DESCRIPTION = "A line that says what's being worked on, like Drafting a reply…, with a light sweeping across it."
 
 export const metadata: Metadata = { title: "Shimmer", description: DESCRIPTION }
 
@@ -13,7 +13,7 @@ export default function ShimmerPage() {
       title="Shimmer"
       description={DESCRIPTION}
       tags={["shadcn registry"]}
-      lead="For the line that says what's happening while it happens, in a chat or a long job. The words do the work: the light only says it isn't stuck. For something that has a shape before it loads, use the Skeleton."
+      lead="For the line that says what's happening while it happens, in a chat or a long job. The words do the work: the light only says it isn't stuck. For something that has a shape before it loads, use the Skeleton, and for a heading that comes in once, the Text reveal."
       preview={<ShimmerDemo />}
       previewCode={`<Shimmer className="text-lg font-medium">Drafting a reply…</Shimmer>
 <Shimmer className="text-sm" duration={2.6}>Searching the docs for dialog…</Shimmer>`}

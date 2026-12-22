@@ -5,7 +5,7 @@ import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 
-const DESCRIPTION = "A frosted dialog that turns into a sheet on phones, where you drag it down to close."
+const DESCRIPTION = "A dialog for a task in the middle of the page. On phones it's a sheet you drag down to close."
 
 export const metadata: Metadata = { title: "Dialog", description: DESCRIPTION }
 
@@ -17,7 +17,7 @@ export default function DialogPage() {
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
       popup
-      lead="One component for both. With a mouse it opens in the middle; on a small touch screen it slides up and follows your finger. For a panel that stays a sheet, use the Drawer."
+      lead="One component for both. With a mouse it opens in the middle; on a small touch screen it slides up and follows your finger. For a panel that stays a sheet, use the Drawer, and for a question that wants an answer, the Alert dialog."
       preview={<DialogDemo />}
       previewCode={`<Dialog>
   <DialogTrigger render={<Button variant="glass" />}>Edit profile</DialogTrigger>
@@ -37,9 +37,11 @@ export default function DialogPage() {
       install="It lands in components/ily2a/dialog.tsx and installs UI SDK for you. The trigger and the buttons inside take any button."
       usage={`"use client"
 
+import { useState } from "react"
 import { Button } from "@/components/ily2a/button"
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -47,23 +49,28 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ily2a/dialog"
+import { Input } from "@/components/ily2a/input"
 
-export function LeaveTeam() {
+export function RenameProject({ name, onRename }: { name: string; onRename: (name: string) => void }) {
+  const [draft, setDraft] = useState(name)
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="glass" />}>Leave the team</DialogTrigger>
+      <DialogTrigger render={<Button variant="glass" />}>Rename</DialogTrigger>
       <DialogContent>
-        <DialogTitle>Leave the team?</DialogTitle>
-        <DialogDescription>You need an invite to come back.</DialogDescription>
+        <DialogTitle>Rename the project</DialogTitle>
+        <DialogDescription>Everyone on the team sees the new name.</DialogDescription>
+        <DialogBody>
+          <Input label="Name" value={draft} onValueChange={setDraft} />
+        </DialogBody>
         <DialogFooter>
-          <DialogClose render={<Button variant="glass" />}>Stay</DialogClose>
-          <DialogClose render={<Button />} onClick={() => leave()}>Leave</DialogClose>
+          <DialogClose render={<Button variant="glass" />}>Cancel</DialogClose>
+          <DialogClose render={<Button />} onClick={() => onRename(draft)}>Save</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   )
 }`}
-      usageLabel="components/leave-team.tsx"
+      usageLabel="components/rename-project.tsx"
       propsLead="These go on Dialog, except closeLabel, which goes on DialogContent. Every part takes the props of the UI SDK Dialog part it's built on."
       props={[
         { name: "presentation", type: '"auto" | "dialog" | "sheet"', default: '"auto"', description: "auto is a sheet on small touch screens and a dialog everywhere else. The other two force one." },

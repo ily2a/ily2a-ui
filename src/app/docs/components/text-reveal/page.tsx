@@ -16,7 +16,7 @@ export default function TextRevealPage() {
       title="Text reveal"
       description={DESCRIPTION}
       tags={["CSS only", "shadcn registry"]}
-      lead="A light crosses the line, and the words come in behind it, in your colour until they cool. Here it lands as the full stop, and stays lit."
+      lead="A light crosses the line, and the words come in behind it, in your colour until they cool. Here it lands as the full stop, and stays lit. For a line that shows work going on, use the Shimmer."
       preview={<RevealDemo />}
       previewCode={`<TextReveal as="h2" lit className="text-5xl font-bold">
   Every word comes in behind the light.

@@ -17,11 +17,11 @@ const EASE = "duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:tran
 type Styled<P> = Omit<P, "className" | "children"> & { className?: string; children?: ReactNode }
 
 export type TimelineProps = Styled<ComponentProps<typeof SdkTimeline>> & {
-  /** Names the list, like "Activity" or "Order 4821". */
+  /** Names the list, like "Activity" or "Launch". */
   "aria-label": string
 }
 
-/** Events in order, on a line: a changelog, a CV, an order's progress. The arrow keys move between them. */
+/** Events in order, on a line: a changelog, a CV, a project's milestones. The arrow keys move between them. */
 export function Timeline({ className, ...props }: TimelineProps) {
   return (
     <SdkTimeline
@@ -35,7 +35,7 @@ export function Timeline({ className, ...props }: TimelineProps) {
   )
 }
 
-/** One event. Give it a status for a process, like an order's progress. */
+/** One event. Give it a status when some are still to come, like a project's milestones. */
 export function TimelineItem({ className, ...props }: Styled<ComponentProps<typeof SdkTimelineItem>>) {
   return (
     <SdkTimelineItem

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { NavigationMenuDemo } from "@/components/demos/navigation-menu-demo"
 import { ItemPage } from "@/components/docs/component-page"
 
-const DESCRIPTION = "A site's top nav. A pill follows the pointer along the row, and one panel slides and resizes between the links."
+const DESCRIPTION = "A site's top nav, with panels for the links that need more room. One panel slides and resizes from link to link."
 
 export const metadata: Metadata = { title: "Navigation menu", description: DESCRIPTION }
 

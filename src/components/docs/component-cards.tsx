@@ -3,6 +3,11 @@ import type { ReactNode } from "react"
 import { TeamDemo } from "@/components/demos/avatar-demo"
 import { BackgroundDemo } from "@/components/demos/background-demo"
 import { CalendarDemo } from "@/components/demos/calendar-demo"
+import { ChartDemo } from "@/components/demos/chart-demo"
+import { DataTableDemo } from "@/components/demos/data-table-demo"
+import { MenubarDemo } from "@/components/demos/menubar-demo"
+import { SplitDemo } from "@/components/demos/resizable-demo"
+import { FormatToolbarDemo } from "@/components/demos/toolbar-demo"
 import { CarouselDemo } from "@/components/demos/carousel-demo"
 import { CodeBlockDemo } from "@/components/demos/code-block-demo"
 import { ChatDemo } from "@/components/demos/chat-demo"
@@ -26,7 +31,7 @@ import { TableDemo } from "@/components/demos/table-demo"
 import { Checklist } from "@/components/demos/device-demo"
 import { NavDemo } from "@/components/demos/nav-demo"
 import { NavigationMenuDemo } from "@/components/demos/navigation-menu-demo"
-import { OpenAlertDialog, OpenCommandMenu, OpenContextMenu, OpenCursor, OpenDialog, OpenDrawer, OpenHoverCard, OpenMenu, OpenPopover, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
+import { OpenAlertDialog, OpenAutocomplete, OpenCommandMenu, OpenContextMenu, OpenCursor, OpenDialog, OpenDrawer, OpenHoverCard, OpenMenu, OpenPopover, OpenSelect, OpenToast, OpenTooltip } from "@/components/demos/open-popups"
 import { PaginationDemo } from "@/components/demos/pagination-demo"
 import { PasswordDemo } from "@/components/demos/password-demo"
 import { RevealDemo } from "@/components/demos/reveal-demo"
@@ -44,10 +49,12 @@ import { Breadcrumb, BreadcrumbItem } from "@/registry/breadcrumb/breadcrumb"
 import { Button } from "@/registry/button/button"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 import { Combobox } from "@/registry/combobox/combobox"
+import { Fieldset, FieldsetRow } from "@/registry/fieldset/fieldset"
 import { DeviceFrame } from "@/registry/device-frame/device-frame"
 import { FileTree } from "@/registry/file-tree/file-tree"
 import { GlassCard } from "@/registry/glass-card/glass-card"
 import { Input } from "@/registry/input/input"
+import { NativeSelect } from "@/registry/native-select/native-select"
 import { Kbd } from "@/registry/kbd/kbd"
 import { Message } from "@/registry/message/message"
 import { Meter } from "@/registry/meter/meter"
@@ -55,7 +62,6 @@ import { MiddleTruncate } from "@/registry/middle-truncate/middle-truncate"
 import { Progress } from "@/registry/progress/progress"
 import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
 import { SearchBar } from "@/registry/search-bar/search-bar"
-import { Select } from "@/registry/select/select"
 import { Shimmer } from "@/registry/shimmer/shimmer"
 import { SkeletonText } from "@/registry/skeleton/skeleton"
 import { NumberInput } from "@/registry/number-input/number-input"
@@ -78,6 +84,7 @@ interface Card {
   preview: ReactNode
   box?: string
   parts?: Record<string, string>
+  figure?: string
   still?: boolean
   wide?: boolean
 }
@@ -106,6 +113,11 @@ const CARDS: Record<string, Card> = {
     preview: <ButtonGroupDemo />,
     box: "[data-slot=button-group]",
   },
+  Toolbar: {
+    note: "Buttons, toggles and menus in one bar, with one tab stop.",
+    preview: <FormatToolbarDemo />,
+    box: "[role=toolbar]",
+  },
   Input: {
     note: "A label that floats into a notch in the outline, and a password field that shows and hides.",
     preview: <Input label="Email" type="email" className={FIELD} />,
@@ -115,6 +127,18 @@ const CARDS: Record<string, Card> = {
     note: "A field with text or a button in the frame.",
     preview: <InputGroupDemo />,
     box: "[data-slot=input-group]",
+  },
+  Fieldset: {
+    note: "Fields under one name. Turn the set off and they all go off.",
+    preview: (
+      <Fieldset legend="Delivery" className={FIELD}>
+        <FieldsetRow>
+          <Input label="City" name="city" autoComplete="address-level2" />
+          <Input label="Postcode" name="postcode" autoComplete="postal-code" />
+        </FieldsetRow>
+      </Fieldset>
+    ),
+    box: "fieldset",
   },
   "Search bar": {
     note: "Type in it, or open a command menu with it. Three heights.",
@@ -138,7 +162,7 @@ const CARDS: Record<string, Card> = {
     parts: { box: "[data-slot=otp-input-slot]" },
   },
   "Tag input": {
-    note: "What you type closes into a tag. Take one away, and the others slide over.",
+    note: "What you type closes into a tag. For skills, filters, or the people you invite.",
     preview: <TagDemo />,
     box: "[data-slot=combobox-chips]",
   },
@@ -148,7 +172,7 @@ const CARDS: Record<string, Card> = {
     parts: { area: "[data-slot=color-picker-area]" },
   },
   "File upload": {
-    note: "Drop a file: its ring fills, then closes into a tick.",
+    note: "A place to drop files, with a ring for how far each one has gone.",
     preview: <UploadDemo />,
     box: "[data-slot=file-input-dropzone]",
   },
@@ -173,17 +197,37 @@ const CARDS: Record<string, Card> = {
     parts: { slides: "[data-slot=carousel-viewport]", button: "button:not([role=tab])" },
   },
   Select: {
-    note: "The Input's outline, with a list that unrolls from it.",
-    preview: <Select label="Role" items={["Designer", "Engineer", "Design engineer"]} className={FIELD} />,
+    note: "One of a few options, from a list that unrolls from the field.",
+    // Open, with its tick: the list is what sets it apart from the other fields.
+    preview: <OpenSelect />,
     box: "button",
+    still: true,
+  },
+  "Native select": {
+    note: "The Select's field on the browser's own select, so a phone opens its picker.",
+    preview: (
+      <NativeSelect label="Size" defaultValue="m" description="On a phone, the phone's own picker opens." className={FIELD}>
+        <option value="s">Small</option>
+        <option value="m">Medium</option>
+        <option value="l">Large</option>
+      </NativeSelect>
+    ),
+    box: "select",
   },
   Combobox: {
     note: "The Select, but you can type in it. For the long lists.",
-    preview: <Combobox label="Country" items={["Algeria", "Belgium", "Canada", "France", "Japan", "Morocco", "Portugal"]} defaultValue="Morocco" className={FIELD} />,
+    preview: <Combobox label="Country" items={["Algeria", "Belgium", "Canada", "France", "Japan", "Morocco", "Portugal"]} defaultValue="Morocco" description="Type to narrow the list." className={FIELD} />,
     box: "input",
   },
+  Autocomplete: {
+    note: "Suggests as you type. Pick one, or keep what you typed.",
+    // Half typed, with what it could become: what's typed is the value, picked or not.
+    preview: <OpenAutocomplete />,
+    box: "input",
+    still: true,
+  },
   Checkbox: {
-    note: "A tick that draws itself, a mixed state, and groups.",
+    note: "On or off, a mixed state, and groups. The tick draws itself.",
     preview: (
       <CheckboxGroup aria-label="Email me about" allValues={["replies", "releases", "tips"]} defaultValue={["replies"]}>
         <Checkbox parent label="Everything" />
@@ -206,7 +250,7 @@ const CARDS: Record<string, Card> = {
     parts: { ring: "[role=radio]" },
   },
   Switch: {
-    note: "A thumb that stretches, slides over and draws a tick.",
+    note: "For a setting that's on or off. The thumb stretches while it's held.",
     preview: (
       <div className="flex w-full max-w-64 flex-col gap-4">
         <Switch label="Replies" defaultChecked />
@@ -226,7 +270,7 @@ const CARDS: Record<string, Card> = {
     parts: { star: "[data-slot=rating-item]" },
   },
   Slider: {
-    note: "A thumb that stretches round its number while you hold it. Ranges too.",
+    note: "One value or a range. The thumb stretches round its number while you hold it.",
     preview: <Slider label="Volume" defaultValue={40} className="max-w-64" />,
     parts: { thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]", press: "[data-slot=slider-control]" },
   },
@@ -241,7 +285,7 @@ const CARDS: Record<string, Card> = {
     wide: true,
   },
   Tabs: {
-    note: "A thumb that slides to the one you pick, across or down.",
+    note: "Panels you switch between, across or down, with a thumb that slides to your pick.",
     preview: (
       <Tabs defaultValue="design" className="w-fit">
         <TabsList aria-label="Process">
@@ -269,7 +313,7 @@ const CARDS: Record<string, Card> = {
     parts: { row: "button" },
   },
   Steps: {
-    note: "Numbered steps joined by a line, which fills as each one is done.",
+    note: "Numbered steps joined by a line, which fills as each one is done. Down or across, and in a Stepper, buttons you move between.",
     preview: (
       <Steps aria-label="Setting up" className="w-full max-w-60">
         <Step title="Create your workspace" status="complete" />
@@ -280,32 +324,32 @@ const CARDS: Record<string, Card> = {
     parts: { step: "[data-slot=step]" },
   },
   Timeline: {
-    note: "What happened and when, down or across: a changelog, a CV, an order on its way.",
+    note: "What happened and when, down or across: a changelog, a CV, a project's milestones.",
     preview: (
-      <Timeline aria-label="Order 4821" className="w-full max-w-60">
-        <TimelineItem value="placed" status="complete">
+      <Timeline aria-label="Launch" className="w-full max-w-60">
+        <TimelineItem value="brief" status="complete">
           <TimelineMarker />
           <TimelineConnector />
-          <TimelineTitle>Order placed</TimelineTitle>
-          <TimelineTime dateTime="2026-12-14">14 Dec</TimelineTime>
+          <TimelineTitle>Brief signed</TimelineTitle>
+          <TimelineTime dateTime="2026-12-02">2 Dec</TimelineTime>
         </TimelineItem>
-        <TimelineItem value="shipped" status="current">
+        <TimelineItem value="beta" status="current">
           <TimelineMarker />
           <TimelineConnector />
-          <TimelineTitle>On its way</TimelineTitle>
+          <TimelineTitle>Beta with one team</TimelineTitle>
           <TimelineTime dateTime="2026-12-16">16 Dec</TimelineTime>
         </TimelineItem>
-        <TimelineItem value="delivered" status="upcoming">
+        <TimelineItem value="launch" status="upcoming">
           <TimelineMarker />
           <TimelineConnector />
-          <TimelineTitle>Delivered</TimelineTitle>
-          <TimelineTime dateTime="2026-12-18">Expected 18 Dec</TimelineTime>
+          <TimelineTitle>Launch</TimelineTitle>
+          <TimelineTime dateTime="2027-01-12">Planned for 12 Jan</TimelineTime>
         </TimelineItem>
       </Timeline>
     ),
   },
   "Dropdown menu": {
-    note: "Grows out of its button: icons, shortcuts, submenus, settings.",
+    note: "A menu of actions under a button: icons, shortcuts, submenus, settings.",
     preview: <OpenMenu />,
     parts: { row: "p" },
     still: true,
@@ -316,8 +360,13 @@ const CARDS: Record<string, Card> = {
     box: "div",
     still: true,
   },
+  Menubar: {
+    note: "An app's menus in a row, with a thumb under the open one.",
+    preview: <MenubarDemo />,
+    box: "[role=menubar]",
+  },
   Dialog: {
-    note: "A frosted dialog that turns into a sheet you drag down on phones.",
+    note: "A task in the middle of the page. On phones, a sheet you drag down.",
     preview: <OpenDialog />,
     box: "div",
     still: true,
@@ -354,20 +403,27 @@ const CARDS: Record<string, Card> = {
   },
   Alert: {
     note: "A message that stays until it's dealt with, with room for an action.",
-    preview: <Alert role="note" type="success" title="Your domain is connected" className={FIELD} />,
+    // A warning with its action, so it doesn't read as a Toast that stayed.
+    preview: <Alert role="note" type="warning" title="Your card expires soon" action={<Button size="sm" variant="glass">Update it</Button>} className={FIELD} />,
     box: "[data-slot=alert]",
   },
   Progress: {
-    note: "Fills with your task and ends as a tick. It can fail, or not know how far it is.",
+    note: "How far a task has come. It ends as a tick, can fail, or not know how far it is.",
     preview: <Progress label="Exporting video" value={60} className="max-w-64" />,
     parts: { track: "[data-slot=progress-track]" },
   },
   Meter: {
     note: "How much of something is used: storage, seats, a quota.",
-    preview: <Meter label="Storage" value={6.8} max={10} high={9} format={{ style: "unit", unit: "gigabyte", maximumFractionDigits: 1 }} className="w-full max-w-64" />,
+    // Readings side by side, one nearly full: how an account's usage looks, not a task under way.
+    preview: (
+      <div className="flex w-full max-w-64 flex-col gap-5">
+        <Meter label="Storage" value={6.8} max={10} high={9} format={{ style: "unit", unit: "gigabyte", maximumFractionDigits: 1 }} />
+        <Meter label="Emails this month" value={94} high={90} />
+      </div>
+    ),
   },
   Pagination: {
-    note: "A thumb that slides to the page you're on. Where there's no room, Page 2 of 10.",
+    note: "Pages as buttons or links. Where there's no room, it says Page 2 of 10.",
     preview: <PaginationDemo />,
     parts: { arrow: "button" },
   },
@@ -408,13 +464,13 @@ const CARDS: Record<string, Card> = {
     still: true,
   },
   Toast: {
-    note: "Saved, sent, failed: the copy button's tick and ring, on a message.",
+    note: "A short message that comes and goes: saved, sent, failed.",
     preview: <OpenToast />,
     box: "div",
     still: true,
   },
   Loading: {
-    note: "A spinner that ends as a tick, and skeletons with a light passing over them.",
+    note: "For slow work: a spinner that ends as a tick, and placeholders for what's coming.",
     preview: (
       <div className="flex w-full max-w-64 items-center gap-5">
         <Spinner className="size-8" />
@@ -424,7 +480,7 @@ const CARDS: Record<string, Card> = {
     parts: { ring: "span" },
   },
   Shimmer: {
-    note: "A light that sweeps across a line while the work it names goes on.",
+    note: "A line that names the work going on, with a light sweeping across it.",
     preview: <Shimmer className="text-lg leading-[1.4] font-medium">Drafting a reply…</Shimmer>,
     box: "[data-slot=shimmer]",
   },
@@ -454,6 +510,17 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=table-container]",
     wide: true,
   },
+  "Data table": {
+    note: "The Table, with columns that sort, a search, boxes to pick rows, and pages.",
+    preview: <DataTableDemo />,
+    wide: true,
+  },
+  Chart: {
+    note: "Line, area and bar charts in your theme's chart colours, with a tooltip that glides.",
+    preview: <ChartDemo />,
+    figure: "[data-slot=chart] svg",
+    wide: true,
+  },
   "Code block": {
     note: "Code, a command or a tool's result, with a title and a copy button.",
     preview: <CodeBlockDemo />,
@@ -466,9 +533,14 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=separator]",
   },
   "Scroll area": {
-    note: "A thumb in your theme, while there's more to read.",
+    note: "A region that scrolls, with a thumb in your theme.",
     preview: <ScrollAreaDemo />,
     box: "[data-slot=scroll-area]",
+  },
+  Resizable: {
+    note: "Panels with a line between them that you drag, or move with the keys.",
+    preview: <SplitDemo />,
+    box: "[data-slot=resizable]",
   },
   "Image zoom": {
     note: "A picture that opens to the whole screen from where it sits, and goes back there.",
@@ -505,7 +577,7 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=marker]",
   },
   "Prompt input": {
-    note: "Grows with your words, takes files, and its arrow turns into a stop.",
+    note: "Where you write to the assistant. It grows with your words and takes files.",
     preview: <PromptDemo />,
     box: "[data-slot=file-input-dropzone]",
   },
@@ -531,12 +603,12 @@ const CARDS: Record<string, Card> = {
     wide: true,
   },
   "Floating nav": {
-    note: "A glass bar that slides up and glides to the section you pick.",
+    note: "A page's nav, in a glass bar at the bottom. It glides to the section you pick.",
     preview: <NavDemo craft="#what-you-get" skills="#built-on" />,
     wide: true,
   },
   "Password page": {
-    note: "A lock that shakes when it's wrong and turns into a tick when it's right.",
+    note: "A page that keeps a project private until the password is right.",
     preview: <PasswordDemo />,
   },
   "Table of contents": {

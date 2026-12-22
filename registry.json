@@ -114,7 +114,7 @@
       "name": "back-to-top",
       "type": "registry:ui",
       "title": "Back to top",
-      "description": "ily2a.net's back-to-top button: rises in once the page scrolls past a threshold and glides the page back up, stopping if the visitor scrolls. Built on the ily2a Button.",
+      "description": "ily2a.net's back-to-top button: it shows once the page scrolls past a threshold, and glides the page back up, stopping if the visitor scrolls. Built on the ily2a Button.",
       "docs": "Import it from `@/components/ily2a/back-to-top`. Props and examples: https://ui.ily2a.net/docs/components/button#back-to-top",
       "dependencies": [
         "motion@^15.0.2"
@@ -151,7 +151,7 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy button",
-      "description": "ily2a.net's \"Email me\": a press copies text, the label rolls to Copied, the copy glyph erases as a tick draws on, and a ring runs out from the edge. Built on the ily2a Button.",
+      "description": "ily2a.net's \"Email me\": a button that copies text, then says Copied, with a tick in place of its glyph and a ring that runs out from the edge. Built on the ily2a Button.",
       "docs": "Import it from `@/components/ily2a/copy-button`. Props and examples: https://ui.ily2a.net/docs/components/button#copy-button",
       "dependencies": [
         "motion@^15.0.2"
@@ -333,6 +333,24 @@
           "field-border-focus": "var(--primary)"
         }
       }
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Fields that belong together under a legend, with a row for two side by side. Turning it off turns every field in it off. Built on UI SDK's Field set.",
+      "docs": "Import it from `@/components/ily2a/fieldset`. Props and examples: https://ui.ily2a.net/docs/components/fieldset",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/fieldset/fieldset.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/fieldset.tsx"
+        }
+      ]
     },
     {
       "name": "search-bar",
@@ -518,7 +536,7 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation menu",
-      "description": "A site's top nav. A pill follows the pointer along the row, and one panel slides and resizes between the links. Built on UI SDK's Navigation Menu.",
+      "description": "A site's top nav, with panels for the links that need more room. One panel slides and resizes from link to link. Built on UI SDK's Navigation Menu.",
       "docs": "Import it from `@/components/ily2a/navigation-menu`. Props and examples: https://ui.ily2a.net/docs/components/navigation-menu\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -773,7 +791,7 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP input",
-      "description": "The boxes for a login code: they shake when it's wrong, and light up with a tick when it's right. Paste and autofill work. Built on UI SDK's OTP Input and Field.",
+      "description": "The boxes for a login code, where paste and autofill work. They shake when it's wrong, and show a tick when it's right. Built on UI SDK's OTP Input and Field.",
       "docs": "Import it from `@/components/ily2a/otp-input`. Props and examples: https://ui.ily2a.net/docs/components/otp-input",
       "dependencies": [
         "motion@^15.0.2",
@@ -841,7 +859,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
-      "description": "An area and a hue to drag in, whose thumb is a drop of the color that swells while it's held, with presets, an eyedropper and a field that reads any CSS color. In the page, or behind a field's swatch. Built on UI SDK's Color Picker.",
+      "description": "Picks a colour by dragging, from presets, with an eyedropper, or in a field that reads any CSS colour. Its thumb is a drop of the colour that swells while it's held. In the page, or behind a field's swatch. Built on UI SDK's Color Picker.",
       "docs": "Import it from `@/components/ily2a/color-picker`. Props and examples: https://ui.ily2a.net/docs/components/color-picker\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -926,7 +944,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "The ily2a Input's floating label and notched outline on a select whose list unrolls from the field, with a tick that draws itself. Built on UI SDK's Select.",
+      "description": "A select in the ily2a Input's floating-label field, for one of a few options. Its list unrolls from the field. Built on UI SDK's Select.",
       "docs": "Import it from `@/components/ily2a/select`. Props and examples: https://ui.ily2a.net/docs/components/select\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
@@ -960,6 +978,27 @@
       }
     },
     {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native select",
+      "description": "The browser's own select in the ily2a Input's floating-label field, so a phone opens its own picker. Built on UI SDK's Field.",
+      "docs": "Import it from `@/components/ily2a/native-select`. Props and examples: https://ui.ily2a.net/docs/components/native-select",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/native-select/native-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/native-select.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -978,6 +1017,42 @@
           "path": "src/registry/combobox/combobox.tsx",
           "type": "registry:ui",
           "target": "components/ily2a/combobox.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field that suggests as you type, in the ily2a Input's floating-label field. Picking a suggestion fills it in, and whatever is typed counts too. Built on UI SDK's Autocomplete.",
+      "docs": "Import it from `@/components/ily2a/autocomplete`. Props and examples: https://ui.ily2a.net/docs/components/autocomplete\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/autocomplete/autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/autocomplete.tsx"
         }
       ],
       "cssVars": {
@@ -1101,7 +1176,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "A switch whose thumb stretches while it's held, slides over, and draws a tick once it's on. Built on UI SDK's Switch and Field.",
+      "description": "A switch for a setting that's on or off, with a label. Its thumb stretches while it's held. Built on UI SDK's Switch and Field.",
       "docs": "Import it from `@/components/ily2a/switch`. Props and examples: https://ui.ily2a.net/docs/components/switch",
       "dependencies": [
         "motion@^15.0.2",
@@ -1130,7 +1205,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "A slider whose thumb stretches round its number while it's held, and whose track gives when you pull past its ends, for one value or a range, with a label, a format and an error. Built on UI SDK's Slider and Field.",
+      "description": "A slider for one value or a range, with a label, a format and an error. Its thumb stretches round its number while it's held. Built on UI SDK's Slider and Field.",
       "docs": "Import it from `@/components/ily2a/slider`. Props and examples: https://ui.ily2a.net/docs/components/slider",
       "dependencies": [
         "motion@^15.0.2",
@@ -1282,7 +1357,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Tabs with a thumb that slides to the picked one, whatever its width, across or down. Built on UI SDK's Tabs.",
+      "description": "Tabs that switch between panels, across or down. A thumb slides to the picked one, whatever its width. Built on UI SDK's Tabs.",
       "docs": "Import it from `@/components/ily2a/tabs`. Props and examples: https://ui.ily2a.net/docs/components/tabs",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1360,6 +1435,37 @@
           "glass-border": "var(--border)"
         },
         "dark": {
+          "glass-border": "var(--border)"
+        }
+      }
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Buttons, links, toggles and menus in one glass bar with one tab stop: the arrow keys move between them. Built on UI SDK's Toolbar and the ily2a Toggle.",
+      "docs": "Import it from `@/components/ily2a/toolbar`. Props and examples: https://ui.ily2a.net/docs/components/toolbar",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/registry/toolbar/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/toolbar.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
           "glass-border": "var(--border)"
         }
       }
@@ -1455,7 +1561,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Slides you swipe, drag or step through, with a marker that follows your finger and fills with the time when they turn on their own. Built on UI SDK's Carousel.",
+      "description": "Slides you swipe, drag or step through, or that turn on their own. A marker follows your finger. Built on UI SDK's Carousel.",
       "docs": "Import it from `@/components/ily2a/carousel`. Props and examples: https://ui.ily2a.net/docs/components/carousel",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1495,7 +1601,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown menu",
-      "description": "A menu that grows out of its button, with icons, shortcuts, submenus, and settings that tick themselves. Built on UI SDK's Menu.",
+      "description": "A menu of actions under a button, with icons, shortcuts, submenus, and settings that tick themselves. Built on UI SDK's Menu.",
       "docs": "Import it from `@/components/ily2a/dropdown-menu`. Props and examples: https://ui.ily2a.net/docs/components/dropdown-menu\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
@@ -1545,6 +1651,43 @@
           "target": "components/ily2a/context-menu.tsx"
         }
       ],
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "An app's menus in a row, like File, Edit and View, with one tab stop. A thumb slides under the open one as you move along. Built on UI SDK's Menubar and the ily2a Dropdown menu.",
+      "docs": "Import it from `@/components/ily2a/menubar`. Props and examples: https://ui.ily2a.net/docs/components/menubar\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/dropdown-menu",
+        "@ily2a/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/registry/menubar/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/menubar.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        }
+      },
       "css": {
         "@import \"@ui-sdk/core/layer.css\"": {}
       }
@@ -1654,7 +1797,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A frosted dialog that becomes a sheet on phones, where you drag it down to close, with a body that scrolls between its title and its buttons. Built on UI SDK's Dialog.",
+      "description": "A dialog for a task in the middle of the page, with a body that scrolls between its title and its buttons. On phones it's a sheet you drag down to close. Built on UI SDK's Dialog.",
       "docs": "Import it from `@/components/ily2a/dialog`. Props and examples: https://ui.ily2a.net/docs/components/dialog\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1712,7 +1855,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert dialog",
-      "description": "A question that wants an answer: it nudges when you press outside, spins while it works, and stays open if that fails. Built on UI SDK's Alert Dialog and the ily2a Button.",
+      "description": "A question that wants an answer: it nudges when you press outside, and stays open if what it does fails. Built on UI SDK's Alert Dialog and the ily2a Button.",
       "docs": "Import it from `@/components/ily2a/alert-dialog`. Props and examples: https://ui.ily2a.net/docs/components/alert-dialog\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1777,7 +1920,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Saved, sent, failed: a message that draws the copy button's tick and sends its ring out from the edge. Stacks, swipes away, and follows a promise. Built on UI SDK's Toast.",
+      "description": "A short message that comes and goes: saved, sent, failed. Toasts stack, swipe away and follow a promise, with the copy button's tick. Built on UI SDK's Toast.",
       "docs": "Import it from `@/components/ily2a/toast`. Props and examples: https://ui.ily2a.net/docs/components/toast\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
@@ -1837,7 +1980,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "A bar that fills with your task and ends as a tick, sweeps when nobody knows how far it is, and stops in red when it fails. Built on UI SDK's Progress.",
+      "description": "A bar for how far a task has come, which ends as a tick. It can fail, or not know how far it is. Built on UI SDK's Progress.",
       "docs": "Import it from `@/components/ily2a/progress`. Props and examples: https://ui.ily2a.net/docs/components/progress",
       "dependencies": [
         "motion@^15.0.2",
@@ -1874,7 +2017,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "A ring that spins, fills with your progress, and closes into a tick when it's done, with a hook that shows it only for slow work.",
+      "description": "A ring for work in progress, with a hook that shows it only when the work is slow. It can show how far along it is, and closes into a tick when it's done.",
       "docs": "Import it from `@/components/ily2a/spinner`. Props and examples: https://ui.ily2a.net/docs/components/loading#spinner",
       "dependencies": [
         "motion@^15.0.2"
@@ -1899,7 +2042,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Grey shapes with a light passing over them, where something is about to be, and lines for a paragraph.",
+      "description": "Placeholders where something is about to load: shapes, and lines for a paragraph, with a light passing over them.",
       "docs": "Import it from `@/components/ily2a/skeleton`. Props and examples: https://ui.ily2a.net/docs/components/loading#skeleton",
       "files": [
         {
@@ -1930,7 +2073,7 @@
       "name": "shimmer",
       "type": "registry:ui",
       "title": "Shimmer",
-      "description": "Text with a light sweeping across it, for a line like Drafting a reply… while the work goes on.",
+      "description": "A line that says what's being worked on, like Drafting a reply…, with a light sweeping across it.",
       "docs": "Import it from `@/components/ily2a/shimmer`. Props and examples: https://ui.ily2a.net/docs/components/shimmer",
       "files": [
         {
@@ -2012,6 +2155,53 @@
       }
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "The ily2a Table with columns that sort, a search that narrows the rows, boxes to pick them, and pages.",
+      "docs": "Import it from `@/components/ily2a/data-table`. Props and examples: https://ui.ily2a.net/docs/components/data-table",
+      "registryDependencies": [
+        "@ily2a/table",
+        "@ily2a/checkbox",
+        "@ily2a/search-bar",
+        "@ily2a/pagination"
+      ],
+      "files": [
+        {
+          "path": "src/registry/data-table/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Line, area and bar charts in your theme's chart colours, with a tooltip that glides from point to point. No chart package.",
+      "docs": "Import it from `@/components/ily2a/chart`. Props and examples: https://ui.ily2a.net/docs/components/chart",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/registry/chart/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/chart.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
@@ -2062,6 +2252,32 @@
         "dark": {
           "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
           "scrollbar-hover": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels with a line between them that you drag, or move with the arrow keys. Enter collapses a panel that can. Built on UI SDK's Resizable.",
+      "docs": "Import it from `@/components/ily2a/resizable`. Props and examples: https://ui.ily2a.net/docs/components/resizable",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resizable/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/resizable.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)"
+        },
+        "dark": {
+          "glass-border": "var(--border)"
         }
       }
     },
@@ -2137,13 +2353,25 @@
       "name": "steps",
       "type": "registry:ui",
       "title": "Steps",
-      "description": "Numbered steps joined by a line, for an install guide or onboarding. Done steps fill the line and tick themselves.",
+      "description": "Numbered steps joined by a line, down the page or across it. Done steps fill the line and tick themselves. In a Stepper, each step is a button you move between, with its panel and Back and Next. Built on UI SDK's Stepper.",
       "docs": "Import it from `@/components/ily2a/steps`. Props and examples: https://ui.ily2a.net/docs/components/steps",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
       "files": [
         {
           "path": "src/registry/steps/steps.tsx",
           "type": "registry:ui",
           "target": "components/ily2a/steps.tsx"
+        },
+        {
+          "path": "src/registry/steps/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/stepper.tsx"
         }
       ],
       "cssVars": {
@@ -2159,7 +2387,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Events in order, on a line: a changelog, a CV, an order's progress. The line fills behind what's done. Built on UI SDK's Timeline.",
+      "description": "Events in order, on a line: a changelog, a CV, a project's milestones. The line fills behind what's done. Built on UI SDK's Timeline.",
       "docs": "Import it from `@/components/ily2a/timeline`. Props and examples: https://ui.ily2a.net/docs/components/timeline",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -2482,7 +2710,7 @@
       "name": "trace",
       "type": "registry:ui",
       "title": "Trace",
-      "description": "What an assistant did before it answered: a light moves down the steps, ticks draw behind it, and the list folds into one line when it's done. Built on UI SDK's Collapsible.",
+      "description": "What an assistant did before it answered, step by step, folded into one line when it's done. A light moves down the steps while it works. Built on UI SDK's Collapsible.",
       "docs": "Import it from `@/components/ily2a/trace`. Props and examples: https://ui.ily2a.net/docs/components/trace",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -2518,7 +2746,7 @@
       "name": "questionnaire",
       "type": "registry:ui",
       "title": "Questionnaire",
-      "description": "Questions from an assistant, one at a time: a tap answers, a tick draws, and the light moves to the next one. Single or several answers, or your own. Built on UI SDK's Radio and Checkbox.",
+      "description": "Questions from an assistant, one at a time, with one answer, several, or your own. A tap answers, and the light moves to the next one. Built on UI SDK's Radio and Checkbox.",
       "docs": "Import it from `@/components/ily2a/questionnaire`. Props and examples: https://ui.ily2a.net/docs/components/questionnaire",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -2564,7 +2792,7 @@
       "name": "floating-nav",
       "type": "registry:ui",
       "title": "Floating nav",
-      "description": "ily2a.net's navbar: a glass bar that slides up from the bottom and glides to the section you pick. Built on the ily2a Button.",
+      "description": "ily2a.net's navbar: a glass bar at the bottom of the page that glides to the section you pick. Built on the ily2a Button.",
       "docs": "Import it from `@/components/ily2a/floating-nav`. Props and examples: https://ui.ily2a.net/docs/components/floating-nav",
       "dependencies": [
         "motion@^15.0.2"
@@ -2596,7 +2824,7 @@
       "name": "password-page",
       "type": "registry:ui",
       "title": "Password page",
-      "description": "ily2a.net's page for private projects: a lock that shakes on a wrong password and turns into a tick on the right one. Built on the ily2a Input and Button.",
+      "description": "ily2a.net's page for private projects: a password field under a lock, which shakes when the password is wrong. Built on the ily2a Input and Button.",
       "docs": "Import it from `@/components/ily2a/password-page`. Props and examples: https://ui.ily2a.net/docs/components/password-page",
       "dependencies": [
         "motion@^15.0.2"

@@ -5,7 +5,7 @@ import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { Checkbox, CheckboxGroup } from "@/registry/checkbox/checkbox"
 
-const DESCRIPTION = "A tick that draws itself on and erases itself off, with a mixed state and groups."
+const DESCRIPTION = "A checkbox, with a mixed state and groups. Its tick draws itself on and erases itself off."
 
 export const metadata: Metadata = { title: "Checkbox", description: DESCRIPTION }
 

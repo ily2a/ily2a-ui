@@ -48,85 +48,93 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Contact button](https://ui.ily2a.net/docs/components/button#contact-button): An edge that sweeps round, or a ripple.
 - [Booking button](https://ui.ily2a.net/docs/components/button#booking-button): Your calendar in a dialog, not a new tab.
 - [Copy button](https://ui.ily2a.net/docs/components/button#copy-button): Copies, then says so, with a tick.
-- [Back to top](https://ui.ily2a.net/docs/components/button#back-to-top): Rises in on scroll, glides you back up.
+- [Back to top](https://ui.ily2a.net/docs/components/button#back-to-top): Shows once the page scrolls, and glides you back up.
 - [Text link](https://ui.ily2a.net/docs/components/link#text-link): A way out, a link in copy, a nav link.
 - [GitHub link](https://ui.ily2a.net/docs/components/link#github-link): Your year of contributions, on hover.
 - [Toggle](https://ui.ily2a.net/docs/components/toggle): Stays on. In a group, a thumb slides to your pick.
 - [Button group](https://ui.ily2a.net/docs/components/button-group): Joins a few buttons into one control.
+- [Toolbar](https://ui.ily2a.net/docs/components/toolbar): Buttons, toggles and menus in one bar, with one tab stop.
 
 ### Forms
 
 - [Input](https://ui.ily2a.net/docs/components/input): A label that floats into a notch in the outline, and a password field.
 - [Input group](https://ui.ily2a.net/docs/components/input-group): A field with text or a button in the same frame.
-- [Textarea](https://ui.ily2a.net/docs/components/textarea): Grows with what you type.
+- [Fieldset](https://ui.ily2a.net/docs/components/fieldset): Fields under one name. Turn the set off and they all go off.
+- [Textarea](https://ui.ily2a.net/docs/components/textarea): A text box that grows with what you type.
 - [Contact form](https://ui.ily2a.net/docs/components/contact-form): A name, an email and a message, with a button that shows it is sending.
 - [Search bar](https://ui.ily2a.net/docs/components/search-bar): Type in it, or open a command menu with it.
-- [OTP input](https://ui.ily2a.net/docs/components/otp-input): Shakes when it's wrong, ticks when it's right.
-- [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.
+- [OTP input](https://ui.ily2a.net/docs/components/otp-input): The boxes for a login code. Paste and autofill work.
+- [Select](https://ui.ily2a.net/docs/components/select): One of a few options, from a list that unrolls from the field.
+- [Native select](https://ui.ily2a.net/docs/components/native-select): The same field on the browser's own select, so a phone opens its picker.
 - [Combobox](https://ui.ily2a.net/docs/components/combobox): The Select, but you can type in it.
+- [Autocomplete](https://ui.ily2a.net/docs/components/autocomplete): Suggests as you type, and keeps what you typed.
 - [Tag input](https://ui.ily2a.net/docs/components/tag-input): What you type closes into a tag.
-- [Checkbox](https://ui.ily2a.net/docs/components/checkbox): A tick that draws itself, a mixed state, and groups.
-- [Radio group](https://ui.ily2a.net/docs/components/radio-group): A dot that pops into your pick.
-- [Switch](https://ui.ily2a.net/docs/components/switch): Stretches, slides, ticks.
-- [Slider](https://ui.ily2a.net/docs/components/slider): A thumb that opens round its number. Ranges too.
-- [Number input](https://ui.ily2a.net/docs/components/number-input): Digits that roll when you step it.
+- [Checkbox](https://ui.ily2a.net/docs/components/checkbox): On or off, a mixed state, and groups. The tick draws itself.
+- [Radio group](https://ui.ily2a.net/docs/components/radio-group): One choice out of a few.
+- [Switch](https://ui.ily2a.net/docs/components/switch): For a setting that's on or off.
+- [Slider](https://ui.ily2a.net/docs/components/slider): One value or a range, with its number on the thumb.
+- [Number input](https://ui.ily2a.net/docs/components/number-input): A number you type or step, in any locale.
 - [Rating](https://ui.ily2a.net/docs/components/rating): Stars that draw as you point, and fill when you pick.
 - [Date picker](https://ui.ily2a.net/docs/components/date-picker): Type a date, or pick it. A start and an end too.
-- [Calendar](https://ui.ily2a.net/docs/components/calendar): A fill that slides to your day.
-- [Color picker](https://ui.ily2a.net/docs/components/color-picker): A drop of colour that swells while you hold it.
-- [File upload](https://ui.ily2a.net/docs/components/file-upload): A ring that fills, then closes into a tick.
-- [Image cropper](https://ui.ily2a.net/docs/components/image-cropper): A photo that turns under your crop.
+- [Calendar](https://ui.ily2a.net/docs/components/calendar): A month of days, for one date or a range.
+- [Color picker](https://ui.ily2a.net/docs/components/color-picker): Drag to a colour, or type one.
+- [File upload](https://ui.ily2a.net/docs/components/file-upload): Drop files, with a ring for how far each one has gone.
+- [Image cropper](https://ui.ily2a.net/docs/components/image-cropper): Pick the part of a photo to keep.
 
 ### Navigation
 
 - [Navigation menu](https://ui.ily2a.net/docs/components/navigation-menu): A site's main links, with panels that slide from one to the next.
 - [Sidebar](https://ui.ily2a.net/docs/components/sidebar): An app's links beside the page. It closes to its icons, and turns into a drawer where there's no room.
-- [Tabs](https://ui.ily2a.net/docs/components/tabs): A thumb that slides to your pick.
-- [Pagination](https://ui.ily2a.net/docs/components/pagination): Slides to your page, and shortens to fit.
-- [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search with a highlight that glides.
-- [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): Slides up, then follows you down the page.
-- [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): Marks where you are, glides where you click.
+- [Tabs](https://ui.ily2a.net/docs/components/tabs): Panels you switch between, across or down.
+- [Pagination](https://ui.ily2a.net/docs/components/pagination): Pages as buttons or links, shortened to Page 2 of 10 where there's no room.
+- [Command menu](https://ui.ily2a.net/docs/components/command-menu): A ⌘K search for pages and actions.
+- [Floating nav](https://ui.ily2a.net/docs/components/floating-nav): A page's nav, in a glass bar at the bottom.
+- [Table of contents](https://ui.ily2a.net/docs/components/table-of-contents): An article's sections, marking the one you're reading.
 - [Breadcrumb](https://ui.ily2a.net/docs/components/breadcrumb): The way back up a page.
 - [File tree](https://ui.ily2a.net/docs/components/file-tree): Folders and files from a list of paths. Folders open by their height.
 
 ### Popups
 
-- [Dialog](https://ui.ily2a.net/docs/components/dialog): On a phone, a sheet you drag down.
+- [Dialog](https://ui.ily2a.net/docs/components/dialog): A task in the middle of the page, and a sheet on phones.
 - [Drawer](https://ui.ily2a.net/docs/components/drawer): A sheet from the edge of the screen. It stays a sheet on a desktop.
 - [Alert dialog](https://ui.ily2a.net/docs/components/alert-dialog): Wants an answer, and nudges until it gets one.
-- [Dropdown menu](https://ui.ily2a.net/docs/components/dropdown-menu): Grows out of its button: icons, shortcuts, submenus.
+- [Dropdown menu](https://ui.ily2a.net/docs/components/dropdown-menu): A menu of actions under a button, with shortcuts and submenus.
 - [Context menu](https://ui.ily2a.net/docs/components/context-menu): The same menu, opened with a right-click or a long press.
+- [Menubar](https://ui.ily2a.net/docs/components/menubar): An app's menus in a row, with a thumb under the open one.
 - [Popover](https://ui.ily2a.net/docs/components/popover): Grows out of its button and holds anything.
 - [Hover card](https://ui.ily2a.net/docs/components/hover-card): A glass preview of where a link goes.
-- [Tooltip](https://ui.ily2a.net/docs/components/tooltip): One hint that glides along a row of buttons.
+- [Tooltip](https://ui.ily2a.net/docs/components/tooltip): A hint on hover and focus, with its shortcut.
 
 ### Feedback
 
-- [Toast](https://ui.ily2a.net/docs/components/toast): Saved, sent, failed, with the same tick.
-- [Alert](https://ui.ily2a.net/docs/components/alert): Stays on the page, and draws its glyph.
-- [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring that ends as a tick.
-- [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): A light over what's coming.
-- [Shimmer](https://ui.ily2a.net/docs/components/shimmer): A light that sweeps across the words while it works.
-- [Progress](https://ui.ily2a.net/docs/components/progress): A bar whose number ends as a tick.
+- [Toast](https://ui.ily2a.net/docs/components/toast): Saved, sent, failed: a message that comes and goes.
+- [Alert](https://ui.ily2a.net/docs/components/alert): A message that stays on the page until it's dealt with.
+- [Spinner](https://ui.ily2a.net/docs/components/loading#spinner): A ring for slow work, which ends as a tick.
+- [Skeleton](https://ui.ily2a.net/docs/components/loading#skeleton): Placeholders for what's about to load.
+- [Shimmer](https://ui.ily2a.net/docs/components/shimmer): A line that says what's being worked on.
+- [Progress](https://ui.ily2a.net/docs/components/progress): How far a task has come, ending as a tick.
 - [Meter](https://ui.ily2a.net/docs/components/meter): Storage used, or a quota, in a warning colour when it's nearly full.
 
 ### Content
 
-- [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): Frosted, with a glow that follows you.
-- [Project card](https://ui.ily2a.net/docs/components/card#project-card): A picture that melts into its text.
+- [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): A frosted card, with a glow that follows you.
+- [Project card](https://ui.ily2a.net/docs/components/card#project-card): A card for a project, whose picture melts into its text.
 - [Item](https://ui.ily2a.net/docs/components/item): A row with a picture, a title, a line of text and actions.
 - [Empty](https://ui.ily2a.net/docs/components/empty): What a list shows when there's nothing in it yet.
 - [Table](https://ui.ily2a.net/docs/components/table): Lines things up in columns: a header, the rows, and a total when there is one.
+- [Data table](https://ui.ily2a.net/docs/components/data-table): The Table, with columns that sort, a search, boxes to pick rows, and pages.
+- [Chart](https://ui.ily2a.net/docs/components/chart): Line, area and bar charts in your theme's chart colours.
 - [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command or a tool's result, with a title and a copy button.
 - [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.
 - [Scroll area](https://ui.ily2a.net/docs/components/scroll-area): A region that scrolls, with a thumb in your theme.
+- [Resizable](https://ui.ily2a.net/docs/components/resizable): Panels with a line between them that you drag, or move with the keys.
 - [Badge](https://ui.ily2a.net/docs/components/badge): A status or a tag, with a dot that says it's live.
-- [Avatar](https://ui.ily2a.net/docs/components/avatar): A row that steps aside for the one you point at.
+- [Avatar](https://ui.ily2a.net/docs/components/avatar): A picture or initials, and groups that overlap.
 - [Accordion](https://ui.ily2a.net/docs/components/accordion): Opens to the height of what's inside.
 - [Collapsible](https://ui.ily2a.net/docs/components/collapsible): One panel that opens and closes to the height of what's in it.
-- [Steps](https://ui.ily2a.net/docs/components/steps): Numbered steps, joined by a line that fills as each one is done.
-- [Timeline](https://ui.ily2a.net/docs/components/timeline): What happened and when, down or across: an order on its way, a changelog, a CV.
-- [Carousel](https://ui.ily2a.net/docs/components/carousel): A marker that follows your finger.
+- [Steps](https://ui.ily2a.net/docs/components/steps): Numbered steps, joined by a line that fills as each one is done, down or across. A Stepper makes them buttons you move between.
+- [Timeline](https://ui.ily2a.net/docs/components/timeline): What happened and when, down or across: a changelog, a CV, a project's milestones.
+- [Carousel](https://ui.ily2a.net/docs/components/carousel): Slides you swipe, drag or step through.
 - [Image zoom](https://ui.ily2a.net/docs/components/image-zoom): A picture that opens to the whole screen from where it sits.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Middle truncate](https://ui.ily2a.net/docs/components/middle-truncate): Keeps both ends of a long name: invoice-2026…final.pdf.
@@ -135,9 +143,9 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 ### Chat
 
 - [Conversation](https://ui.ily2a.net/docs/components/conversation): Follows the answer as it's written, and lets go when you scroll up.
-- [Message](https://ui.ily2a.net/docs/components/message): An answer that comes in evenly, behind a small light.
+- [Message](https://ui.ily2a.net/docs/components/message): One message in a chat, yours or the assistant's.
 - [Marker](https://ui.ily2a.net/docs/components/marker): A quiet line between messages, for a date or a short note.
-- [Prompt input](https://ui.ily2a.net/docs/components/prompt-input): Grows, takes files, and its arrow turns into a stop.
+- [Prompt input](https://ui.ily2a.net/docs/components/prompt-input): Where you write to the assistant, with files.
 - [Attachment](https://ui.ily2a.net/docs/components/attachment): A file, with a ring that fills and ends as a tick.
 - [Trace](https://ui.ily2a.net/docs/components/trace): The steps before the answer, folded into one line.
 - [Questionnaire](https://ui.ily2a.net/docs/components/questionnaire): The assistant asks, you tap, the light moves on.
@@ -146,8 +154,8 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 
 - [Backgrounds](https://ui.ily2a.net/docs/components/background): Nine WebGL scenes for behind a hero, in your colours: door, fold, black hole, signal, gallery, wall, event horizon, beams and city.
 - [Text reveal](https://ui.ily2a.net/docs/components/text-reveal): A heading that comes in behind a small light.
-- [Smooth cursor](https://ui.ily2a.net/docs/components/smooth-cursor): Opens into a label over what you name.
-- [Password page](https://ui.ily2a.net/docs/components/password-page): A lock that shakes when it's wrong and ticks when it's right.
+- [Smooth cursor](https://ui.ily2a.net/docs/components/smooth-cursor): A cursor that opens into a label over what you name.
+- [Password page](https://ui.ily2a.net/docs/components/password-page): A page that keeps a project private behind a password.
 
 ![The black hole background, turning behind its install command](.github/readme/black-hole.webp)
 

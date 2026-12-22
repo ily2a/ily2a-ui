@@ -5,8 +5,17 @@ import { JsonLd } from "@/components/json-ld"
 import { homeJsonLd } from "@/lib/json-ld"
 import { BackToTop } from "@/registry/back-to-top/back-to-top"
 import { Button } from "@/registry/button/button"
+import { Autocomplete } from "@/registry/autocomplete/autocomplete"
 import { Breadcrumb, BreadcrumbItem } from "@/registry/breadcrumb/breadcrumb"
+import { Fieldset, FieldsetRow } from "@/registry/fieldset/fieldset"
+import { Input } from "@/registry/input/input"
+import { NativeSelect } from "@/registry/native-select/native-select"
 import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
+import { ChartDemo } from "@/components/demos/chart-demo"
+import { DataTableDemo } from "@/components/demos/data-table-demo"
+import { MenubarDemo } from "@/components/demos/menubar-demo"
+import { SplitDemo } from "@/components/demos/resizable-demo"
+import { FormatToolbarDemo } from "@/components/demos/toolbar-demo"
 import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
 import { ContactFormDemo } from "@/components/demos/contact-form-demo"
 import { EmptyDemo } from "@/components/demos/empty-demo"
@@ -126,7 +135,7 @@ export default async function Home() {
               <Cards.ButtonCard />
             </Showcase>
 
-            <Showcase name="OTP input" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/otp-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
+            <Showcase name="OTP input" note="The boxes for a login code, which shake when it's wrong." href="/docs/components/otp-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
               <Cards.OTPDemo />
             </Showcase>
 
@@ -135,11 +144,11 @@ export default async function Home() {
               <Cards.BackgroundDemo />
             </Showcase>
 
-            <Showcase name="Slider" space={152} note="A thumb that opens round its number." href="/docs/components/slider" parts={{ thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]" }}>
+            <Showcase name="Slider" space={152} note="One value or a range, with its number on the thumb." href="/docs/components/slider" parts={{ thumb: "[data-slot=slider-thumb]", track: "[data-slot=slider-track]" }}>
               <Cards.SliderCard />
             </Showcase>
 
-            <Showcase name="Dialog" note="On a phone, a sheet you drag down." href="/docs/components/dialog" box="button">
+            <Showcase name="Dialog" note="A task in the middle of the page, and a sheet on phones." href="/docs/components/dialog" box="button">
               <Cards.DialogDemo />
             </Showcase>
 
@@ -151,7 +160,7 @@ export default async function Home() {
               <Cards.ContactCard />
             </Showcase>
 
-            <Showcase name="File upload" space={170} note="A ring that fills, then closes into a tick." href="/docs/components/file-upload" box="[data-slot=file-input-dropzone]" className="tab:col-span-2">
+            <Showcase name="File upload" space={170} note="A place to drop files, with a ring for each one." href="/docs/components/file-upload" box="[data-slot=file-input-dropzone]" className="tab:col-span-2">
               <Cards.UploadDemo />
             </Showcase>
 
@@ -163,7 +172,7 @@ export default async function Home() {
               <Cards.CopyCard text={INSTALL} />
             </Showcase>
 
-            <Showcase name="Back to top" note="Rises in on scroll, glides you back up." href="/docs/components/button#back-to-top" parts={{ button: "button, a" }}>
+            <Showcase name="Back to top" note="Shows once the page scrolls, and glides you back up." href="/docs/components/button#back-to-top" parts={{ button: "button, a" }}>
               <Cards.BackToTopCard />
             </Showcase>
 
@@ -175,12 +184,16 @@ export default async function Home() {
               <Cards.GitHubCard handle={DEMO_HANDLE} activity={activity} />
             </Showcase>
 
-            <Showcase name="Toggle" note="A thumb that slides to your pick, or lets go." href="/docs/components/toggle" parts={{ toggle: "[aria-pressed]" }}>
+            <Showcase name="Toggle" note="A button that stays on, and rows of them." href="/docs/components/toggle" parts={{ toggle: "[aria-pressed]" }}>
               <Cards.AlignDemo />
             </Showcase>
 
             <Showcase name="Button group" note="Joins a few buttons into one control." href="/docs/components/button-group" box="[data-slot=button-group]">
               <ButtonGroupDemo />
+            </Showcase>
+
+            <Showcase name="Toolbar" note="Buttons and toggles with one tab stop." href="/docs/components/toolbar" box="[role=toolbar]">
+              <FormatToolbarDemo />
             </Showcase>
 
             <Showcase name="Input" note="A label that floats into a notch in the outline." href="/docs/components/input" box="input">
@@ -191,7 +204,16 @@ export default async function Home() {
               <InputGroupDemo />
             </Showcase>
 
-            <Showcase name="Textarea" note="Grows with what you type." href="/docs/components/textarea" box="textarea">
+            <Showcase name="Fieldset" space={200} note="Fields under one name, side by side where there's room." href="/docs/components/fieldset" box="fieldset">
+              <Fieldset legend="Delivery" className="w-full max-w-80">
+                <FieldsetRow>
+                  <Input label="City" name="city" autoComplete="address-level2" />
+                  <Input label="Postcode" name="postcode" autoComplete="postal-code" />
+                </FieldsetRow>
+              </Fieldset>
+            </Showcase>
+
+            <Showcase name="Textarea" note="A text box that grows with what you type." href="/docs/components/textarea" box="textarea">
               <Cards.TextareaCard />
             </Showcase>
 
@@ -208,23 +230,35 @@ export default async function Home() {
               <Cards.TagDemo />
             </Showcase>
 
-            <Showcase name="Select" note="A list that unrolls from the field." href="/docs/components/select" box="button">
+            <Showcase name="Select" note="One of a few options, in a list that unrolls." href="/docs/components/select" box="button">
               <Cards.SelectCard />
+            </Showcase>
+
+            <Showcase name="Native select" note="The same field, with the phone's own picker." href="/docs/components/native-select" box="select">
+              <NativeSelect label="Size" defaultValue="m" className="w-full max-w-64">
+                <option value="s">Small</option>
+                <option value="m">Medium</option>
+                <option value="l">Large</option>
+              </NativeSelect>
             </Showcase>
 
             <Showcase name="Combobox" note="The Select, but you can type in it." href="/docs/components/combobox" box="input">
               <Cards.ComboboxCard />
             </Showcase>
 
-            <Showcase name="Checkbox" note="A tick that draws itself." href="/docs/components/checkbox" parts={{ box: "[role=checkbox]" }}>
+            <Showcase name="Autocomplete" note="Suggests as you type, and keeps what you typed." href="/docs/components/autocomplete" box="input">
+              <Autocomplete label="City" items={["Lisbon", "London", "Lyon", "Madrid", "Marrakesh", "Milan", "Paris", "Porto", "Rabat"]} className="w-full max-w-64" />
+            </Showcase>
+
+            <Showcase name="Checkbox" note="On, off or mixed, with a tick that draws itself." href="/docs/components/checkbox" parts={{ box: "[role=checkbox]" }}>
               <Cards.CheckboxCard />
             </Showcase>
 
-            <Showcase name="Radio group" note="A dot that pops into your pick." href="/docs/components/radio-group" parts={{ ring: "[role=radio]" }}>
+            <Showcase name="Radio group" note="One choice out of a few, with a dot that pops in." href="/docs/components/radio-group" parts={{ ring: "[role=radio]" }}>
               <Cards.RadioCard />
             </Showcase>
 
-            <Showcase name="Switch" note="Stretches, slides, ticks." href="/docs/components/switch" parts={{ track: "[role=switch]", thumb: "[data-slot=switch-thumb]" }}>
+            <Showcase name="Switch" note="A setting that's on or off, with a thumb that stretches." href="/docs/components/switch" parts={{ track: "[role=switch]", thumb: "[data-slot=switch-thumb]" }}>
               <Cards.SwitchCard />
             </Showcase>
 
@@ -233,15 +267,15 @@ export default async function Home() {
               <Cards.DatePickerDemo />
             </Showcase>
 
-            <Showcase name="Calendar" space={400} note="A fill that slides to your day." href="/docs/components/calendar" parts={{ arrow: "button", grid: "table" }}>
+            <Showcase name="Calendar" space={400} note="A month of days, for one date or a range." href="/docs/components/calendar" parts={{ arrow: "button", grid: "table" }}>
               <Cards.CalendarDemo />
             </Showcase>
 
-            <Showcase name="Carousel" space={400} note="A marker that follows your finger." href="/docs/components/carousel" parts={{ slides: "[data-slot=carousel-viewport]", button: "button:not([role=tab])" }}>
+            <Showcase name="Carousel" space={400} note="Slides you swipe, with a marker that follows your finger." href="/docs/components/carousel" parts={{ slides: "[data-slot=carousel-viewport]", button: "button:not([role=tab])" }}>
               <Cards.CarouselDemo />
             </Showcase>
 
-            <Showcase name="Number input" space={56} note="Digits that roll when you step it." href="/docs/components/number-input" box="[data-slot=number-input-group]">
+            <Showcase name="Number input" space={56} note="Type a number or step it. Its digits roll." href="/docs/components/number-input" box="[data-slot=number-input-group]">
               <Cards.NumberCard />
             </Showcase>
 
@@ -249,15 +283,15 @@ export default async function Home() {
               <Cards.RatingCard />
             </Showcase>
 
-            <Showcase name="Tabs" note="A thumb that slides to your pick." href="/docs/components/tabs" parts={{ tab: "[role=tab]" }}>
+            <Showcase name="Tabs" note="Panels you switch between, across or down." href="/docs/components/tabs" parts={{ tab: "[role=tab]" }}>
               <Cards.TabsCard />
             </Showcase>
 
-            <Showcase name="Pagination" note="Slides to your page, and shortens to fit." href="/docs/components/pagination" parts={{ arrow: "button" }}>
+            <Showcase name="Pagination" note="Pages as buttons or links, shortened where there's no room." href="/docs/components/pagination" parts={{ arrow: "button" }}>
               <Cards.PaginationDemo size="sm" />
             </Showcase>
 
-            <Showcase name="Navigation menu" note="Panels that slide from one link to the next." href="/docs/components/navigation-menu" parts={{ trigger: "button" }}>
+            <Showcase name="Navigation menu" note="A site's top nav, with panels that slide from link to link." href="/docs/components/navigation-menu" parts={{ trigger: "button" }}>
               <NavigationMenuDemo />
             </Showcase>
 
@@ -265,15 +299,15 @@ export default async function Home() {
               <SidebarWindowDemo />
             </Showcase>
 
-            <Showcase name="Command menu" note="A ⌘K search with a highlight that glides." href="/docs/components/command-menu" box="button">
+            <Showcase name="Command menu" note="A ⌘K search for pages and actions." href="/docs/components/command-menu" box="button">
               <Cards.CommandDemo />
             </Showcase>
 
-            <Showcase name="Floating nav" note="Slides up, then follows you down the page." href="/docs/components/floating-nav" className="tab:col-span-2">
+            <Showcase name="Floating nav" note="A page's nav, in a glass bar at the bottom." href="/docs/components/floating-nav" className="tab:col-span-2">
               <Cards.NavDemo craft="#components" skills="#built-on" />
             </Showcase>
 
-            <Showcase name="Table of contents" note="Marks where you are, glides where you click." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
+            <Showcase name="Table of contents" note="An article's sections, marking the one you're reading." href="/docs/components/table-of-contents" parts={{ row: "a" }}>
               <Cards.ContentsCard />
             </Showcase>
 
@@ -298,13 +332,17 @@ export default async function Home() {
               <Cards.AlertDialogDemo />
             </Showcase>
 
-            <Showcase name="Dropdown menu" note="Grows out of its button." href="/docs/components/dropdown-menu" box="button">
+            <Showcase name="Dropdown menu" note="A menu of actions under a button." href="/docs/components/dropdown-menu" box="button">
               <Cards.MenuDemo />
               <Cards.SettingsMenuDemo />
             </Showcase>
 
             <Showcase name="Context menu" note="The same menu, on a right-click." href="/docs/components/context-menu" box="div">
               <Cards.ContextMenuDemo />
+            </Showcase>
+
+            <Showcase name="Menubar" note="An app's menus in a row, like File and Edit." href="/docs/components/menubar" box="[role=menubar]">
+              <MenubarDemo />
             </Showcase>
 
             <Showcase name="Popover" note="Grows out of its button and holds anything." href="/docs/components/popover" box="button">
@@ -315,30 +353,30 @@ export default async function Home() {
               <Cards.HoverCardDemo />
             </Showcase>
 
-            <Showcase name="Tooltip" note="One hint that glides along a row of buttons." href="/docs/components/tooltip" parts={{ button: "[aria-pressed]" }}>
+            <Showcase name="Tooltip" note="A hint on hover and focus. In a row, one glides along." href="/docs/components/tooltip" parts={{ button: "[aria-pressed]" }}>
               <Cards.TooltipDemo />
             </Showcase>
 
-            <Showcase name="Toast" note="Saved, sent, failed, with the same tick." href="/docs/components/toast" box="button">
+            <Showcase name="Toast" note="Saved, sent, failed: a message that comes and goes." href="/docs/components/toast" box="button">
               <Cards.ToastDemo />
             </Showcase>
 
-            <Showcase name="Alert" space={130} note="Stays on the page, and draws its glyph." href="/docs/components/alert" box="[data-slot=alert]">
+            <Showcase name="Alert" space={130} note="A message that stays on the page until it's dealt with." href="/docs/components/alert" box="[data-slot=alert]">
               <Cards.ClosingAlertDemo />
             </Showcase>
 
-            <Showcase name="Loading" space={160} note="A ring that ends as a tick, and a light over what's coming." href="/docs/components/loading" className="tab:col-span-2">
+            <Showcase name="Loading" space={160} note="For slow work: a ring that ends as a tick, and placeholders for what's coming." href="/docs/components/loading" className="tab:col-span-2">
               <div className="flex w-full flex-wrap items-end justify-center gap-12">
                 <Cards.ProgressDemo />
                 <Cards.SkeletonDemo />
               </div>
             </Showcase>
 
-            <Showcase name="Shimmer" note="A light that sweeps across the words while it works." href="/docs/components/shimmer" box="[data-slot=shimmer]">
+            <Showcase name="Shimmer" note="A line that says what's being worked on, with a light across it." href="/docs/components/shimmer" box="[data-slot=shimmer]">
               <ShimmerDemo />
             </Showcase>
 
-            <Showcase name="Progress" space={110} note="A bar whose number ends as a tick." href="/docs/components/progress" parts={{ track: "[data-slot=progress-track]" }}>
+            <Showcase name="Progress" space={110} note="How far a task has come, ending as a tick." href="/docs/components/progress" parts={{ track: "[data-slot=progress-track]" }}>
               <Cards.ProgressBarDemo />
             </Showcase>
 
@@ -346,11 +384,11 @@ export default async function Home() {
               <MeterDemo />
             </Showcase>
 
-            <Showcase name="Glass card" note="Frosted, with a glow that follows you." href="/docs/components/card#glass-card" box="div">
+            <Showcase name="Glass card" note="A frosted card, with a glow that follows you." href="/docs/components/card#glass-card" box="div">
               <Cards.GlassCardCard />
             </Showcase>
 
-            <Showcase name="Project card" space={210} note="A picture that melts into its text." href="/docs/components/card#project-card">
+            <Showcase name="Project card" space={210} note="A card for a project, whose picture melts into its text." href="/docs/components/card#project-card">
               <Cards.ProjectCardCard />
             </Showcase>
 
@@ -366,6 +404,14 @@ export default async function Home() {
               <TableDemo />
             </Showcase>
 
+            <Showcase name="Data table" space={430} note="Sorts, searches, picks and pages the rows." href="/docs/components/data-table" className="tab:col-span-2 xl:col-span-3">
+              <DataTableDemo />
+            </Showcase>
+
+            <Showcase name="Chart" space={360} note="Line, area and bar charts, with a tooltip that glides." href="/docs/components/chart" className="tab:col-span-2 xl:col-span-3">
+              <ChartDemo />
+            </Showcase>
+
             <Showcase name="Code block" space={310} note="Code or a command, with a title and a copy button." href="/docs/components/code-block" box="[data-slot=code-block]" className="tab:col-span-2">
               <CodeBlockDemo />
             </Showcase>
@@ -374,19 +420,23 @@ export default async function Home() {
               <SeparatorDemo />
             </Showcase>
 
-            <Showcase name="Scroll area" space={200} note="A thumb in your theme, while there's more." href="/docs/components/scroll-area" box="[data-slot=scroll-area]">
+            <Showcase name="Scroll area" space={200} note="A region that scrolls, with a thumb in your theme." href="/docs/components/scroll-area" box="[data-slot=scroll-area]">
               <ScrollAreaDemo />
+            </Showcase>
+
+            <Showcase name="Resizable" space={144} note="Panels with a line between them that you drag." href="/docs/components/resizable" box="[data-slot=resizable]">
+              <SplitDemo />
             </Showcase>
 
             <Showcase name="Badge" note="A status or a tag, with a dot that says it's live." href="/docs/components/badge" box="[data-slot=badge]">
               <Cards.BadgeCard />
             </Showcase>
 
-            <Showcase name="Avatar" note="A row that steps aside for the one you point at." href="/docs/components/avatar" parts={{ face: "[data-slot=avatar]" }}>
+            <Showcase name="Avatar" note="A picture or initials, and groups that overlap." href="/docs/components/avatar" parts={{ face: "[data-slot=avatar]" }}>
               <Cards.TeamDemo />
             </Showcase>
 
-            <Showcase name="Accordion" space={155} note="Opens to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
+            <Showcase name="Accordion" space={155} note="Rows that open to the height of what's inside." href="/docs/components/accordion" parts={{ row: "button" }}>
               <Cards.AccordionCard />
             </Showcase>
 
@@ -398,11 +448,11 @@ export default async function Home() {
               <OnboardingDemo />
             </Showcase>
 
-            <Showcase name="Timeline" space={360} note="An order on its way, a changelog, a CV." href="/docs/components/timeline" className="tab:col-span-2 xl:col-span-1">
+            <Showcase name="Timeline" space={360} note="A changelog, a CV, a project's milestones." href="/docs/components/timeline" className="tab:col-span-2 xl:col-span-1">
               <TimelineDemo />
             </Showcase>
 
-            <Showcase name="Kbd" note="Press the real keys, and these go down." href="/docs/components/kbd" parts={{ key: "[data-slot=kbd-key]" }}>
+            <Showcase name="Kbd" note="The keys of a shortcut, which go down with the real ones." href="/docs/components/kbd" parts={{ key: "[data-slot=kbd-key]" }}>
               <Cards.KbdCard />
             </Showcase>
 
@@ -415,7 +465,7 @@ export default async function Home() {
               <Cards.ChatDemo />
             </Showcase>
 
-            <Showcase name="Message" space={290} note="An answer that comes in behind a small light." href="/docs/components/message" parts={{ bubble: "[data-slot=message-text]" }} className="tab:col-span-2">
+            <Showcase name="Message" space={290} note="One message in a chat, yours or the assistant's." href="/docs/components/message" parts={{ bubble: "[data-slot=message-text]" }} className="tab:col-span-2">
               <Cards.MessageDemo />
             </Showcase>
 
@@ -423,15 +473,15 @@ export default async function Home() {
               <MarkerDemo />
             </Showcase>
 
-            <Showcase name="Trace" space={268} note="A light that moves down the steps, then folds them." href="/docs/components/trace" parts={{ row: "[data-slot=trace-step]" }}>
+            <Showcase name="Trace" space={268} note="What the assistant did first, folded into one line." href="/docs/components/trace" parts={{ row: "[data-slot=trace-step]" }}>
               <Cards.TraceDemo />
             </Showcase>
 
-            <Showcase name="Prompt input" space={110} note="An arrow that turns into a stop." href="/docs/components/prompt-input" box="[data-slot=file-input-dropzone]">
+            <Showcase name="Prompt input" space={110} note="Where you write to the assistant." href="/docs/components/prompt-input" box="[data-slot=file-input-dropzone]">
               <Cards.PromptDemo />
             </Showcase>
 
-            <Showcase name="Attachment" space={110} note="A ring that fills, then ends as a tick." href="/docs/components/attachment" box="[data-slot=attachment]" className="tab:col-span-2">
+            <Showcase name="Attachment" space={110} note="A file in a chat, and how far it has come." href="/docs/components/attachment" box="[data-slot=attachment]" className="tab:col-span-2">
               <Cards.AttachmentDemo />
             </Showcase>
 
@@ -439,15 +489,15 @@ export default async function Home() {
               <Cards.QuestionnaireDemo />
             </Showcase>
 
-            <Showcase name="Image cropper" space={330} note="Turn the photo, and your crop turns with it." href="/docs/components/image-cropper" box="[data-slot=image-cropper-viewport]">
+            <Showcase name="Image cropper" space={330} note="Pick the part of a photo to keep. Turn it, and the crop turns too." href="/docs/components/image-cropper" box="[data-slot=image-cropper-viewport]">
               <Cards.CropperDemo />
             </Showcase>
 
-            <Showcase name="Image zoom" space={192} note="Opens to the whole screen from where it sits." href="/docs/components/image-zoom" box="img">
+            <Showcase name="Image zoom" space={192} note="A picture that opens to the whole screen from where it sits." href="/docs/components/image-zoom" box="img">
               <ImageZoomDemo />
             </Showcase>
 
-            <Showcase name="Color picker" space={352} note="A drop of colour that swells while you hold it." href="/docs/components/color-picker" parts={{ area: "[data-slot=color-picker-area]" }} className="tab:col-span-2">
+            <Showcase name="Color picker" space={352} note="Drag to a colour, or type one. The thumb is a drop of it." href="/docs/components/color-picker" parts={{ area: "[data-slot=color-picker-area]" }} className="tab:col-span-2">
               <div className="flex w-full flex-wrap items-center justify-center gap-12">
                 <Cards.ColorPickerDemo />
                 <Cards.ColorFieldDemo />
@@ -462,11 +512,11 @@ export default async function Home() {
               <Cards.RevealDemo />
             </Showcase>
 
-            <Showcase name="Smooth cursor" note="Opens into a label over what you name." href="/docs/components/smooth-cursor">
+            <Showcase name="Smooth cursor" note="A cursor that opens into a label over what you name." href="/docs/components/smooth-cursor">
               <Cards.CursorDemo />
             </Showcase>
 
-            <Showcase name="Password page" space={270} note="Shakes when it's wrong, ticks when it's right." href="/docs/components/password-page">
+            <Showcase name="Password page" space={270} note="Keeps a project private until the password is right." href="/docs/components/password-page">
               <Cards.PasswordDemo />
             </Showcase>
           </ul>

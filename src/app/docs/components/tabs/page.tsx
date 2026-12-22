@@ -5,7 +5,7 @@ import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/tabs/tabs"
 
-const DESCRIPTION = "Tabs with a thumb that slides to the one you pick, whatever its width, across or down."
+const DESCRIPTION = "Tabs that switch between panels, across or down. A thumb slides to the one you pick, whatever its width."
 
 export const metadata: Metadata = { title: "Tabs", description: DESCRIPTION }
 
@@ -16,7 +16,7 @@ export default function TabsPage() {
       title="Tabs"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="The portfolio's Web / Mobile switch, for any number of tabs. Every example on this site sits in one."
+      lead="The portfolio's Web / Mobile switch, for any number of tabs. Every example on this site sits in one. For a choice that doesn't change what's shown, like text alignment, use the Toggle."
       preview={
         <Tabs defaultValue="design" className="w-full max-w-90">
           <TabsList aria-label="Process">

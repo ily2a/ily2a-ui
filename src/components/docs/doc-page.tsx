@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { CopyPage } from "@/components/docs/copy-page"
+import { PagerArrows, PagerCards } from "@/components/docs/docs-pager"
 import { JsonLd } from "@/components/json-ld"
 import { docJsonLd } from "@/lib/json-ld"
 import { Step as LibraryStep, Steps as LibrarySteps } from "@/registry/steps/steps"
@@ -16,13 +17,17 @@ interface DocPageProps {
   children: ReactNode
 }
 
-// Every docs page: header, its sections, and "On this page" from xl.
+// Every docs page: header, its sections, the pages either side, and "On this page" from xl.
 export function DocPage({ group, title, description, intro, sections, children }: DocPageProps) {
   return (
     <>
       <main id="content" className="flex min-w-0 flex-1 flex-col gap-14">
         <header className="flex flex-col gap-3">
-          <p className="text-caption text-muted-foreground">{group} / {title}</p>
+          {/* The arrows sit on this line, not by the title: on a phone the title needs that room. */}
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-caption text-muted-foreground">{group} / {title}</p>
+            <PagerArrows />
+          </div>
           <div className="flex items-center justify-between gap-4">
             <h1 className="heading-page">{title}</h1>
             <CopyPage />
@@ -31,6 +36,7 @@ export function DocPage({ group, title, description, intro, sections, children }
           {intro}
         </header>
         {children}
+        <PagerCards />
       </main>
       <aside className="sticky top-28 hidden w-50 shrink-0 self-start xl:block">
         <TableOfContents items={sections} offset={120} />

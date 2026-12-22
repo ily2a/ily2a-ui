@@ -5,7 +5,7 @@ import { ItemPage } from "@/components/docs/component-page"
 import { Code, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 
-const DESCRIPTION = "Questions from the assistant, one at a time. You tap, a tick draws, and the light moves on."
+const DESCRIPTION = "Questions from the assistant, one at a time. You tap, and the light moves on."
 
 export const metadata: Metadata = { title: "Questionnaire", description: DESCRIPTION }
 

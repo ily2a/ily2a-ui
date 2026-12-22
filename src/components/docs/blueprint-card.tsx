@@ -35,6 +35,8 @@ function isHidden(element: Element, subject: Element) {
   for (let at: Element | null = element; at && at !== subject; at = at.parentElement) {
     const style = getComputedStyle(at)
     if (style.opacity === "0" || style.visibility === "hidden") return true
+    // Only for screen readers: sr-only clips its box to nothing, however wide what's in it is.
+    if (style.clipPath === "inset(50%)" || style.clip === "rect(0px, 0px, 0px, 0px)") return true
     if (style.overflowY === "visible" || at instanceof SVGElement) continue
     const { top, bottom, left, right } = at.getBoundingClientRect()
     // A straight line in an icon has no width or no height, and isn't hidden for it.
@@ -105,6 +107,18 @@ function findRoot(element: Element): Element {
   return !only || others.length > 0 || hasText(element) || isPainted(getComputedStyle(element)) ? element : findRoot(only)
 }
 
+/** A line, a circle or a path in an <svg>, as what a <path> or <circle> needs to draw it again. */
+function geometryOf(element: SVGGeometryElement, style: CSSStyleDeclaration): Pick<Stroke, "d" | "circle"> | null {
+  if (element instanceof SVGLineElement) {
+    const [x1, y1, x2, y2] = [element.x1, element.y1, element.x2, element.y2].map((length) => length.baseVal.value)
+    return { d: `M${x1} ${y1}L${x2} ${y2}` }
+  }
+  if (element instanceof SVGCircleElement) return { circle: { cx: style.cx, cy: style.cy, r: style.r } }
+  // Motion writes an animated path as a style, path("M…"), not as the attribute.
+  const d = element.getAttribute("d") ?? /^path\("(.*)"\)$/.exec(style.getPropertyValue("d"))?.[1]
+  return d ? { d } : null
+}
+
 /** The box around several boxes. */
 function around(rects: Rect[]): Rect {
   const [x, y] = [Math.min(...rects.map((rect) => rect.x)), Math.min(...rects.map((rect) => rect.y))]
@@ -112,7 +126,7 @@ function around(rects: Rect[]): Rect {
 }
 
 /** Reads the drawing off the live component, so a change to it changes its drawing. */
-function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefined, parts: Record<string, string>): Drawing | null {
+function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefined, parts: Record<string, string>, figure: string | undefined): Drawing | null {
   const root = findRoot(subject)
   const origin = stage.getBoundingClientRect()
   const toRect = ({ left, top, width, height }: DOMRect): Rect => ({ x: left - origin.left, y: top - origin.top, w: width, h: height })
@@ -128,55 +142,18 @@ function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefin
   const words: Words[] = []
   const strokes: Stroke[] = []
 
-  for (const element of [root, ...root.querySelectorAll("*")]) {
-    // Toasts and menus live on top of the page, not in the card.
-    if (element.closest("[popover]")) continue
-    const rect = rectOf(element)
-    if (element instanceof SVGGeometryElement) {
-      const svg = element.ownerSVGElement
-      const matrix = element.getScreenCTM()
-      if (!svg || !matrix || parseFloat(getComputedStyle(svg).width) > ICON_MAX || isHidden(element, subject)) continue
-      const style = getComputedStyle(element)
-      const { a, b, c, d, e, f } = matrix
-      const place = `matrix(${[a, b, c, d, e - origin.left, f - origin.top].join(" ")})`
-      const path = element.getAttribute("d")
-      // A filled shade under an icon's lines has no line of its own.
-      if (style.stroke === "none") continue
-      strokes.push({ place, width: style.strokeWidth, ...(path ? { d: path } : { circle: { cx: style.cx, cy: style.cy, r: style.r } }) })
-      continue
-    }
-    if (element.parentElement?.closest("[data-picture]")) continue
-    const picture = element.matches("img, [data-picture]")
-    if (!(element instanceof HTMLElement) || rect.w < 1 || rect.h < 1 || (rect.w < 4 && rect.h < 4) || isHidden(element, subject)) continue
-    const style = getComputedStyle(element)
-    const filled = style.backgroundColor === accent
-    // A floated label or a framed page is scaled, which its styles don't say.
-    const scale = rect.w / (element.offsetWidth || rect.w)
-    // A framed page's own background is nothing to draw: its frame is already there.
-    const page = style.backgroundColor === paper && !parseFloat(style.borderTopWidth) && !parseFloat(style.borderBottomWidth)
-    if (picture || (!page && isPainted(style) && !isCoat(element))) {
-      shapes.push({ ...rect, r: Math.min((parseFloat(style.borderTopLeftRadius) || 0) * scale, rect.h / 2, rect.w / 2), filled, picture })
-    } else {
-      // Only one side: a divider.
-      if (parseFloat(style.borderBottomWidth) > 0) shapes.push({ ...rect, y: rect.y + rect.h, h: 0, r: 0, filled: false })
-      if (parseFloat(style.borderLeftWidth) > 0) shapes.push({ ...rect, w: 0, r: 0, filled: false })
-    }
-    const type: CSSProperties = {
-      fontSize: parseFloat(style.fontSize) * scale,
-      // Code is drawn in its own mono, or its words wouldn't fit where they stand.
-      fontFamily: style.fontFamily,
-      fontWeight: style.fontWeight,
-      letterSpacing: (parseFloat(style.letterSpacing) || 0) * scale,
-      fontVariantNumeric: style.fontVariantNumeric,
-      textTransform: style.textTransform as CSSProperties["textTransform"],
-    }
-    if (element instanceof HTMLInputElement) {
-      if (element.value && ["text", "email", "password"].includes(element.type) && !isClear(style.color)) {
-        const text = element.type === "password" ? "•".repeat(element.value.length) : element.value
-        words.push({ style: type, x: rect.x + parseFloat(style.paddingLeft), y: rect.y + rect.h / 2, text })
-      }
-      continue
-    }
+  const typeOf = (style: CSSStyleDeclaration, scale: number): CSSProperties => ({
+    fontSize: parseFloat(style.fontSize) * scale,
+    // Code is drawn in its own mono, or its words wouldn't fit where they stand.
+    fontFamily: style.fontFamily,
+    fontWeight: style.fontWeight,
+    letterSpacing: (parseFloat(style.letterSpacing) || 0) * scale,
+    fontVariantNumeric: style.fontVariantNumeric,
+    textTransform: style.textTransform as CSSProperties["textTransform"],
+  })
+
+  /** The words of an element's own text, line by line, where they stand. */
+  const read = (element: HTMLElement, style: CSSStyleDeclaration, type: CSSProperties) => {
     // Cut off with an ellipsis, like a long file name: only what shows.
     const cut = style.textOverflow === "ellipsis" && element.scrollWidth > element.clientWidth
     // Clamped to a few lines: the ones that show, the last ending in "…".
@@ -195,6 +172,69 @@ function measure(stage: HTMLElement, subject: HTMLElement, box: string | undefin
         words.push({ style: type, x: at.x, y: at.y + at.h / 2, text: line.text })
       }
     }
+  }
+
+  for (const element of [root, ...root.querySelectorAll("*")]) {
+    // Toasts and menus live on top of the page, not in the card.
+    if (element.closest("[popover]")) continue
+    const rect = rectOf(element)
+    // The one big drawing the card asks for, like a chart's, is traced too: its lines, shapes and labels.
+    const traced = figure !== undefined && element instanceof SVGElement && element.ownerSVGElement?.matches(figure) === true
+    if (element instanceof SVGGeometryElement) {
+      const svg = element.ownerSVGElement
+      const matrix = element.getScreenCTM()
+      if (!svg || !matrix || (!traced && parseFloat(getComputedStyle(svg).width) > ICON_MAX) || isHidden(element, subject)) continue
+      const style = getComputedStyle(element)
+      const { a, b, c, d, e, f } = matrix
+      const place = `matrix(${[a, b, c, d, e - origin.left, f - origin.top].join(" ")})`
+      // A filled shade under an icon's lines has no line of its own. A traced bar is only a fill, and gets its outline.
+      if (style.stroke === "none" && !traced) continue
+      const geometry = geometryOf(element, style)
+      if (geometry) strokes.push({ place, width: style.stroke === "none" ? "1" : style.strokeWidth, ...geometry })
+      continue
+    }
+    if (traced && element instanceof SVGTextElement) {
+      const text = element.textContent?.trim()
+      if (text && !isHidden(element, subject)) words.push({ style: typeOf(getComputedStyle(element), 1), x: rect.x, y: rect.y + rect.h / 2, text })
+      continue
+    }
+    if (element.parentElement?.closest("[data-picture]")) continue
+    // A wrapper with no box of its own, like a button's label: nothing to draw, but its words show.
+    if (element instanceof HTMLElement && element.parentElement && getComputedStyle(element).display === "contents") {
+      const parent = element.parentElement
+      if (!isHidden(parent, subject)) read(element, getComputedStyle(element), typeOf(getComputedStyle(element), rectOf(parent).w / (parent.offsetWidth || rectOf(parent).w || 1)))
+      continue
+    }
+    const picture = element.matches("img, [data-picture]")
+    if (!(element instanceof HTMLElement) || rect.w < 1 || rect.h < 1 || (rect.w < 4 && rect.h < 4) || isHidden(element, subject)) continue
+    const style = getComputedStyle(element)
+    const filled = style.backgroundColor === accent
+    // A floated label or a framed page is scaled, which its styles don't say.
+    const scale = rect.w / (element.offsetWidth || rect.w)
+    // A framed page's own background is nothing to draw: its frame is already there.
+    const page = style.backgroundColor === paper && !parseFloat(style.borderTopWidth) && !parseFloat(style.borderBottomWidth)
+    if (picture || (!page && isPainted(style) && !isCoat(element))) {
+      shapes.push({ ...rect, r: Math.min((parseFloat(style.borderTopLeftRadius) || 0) * scale, rect.h / 2, rect.w / 2), filled, picture })
+    } else {
+      // Only one side: a divider.
+      if (parseFloat(style.borderBottomWidth) > 0) shapes.push({ ...rect, y: rect.y + rect.h, h: 0, r: 0, filled: false })
+      if (parseFloat(style.borderLeftWidth) > 0) shapes.push({ ...rect, w: 0, r: 0, filled: false })
+    }
+    const type = typeOf(style, scale)
+    if (element instanceof HTMLInputElement) {
+      if (element.value && ["text", "email", "password", "search"].includes(element.type) && !isClear(style.color)) {
+        const text = element.type === "password" ? "•".repeat(element.value.length) : element.value
+        words.push({ style: type, x: rect.x + parseFloat(style.paddingLeft), y: rect.y + rect.h / 2, text })
+      }
+      continue
+    }
+    // A closed select shows its picked option, which is no text of its own.
+    if (element instanceof HTMLSelectElement) {
+      const text = element.selectedOptions[0]?.text
+      if (text && !isClear(style.color)) words.push({ style: type, x: rect.x + parseFloat(style.paddingLeft), y: rect.y + rect.h / 2, text })
+      continue
+    }
+    read(element, style, type)
   }
 
   const notes = Object.entries(parts).flatMap(([name, selector]) => {
@@ -327,6 +367,8 @@ interface BlueprintProps {
   box?: string
   /** Other heights to note, by name: { thumb: "[data-slot=slider-thumb]" }. */
   parts?: Record<string, string>
+  /** An <svg> bigger than an icon to trace all the same, like a chart's: a selector. */
+  figure?: string
   /** Only to look at: a popup drawn open, which the card can't have you use. */
   still?: boolean
   /** Loads what's in it only when it's near, draws it once, then leaves it real. */
@@ -345,7 +387,7 @@ const NO_PARTS = {}
 const REVEAL_MS = 1500
 
 /** A list item that draws what's in it. Point at it, tab into it or scroll to it on a phone, and it's the real one. With `reveal`, scrolling to it is enough anywhere. */
-export function Blueprint({ box, parts = NO_PARTS, still = false, reveal = false, space, className, footer, children }: BlueprintProps) {
+export function Blueprint({ box, parts = NO_PARTS, figure, still = false, reveal = false, space, className, footer, children }: BlueprintProps) {
   const card = useRef<HTMLLIElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const subject = useRef<HTMLDivElement>(null)
@@ -369,7 +411,7 @@ export function Blueprint({ box, parts = NO_PARTS, still = false, reveal = false
   useEffect(() => {
     const [on, what] = [stage.current, subject.current]
     if (live || !on || !what) return
-    const draw = () => setDrawing(measure(on, what, box, parts))
+    const draw = () => setDrawing(measure(on, what, box, parts, figure))
     // It runs once as it starts watching, then on every change of size.
     const observer = new ResizeObserver(draw)
     observer.observe(on)
@@ -381,7 +423,7 @@ export function Blueprint({ box, parts = NO_PARTS, still = false, reveal = false
       observer.disconnect()
       clearTimeout(settled)
     }
-  }, [live, box, parts])
+  }, [live, box, parts, figure])
 
   // A menu or dialog opened from the card keeps it real until it closes. These events don't bubble.
   useEffect(() => {

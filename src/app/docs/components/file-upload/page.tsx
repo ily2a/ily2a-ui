@@ -5,7 +5,7 @@ import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 
-const DESCRIPTION = "Drop a file and its ring fills up, then closes into a tick."
+const DESCRIPTION = "A place to drop files. Each one's ring fills as it goes up, then closes into a tick."
 
 export const metadata: Metadata = { title: "File upload", description: DESCRIPTION }
 

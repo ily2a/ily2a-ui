@@ -134,7 +134,7 @@ export default function ButtonPage() {
         </Section>
 
         <Section id="examples" title="Examples">
-          <Subsection title="Variants" lead="Ten looks. destructive is for the press that can't be undone. sweep slides its gradient under the label on a mouse hover. ghost and close also hand their colour to the icon inside, per state.">
+          <Subsection title="Variants" lead="Ten looks, each a fill. destructive is for the press that can't be undone. sweep slides its gradient under the label on a mouse hover. ghost and close also hand their colour to the icon inside, per state. A lit edge on hover or a ripple from the press isn't a fill, so the Contact button below draws them.">
             <Preview label="Variants example" code={<CodeBlock code={CODE.variants} lang="tsx" label="variants.tsx" />}>
               <div className="flex flex-wrap items-start justify-center gap-4">
                 <Cell label="primary"><Button>Primary</Button></Cell>

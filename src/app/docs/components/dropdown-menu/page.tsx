@@ -5,7 +5,7 @@ import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 
-const DESCRIPTION = "A menu that grows out of its button, with icons, submenus, and settings that tick themselves."
+const DESCRIPTION = "A menu of actions under its button, with icons, submenus, and settings that tick themselves."
 
 export const metadata: Metadata = { title: "Dropdown menu", description: DESCRIPTION }
 

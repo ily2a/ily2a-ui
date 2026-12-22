@@ -17,7 +17,7 @@ export default function PopoverPage() {
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
       popup
-      lead="For something small that shouldn't take over the page. For a list of actions use the Dropdown menu, and for a bigger job the Dialog."
+      lead="For something small that shouldn't take over the page. For a list of actions use the Dropdown menu, for a bigger job the Dialog, and for a preview of where a link goes the Hover card."
       preview={<PopoverDemo />}
       previewCode={`<Popover>
   <PopoverTrigger render={<Button variant="glass" />}>Invite</PopoverTrigger>

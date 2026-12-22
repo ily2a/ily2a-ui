@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { ItemPage } from "@/components/docs/component-page"
 import { Lead, Subsection } from "@/components/docs/doc-page"
 
-const DESCRIPTION = "ily2a.net's page for private projects: a lock that shakes on a wrong password and turns into a tick on the right one."
+const DESCRIPTION = "ily2a.net's page for private projects: a password field under a lock, which shakes when the password is wrong."
 
 export const metadata: Metadata = { title: "Password page", description: DESCRIPTION }
 

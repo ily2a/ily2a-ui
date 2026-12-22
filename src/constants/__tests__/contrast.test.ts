@@ -106,6 +106,16 @@ const EDGE_PAIRS: [string, string, string][] = [
   ['switch-thumb', 'surface-blur over background', "the Sidebar's current page, in its drawer"],
   ['switch-thumb', 'card', "the Sidebar's current page on its flat panel, or a File tree's picked row on a card"],
   ['switch-thumb', 'background', "a File tree's picked row on the page"],
+  ['chart-1', 'background', "a chart's first series: its line, bars and dots"],
+  ['chart-2', 'background', "a chart's second series: its line, bars and dots"],
+  ['chart-3', 'background', "a chart's third series: its line, bars and dots"],
+  ['chart-4', 'background', "a chart's fourth series: its line, bars and dots"],
+  ['chart-5', 'background', "a chart's fifth series: its line, bars and dots"],
+  ['chart-1', 'card', "a chart's first series: its line, bars and dots, on a card"],
+  ['chart-2', 'card', "a chart's second series: its line, bars and dots, on a card"],
+  ['chart-3', 'card', "a chart's third series: its line, bars and dots, on a card"],
+  ['chart-4', 'card', "a chart's fourth series: its line, bars and dots, on a card"],
+  ['chart-5', 'card', "a chart's fifth series: its line, bars and dots, on a card"],
   // A range's violet ends stand 2.4:1 from the days inside. No colour between the popup and the
   // violet clears 3:1 from both; the ends also turn their numbers dark, bold and round.
   ['calendar-range', 'popover', 'the days inside a picked range'],

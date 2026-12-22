@@ -5,7 +5,7 @@ import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { Switch } from "@/registry/switch/switch"
 
-const DESCRIPTION = "A thumb that stretches while it's held, slides over, and draws a tick once it's on."
+const DESCRIPTION = "For a setting that's on or off. The thumb stretches while it's held, and shows a tick once it's on."
 
 export const metadata: Metadata = { title: "Switch", description: DESCRIPTION }
 

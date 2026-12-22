@@ -6,7 +6,7 @@ import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { Slider } from "@/registry/slider/slider"
 
-const DESCRIPTION = "A thumb that stretches round its number while you hold it, for one value or a range."
+const DESCRIPTION = "For one value or a range. The thumb stretches round its number while you hold it."
 
 export const metadata: Metadata = { title: "Slider", description: DESCRIPTION }
 

@@ -27,7 +27,7 @@ export default function ComboboxPage() {
       title="Combobox"
       description={DESCRIPTION}
       popup
-      lead="Same field and same list as the Select. Type, and the letters that match light up."
+      lead="Same field and same list as the Select. Type, and the letters that match light up. It only takes what's in its list: for a field that suggests but takes anything, use the Autocomplete."
       preview={<Combobox label="Country" items={COUNTRIES} className="w-full max-w-80" />}
       previewCode={`<Combobox label="Country" items={["Algeria", "Argentina", "Australia"]} />`}
       previewClassName="min-h-100 items-start"

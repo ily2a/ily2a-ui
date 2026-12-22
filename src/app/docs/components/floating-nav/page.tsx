@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 
-const DESCRIPTION = "ily2a.net's navbar: a glass bar that slides up from the bottom and glides to the section you pick."
+const DESCRIPTION = "ily2a.net's navbar: a glass bar at the bottom of the page that glides to the section you pick."
 
 export const metadata: Metadata = { title: "Floating nav", description: DESCRIPTION }
 
@@ -15,7 +15,7 @@ export default function FloatingNavPage() {
       title="Floating nav"
       description={DESCRIPTION}
       tags={["Motion 15", "shadcn registry"]}
-      lead="Held in place here. On your page it floats at the bottom of the window, over everything."
+      lead="Held in place here. On your page it floats at the bottom of the window, over everything. For an article's sections in a list beside it, use the Table of contents."
       preview={<NavDemo craft="#installation" skills="#floating-nav" />}
       previewCode={`<FloatingNav
   start={<Logo />}

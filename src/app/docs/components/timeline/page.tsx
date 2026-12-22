@@ -5,7 +5,7 @@ import { ItemPage } from "@/components/docs/component-page"
 import { Code, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 
-const DESCRIPTION = "Events in order, on a line: a changelog, a CV, an order's progress. The line fills behind what's done."
+const DESCRIPTION = "Events in order, on a line: a changelog, a CV, a project's milestones. The line fills behind what's done."
 
 export const metadata: Metadata = { title: "Timeline", description: DESCRIPTION }
 
@@ -18,13 +18,13 @@ export default function TimelinePage() {
       tags={["UI SDK", "shadcn registry"]}
       lead="For things that happened, or will, in order. For steps people take themselves, like an install guide, use Steps."
       preview={<TimelineDemo />}
-      previewCode={`<Timeline aria-label="Order 4821">
+      previewCode={`<Timeline aria-label="Launch">
   <TimelineItem status="complete">
     <TimelineMarker />
     <TimelineConnector />
-    <TimelineTitle>Order placed</TimelineTitle>
-    <TimelineTime dateTime="2026-12-14T09:12">14 Dec, 9:12</TimelineTime>
-    <TimelineDescription>Two prints, A3, on matte paper.</TimelineDescription>
+    <TimelineTitle>Brief signed</TimelineTitle>
+    <TimelineTime dateTime="2026-12-02">2 Dec</TimelineTime>
+    <TimelineDescription>Three screens, one flow, and a date.</TimelineDescription>
   </TimelineItem>
   <TimelineItem status="current">…</TimelineItem>
   <TimelineItem status="upcoming">…</TimelineItem>
@@ -65,7 +65,7 @@ export function Experience() {
       props={[
         { name: "aria-label", type: "string", default: "–", description: "On Timeline: names the list, like Activity. Required." },
         { name: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "On Timeline: a column, or a row like a roadmap." },
-        { name: "status", type: '"complete" | "current" | "upcoming"', default: "–", description: "On TimelineItem: where it stands in a process. Complete fills the line after it; current gets a halo." },
+        { name: "status", type: '"complete" | "current" | "upcoming"', default: "–", description: "On TimelineItem: whether it has happened yet. Complete fills the line after it; current gets a halo." },
         { name: "value", type: "string", default: "–", description: "On TimelineItem: names it, for a controller's focus()." },
         { name: "dateTime", type: "string", default: "–", description: "On TimelineTime: the date for machines, while the words stay yours." },
         { name: "children", type: "ReactNode", default: "–", description: "On TimelineMarker: an icon, for a tile in place of the dot." },

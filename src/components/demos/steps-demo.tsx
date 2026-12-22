@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Button } from "@/registry/button/button"
 import { Step, Steps, type StepStatus } from "@/registry/steps/steps"
+import { createStepperController, Stepper, StepperItem, StepperList, StepperNext, StepperPanel, StepperPrevious } from "@/registry/steps/stepper"
 
 export function StepsDemo() {
   return (
@@ -47,5 +48,95 @@ export function OnboardingDemo() {
         </Button>
       </div>
     </div>
+  )
+}
+
+export function AcrossDemo() {
+  return (
+    <Steps orientation="horizontal" aria-label="Setting up" className="w-full max-w-xl">
+      <Step title="Account" status="complete">
+        <p>Your name and email.</p>
+      </Step>
+      <Step title="Workspace" status="current">
+        <p>A name and a picture.</p>
+      </Step>
+      <Step title="Team" status="upcoming">
+        <p>Who you work with.</p>
+      </Step>
+    </Steps>
+  )
+}
+
+const CHECKOUT = [
+  { value: "address", title: "Address", description: "Where it goes", text: "Your name, and the address it ships to." },
+  { value: "delivery", title: "Delivery", description: "How fast", text: "Standard in three days, or express tomorrow." },
+  { value: "payment", title: "Payment", description: "How you pay", text: "A card, or pay when it arrives." },
+  { value: "review", title: "Review", description: "Check, then order", text: "Everything on one page before you order." },
+]
+
+export function StepperDemo() {
+  const [stepper] = useState(() => createStepperController())
+  const [step, setStep] = useState<string | null>(CHECKOUT[0]!.value)
+  const [status, setStatus] = useState("")
+  const last = step === CHECKOUT[CHECKOUT.length - 1]!.value
+  return (
+    <Stepper
+      aria-label="Checkout"
+      controller={stepper}
+      value={step}
+      onValueChange={(next) => {
+        setStep(next)
+        setStatus("")
+      }}
+      className="max-w-xl"
+    >
+      <StepperList>
+        {CHECKOUT.map((each) => (
+          <StepperItem key={each.value} value={each.value} title={each.title} description={each.description} />
+        ))}
+      </StepperList>
+      {CHECKOUT.map((each) => (
+        <StepperPanel key={each.value} value={each.value} className="text-sm leading-normal text-muted-foreground">
+          {each.text}
+        </StepperPanel>
+      ))}
+      <div className="flex flex-wrap items-center gap-3">
+        <StepperPrevious />
+        {/* One button that turns into the last step's, so focus stays on it. */}
+        <Button size="sm" onClick={() => (last ? setStatus("Ordered. Nothing was sent: it's a demo.") : stepper.next())}>
+          {last ? "Place order" : "Next"}
+        </Button>
+        <p role="status" className="text-sm text-muted-foreground">
+          {status}
+        </p>
+      </div>
+    </Stepper>
+  )
+}
+
+const SETUP = [
+  { value: "profile", title: "Profile", description: "Your name and picture", text: "How your team sees you." },
+  { value: "workspace", title: "Workspace", description: "Its name and address", text: "Where your team's work lives." },
+  { value: "invite", title: "Invite", description: "Who you work with", text: "They get an email with a link that lasts a week." },
+]
+
+export function SideStepperDemo() {
+  return (
+    <Stepper aria-label="Setting up" orientation="vertical" className="max-w-xl">
+      <StepperList>
+        {SETUP.map((each) => (
+          <StepperItem key={each.value} value={each.value} title={each.title} description={each.description} />
+        ))}
+      </StepperList>
+      {SETUP.map((each) => (
+        <StepperPanel key={each.value} value={each.value} className="text-sm leading-normal text-muted-foreground">
+          {each.text}
+        </StepperPanel>
+      ))}
+      <div className="flex gap-3">
+        <StepperPrevious />
+        <StepperNext />
+      </div>
+    </Stepper>
   )
 }

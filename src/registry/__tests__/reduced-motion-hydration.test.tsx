@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server"
 import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
+import { Chart } from "@/registry/chart/chart"
 import { Checkbox } from "@/registry/checkbox/checkbox"
 import { OTPInput } from "@/registry/otp-input/otp-input"
 import { ColorField, ColorPicker } from "@/registry/color-picker/color-picker"
@@ -32,6 +33,8 @@ const html = (ui: ReactNode, reduced: boolean) => {
 // same with it on or off, or React warns that the page doesn't match.
 describe("first render with reduced motion", () => {
   it.each<[string, ReactNode]>([
+    ["Chart", <Chart key="ui" aria-label="Visits" data={[{ month: "Jan", visits: 3 }, { month: "Feb", visits: 5 }]} x="month" series={[{ key: "visits", label: "Visits" }]} />],
+    ["Chart, bars", <Chart key="ui" type="bar" aria-label="Visits" data={[{ month: "Jan", visits: 3 }]} x="month" series={[{ key: "visits", label: "Visits" }]} />],
     ["Checkbox", <Checkbox key="ui" label="Releases" />],
     ["OTPInput", <OTPInput key="ui" label="Code" defaultValue="123" />],
     ["ColorPicker", <ColorPicker key="ui" label="Brand" presets={["teal"]} />],

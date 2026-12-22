@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 
-const DESCRIPTION = "Saved, sent, failed: a message that draws the copy button's tick and sends its ring out from the edge."
+const DESCRIPTION = "A short message that comes and goes: saved, sent, failed. It draws the copy button's tick."
 
 export const metadata: Metadata = { title: "Toast", description: DESCRIPTION }
 
@@ -15,7 +15,7 @@ export default function ToastPage() {
       title="Toast"
       description={DESCRIPTION}
       popup
-      lead="Press a few. They stack, open up under the pointer, and swipe away."
+      lead="Press a few. They stack, open up under the pointer, and swipe away. For a message that stays until it's dealt with, use the Alert."
       preview={<ToastDemo />}
       previewCode={`<Button onClick={() => { toast.success("Changes saved") }}>Save</Button>`}
       install="It lands in components/ily2a/toast.tsx and installs Motion and UI SDK for you."

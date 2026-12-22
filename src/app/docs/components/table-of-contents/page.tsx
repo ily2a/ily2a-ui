@@ -19,7 +19,7 @@ export default function TableOfContentsPage() {
       tags={["Motion 15", "shadcn registry"]}
       name="table-of-contents"
       title="Table of contents"
-      lead="This one is wired to the page you're on. Click an item, or scroll and watch it follow."
+      lead="This one is wired to the page you're on. Click an item, or scroll and watch it follow. For a landing page's sections in a bar, use the Floating nav."
       preview={<TableOfContents items={SECTIONS} label="Contents" offset={120} className="w-50" />}
       previewCode={`<TableOfContents
   label="Contents"

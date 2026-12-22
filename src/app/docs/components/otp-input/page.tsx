@@ -6,7 +6,7 @@ import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { OTPInput } from "@/registry/otp-input/otp-input"
 
-const DESCRIPTION = "The boxes for a login code. They shake when it's wrong, and light up with a tick when it's right."
+const DESCRIPTION = "The boxes for a login code. They shake when it's wrong, and show a tick when it's right."
 
 export const metadata: Metadata = { title: "OTP input", description: DESCRIPTION }
 

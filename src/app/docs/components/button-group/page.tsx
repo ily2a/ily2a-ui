@@ -13,7 +13,7 @@ export default function ButtonGroupPage() {
       title="Button group"
       description={DESCRIPTION}
       tags={["shadcn registry"]}
-      lead="For actions that sit together, like copy and archive. Each press does its own thing and does not stay on. For a choice that stays on, use the Toggle."
+      lead="For actions that sit together, like copy and archive. Each press does its own thing and does not stay on. For a choice that stays on, use the Toggle, and for an editor's many controls behind one tab stop, the Toolbar."
       preview={<ButtonGroupDemo />}
       previewCode={`<ButtonGroup aria-label="Invoice">
   <Button variant="surface">Copy</Button>

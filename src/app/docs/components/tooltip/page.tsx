@@ -17,7 +17,7 @@ export default function TooltipPage() {
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
       popup
-      lead="Move along the row: it's one tooltip, and it follows you. For anything to press or type in, use the Popover."
+      lead="Move along the row: it's one tooltip, and it follows you. For anything to press or type in, use the Popover, and for a preview of where a link goes, the Hover card."
       preview={<TooltipDemo />}
       previewCode={`<TooltipGroup type="label">
   <ToggleGroup multiple aria-label="Text style">

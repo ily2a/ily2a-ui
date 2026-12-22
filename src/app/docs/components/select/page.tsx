@@ -55,7 +55,7 @@ export default function Page() {
         </>
       }
     >
-      <Subsection title="Groups" lead="Put options under a name, with a line between. A disabled option stays in the list but can't be picked.">
+      <Subsection title="Groups" lead="Put options under a name, with a line between. A disabled option stays in the list but can't be picked. For a long list, use the Combobox, and for the phone's own picker, the Native select.">
         <Preview label="Groups example" code={<CodeBlock code={`<Select
   label="Plan"
   defaultValue="pro"

@@ -13,7 +13,7 @@ export default function TablePage() {
       title="Table"
       description={DESCRIPTION}
       tags={["shadcn registry"]}
-      lead="For invoices, files, people: anything that lines up. It scrolls sideways when the columns do not fit. Sorting, filtering and paging stay with the data you pass in. For a list with nothing in it, use the Empty."
+      lead="For invoices, files, people: anything that lines up. It scrolls sideways when the columns do not fit. Sorting, filtering and paging stay with the data you pass in, or use the Data table, which does them for you. For a list with nothing in it, use the Empty."
       preview={<TableDemo />}
       previewCode={`<Table>
   <TableCaption>Three invoices.</TableCaption>
