@@ -52,7 +52,7 @@ export function InputGroupButton({ className, type = "button", ...props }: Compo
       {...props}
       className={cn(
         "h-full shrink-0 border-s border-(--field-border) px-4 text-sm font-medium text-foreground outline-none",
-        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        "focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
         "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-primary",
         className,
       )}

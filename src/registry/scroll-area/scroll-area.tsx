@@ -33,7 +33,7 @@ export function ScrollArea({ label, axes = "vertical", type = "auto", className,
       <SdkScrollAreaViewport
         role="region"
         aria-label={label}
-        className="size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="size-full rounded-[inherit] outline-none focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         {/* A row is as wide as it needs: UI SDK sets a min-width inline that still wraps a long sentence. */}
         <SdkScrollAreaContent className={axes === "horizontal" ? "w-max min-w-full!" : undefined}>{children}</SdkScrollAreaContent>

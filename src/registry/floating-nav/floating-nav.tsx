@@ -8,6 +8,10 @@ import { cn } from "@/lib/utils"
 const SPRING_NAV: Transition = { type: "spring", stiffness: 120, damping: 20, mass: 1.5 }
 const SCROLL: Transition = { duration: 0.8, ease: [0.32, 0.72, 0, 1] }
 const HIDDEN_Y = 150
+// High Contrast drops the colour that marks the current item, and repaints any border in its own:
+// a bar in the system's Highlight marks it there, under icons and words alike.
+const CURRENT_IN_HIGH_CONTRAST =
+  "forced-colors:aria-[current]:after:absolute forced-colors:aria-[current]:after:inset-x-2 forced-colors:aria-[current]:after:bottom-1 forced-colors:aria-[current]:after:h-0.5 forced-colors:aria-[current]:after:rounded-full forced-colors:aria-[current]:after:bg-[Highlight] forced-colors:aria-[current]:after:forced-color-adjust-none"
 
 // Whether it has slid up already since the page loaded: moving between pages then shows it in place.
 let entered = false
@@ -143,11 +147,10 @@ export function FloatingNav({
             <li key={item.href}>
               <Button
                 variant="ghost"
-                // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button fills the link with its children
                 render={item.render ?? <a href={item.href} />}
                 onClick={(event) => glide(event, item.href)}
                 aria-current={isCurrent ? (item.href.startsWith("#") ? "location" : "page") : undefined}
-                className={item.icon ? "w-11 px-0 @lg:w-auto @lg:px-3" : "px-3"}
+                className={cn(item.icon ? "w-11 px-0 @lg:w-auto @lg:px-3" : "px-3", CURRENT_IN_HIGH_CONTRAST)}
               >
                 {({ color, transition }) => (
                   <motion.span

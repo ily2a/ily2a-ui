@@ -5,7 +5,7 @@ import { Button } from "@/registry/button/button"
 import { Checkbox } from "@/registry/checkbox/checkbox"
 import { Slider } from "@/registry/slider/slider"
 import { Switch } from "@/registry/switch/switch"
-import { CodeDemo } from "@/components/demos/code-demo"
+import { OTPDemo } from "@/components/demos/otp-demo"
 
 export interface DemoTheme {
   name: string
@@ -49,7 +49,7 @@ export function ThemeDemo({ themes }: { themes: DemoTheme[] }) {
         </div>
         <Slider label="Volume" defaultValue={40} />
         {/* Room for the button that comes after the right code. */}
-        <div className="min-h-42"><CodeDemo /></div>
+        <div className="min-h-42"><OTPDemo /></div>
         <div className="flex flex-col gap-4">
           <Switch label="Replies" defaultChecked />
           <Switch label="Releases" />

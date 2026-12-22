@@ -95,6 +95,10 @@ export default function InstallationPage() {
           Run the add command again. The CLI asks before it overwrites your copy, so keep your changes somewhere you
           can diff them, like git.
         </Lead>
+        <Lead>
+          The <TextLink variant="content" render={<Link href="/docs/changelog" />}>Changelog</TextLink> says what
+          changed, and what to edit when a change breaks something.
+        </Lead>
       </Section>
     </DocPage>
   )

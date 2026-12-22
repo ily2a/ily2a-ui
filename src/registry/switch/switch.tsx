@@ -15,7 +15,7 @@ const MESSAGE = "text-xs leading-normal"
 function Tick({ on }: { on: boolean }) {
   const reduced = useReducedMotion()
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-2.5 text-primary" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-2.5 text-primary forced-colors:text-[Highlight]" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
       <motion.path
         d="M2.667 14.667L7.333 19.333L21.333 4.667"
         initial={false}
@@ -61,15 +61,15 @@ export function Switch({ label, description, error, className, disabled, ...rest
         disabled={disabled}
         className={cn(
           "group relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-(--field-border) bg-(--field) p-0.75 outline-none after:absolute after:-inset-2 transition-colors",
-          "data-[checked]:border-primary data-[checked]:bg-primary data-invalid:border-destructive",
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[disabled]:cursor-not-allowed",
+          "data-[checked]:border-primary data-[checked]:bg-primary data-invalid:border-destructive forced-colors:data-[checked]:bg-[Highlight]",
+          "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[disabled]:cursor-not-allowed",
           EASE,
         )}
       >
         <SwitchThumb
           className={cn(
             // It stretches towards where it's going while it's held.
-            "grid h-4 w-4 place-items-center rounded-full bg-muted-foreground transition-[translate,width,background-color] group-active:not-group-data-[disabled]:w-5",
+            "grid h-4 w-4 place-items-center rounded-full bg-muted-foreground transition-[translate,width,background-color] group-active:not-group-data-[disabled]:w-5 forced-colors:bg-[CanvasText] forced-colors:data-[checked]:bg-[HighlightText]",
             "data-[checked]:translate-x-5 data-[checked]:bg-primary-foreground group-active:data-[checked]:translate-x-4 rtl:data-[checked]:-translate-x-5 rtl:group-active:data-[checked]:-translate-x-4",
             EASE,
           )}

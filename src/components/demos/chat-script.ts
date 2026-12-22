@@ -44,12 +44,12 @@ export const SCRIPTS: Script[] = [
     question: "What should I use for a login code?",
     steps: [
       { title: "Read the component list", found: "Two of them take a code or a password" },
-      { title: "Compared Code input and Password page", found: "One is a field, the other a whole page" },
-      { title: "Checked what Code input installs", found: "UI SDK and Motion" },
+      { title: "Compared OTP input and Password page", found: "One is a field, the other a whole page" },
+      { title: "Checked what OTP input installs", found: "UI SDK and Motion" },
     ],
     looked: "Looked in 3 places",
     answer:
-      "The Code input. It has a box for each digit, takes a pasted code in one go, shakes when the code is wrong and draws a tick when it's right.\n\nAdd it with: npx shadcn add @ily2a/code-input\n\nThe Password page is for something else: it locks a whole page behind one password.",
+      "The OTP input. It has a box for each digit, takes a pasted code in one go, shakes when the code is wrong and draws a tick when it's right.\n\nAdd it with: npx shadcn add @ily2a/otp-input\n\nThe Password page is for something else: it locks a whole page behind one password.",
   },
   {
     question: "Which components do I need?",

@@ -1,4 +1,7 @@
 import type { ReactNode } from "react"
+import { CopyPage } from "@/components/docs/copy-page"
+import { JsonLd } from "@/components/json-ld"
+import { docJsonLd } from "@/lib/json-ld"
 import { TableOfContents, type TocItem } from "@/registry/table-of-contents/table-of-contents"
 
 interface DocPageProps {
@@ -19,7 +22,10 @@ export function DocPage({ group, title, description, intro, sections, children }
       <main id="content" className="flex min-w-0 flex-1 flex-col gap-14">
         <header className="flex flex-col gap-3">
           <p className="text-caption text-muted-foreground">{group} / {title}</p>
-          <h1 className="heading-page">{title}</h1>
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="heading-page">{title}</h1>
+            <CopyPage />
+          </div>
           <Lead>{description}</Lead>
           {intro}
         </header>
@@ -28,6 +34,7 @@ export function DocPage({ group, title, description, intro, sections, children }
       <aside className="sticky top-28 hidden w-50 shrink-0 self-start xl:block">
         <TableOfContents items={sections} offset={120} />
       </aside>
+      <JsonLd data={docJsonLd({ title, description })} />
     </>
   )
 }

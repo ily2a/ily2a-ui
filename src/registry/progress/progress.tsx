@@ -64,7 +64,7 @@ export function Progress({ label, error, value = null, className, ...props }: Pr
             {({ text, status }) => <Reading text={text} done={status === "complete" && !failed} />}
           </ProgressValue>
         </div>
-        <ProgressTrack className="h-1.5 overflow-hidden rounded-full bg-(--slider-track)">
+        <ProgressTrack className="h-1.5 overflow-hidden rounded-full bg-(--slider-track) forced-colors:outline">
           <ProgressIndicator
             className={cn(
               // A full-width fill slides in from the start, rather than growing: a width would lay the page out again every frame.
@@ -72,6 +72,7 @@ export function Progress({ label, error, value = null, className, ...props }: Pr
               "transition-[translate,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
               jump && "transition-[background-color]",
               failed ? "bg-destructive" : "bg-primary",
+              "forced-colors:bg-[Highlight]",
               // Nobody knows how far: a light crosses the track. Held still, it's a faint full bar, so it doesn't read as a number.
               failed
                 ? "data-indeterminate:w-full"

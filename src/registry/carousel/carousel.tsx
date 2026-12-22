@@ -76,13 +76,13 @@ function Dots({ count, page, loop, playing, label, pageLabel }: {
 }) {
   const ref = useMarker(page)
   const pill = cn(
-    "absolute inset-y-0 start-0.5 my-auto h-1.5 w-5 overflow-hidden rounded-full bg-(--carousel-marker)",
+    "absolute inset-y-0 start-0.5 my-auto h-1.5 w-5 overflow-hidden rounded-full bg-(--carousel-marker) forced-colors:bg-[GrayText]",
     "translate-x-[calc(var(--at,0)*--spacing(6))] rtl:translate-x-[calc(var(--at,0)*--spacing(-6))]",
   )
   const fill = (
     <span
       key={page}
-      className={cn("block size-full rounded-full bg-primary", playing && "origin-left animate-[carousel-fill_var(--carousel-interval)_linear_both] in-data-paused:[animation-play-state:paused] rtl:origin-right")}
+      className={cn("block size-full rounded-full bg-primary forced-colors:bg-[Highlight]", playing && "origin-left animate-[carousel-fill_var(--carousel-interval)_linear_both] in-data-paused:[animation-play-state:paused] rtl:origin-right")}
     />
   )
   return (
@@ -93,11 +93,11 @@ function Dots({ count, page, loop, playing, label, pageLabel }: {
             key={index}
             page={index + 1}
             aria-label={pageLabel(index + 1, count)}
-            className="group/dot flex size-6 cursor-pointer items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring [&[hidden]]:hidden"
+            className="group/dot flex size-6 cursor-pointer items-center justify-center rounded-sm outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&[hidden]]:hidden"
           >
             <span
               className={cn(
-                "size-1.5 rounded-full bg-muted-foreground transition-opacity [@media(any-hover:hover)_and_(any-pointer:fine)]:group-hover/dot:bg-foreground",
+                "size-1.5 rounded-full bg-muted-foreground transition-opacity forced-colors:bg-[CanvasText]! [@media(any-hover:hover)_and_(any-pointer:fine)]:group-hover/dot:bg-foreground",
                 // The marker covers the current one.
                 "group-aria-selected/dot:opacity-0",
                 EASE,
@@ -156,7 +156,7 @@ export function Carousel({
       {({ page, pageCount, playing }) => (
         <>
           {/* The padding is room for a focus ring inside a slide, which the edge would cut. */}
-          <CarouselViewport className="-m-1.5 scroll-p-1.5 rounded-xl p-1.5 outline-none [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-ring data-dragging:cursor-grabbing">
+          <CarouselViewport className="-m-1.5 scroll-p-1.5 rounded-xl p-1.5 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-ring data-dragging:cursor-grabbing">
             <CarouselContent className={cn("gap-4", views[perView])}>
               {slides.map((slide, index) => (
                 // Children.toArray gives each child a key of its own.

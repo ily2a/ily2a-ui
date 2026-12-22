@@ -37,7 +37,7 @@ export const ProgressBarDemo = dynamic(() => import("@/components/demos/progress
 export const CalendarDemo = dynamic(() => import("@/components/demos/calendar-demo").then((file) => file.CalendarDemo), { ssr: false })
 export const CarouselDemo = dynamic(() => import("@/components/demos/carousel-demo").then((file) => file.CarouselDemo), { ssr: false })
 export const DatePickerDemo = dynamic(() => import("@/components/demos/date-picker-demo").then((file) => file.DatePickerDemo), { ssr: false })
-export const CodeDemo = dynamic(() => import("@/components/demos/code-demo").then((file) => file.CodeDemo), { ssr: false })
+export const OTPDemo = dynamic(() => import("@/components/demos/otp-demo").then((file) => file.OTPDemo), { ssr: false })
 export const CommandDemo = dynamic(() => import("@/components/demos/command-demo").then((file) => file.CommandDemo), { ssr: false })
 export const CursorDemo = dynamic(() => import("@/components/demos/cursor-demo").then((file) => file.CursorDemo), { ssr: false })
 export const DeviceDemo = dynamic(() => import("@/components/demos/device-demo").then((file) => file.DeviceDemo), { ssr: false })

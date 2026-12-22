@@ -1,0 +1,109 @@
+// What changed in the registry items, newest first, for people who have copies of them.
+// A change to an item gets its line here in the same commit. A breaking one says what to edit.
+// `code` in backticks shows as code, on the page and in its Markdown.
+
+export interface Breaking {
+  /** What changed. */
+  change: string
+  /** What to edit in an app that has the older copy. */
+  edit: string
+}
+
+export interface Release {
+  /** The day it went live, yyyy-mm-dd. */
+  date: string
+  breaking?: Breaking[]
+  added?: string[]
+  changed?: string[]
+  fixed?: string[]
+}
+
+export const CHANGELOG: Release[] = [
+  {
+    date: "2026-12-22",
+    breaking: [
+      {
+        change:
+          "Code input is now OTP input, the name UI SDK and most libraries give it: `@ily2a/otp-input`, `OTPInput` and `OTPInputProps`. It installs as `otp-input.tsx`, so the old file stays as it is.",
+        edit: "Nothing breaks: your old copy keeps working. To move over, add `@ily2a/otp-input`, change `@/components/ily2a/code-input` to `@/components/ily2a/otp-input` and `CodeInput` to `OTPInput` in your imports, then delete `code-input.tsx`.",
+      },
+      {
+        change:
+          "Spinner has two new exports, `useShowSpinner` and `holdSpinner`. Button, Booking button, Attachment, OTP input, File upload, Image cropper and Contact form import them.",
+        edit: "If your Spinner is from before 22 December, add it again when you add or update any of those: `npx shadcn@latest add @ily2a/spinner --overwrite`. If you changed your copy, copy the two functions over from the new one instead.",
+      },
+    ],
+    added: [
+      "Separator: a hairline between two groups.",
+      "Scroll area: a region that scrolls, with a thumb in your theme.",
+      "Spinner: `useShowSpinner` shows a spinner only once the work has taken 300ms, then keeps it at least 500ms, so it never flashes. `holdSpinner` holds the result of work you start yourself until then.",
+      "Every item's entry in the registry has a `docs` line: where to import it from, its docs page and, for a popup, the CSS line to move. shadcn prints it once it has added the item.",
+      "Every docs page comes as Markdown: add `.md` to its address. The Copy page button copies it, and `/llms-full.txt` has every page in one file.",
+    ],
+    changed: [
+      "Popups close quicker than they open.",
+      "No press goes under 95%, and the Button presses on Space as it does on Enter.",
+      "Progress eases forward and jumps back on a reset.",
+      "In a list, the last item starts within 300ms. Typed digits in the OTP input no longer pop in.",
+    ],
+    fixed: [
+      "Windows High Contrast: every focus ring shows, and so does every state that was only a fill: the picked day, tab, page and preset, a pressed toggle, the switch, the slider, the radio's dot, the progress bar, the carousel's dots, the OTP input's caret and the colour picker's colours. Menus mark the highlighted row with an outline. Input, Textarea and Select keep their edge and show their focus, and the Floating nav marks the current item with a bar.",
+      "The Calendar's days, the Date picker's presets, the Carousel and the Context menu's area show their focus outline. An `outline-none` beside it hid it.",
+      "A disabled Slider says so for the whole group, so screen readers hear all of it as off.",
+      "Hover card closes when the page scrolls or the window changes size.",
+      "A Table too wide for its frame becomes a tab stop, by its name, so the keyboard can scroll it.",
+      "A long Breadcrumb wraps.",
+      "Contact form locks its fields read-only, not disabled, says sent or failed in a line that's always in the page, and never puts a message in the address bar before its JavaScript loads.",
+      "Empty reads out only its words.",
+      "Button group, Input group, Breadcrumb, Collapsible and Table work right to left.",
+      "Text reveal keeps a full stop with its word.",
+      "Firefox no longer empties a Textarea when dictation lands in it.",
+      "The picked tab, page and toggle, the rail of a Slider or a Progress bar, and the days inside a Calendar's range stand out from what's around them by 3:1, as WCAG asks. An older copy keeps its colours until you change `--switch-thumb`, `--slider-track` and `--calendar-range` in your CSS: the Theming page has the new ones. The Color picker's checks keep their quiet colour, in a `--checkerboard` of their own.",
+      "Booking button, Conversation, Floating nav, Message and Trace bring no lint warnings into your app. Their `eslint-disable` comments named rules a new Next.js app leaves off. In an older copy, delete those comments.",
+    ],
+  },
+  {
+    date: "2026-12-18",
+    added: [
+      "Eleven components: Hover card, Breadcrumb, Context menu, Drawer, Empty, Table, Button group, Input group, Collapsible, Marker and Contact form.",
+    ],
+    changed: ["GitHub link is built on the Hover card, and brings it along."],
+  },
+  {
+    date: "2026-12-17",
+    breaking: [
+      {
+        change:
+          "Items install UI SDK `0.1.0-beta.25`, which no longer keeps a field's hidden input beside it on its own. Checkbox, Radio group, Switch and File upload now do it, so a failed required check still scrolls to the field.",
+        edit: "If you added any of those four before 17 December, the next item you add moves your app to beta.25. Add them again, or add `relative` to the class of the `Field` in Checkbox, CheckboxGroup, Radio and Switch, and of the `FileInput` in File upload.",
+      },
+    ],
+    added: [
+      "Tooltip, Popover, Alert dialog, Toggle, Badge and Kbd.",
+      "Progress, Alert, Avatar and Pagination.",
+      "Calendar, Date picker and Carousel.",
+      "A chat set: Conversation, Message, Prompt input, Attachment and Trace.",
+      "Questionnaire, Number input and Rating. Conversation takes `pinQuestion`: what you send goes to the top, and the answer fills in under it.",
+      "Image cropper, Color picker, Tag input and Text reveal.",
+      "Three backgrounds: Event horizon, Beams and City.",
+      "`/llms.txt`, an Agents page, and an Agents tab on every component with a prompt to copy.",
+      "Copy button takes its own label for a failed copy.",
+    ],
+    changed: [
+      "Dropdown menu opens from 0.97, like the other popups.",
+      "The icon buttons in Input, Combobox and the Date picker are 24px, with a 44px tap area.",
+    ],
+    fixed: [
+      "Sweep button: the label reads in every theme. It was white on a pale fill wherever button text is light, shadcn's default theme included.",
+      "Reduced motion: Copy button, Checkbox, Switch, Spinner, Code input, Password page and Project card render the same on the server and in the browser, so React no longer warns.",
+      "Dialog: stacked buttons come in the order they're written, so Tab and screen readers follow what's on screen.",
+      "Command menu: the shortcut passes 4.5:1 contrast.",
+    ],
+  },
+  {
+    date: "2026-12-16",
+    added: [
+      "The first release: 33 components and six backgrounds (Door, Fold, Black hole, Signal, Gallery and Wall), each added on its own with the shadcn CLI.",
+    ],
+  },
+]

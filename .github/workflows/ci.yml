@@ -1,7 +1,8 @@
 name: CI
 
-# Vercel only runs `npm run build`. This also runs lint and the tests, so a
-# registry item that breaks the library's rules fails here before it ships.
+# Vercel only runs `npm run build`. This also runs lint, the tests and axe on
+# every docs page, and installs every item into a stock app, so a registry
+# item that breaks the library's rules, or someone's app, fails here first.
 on:
   push:
     branches: [main]
@@ -28,3 +29,17 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Ubuntu's own Chrome; no browser download.
+      - run: npm run a11y
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+          cache: npm
+      - run: npm ci
+      - run: npm run registry:build
+      - run: npm run test:install

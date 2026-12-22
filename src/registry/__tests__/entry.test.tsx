@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest"
-import { CodeInput } from "../code-input/code-input"
+import { OTPInput } from "../otp-input/otp-input"
 import { Combobox } from "../combobox/combobox"
 import { FileUpload, type UploadContext } from "../file-upload/file-upload"
 import { SkeletonText } from "../skeleton/skeleton"
@@ -26,13 +26,13 @@ const type = (field: HTMLElement, value: string) =>
     fireEvent.input(field, { target: { value } })
   })
 
-describe("CodeInput", () => {
+describe("OTPInput", () => {
   const field = () => screen.getByLabelText<HTMLInputElement>("Code")
 
   it("empties and says so after a wrong code, then takes the right one", async () => {
     const onVerified = vi.fn()
     const onVerify = vi.fn(async (code: string) => code === "4242")
-    render(<CodeInput label="Code" length={4} onVerify={onVerify} onVerified={onVerified} />)
+    render(<OTPInput label="Code" length={4} onVerify={onVerify} onVerified={onVerified} />)
 
     await type(field(), "1111")
     await screen.findByText("That's not the code. Try again.")
@@ -47,7 +47,7 @@ describe("CodeInput", () => {
   })
 
   it("keeps the code when the check itself fails", async () => {
-    render(<CodeInput label="Code" length={4} onVerify={() => Promise.reject(new Error("offline"))} />)
+    render(<OTPInput label="Code" length={4} onVerify={() => Promise.reject(new Error("offline"))} />)
     await type(field(), "4242")
     await screen.findByText("That didn't go through. Try again.")
     expect(field().value).toBe("4242")

@@ -79,7 +79,7 @@ export function Alert({ type = "info", title, action, onClose, closeLabel = "Clo
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="relative mt-0.75 shrink-0 cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative mt-0.75 shrink-0 cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 5L5 19M5 5L19 19" />

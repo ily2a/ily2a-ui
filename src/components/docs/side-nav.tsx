@@ -34,7 +34,7 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
                   className={cn(
                     "block border-l py-1.25 pl-3 text-toc",
                     "border-glass-border text-muted-foreground transition-colors mouse:hover:text-foreground",
-                    "aria-[current=page]:border-border-hover aria-[current=page]:text-foreground",
+                    "aria-[current=page]:border-border-hover aria-[current=page]:text-foreground forced-colors:aria-[current=page]:border-[Highlight]",
                   )}
                 >
                   {title}

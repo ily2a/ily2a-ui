@@ -43,7 +43,7 @@ function Chip({ tag, nudge, removeLabel, fixed, transition }: { tag: string; nud
 
   return (
     <motion.span style={{ x }} className="flex max-w-full min-w-0">
-      <ComboboxChip value={tag} className="relative flex h-8 max-w-full min-w-0 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <ComboboxChip value={tag} className="relative flex h-8 max-w-full min-w-0 items-center rounded-md outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
         <motion.span
           aria-hidden="true"
           variants={BOX}
@@ -298,7 +298,7 @@ export function TagInput({
                     <ComboboxItem
                       key={suggestion}
                       value={suggestion}
-                      className="flex min-h-10 cursor-default items-center rounded-md px-2.5 py-2 text-base leading-[1.4] text-foreground outline-none select-none data-[disabled]:opacity-50 data-highlighted:bg-(--item-highlight)"
+                      className="flex min-h-10 cursor-default items-center rounded-md px-2.5 py-2 text-base leading-[1.4] text-foreground outline-none select-none data-[disabled]:opacity-50 data-highlighted:bg-(--item-highlight) data-highlighted:outline-hidden data-highlighted:forced-colors:-outline-offset-2"
                     >
                       <ComboboxItemText className="min-w-0 [&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-primary" />
                     </ComboboxItem>

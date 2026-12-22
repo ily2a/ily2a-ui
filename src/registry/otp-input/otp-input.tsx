@@ -1,7 +1,7 @@
 "use client"
 
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/field"
-import { OTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input"
+import { OTPInput as SdkOTPInput, OTPInputGroup, OTPInputSlot } from "@ui-sdk/react/otp-input"
 import { motion, useReducedMotion, type Transition } from "motion/react"
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { Spinner, holdSpinner, useShowSpinner } from "@/components/ily2a/spinner"
@@ -19,15 +19,15 @@ function Caret() {
   const reduced = useReducedMotion()
   return (
     <motion.span
-      className="h-6 w-px bg-foreground"
+      className="h-6 w-px bg-foreground forced-colors:bg-[CanvasText]"
       animate={reduced ? undefined : { opacity: [1, 1, 0, 0] }}
       transition={{ duration: 1.1, times: [0, 0.5, 0.5, 1], repeat: Infinity, ease: "linear" }}
     />
   )
 }
 
-export type CodeInputProps = Omit<
-  ComponentProps<typeof OTPInput>,
+export type OTPInputProps = Omit<
+  ComponentProps<typeof SdkOTPInput>,
   "className" | "style" | "render" | "children" | "value" | "onValueCommit" | "maxLength"
 > & {
   label: ReactNode
@@ -50,7 +50,7 @@ export type CodeInputProps = Omit<
 }
 
 /** A box per character of a login code, over one real field: paste, autofill and undo work. */
-export function CodeInput({
+export function OTPInput({
   label,
   length = 6,
   onVerify,
@@ -67,7 +67,7 @@ export function CodeInput({
   disabled,
   readOnly,
   ...rest
-}: CodeInputProps) {
+}: OTPInputProps) {
   const reduced = useReducedMotion()
   const [code, setCode] = useState(defaultValue)
   const [status, setStatus] = useState<Status>("idle")
@@ -109,7 +109,7 @@ export function CodeInput({
         {(status === "checking" || verified) && <Spinner done={verified} className={cn(!spinning && !verified && "opacity-0")} />}
       </div>
       <motion.div animate={{ x: status === "wrong" && !reduced ? SHAKE_X : 0 }} transition={SHAKE}>
-        <OTPInput
+        <SdkOTPInput
           {...rest}
           maxLength={length}
           disabled={disabled}
@@ -133,14 +133,14 @@ export function CodeInput({
                 className={cn(
                   "relative grid h-14 w-12 min-w-0 shrink place-items-center rounded-lg border bg-(--field) text-xl leading-none font-bold text-foreground tabular-nums transition-[border-color,box-shadow,color] duration-200 select-none",
                   error ? "border-destructive" : verified ? "border-primary text-primary" : "border-(--field-border)",
-                  !verified && "data-[active]:border-(--field-border-focus) data-[active]:shadow-[0_0_0_1px_var(--field-border-focus)]",
+                  !verified && "data-[active]:border-(--field-border-focus) data-[active]:shadow-[0_0_0_1px_var(--field-border-focus)] forced-colors:data-[active]:border-[Highlight]",
                 )}
               >
                 {(state) => (state.char ? state.char : state.hasFakeCaret ? <Caret /> : null)}
               </OTPInputSlot>
             ))}
           </OTPInputGroup>
-        </OTPInput>
+        </SdkOTPInput>
       </motion.div>
       {description && <FieldDescription className={cn(MESSAGE, "text-muted-foreground")}>{description}</FieldDescription>}
       {/* Always in the page, so screen readers hear what appears in it; empty, it takes back the gap above it. */}

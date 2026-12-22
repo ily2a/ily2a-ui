@@ -84,7 +84,7 @@ function Option({ option }: { option: ComboboxOption }) {
       label={labelOf(option)}
       disabled={disabled}
       keywords={keywords}
-      className="flex min-h-10 cursor-default items-center gap-3 rounded-md px-2.5 py-2 text-base leading-[1.4] text-foreground outline-none select-none data-[disabled]:opacity-50 data-highlighted:bg-(--item-highlight)"
+      className="flex min-h-10 cursor-default items-center gap-3 rounded-md px-2.5 py-2 text-base leading-[1.4] text-foreground outline-none select-none data-[disabled]:opacity-50 data-highlighted:bg-(--item-highlight) data-highlighted:outline-hidden data-highlighted:forced-colors:-outline-offset-2"
     >
       {(state) => (
         <>

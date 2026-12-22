@@ -61,7 +61,8 @@ export function TabsTab({ className, ...props }: TabsTabProps) {
       className={cn(
         "inline-flex min-w-16 shrink-0 items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm leading-[1.4] font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors",
         "data-[selected]:text-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:hover:text-foreground",
-        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+        "forced-colors:data-[selected]:forced-color-adjust-none forced-colors:data-[selected]:bg-[Highlight] forced-colors:data-[selected]:text-[HighlightText]! forced-colors:data-[selected]:outline-[HighlightText]",
+        "focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         EASE,
         className,
       )}
@@ -76,7 +77,7 @@ export function TabsPanel({ className, ...props }: TabsPanelProps) {
     <SdkTabsPanel
       {...props}
       className={cn(
-        "w-full min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "w-full min-w-0 rounded-lg outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
         // Only the way in fades: the old panel leaves at once, so the two never stack.
         "transition-opacity data-starting-style:opacity-0",
         EASE,

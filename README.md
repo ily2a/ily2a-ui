@@ -6,7 +6,7 @@ Animated React components, made by [Ily Ameur](https://ily2a.net), design engine
 
 **[See them all live at ui.ily2a.net](https://ui.ily2a.net)**
 
-![The button, code input and slider, each drawn as a blueprint that turns into the real component under the mouse](.github/readme/components.webp)
+![The button, OTP input and slider, each drawn as a blueprint that turns into the real component under the mouse](.github/readme/components.webp)
 
 ## Install
 
@@ -28,6 +28,8 @@ npx shadcn add @ily2a/button
 
 Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net/r/button.json`.
 
+To update a component, add it again. The [Changelog](https://ui.ily2a.net/docs/changelog) says what changed, and what to edit when a change breaks something.
+
 ### With a coding agent
 
 Paste this to Claude Code, Grok Build, Codex, or any agent that can open a web page and run commands:
@@ -36,7 +38,7 @@ Paste this to Claude Code, Grok Build, Codex, or any agent that can open a web p
 Set up ily2a/ui from ui.ily2a.net/llms.txt
 ```
 
-Each component's docs also have an Agents tab with a prompt to copy. For the shadcn MCP server, see [Agents](https://ui.ily2a.net/docs/agents).
+Each component's docs also have an Agents tab with a prompt to copy, and every docs page comes as Markdown: add `.md` to its address, or read them all in [llms-full.txt](https://ui.ily2a.net/llms-full.txt). For the shadcn MCP server, see [Agents](https://ui.ily2a.net/docs/agents).
 
 ## Components
 
@@ -59,7 +61,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 - [Textarea](https://ui.ily2a.net/docs/components/textarea): Grows with what you type.
 - [Contact form](https://ui.ily2a.net/docs/components/contact-form): A name, an email and a message, with a button that shows it is sending.
 - [Search bar](https://ui.ily2a.net/docs/components/search-bar): Type in it, or open a command menu with it.
-- [Code input](https://ui.ily2a.net/docs/components/code-input): Shakes when it's wrong, ticks when it's right.
+- [OTP input](https://ui.ily2a.net/docs/components/otp-input): Shakes when it's wrong, ticks when it's right.
 - [Select](https://ui.ily2a.net/docs/components/select): A list that unrolls from the field.
 - [Combobox](https://ui.ily2a.net/docs/components/combobox): The Select, but you can type in it.
 - [Tag input](https://ui.ily2a.net/docs/components/tag-input): What you type closes into a tag.
@@ -142,7 +144,7 @@ Each component's docs also have an Agents tab with a prompt to copy. For the sha
 
 Components use shadcn's colour variables (`--primary`, `--muted-foreground`, `--ring`…), so they take your theme. They animate with [Motion](https://motion.dev) and get their keyboard, focus and ARIA behaviour from [UI SDK](https://www.npmjs.com/package/@ui-sdk/react).
 
-They respect reduced motion. Vitest covers how they behave and the rules the registry has to follow.
+They respect reduced motion and Windows High Contrast. Vitest covers how they behave and the rules the registry has to follow. On every push, CI also adds every component to a new Next.js app with stock shadcn and builds it, and runs axe on every docs page.
 
 ## Stack
 
@@ -172,8 +174,9 @@ npm run registry:build  # writes public/r/<name>.json from registry.json
 | `npm run build` | Builds the registry JSON, then the site |
 | `npm run lint` | ESLint (Next + jsx-a11y) |
 | `npm run typecheck` | TypeScript 7 native, no emit |
-| `npm test` | Vitest, including the registry rules |
-| `npm run a11y` | axe against the running dev server |
+| `npm test` | Vitest, including the registry rules and the colours' contrast |
+| `npm run a11y` | axe on the home page and every docs page, after a build |
+| `npm run test:install` | Adds every item to a new Next.js app with stock shadcn, then builds and lints it |
 
 How to add a component, and the rules components follow: [AGENTS.md](AGENTS.md).
 

@@ -406,7 +406,7 @@ export function BlueprintCard({ title, note, href, className, ...rest }: Bluepri
       footer={
         <div className="flex flex-col gap-2 p-6 pt-0">
           {/* Its ::after covers the card, under the live component. */}
-          <Link href={href} className="heading-article w-fit outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:ring-2 focus-visible:after:ring-ring">
+          <Link href={href} className="heading-article w-fit outline-none after:absolute after:inset-0 after:rounded-card focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {title}
           </Link>
           <p className="text-meta font-normal leading-150 text-muted-foreground">{note}</p>

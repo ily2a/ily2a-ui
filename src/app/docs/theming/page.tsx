@@ -13,16 +13,16 @@ const SECTIONS: TocItem[] = [
   { id: "your-theme", title: "Your theme" },
   { id: "extra-variables", title: "Extra variables" },
   { id: "dark-mode", title: "Dark mode" },
+  { id: "high-contrast", title: "High Contrast" },
   { id: "radius-and-fonts", title: "Radius and fonts" },
 ]
 
 // Read from registry.json, so the table always matches what installs.
 const items = registry.items
-  .map((item) => ({
-    name: item.name,
-    title: item.title,
-    vars: Object.entries((item.cssVars as { light?: Record<string, string> } | undefined)?.light ?? {}),
-  }))
+  .map((item) => {
+    const { light = {}, dark = {} } = (item.cssVars ?? {}) as { light?: Record<string, string>; dark?: Record<string, string> }
+    return { name: item.name, title: item.title, vars: Object.entries(light).map(([name, value]) => [name, value, dark[name]] as const) }
+  })
   .filter((item) => item.vars.length > 0)
 
 const CODE = {
@@ -71,13 +71,19 @@ export default function ThemingPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {item.vars.map(([name, value]) => (
+                  {item.vars.map(([name, value, dark]) => (
                     <tr key={name} className="border-b border-glass-border last:border-b-0 max-tab:flex max-tab:flex-col max-tab:py-2">
                       <th scope="row" className="px-4 py-2.5 align-top font-mono text-14 font-normal text-primary max-tab:py-0.5">
                         --{name}
                       </th>
                       <td className="px-4 py-2.5 align-top font-mono text-13 leading-160 text-muted-foreground max-tab:py-0.5">
                         {value}
+                        {dark && dark !== value && (
+                          <>
+                            {" "}
+                            <span className="block">.dark: {dark}</span>
+                          </>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -96,6 +102,15 @@ export default function ThemingPage() {
           The CLI writes each variable into both <Code>:root</Code> and <Code>.dark</Code>. The defaults read your
           theme&apos;s own variables, so they change with it. To set a dark value of your own, put it in your{" "}
           <Code>.dark</Code> block.
+        </Lead>
+      </Section>
+
+      <Section id="high-contrast" title="High Contrast">
+        <Lead>
+          In Windows High Contrast, the system paints the page in its own colours and drops shadows. Every focus
+          still shows, as the system&apos;s outline, and every state that was only a colour, like a picked tab or day,
+          a pressed toggle or the current item, takes the system&apos;s highlight. Your theme&apos;s colours don&apos;t
+          apply there, so there&apos;s nothing to set.
         </Lead>
       </Section>
 

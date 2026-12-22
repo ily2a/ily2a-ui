@@ -22,7 +22,7 @@ const STROKE = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke
 const EASE = "duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
 
 const STEP = [
-  "group/step inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+  "group/step inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none select-none focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
   "transition-colors [@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:hover:text-foreground",
   "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
   EASE,
@@ -31,11 +31,13 @@ const STEP = [
 const ARROW = cn("size-5 transition-[translate] rtl:-scale-x-100", EASE)
 
 const DAY = [
-  "relative h-10 cursor-pointer rounded-md p-0 text-center align-middle text-sm leading-none text-foreground tabular-nums outline-none select-none",
+  "relative h-10 cursor-pointer rounded-md p-0 text-center align-middle text-sm leading-none text-foreground tabular-nums select-none",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
   "data-outside:text-muted-foreground",
   // Today has a dot, so it isn't told by colour alone.
   "data-today:font-bold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1.5 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current",
+  // High Contrast paints over fills, so a picked day wears the system's own colours.
+  "forced-colors:aria-selected:forced-color-adjust-none forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:text-[HighlightText] forced-colors:aria-selected:outline-[CanvasText] forced-colors:data-today:after:bg-[CanvasText] forced-colors:aria-selected:data-today:after:bg-[HighlightText]",
   "[@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:not-aria-selected:not-data-preview:hover:bg-(--item-highlight)",
   "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-unavailable:line-through",
 ].join(" ")
@@ -111,7 +113,7 @@ function Chevron() {
   )
 }
 
-const SELECT = "h-9 field-sizing-content cursor-pointer appearance-none rounded-md ps-2 pe-7 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50 [&_option]:bg-popover [&_option]:text-popover-foreground"
+const SELECT = "h-9 field-sizing-content cursor-pointer appearance-none rounded-md ps-2 pe-7 text-sm font-medium text-foreground outline-none focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50 [&_option]:bg-popover [&_option]:text-popover-foreground"
 
 export type CalendarMonthsProps = {
   mode?: Mode

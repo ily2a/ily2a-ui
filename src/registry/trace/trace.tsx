@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 const EASE = "duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
 const STROKE = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round" } as const
 const TRIGGER =
-  "group/trigger relative flex max-w-full cursor-pointer items-center gap-2 rounded-sm text-left outline-none after:absolute after:-inset-x-2 focus-visible:ring-2 focus-visible:ring-ring"
+  "group/trigger relative flex max-w-full cursor-pointer items-center gap-2 rounded-sm text-left outline-none after:absolute after:-inset-x-2 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
 const PANEL = cn(
   "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity]",
   "data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0",
@@ -111,7 +111,6 @@ function Steps({ children }: { children: ReactNode }) {
         <span className={LIGHT} />
       </span>
       {/* Safari drops the list's role along with its bullets. */}
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
       <ol ref={list} role="list" className="flex flex-col">
         {children}
       </ol>

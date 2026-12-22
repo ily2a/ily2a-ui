@@ -7,7 +7,7 @@ import { CarouselDemo } from "@/components/demos/carousel-demo"
 import { ChatDemo } from "@/components/demos/chat-demo"
 import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
 import { PromptDemo } from "@/components/demos/chat-parts-demo"
-import { CodeDemo } from "@/components/demos/code-demo"
+import { OTPDemo } from "@/components/demos/otp-demo"
 import { ColorPickerDemo } from "@/components/demos/color-picker-demo"
 import { CropperDemo } from "@/components/demos/cropper-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
@@ -121,9 +121,9 @@ const CARDS: Record<string, Card> = {
     preview: <ContactFormDemo />,
     box: "[data-slot=contact-form]",
   },
-  "Code input": {
+  "OTP input": {
     note: "The boxes for a login code. They shake when it's wrong and tick when it's right.",
-    preview: <CodeDemo />,
+    preview: <OTPDemo />,
     parts: { box: "[data-slot=otp-input-slot]" },
   },
   "Tag input": {

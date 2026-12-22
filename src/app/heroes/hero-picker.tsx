@@ -48,7 +48,7 @@ export function HeroPicker() {
                 <a
                   href={`#${hero.name}`}
                   aria-current={hero === shown ? "true" : undefined}
-                  className="block rounded-sm px-2.5 py-1.5 text-14 whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground"
+                  className="block rounded-sm px-2.5 py-1.5 text-14 whitespace-nowrap text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground"
                 >
                   {hero.label}
                 </a>

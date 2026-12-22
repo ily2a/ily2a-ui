@@ -116,7 +116,6 @@ export function BookingButton({
         variant={variant}
         press={press}
         aria-haspopup="dialog"
-        // eslint-disable-next-line jsx-a11y/anchor-has-content -- UI SDK fills the link with the button's children
         render={<a href={url} />}
         onClick={handleClick}
       >

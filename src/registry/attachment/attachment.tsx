@@ -6,7 +6,7 @@ import { Spinner, useShowSpinner } from "@/components/ily2a/spinner"
 import { cn } from "@/lib/utils"
 
 const STROKE = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const
-const SMALL_BUTTON = "relative shrink-0 cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+const SMALL_BUTTON = "relative shrink-0 cursor-pointer rounded-sm outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
 
 // Hugeicons: file-01, alert-02.
 const FILE = [

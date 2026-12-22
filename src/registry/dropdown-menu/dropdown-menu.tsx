@@ -35,6 +35,7 @@ const POPUP = [
 const ITEM = [
   "relative flex min-h-9 cursor-default items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm leading-[1.4] text-foreground no-underline outline-none select-none",
   "data-[disabled]:opacity-50 data-highlighted:bg-(--item-highlight) data-[open]:bg-(--item-highlight)",
+  "data-highlighted:outline-hidden data-highlighted:forced-colors:-outline-offset-2 data-[open]:outline-hidden data-[open]:forced-colors:-outline-offset-2",
   "data-destructive:text-destructive data-pending:opacity-50",
   "[&_[data-slot=menu-shortcut]]:ml-auto [&_[data-slot=menu-shortcut]]:pl-6 [&_[data-slot=menu-shortcut]]:text-xs [&_[data-slot=menu-shortcut]]:text-muted-foreground",
 ].join(" ")

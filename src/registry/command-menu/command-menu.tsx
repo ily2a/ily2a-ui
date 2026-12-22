@@ -195,7 +195,7 @@ export function CommandMenuItem({ icon, hint, className, children, shortcut, lab
       shortcut={shortcut}
       label={label ?? (typeof children === "string" ? children : undefined)}
       className={cn(
-        "relative flex min-h-11 cursor-default items-center gap-3 rounded-md px-3 py-2 text-sm leading-[1.4] text-muted-foreground no-underline outline-none select-none data-highlighted:text-foreground data-[disabled]:opacity-50 data-pending:opacity-50",
+        "relative flex min-h-11 cursor-default items-center gap-3 rounded-md px-3 py-2 text-sm leading-[1.4] text-muted-foreground no-underline outline-none select-none data-highlighted:text-foreground data-highlighted:outline-hidden data-highlighted:forced-colors:-outline-offset-2 data-[disabled]:opacity-50 data-pending:opacity-50",
         className,
       )}
     >

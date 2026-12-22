@@ -52,6 +52,7 @@
   /* Ink: the blue-grey neutrals, lightest to darkest */
   --color-ink-50:  #f3f5f6;
   --color-ink-400: #95abba;
+  --color-ink-500: #606f7b;
   --color-ink-600: #5a6874;
   --color-ink-900: #151a1e;
   --color-ink-925: #121619;
@@ -201,10 +202,11 @@
   --tag-border:    var(--color-ink-600); /* outlined tags */
   --spinner-track: var(--color-ink-600); /* spinner; its head is primary */
   --browser-dot:   var(--color-ink-600); /* browser frame's three dots */
-  --switch-thumb:  var(--color-white-8); /* Web / Mobile switch */
+  --switch-thumb:  var(--color-ink-500); /* Web / Mobile switch */
   --item-highlight: var(--color-white-8); /* the row under the pointer, in a select or a menu */
-  --slider-track:  var(--color-white-12); /* a slider's rail, under its primary fill */
-  --calendar-range: var(--color-amethyst-400-20); /* the days between a range's ends */
+  --slider-track:  var(--color-ink-600); /* a slider's rail, under its primary fill */
+  --checkerboard:  var(--color-white-12); /* the Color picker's checks, behind a see-through colour */
+  --calendar-range: var(--color-amethyst-400-55); /* the days between a range's ends */
   --carousel-marker: var(--color-white-12); /* the current slide's dot, under the time as it fills */
   --avatar:         var(--color-white-8); /* a face with no picture, under its initials */
   --message:        var(--color-amethyst-400-13); /* your message's bubble, in a chat */
@@ -235,7 +237,7 @@
   /* Docs site: code blocks (Shiki's css-variables theme, see .code-block) */
   --code-text:     var(--color-ink-50);
   --code-muted:    var(--color-ink-400);  /* punctuation */
-  --code-comment:  var(--color-ink-600);
+  --code-comment:  var(--color-ink-400);
   --code-keyword:  var(--color-amethyst-400);
   --code-string:   var(--color-amethyst-200);
   --code-function: var(--color-amethyst-100);
@@ -331,6 +333,7 @@
   --color-switch-thumb:                var(--switch-thumb);
   --color-item-highlight:              var(--item-highlight);
   --color-slider-track:                var(--slider-track);
+  --color-checkerboard:                var(--checkerboard);
   --color-calendar-range:              var(--calendar-range);
   --color-carousel-marker:             var(--carousel-marker);
   --color-avatar:                      var(--avatar);

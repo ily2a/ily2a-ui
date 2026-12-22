@@ -15,6 +15,7 @@ const SECTIONS: TocItem[] = [
   { id: "one-component", title: "One component" },
   { id: "mcp-server", title: "MCP server" },
   { id: "llms-txt", title: "llms.txt" },
+  { id: "markdown", title: "Markdown" },
 ]
 
 export default function AgentsPage() {
@@ -69,6 +70,23 @@ export default function AgentsPage() {
           <li>The setup, step by step.</li>
           <li>Every component: its install name, what it does, and where its docs are.</li>
           <li>House rules, like asking before they overwrite a component you changed.</li>
+        </Bullets>
+      </Section>
+
+      <Section id="markdown" title="Markdown">
+        <Lead>
+          Every docs page comes as Markdown too: add <Code>.md</Code> to its address, like{" "}
+          {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- TextLink fills the link with its children */}
+          <TextLink variant="content" render={<a href="/docs/components/dialog.md" />}>dialog.md</TextLink>. The Copy
+          page button beside each title copies it, to paste in a chat.
+        </Lead>
+        <Bullets>
+          <li>The words, the code and the props. The live demos stay on the page, but their code is there.</li>
+          <li>
+            {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- TextLink fills the link with its children */}
+            <TextLink variant="content" render={<a href="/llms-full.txt" />}>llms-full.txt</TextLink> has every page in
+            one file, for an agent that reads the whole library at once.
+          </li>
         </Bullets>
       </Section>
     </DocPage>

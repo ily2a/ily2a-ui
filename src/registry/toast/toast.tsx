@@ -129,12 +129,12 @@ export function Toaster({ closeLabel = "Close", className, side = "bottom", alig
                 <ToastDescription className="text-sm leading-normal text-muted-foreground" />
               </div>
               {item.action && (
-                <ToastAction className="shrink-0 rounded-md bg-primary px-2.5 py-1 text-sm leading-[1.4] font-bold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover data-pending:opacity-50" />
+                <ToastAction className="shrink-0 rounded-md bg-primary px-2.5 py-1 text-sm leading-[1.4] font-bold text-primary-foreground outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover data-pending:opacity-50" />
               )}
               {item.dismissible !== false && (
                 <ToastClose
                   aria-label={closeLabel}
-                  className="relative mt-0.75 shrink-0 rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative mt-0.75 shrink-0 rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M19 5L5 19M5 5L19 19" />

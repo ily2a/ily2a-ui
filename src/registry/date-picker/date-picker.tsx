@@ -114,9 +114,10 @@ function Popup({ anchor, label, presets, months = 1, ...calendar }: CalendarMont
               key={preset.label}
               value={preset.value}
               className={cn(
-                "h-9 cursor-pointer rounded-lg border border-(--glass-border) bg-(--glass-bg) px-3 text-sm leading-[1.4] font-medium text-muted-foreground outline-none select-none",
+                "h-9 cursor-pointer rounded-lg border border-(--glass-border) bg-(--glass-bg) px-3 text-sm leading-[1.4] font-medium text-muted-foreground select-none",
                 "transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring motion-reduce:transition-none",
                 "aria-pressed:border-primary aria-pressed:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [@media(any-hover:hover)_and_(any-pointer:fine)]:enabled:hover:text-foreground",
+                "forced-colors:aria-pressed:forced-color-adjust-none forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]! forced-colors:aria-pressed:outline-[CanvasText]",
               )}
             >
               {preset.label}

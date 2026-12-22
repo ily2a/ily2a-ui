@@ -38,7 +38,7 @@ const HUES = {
   oklch: "bg-[linear-gradient(to_right,deeppink,red_8%,orange_20%,yellow_30%,lime_40%,cyan_54%,blue_73%,magenta_91%,deeppink)] rtl:bg-[linear-gradient(to_left,deeppink,red_8%,orange_20%,yellow_30%,lime_40%,cyan_54%,blue_73%,magenta_91%,deeppink)]",
 }
 // Shows through a see-through colour.
-const CHECKS = "bg-[repeating-conic-gradient(var(--slider-track)_0_25%,var(--field)_0_50%)] bg-size-[8px_8px]"
+const CHECKS = "bg-[repeating-conic-gradient(var(--checkerboard)_0_25%,var(--field)_0_50%)] bg-size-[8px_8px]"
 
 type Surface = {
   /** The colours the area moves through. oklch looks even to the eye, and its edge is a curve. */
@@ -64,7 +64,7 @@ function Rail({ channel, label, fill }: { channel: "hue" | "alpha"; label?: stri
   return (
     // The rail is wider than the part that counts, so the ring stays inside it at both ends.
     <ColorPickerSlider channel={channel} {...PRESSED} className="group/rail mx-2.5 flex h-6 cursor-pointer items-center data-[disabled]:cursor-not-allowed pointer-coarse:h-11">
-      <span aria-hidden="true" className={cn("absolute -inset-x-2.5 h-3 overflow-hidden rounded-full", channel === "alpha" && CHECKS)}>
+      <span aria-hidden="true" className={cn("absolute -inset-x-2.5 h-3 overflow-hidden rounded-full forced-color-adjust-none", channel === "alpha" && CHECKS)}>
         <span className={cn("block size-full", fill)} />
       </span>
       <ColorPickerSliderThumb
@@ -76,7 +76,7 @@ function Rail({ channel, label, fill }: { channel: "hue" | "alpha"; label?: stri
           "transition-[left,right,grid-template-columns,height,padding,background-color] group-active/rail:transition-[grid-template-columns,height,padding,background-color]",
           "group-active/rail:not-data-[disabled]:h-7 group-active/rail:not-data-[disabled]:grid-cols-[1fr] group-active/rail:not-data-[disabled]:bg-(--on-scrim) group-active/rail:not-data-[disabled]:px-1.5",
           "group-not-data-pressed/rail:focus-visible:h-7 group-not-data-pressed/rail:focus-visible:grid-cols-[1fr] group-not-data-pressed/rail:focus-visible:bg-(--on-scrim) group-not-data-pressed/rail:focus-visible:px-1.5",
-          "group-not-data-pressed/rail:focus-visible:ring-2 group-not-data-pressed/rail:focus-visible:ring-ring group-not-data-pressed/rail:focus-visible:ring-offset-2 group-not-data-pressed/rail:focus-visible:ring-offset-background",
+          "group-not-data-pressed/rail:focus-visible:outline-hidden group-not-data-pressed/rail:focus-visible:ring-2 group-not-data-pressed/rail:focus-visible:ring-ring group-not-data-pressed/rail:focus-visible:ring-offset-2 group-not-data-pressed/rail:focus-visible:ring-offset-background",
           EASE,
         )}
       >
@@ -97,7 +97,7 @@ function Controls({ space = "hsv", alpha, areaLabel, hueLabel, alphaLabel, dropp
       <ColorPickerArea
         {...PRESSED}
         className={cn(
-          "group/area h-44 w-full shrink-0 cursor-crosshair rounded-lg bg-(--field) outline-1 -outline-offset-1 outline-(--glass-border) data-[disabled]:cursor-not-allowed",
+          "group/area h-44 w-full shrink-0 cursor-crosshair rounded-lg bg-(--field) outline-1 -outline-offset-1 outline-(--glass-border) forced-color-adjust-none data-[disabled]:cursor-not-allowed",
           space !== "oklch" && "[background:var(--color-area-background)]",
         )}
       >
@@ -110,7 +110,7 @@ function Controls({ space = "hsv", alpha, areaLabel, hueLabel, alphaLabel, dropp
             "size-5 -translate-1/2 rounded-full bg-(--color-picker-color) rtl:translate-x-1/2",
             "transition-[left,right,top,bottom,width,height,box-shadow] group-active/area:transition-[width,height,box-shadow]",
             "group-active/area:not-data-[disabled]:size-8 group-active/area:not-data-[disabled]:shadow-[0_0_0_1px_color-mix(in_oklab,var(--scrim)_40%,transparent),inset_0_0_0_1px_color-mix(in_oklab,var(--scrim)_40%,transparent),0_0_32px_var(--color-picker-color)]",
-            "group-not-data-pressed/area:focus-visible:ring-2 group-not-data-pressed/area:focus-visible:ring-ring group-not-data-pressed/area:focus-visible:ring-offset-2 group-not-data-pressed/area:focus-visible:ring-offset-background",
+            "group-not-data-pressed/area:focus-visible:outline-hidden group-not-data-pressed/area:focus-visible:ring-2 group-not-data-pressed/area:focus-visible:ring-ring group-not-data-pressed/area:focus-visible:ring-offset-2 group-not-data-pressed/area:focus-visible:ring-offset-background",
             EASE,
           )}
         />
@@ -144,11 +144,11 @@ function Presets({ presets, presetsLabel = "Presets" }: Surface) {
             key={value}
             value={value}
             {...named(label)}
-            className="group/preset relative grid size-9 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring data-[disabled]:cursor-not-allowed pointer-coarse:size-11"
+            className="group/preset relative grid size-9 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-[disabled]:cursor-not-allowed pointer-coarse:size-11"
           >
             {/* Picked, the dot draws in and a ring opens around it. */}
             <span className={cn("absolute size-7 scale-75 rounded-full border-2 border-foreground opacity-0 transition-[scale,opacity] group-data-[selected]/preset:scale-100 group-data-[selected]/preset:opacity-100", EASE)} />
-            <span className={cn("size-7 overflow-hidden rounded-full transition-[scale] group-active/preset:scale-95 group-data-[selected]/preset:scale-65", CHECKS, EASE)}>
+            <span className={cn("size-7 overflow-hidden rounded-full forced-color-adjust-none transition-[scale] group-active/preset:scale-95 group-data-[selected]/preset:scale-65", CHECKS, EASE)}>
               <span className="block size-full rounded-full border border-(--glass-border) bg-(--color-picker-color) bg-clip-border" />
             </span>
           </ColorPickerSwatchItem>
@@ -160,7 +160,7 @@ function Presets({ presets, presetsLabel = "Presets" }: Surface) {
 
 function Swatch(props: ComponentProps<typeof ColorPickerSwatch>) {
   return (
-    <ColorPickerSwatch {...props} className={cn("size-6 overflow-hidden rounded-sm", CHECKS)}>
+    <ColorPickerSwatch {...props} className={cn("size-6 overflow-hidden rounded-sm forced-color-adjust-none", CHECKS)}>
       <span className={cn("block size-full rounded-[inherit] border border-(--glass-border) bg-(--color-picker-color) transition-[background-color]", EASE)} />
     </ColorPickerSwatch>
   )

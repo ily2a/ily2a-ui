@@ -86,7 +86,7 @@ export function SearchBar({ label, size = "default", clearLabel = "Clear search"
       <InputClear
         aria-label={clearLabel}
         className={cn(
-          "grid h-full shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "grid h-full shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           "transition-[opacity,scale,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 starting:opacity-0 motion-safe:starting:scale-50",
           clears[size],
         )}

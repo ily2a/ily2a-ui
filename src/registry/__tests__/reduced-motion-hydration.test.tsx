@@ -2,7 +2,7 @@ import { renderToString } from "react-dom/server"
 import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { Checkbox } from "@/registry/checkbox/checkbox"
-import { CodeInput } from "@/registry/code-input/code-input"
+import { OTPInput } from "@/registry/otp-input/otp-input"
 import { ColorField, ColorPicker } from "@/registry/color-picker/color-picker"
 import { Conversation } from "@/registry/conversation/conversation"
 import { CopyButton } from "@/registry/copy-button/copy-button"
@@ -33,7 +33,7 @@ const html = (ui: ReactNode, reduced: boolean) => {
 describe("first render with reduced motion", () => {
   it.each<[string, ReactNode]>([
     ["Checkbox", <Checkbox key="ui" label="Releases" />],
-    ["CodeInput", <CodeInput key="ui" label="Code" defaultValue="123" />],
+    ["OTPInput", <OTPInput key="ui" label="Code" defaultValue="123" />],
     ["ColorPicker", <ColorPicker key="ui" label="Brand" presets={["teal"]} />],
     ["ColorField", <ColorField key="ui" label="Brand" />],
     ["Conversation", <Conversation key="ui">Hi</Conversation>],

@@ -41,16 +41,17 @@ export function Toggle({ size = "default", className, ...props }: ToggleProps) {
         "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 leading-[1.4] font-medium whitespace-nowrap text-muted-foreground select-none",
         "transition-[color,background-color,border-color,scale]",
         "data-pressed:text-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:hover:text-foreground",
+        "forced-colors:data-pressed:forced-color-adjust-none forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:text-[HighlightText]!",
         "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         EASE,
         // The icon dips under the press and springs back past its size.
         "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:transition-[scale,fill] [&_svg]:duration-300 [&_svg]:ease-[cubic-bezier(0.34,1.8,0.64,1)] motion-reduce:[&_svg]:transition-none",
         "motion-safe:not-data-[disabled]:active:[&_svg]:scale-95 motion-safe:not-data-[disabled]:active:[&_svg]:duration-100",
         group
-          ? ["rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", grouped[group.size], group.multiple && "data-pressed:bg-(--switch-thumb)"]
+          ? ["rounded-md outline-none focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset forced-colors:data-pressed:outline-[HighlightText]", grouped[group.size], group.multiple && "data-pressed:bg-(--switch-thumb)"]
           : [
               "rounded-lg border border-(--glass-border) bg-(--glass-bg) data-pressed:border-primary data-pressed:bg-(--switch-thumb)",
-              "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring",
+              "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring forced-colors:data-pressed:outline-[CanvasText]",
               sizes[size],
             ],
         className,

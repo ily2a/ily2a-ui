@@ -20,7 +20,7 @@ export function CollapsibleTrigger({ className, children, ...props }: Omit<Compo
       {...props}
       className={cn(
         "group flex w-full items-center justify-between gap-4 rounded-lg py-4 text-start text-base leading-[1.4] font-medium text-foreground outline-none",
-        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+        "focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         className,
       )}
     >

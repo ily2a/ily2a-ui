@@ -48,7 +48,7 @@ function Dot({ on }: { on: boolean }) {
   return (
     <motion.span
       aria-hidden="true"
-      className="size-2 rounded-full bg-primary-foreground"
+      className="size-2 rounded-full bg-primary-foreground forced-colors:bg-[CanvasText]"
       initial={false}
       animate={{ scale: on ? 1 : 0 }}
       transition={reduced ? INSTANT : on ? POP : OUT}
@@ -74,7 +74,7 @@ export function Radio({ label, description, className, disabled, ...rest }: Radi
           "relative mt-0.5 grid size-5 shrink-0 cursor-pointer place-items-center rounded-full border border-(--field-border) bg-(--field) outline-none after:absolute after:-inset-2",
           "transition-[background-color,border-color,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:not-data-[disabled]:scale-95 motion-reduce:transition-none",
           "data-[checked]:border-primary data-[checked]:bg-primary",
-          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[disabled]:cursor-not-allowed",
+          "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[disabled]:cursor-not-allowed",
         )}
         render={(props, state) => (
           <button {...props}>

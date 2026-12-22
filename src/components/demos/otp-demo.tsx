@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/registry/button/button"
-import { CodeInput } from "@/registry/code-input/code-input"
+import { OTPInput } from "@/registry/otp-input/otp-input"
 
 const CODE = "424242"
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -12,12 +12,12 @@ async function verify(code: string) {
   return code === CODE
 }
 
-export function CodeDemo() {
+export function OTPDemo() {
   const [round, setRound] = useState(0)
   const [done, setDone] = useState(false)
   return (
     <div className="flex max-w-full flex-col items-start gap-3">
-      <CodeInput
+      <OTPInput
         key={round}
         label="The code we sent you"
         description={`It's ${CODE}. Try a wrong one too.`}

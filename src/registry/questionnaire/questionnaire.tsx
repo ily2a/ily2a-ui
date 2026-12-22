@@ -230,7 +230,7 @@ export function Questionnaire({
       value,
       "aria-labelledby": name,
       "aria-describedby": description ? `${name}-more` : undefined,
-      className: cn(CHOICE, "cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"),
+      className: cn(CHOICE, "cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"),
       children: (
         <>
           <span className="flex min-w-0 flex-1 flex-col">
@@ -308,7 +308,7 @@ export function Questionnaire({
                   </RadioGroup>
                 )}
                 {question.other && (
-                  <div data-checked={draft.own && draft.typed.trim() ? "" : undefined} className={cn(CHOICE, "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring")}>
+                  <div data-checked={draft.own && draft.typed.trim() ? "" : undefined} className={cn(CHOICE, "has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring")}>
                     <input
                       type="text"
                       autoComplete="off"

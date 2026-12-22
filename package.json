@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "drift": "vitest run src/constants/__tests__/drift.test.ts",
     "registry:build": "shadcn build",
-    "a11y": "axe http://localhost:3100 --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit"
+    "a11y": "playwright test",
+    "test:install": "node scripts/install-test.mjs"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.25",
@@ -46,7 +47,8 @@
     }
   },
   "devDependencies": {
-    "@axe-core/cli": "^4.14.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

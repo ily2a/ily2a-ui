@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { JsonLd } from "@/components/json-ld"
+import { homeJsonLd } from "@/lib/json-ld"
 import { BackToTop } from "@/registry/back-to-top/back-to-top"
 import { Button } from "@/registry/button/button"
 import { Breadcrumb, BreadcrumbItem } from "@/registry/breadcrumb/breadcrumb"
@@ -73,6 +75,7 @@ export default async function Home() {
   const activity = await fetchGitHubActivity(DEMO_HANDLE)
   return (
     <>
+      <JsonLd data={homeJsonLd()} />
       <DocsBar />
       <main id="content">
         {/* Like the portfolio's hero: a centred column, its text left-aligned. */}
@@ -112,8 +115,8 @@ export default async function Home() {
               <Cards.ButtonCard />
             </Showcase>
 
-            <Showcase name="Code input" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/code-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
-              <Cards.CodeDemo />
+            <Showcase name="OTP input" note="Shakes when it's wrong, ticks when it's right." href="/docs/components/otp-input" parts={{ box: "[data-slot=otp-input-slot]" }}>
+              <Cards.OTPDemo />
             </Showcase>
 
             {/* As wide as the grid, so it never leaves a hole. */}

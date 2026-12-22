@@ -34,9 +34,10 @@ const room = {
 
 const CELL = "inline-flex items-center justify-center leading-[1.4] font-medium whitespace-nowrap tabular-nums text-muted-foreground"
 const PRESS = [
-  "cursor-pointer rounded-md no-underline outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+  "cursor-pointer rounded-md no-underline outline-none select-none focus-visible:outline-hidden focus-visible:forced-colors:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
   "transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
   "data-current:text-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:hover:text-foreground",
+  "forced-colors:data-current:forced-color-adjust-none forced-colors:data-current:bg-[Highlight] forced-colors:data-current:text-[HighlightText]! forced-colors:data-current:outline-[HighlightText]",
   "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
 ].join(" ")
 // The arrow leans the way it goes.

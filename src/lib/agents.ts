@@ -20,8 +20,22 @@ export function docsHref(item: Pick<Item, "title">): string | undefined {
 /** Popups bring a CSS import that has to sit above Tailwind's. */
 const isPopup = (item: Item) => Object.keys(item.css ?? {}).some((rule) => rule.includes("layer.css"))
 
+/** The item's `docs` in registry.json: shadcn keeps it with what it installs, for `shadcn view` and coding agents. */
+export function itemDocs(item: Item): string | undefined {
+  const href = docsHref(item)
+  if (!href) return undefined
+  const file = item.files[0]!.target.replace(/^components\//, "@/components/").replace(/\.tsx?$/, "")
+  return [`Import it from \`${file}\`. Props and examples: ${SITE_URL}${href}`, ...(isPopup(item) ? [POPUP_STEP] : [])].join("\n\n")
+}
+
+/** A docs page's Markdown version, which reads better than its HTML for an agent. */
+function markdownUrl(href: string) {
+  const [path, section] = href.split("#")
+  return `${SITE_URL}${path}.md${section ? `#${section}` : ""}`
+}
+
 function line(item: Item) {
-  return `- [${item.title}](${SITE_URL}${docsHref(item)}): \`@ily2a/${item.name}\`${isPopup(item) ? " (popup)" : ""}. ${item.description}`
+  return `- [${item.title}](${markdownUrl(docsHref(item)!)}): \`@ily2a/${item.name}\`${isPopup(item) ? " (popup)" : ""}. ${item.description}`
 }
 
 function componentList() {
@@ -42,7 +56,7 @@ export function componentPrompt(name: string, usage: string) {
     `Install it:\n\n\`\`\`bash\nnpx shadcn@latest add @ily2a/${name} --yes\n\`\`\``,
     ...(isPopup(item) ? [POPUP_STEP] : []),
     `Example:\n\n\`\`\`tsx\n${usage}\n\`\`\``,
-    `Props and more examples: ${SITE_URL}${docsHref(item)}`,
+    `Props and more examples: ${markdownUrl(docsHref(item)!)}`,
   ].join("\n\n")
 }
 
@@ -91,8 +105,12 @@ Run these from the app's root.
 
 ## Docs
 
-- [Installation](${SITE_URL}/docs/installation)
-- [Theming](${SITE_URL}/docs/theming): the extra variables some components add, and their defaults.
+Every docs page comes as Markdown too: add \`.md\` to its address, as the links here do.
+
+- [Installation](${markdownUrl("/docs/installation")})
+- [Theming](${markdownUrl("/docs/theming")}): the extra variables some components add, and their defaults.
+- [Changelog](${markdownUrl("/docs/changelog")}): what changed, and what to edit in an older copy after a breaking change.
+- [All the docs in one file](${SITE_URL}/llms-full.txt): every page as Markdown, in the menu's order.
 - [Source](${GITHUB_URL}): MIT.
 
 ## Components

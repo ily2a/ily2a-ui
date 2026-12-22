@@ -31,7 +31,7 @@ export const ContextMenuSub = DropdownMenuSub
 export const ContextMenuSubTrigger = DropdownMenuSubTrigger
 export const ContextMenuSubContent = DropdownMenuSubContent
 
-const AREA = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+const AREA = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 type ContextMenuTriggerProps = ComponentProps<typeof MenuContextTrigger>
 

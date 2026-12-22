@@ -258,7 +258,7 @@ export function DeviceSwitch({ value, onValueChange, label = "Show as", classNam
           type="button"
           aria-pressed={option.device === value}
           onClick={() => onValueChange(option.device)}
-          className="relative min-w-16 rounded-md px-3 py-1 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="relative min-w-16 rounded-md px-3 py-1 text-sm font-medium outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           initial={false}
           animate={{ color: option.device === value ? "var(--foreground)" : "var(--muted-foreground)" }}
           transition={SPRING_SNAP}

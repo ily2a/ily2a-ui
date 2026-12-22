@@ -176,7 +176,7 @@ export function FileUpload({
             "group relative flex flex-col items-center gap-2 rounded-lg border border-dashed bg-(--field) px-4 py-7 text-center text-sm leading-normal text-muted-foreground transition-colors",
             error ? "border-destructive" : "border-(--field-border)",
             "data-dragging:border-solid data-dragging:border-primary data-dragging:text-foreground data-drag-reject:border-destructive",
-            "has-focus-visible:ring-2 has-focus-visible:ring-ring [@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:hover:border-(--field-border-focus)",
+            "has-focus-visible:outline-hidden has-focus-visible:ring-2 has-focus-visible:ring-ring [@media(any-hover:hover)_and_(any-pointer:fine)]:not-data-[disabled]:hover:border-(--field-border-focus)",
             EASE,
           )}
         >
@@ -200,7 +200,7 @@ export function FileUpload({
         <FileInputList aria-label={typeof label === "string" ? label : undefined} className="flex flex-col gap-2 outline-none empty:hidden">
           <FileInputItem
             className={cn(
-              "flex min-w-0 items-center gap-3 rounded-lg bg-(--field) py-2.5 pr-3 pl-3.5 outline-none transition-[opacity,translate] focus-visible:ring-2 focus-visible:ring-ring starting:-translate-y-1 starting:opacity-0",
+              "flex min-w-0 items-center gap-3 rounded-lg bg-(--field) py-2.5 pr-3 pl-3.5 outline-none transition-[opacity,translate] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring starting:-translate-y-1 starting:opacity-0",
               EASE,
             )}
           >
@@ -218,7 +218,7 @@ export function FileUpload({
                         event.currentTarget.closest<HTMLElement>("[data-slot=file-input-item]")?.focus()
                         void send(file)
                       }}
-                      className={cn(MESSAGE, "relative shrink-0 cursor-pointer rounded-sm font-bold text-destructive outline-none after:absolute after:-inset-3 focus-visible:ring-2 focus-visible:ring-ring")}
+                      className={cn(MESSAGE, "relative shrink-0 cursor-pointer rounded-sm font-bold text-destructive outline-none after:absolute after:-inset-3 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring")}
                     >
                       {retryLabel}{" "}
                       <span className="sr-only">{file.name}</span>
@@ -230,7 +230,7 @@ export function FileUpload({
                         : formatFileSize(file.size)}
                     </span>
                   )}
-                  <FileInputItemRemove className="relative shrink-0 cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+                  <FileInputItemRemove className="relative shrink-0 cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
                     <svg {...STROKE} aria-hidden="true" className="size-4.5">
                       <path d="M19 5L5 19M5 5L19 19" />
                     </svg>

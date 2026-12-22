@@ -142,7 +142,6 @@ export function Conversation({
         role="log"
         aria-label={label}
         // Focusable, so the keyboard can scroll it.
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         // Messages fade at the edges as they scroll out. The focus ring is on the box around it, so it doesn't.
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none [scrollbar-width:thin] mask-[linear-gradient(to_bottom,var(--color-clear),black_--spacing(5),black_calc(100%_-_--spacing(5)),var(--color-clear))]"

@@ -28,7 +28,8 @@ const GAP_PAD = 4
 
 /** The text's place and fill inside a FloatingField's box. */
 export const FIELD_CONTROL = [
-  "block w-full rounded-lg border-0 bg-(--field) px-3.5 py-3 text-base leading-normal text-foreground outline-none",
+  // Focus shows in the outline's colour, which High Contrast doesn't paint: outline-hidden draws one there, and only there.
+  "block w-full rounded-lg border-0 bg-(--field) px-3.5 py-3 text-base leading-normal text-foreground outline-none focus-visible:outline-hidden",
   "placeholder:text-muted-foreground placeholder:opacity-0 focus:placeholder:opacity-100",
   "disabled:cursor-not-allowed",
   // A search field gets the browser's own clear button and icon; InputClear is ours.
@@ -78,7 +79,7 @@ function useAutofill(ref: RefObject<HTMLElement | null>) {
 const END = "absolute inset-y-0 right-3 flex items-center"
 // An 18px icon in a 24px button that takes no more room than the icon, with a 44px tap area: the ::after reaches 10px past each side.
 const ICON_BUTTON =
-  "relative -m-0.75 rounded-sm p-0.75 text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&_svg]:size-4.5"
+  "relative -m-0.75 rounded-sm p-0.75 text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&_svg]:size-4.5"
 const MESSAGE = "text-xs leading-normal"
 
 type Box = { w: number; h: number; r: number }
@@ -108,7 +109,8 @@ function Outline({ box, gap, stroke, transition }: { box: Box; gap: number; stro
   const d = gap ? `M ${start + gap + GAP_PAD * 2} 0 ${sides} L ${start} 0` : `M ${r} 0 ${sides} Z`
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible">
-      <motion.path d={d} fill="none" strokeWidth={1} strokeLinecap="round" initial={false} animate={{ stroke }} transition={transition} />
+      {/* High Contrast leaves an SVG's colours alone: the edge takes the system's text colour there. */}
+      <motion.path d={d} fill="none" strokeWidth={1} strokeLinecap="round" className="forced-colors:stroke-[CanvasText]!" initial={false} animate={{ stroke }} transition={transition} />
     </svg>
   )
 }

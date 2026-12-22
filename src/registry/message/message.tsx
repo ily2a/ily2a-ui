@@ -141,11 +141,10 @@ export function Message({
             ) : writing ? (
               <>
                 {settled}
-                {ends.slice(start, count).map((end, index) => (
-                  // Words only ever join the end, so the index is the word.
-                  // eslint-disable-next-line react/no-array-index-key
-                  <span key={start + index} className="transition-opacity duration-300 ease-out motion-reduce:transition-none starting:opacity-0">
-                    {plain.slice(ends[start + index - 1] ?? 0, end)}
+                {Array.from({ length: count - start }, (_, index) => start + index).map((word) => (
+                  // Keyed by its number: words only ever join the end, and the last one can still grow.
+                  <span key={word} className="transition-opacity duration-300 ease-out motion-reduce:transition-none starting:opacity-0">
+                    {plain.slice(ends[word - 1] ?? 0, ends[word])}
                   </span>
                 ))}
                 {/* Takes no room, so it never sends a word to the next line. */}

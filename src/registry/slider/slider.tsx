@@ -98,14 +98,15 @@ export function Slider<Value extends number | number[]>({
 
   return (
     <Field disabled={disabled} invalid={error ? true : undefined} className={cn("w-full data-[disabled]:opacity-50", className)}>
-      <SdkSlider<Value> {...options} disabled={disabled} thumbAlignment="edge">
+      {/* UI SDK marks the group with data-disabled only: aria-disabled tells screen readers, and axe, that all of it is off, its dimmed number too. */}
+      <SdkSlider<Value> {...options} disabled={disabled} aria-disabled={disabled || undefined} thumbAlignment="edge">
         <div className="flex items-baseline justify-between gap-6">
           {label && <FieldLabel className="min-w-0 text-base leading-normal text-foreground select-none">{label}</FieldLabel>}
           <SliderValue className="ml-auto shrink-0 text-sm leading-normal text-muted-foreground tabular-nums" />
         </div>
         <SliderControl onPointerDown={stretch.onPointerDown} className="group flex h-11 touch-pan-y items-center data-[disabled]:cursor-not-allowed">
-          <SliderTrack render={<motion.div style={stretch.style} />} className="relative h-1.5 flex-1 rounded-full bg-(--slider-track) group-data-[invalid]:bg-destructive/40">
-            <SliderIndicator className="h-full rounded-full bg-primary" />
+          <SliderTrack render={<motion.div style={stretch.style} />} className="relative h-1.5 flex-1 rounded-full bg-(--slider-track) group-data-[invalid]:bg-destructive/40 forced-colors:outline">
+            <SliderIndicator className="h-full rounded-full bg-primary forced-colors:bg-[Highlight]" />
             {Array.from({ length: thumbs }, (_, index) => (
               <SliderThumb
                 // The thumbs are places in a list of numbers: their index is who they are.
@@ -116,9 +117,9 @@ export function Slider<Value extends number | number[]>({
                   // Presses go through to the track: held off its centre, UI SDK's thumb can't reach the ends (0.1.0-beta.24).
                   "pointer-events-none",
                   // A dot that stretches round its number while it's held.
-                  "grid h-5 w-max min-w-5 grid-cols-[0fr] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_1px_4px_var(--shadow-deep)] transition-[grid-template-columns,height,padding]",
+                  "grid h-5 w-max min-w-5 grid-cols-[0fr] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_1px_4px_var(--shadow-deep)] forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText] forced-colors:text-[Canvas] forced-colors:outline-[CanvasText] transition-[grid-template-columns,height,padding]",
                   "data-[dragging]:h-7 data-[dragging]:grid-cols-[1fr] data-[dragging]:px-2.5 has-focus-visible:h-7 has-focus-visible:grid-cols-[1fr] has-focus-visible:px-2.5",
-                  "has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background",
+                  "has-focus-visible:outline-hidden has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background",
                   EASE,
                 )}
               >

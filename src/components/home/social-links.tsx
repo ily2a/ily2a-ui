@@ -40,7 +40,7 @@ export function SocialLinks() {
           <a
             href={href}
             aria-label={`${handle} on ${label}`}
-            className="group flex min-h-11 items-center gap-2 rounded-control text-body-strong text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group flex min-h-11 items-center gap-2 rounded-control text-body-strong text-foreground outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <svg viewBox="0 0 24 24" width={24} height={24} fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cn("shrink-0 text-primary transition-colors mouse:group-hover:text-foreground", nudge)}>
               {shapes.map(({ d, tone, edge }) => (

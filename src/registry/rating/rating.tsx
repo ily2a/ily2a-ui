@@ -77,7 +77,7 @@ export function Rating({ label, description, error, size = "default", className,
     >
       <RatingItem
         className={cn(
-          "grid shrink-0 place-items-center rounded-lg transition-[scale] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+          "grid shrink-0 place-items-center rounded-lg transition-[scale] duration-200 has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
           EASE,
           !readOnly && [
             item,

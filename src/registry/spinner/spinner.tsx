@@ -81,7 +81,7 @@ export function Spinner({ progress, done = false, label, className }: SpinnerPro
         animate={{ opacity: done ? 0 : 1 }}
         transition={reduced ? INSTANT : done ? LEAVE : { duration: 0.15 }}
       >
-        <circle cx={12} cy={12} r={9.5} stroke="var(--spinner-track)" />
+        <circle cx={12} cy={12} r={9.5} stroke="var(--spinner-track)" className="forced-colors:stroke-[GrayText]" />
         <motion.circle
           cx={12}
           cy={12}

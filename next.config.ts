@@ -44,7 +44,22 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    return DOCS_REDIRECTS.map((redirect) => ({ ...redirect, permanent: false }))
+    return [
+      ...DOCS_REDIRECTS,
+      // Code input became OTP input on 2026-12-22. Old links, and `shadcn add @ily2a/code-input`, still land.
+      { source: '/docs/components/code-input', destination: '/docs/components/otp-input' },
+      { source: '/docs/components/code-input.md', destination: '/docs/components/otp-input.md' },
+      { source: '/r/code-input.json', destination: '/r/otp-input.json' },
+    ].map((redirect) => ({ ...redirect, permanent: false }))
+  },
+
+  // Every docs page as Markdown, at its own address plus .md (src/app/md).
+  async rewrites() {
+    return [
+      { source: '/docs.md', destination: '/md/docs' },
+      { source: '/docs/:page.md', destination: '/md/docs/:page' },
+      { source: '/docs/components/:page.md', destination: '/md/docs/components/:page' },
+    ]
   },
 
   async headers() {

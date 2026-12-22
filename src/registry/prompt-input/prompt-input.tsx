@@ -161,7 +161,7 @@ export function PromptInput({
           )}
         >
           <FileInputList aria-label={filesLabel} className="flex flex-wrap gap-2 px-3 pt-3 outline-none empty:hidden">
-            <FileInputItem className="max-w-full min-w-0 rounded-lg outline-none transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none starting:translate-y-1 starting:opacity-0">
+            <FileInputItem className="max-w-full min-w-0 rounded-lg outline-none transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none starting:translate-y-1 starting:opacity-0">
               {({ file }) => {
                 const upload = uploads.get(file)
                 return (

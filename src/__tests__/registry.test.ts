@@ -37,6 +37,11 @@ function withoutVersion(dependency: string) {
 // Every app has these, so items never list them.
 const PROVIDED = new Set(['react', 'react-dom'])
 
+// The rules a new Next.js app turns on: its eslint.config.mjs spreads these two, in this order.
+const { default: nextVitals } = await import('eslint-config-next/core-web-vitals')
+const { default: nextTs } = await import('eslint-config-next/typescript')
+const NEXT_RULES = Object.assign({}, ...[...nextVitals, ...nextTs].map(config => config.rules))
+
 const files = registry.items.flatMap(item => (item.files ?? []).map(file => ({ item, file })))
 
 describe('registry.json', () => {
@@ -115,7 +120,10 @@ describe('docs pages', () => {
       .filter(file => file.endsWith('.tsx'))
       .flatMap(file => [...readFileSync(file, 'utf8').replace(/`[^`]*`/g, '').matchAll(/\bhref="(\/[^"#]*)/g)].map(match => match[1]!))
     expect(live.length).toBeGreaterThan(5)
-    expect(live.filter(href => !['page.tsx', 'route.ts'].some(file => existsSync(path.join(app, href, file))))).toEqual([])
+    // A docs page's Markdown (/docs/x.md) is that page, rewritten to src/app/md.
+    const there = (href: string) =>
+      href.endsWith('.md') ? existsSync(path.join(app, href.slice(0, -3), 'page.tsx')) : ['page.tsx', 'route.ts'].some(file => existsSync(path.join(app, href, file)))
+    expect(live.filter(href => !there(href))).toEqual([])
   })
 })
 
@@ -147,6 +155,26 @@ describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path)))
   it('lists every ily2a component it imports in the item’s registryDependencies', () => {
     const imported = [...source.matchAll(/from\s+["']@\/components\/ily2a\/([\w-]+)["']/g)].map(match => `@ily2a/${match[1]}`)
     expect(imported.filter(name => !item.registryDependencies?.includes(name))).toEqual([])
+  })
+
+  // A disable comment for a rule the app leaves off warns there as unused.
+  // Turn the rule off for the file in eslint.config.ts instead.
+  it('disables only rules a new Next.js app turns on', () => {
+    const disabled = [...source.matchAll(/eslint-disable(?:-next-line|-line)?[ \t]+([^\n*]+?)(?=[ \t]+--|[ \t]*\*\/|[ \t]*$)/gm)].flatMap(match => match[1]!.split(',').map(rule => rule.trim()))
+    expect(disabled.filter(rule => [undefined, 0, 'off'].includes([NEXT_RULES[rule]].flat()[0]))).toEqual([])
+  })
+
+  // Windows High Contrast drops box-shadows, so a ring alone leaves no focus.
+  // outline-hidden beside it draws an outline there, and only there.
+  it('keeps every focus ring visible in High Contrast', () => {
+    const rings = [...source.matchAll(/(?<=[\s"'`])([^\s"'`]*focus[^\s"'`]*?):ring-\d/g)].map(match => match[1]!)
+    expect(rings.filter(variant => !source.includes(`${variant}:outline-hidden`))).toEqual([])
+  })
+
+  // In Tailwind 4, outline-none empties the style outline-2 reads: the focus outline never shows.
+  it('never hides its own focus outline with outline-none', () => {
+    const both = source.split('\n').filter(line => /(?<=[\s"'`])outline-(?:none|hidden)(?=[\s"'`])/.test(line) && /focus[^\s"'`]*:outline-\d/.test(line))
+    expect(both).toEqual([])
   })
 
   // design.md › Motion rules: a press never shrinks below 0.95.

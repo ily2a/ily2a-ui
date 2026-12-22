@@ -1,36 +1,36 @@
 import type { Metadata } from "next"
-import { CodeDemo } from "@/components/demos/code-demo"
+import { OTPDemo } from "@/components/demos/otp-demo"
 import { CodeBlock } from "@/components/docs/code-block"
 import { ItemPage } from "@/components/docs/component-page"
 import { Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
-import { CodeInput } from "@/registry/code-input/code-input"
+import { OTPInput } from "@/registry/otp-input/otp-input"
 
 const DESCRIPTION = "The boxes for a login code. They shake when it's wrong, and light up with a tick when it's right."
 
-export const metadata: Metadata = { title: "Code input", description: DESCRIPTION }
+export const metadata: Metadata = { title: "OTP input", description: DESCRIPTION }
 
-export default function CodeInputPage() {
+export default function OTPInputPage() {
   return (
     <ItemPage
-      name="code-input"
-      title="Code input"
+      name="otp-input"
+      title="OTP input"
       description={DESCRIPTION}
       lead="It checks itself as soon as the last box fills, so there's no button to press. Pasting a whole code works, dashes and all."
-      preview={<CodeDemo />}
-      previewCode={`<CodeInput
+      preview={<OTPDemo />}
+      previewCode={`<OTPInput
   label="The code we sent you"
   onVerify={(code) => checkCode(code)}
   onVerified={() => router.push("/home")}
 />`}
-      install="It lands in components/ily2a/code-input.tsx, brings the Spinner, and installs Motion and UI SDK for you."
+      install="It lands in components/ily2a/otp-input.tsx, brings the Spinner, and installs Motion and UI SDK for you."
       usage={`"use client"
 
-import { CodeInput } from "@/components/ily2a/code-input"
+import { OTPInput } from "@/components/ily2a/otp-input"
 
 export function SignInCode() {
   return (
-    <CodeInput
+    <OTPInput
       label="The code we sent you"
       onVerify={async (code) => {
         const response = await fetch("/api/code", { method: "POST", body: code })
@@ -71,15 +71,15 @@ export function SignInCode() {
           className="flex-col gap-6"
           code={
             <CodeBlock
-              code={`<CodeInput label="PIN" name="pin" length={4} required />
-<CodeInput label="Invite" name="invite" length={5} pattern="alphanumeric" defaultValue="PIG30" error="This one's been used." />`}
+              code={`<OTPInput label="PIN" name="pin" length={4} required />
+<OTPInput label="Invite" name="invite" length={5} pattern="alphanumeric" defaultValue="PIG30" error="This one's been used." />`}
               lang="tsx"
               label="app/join/page.tsx"
             />
           }
         >
-          <CodeInput label="PIN" name="pin" length={4} />
-          <CodeInput label="Invite" name="invite" length={5} pattern="alphanumeric" defaultValue="PIG30" error="This one's been used." />
+          <OTPInput label="PIN" name="pin" length={4} />
+          <OTPInput label="Invite" name="invite" length={5} pattern="alphanumeric" defaultValue="PIG30" error="This one's been used." />
         </Preview>
       </Subsection>
     </ItemPage>

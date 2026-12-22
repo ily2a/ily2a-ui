@@ -108,7 +108,7 @@ function Zoom({ zoom, max, label }: { zoom: number; max: number; label: string }
         className={cn(
           "absolute left-[calc(var(--part)*(100%-(--spacing(5)))+(--spacing(2.5)))] grid h-5 w-max min-w-5 -translate-x-1/2 grid-cols-[0fr] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_1px_4px_var(--shadow-deep)] transition-[grid-template-columns,height,padding]",
           "group-has-[:active]/zoom:h-7 group-has-[:active]/zoom:grid-cols-[1fr] group-has-[:active]/zoom:px-2.5 group-has-focus-visible/zoom:h-7 group-has-focus-visible/zoom:grid-cols-[1fr] group-has-focus-visible/zoom:px-2.5",
-          "group-has-focus-visible/zoom:ring-2 group-has-focus-visible/zoom:ring-ring group-has-focus-visible/zoom:ring-offset-2 group-has-focus-visible/zoom:ring-offset-background",
+          "group-has-focus-visible/zoom:outline-hidden group-has-focus-visible/zoom:ring-2 group-has-focus-visible/zoom:ring-ring group-has-focus-visible/zoom:ring-offset-2 group-has-focus-visible/zoom:ring-offset-background",
           EASE,
         )}
       >
@@ -192,7 +192,7 @@ export function ImageCropper({
                         {...(handleLabels?.[position as keyof typeof handles] && { "aria-label": handleLabels[position as keyof typeof handles] })}
                         className="group/handle size-11 -translate-1/2 outline-none"
                       >
-                        <span aria-hidden="true" className={cn(mark, "transition-[scale] group-focus-visible/handle:ring-2 group-focus-visible/handle:ring-ring group-focus-visible/handle:ring-offset-2 group-focus-visible/handle:ring-offset-background group-data-dragging/handle:scale-125", EASE)} />
+                        <span aria-hidden="true" className={cn(mark, "transition-[scale] group-focus-visible/handle:outline-hidden group-focus-visible/handle:ring-2 group-focus-visible/handle:ring-ring group-focus-visible/handle:ring-offset-2 group-focus-visible/handle:ring-offset-background group-data-dragging/handle:scale-125", EASE)} />
                       </ImageCropperHandle>
                     ))}
                 </Turning>
