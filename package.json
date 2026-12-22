@@ -20,8 +20,8 @@
     "test:install": "node scripts/install-test.mjs"
   },
   "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.25",
-    "@ui-sdk/react": "0.1.0-beta.25",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
@@ -29,7 +29,7 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "shiki": "^4.6.1",
+    "shiki": "^4.7.0",
     "tailwind-merge": "^3.7.3"
   },
   "overrides": {
@@ -55,7 +55,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",

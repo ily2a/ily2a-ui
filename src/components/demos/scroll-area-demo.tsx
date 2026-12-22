@@ -53,7 +53,7 @@ export function ScrollAreaRowDemo() {
 
 const LOG = `$ npx shadcn add @ily2a/scroll-area
 ✔ Checking registry.
-✔ Installing dependencies: @ui-sdk/react@0.1.0-beta.25, @ui-sdk/core@0.1.0-beta.25
+✔ Installing dependencies: @ui-sdk/react@0.1.0-beta.26, @ui-sdk/core@0.1.0-beta.26
 ✔ Created 1 file:
   - src/components/ily2a/scroll-area.tsx
 ✔ Updating src/app/globals.css

@@ -11,8 +11,8 @@
       "docs": "Import it from `@/components/ily2a/button`. Props and examples: https://ui.ily2a.net/docs/components/button",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -203,8 +203,8 @@
       "docs": "Import it from `@/components/ily2a/booking-button`. Props and examples: https://ui.ily2a.net/docs/components/button#booking-button\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button",
@@ -281,8 +281,8 @@
       "docs": "Import it from `@/components/ily2a/input`. Props and examples: https://ui.ily2a.net/docs/components/input",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -311,8 +311,8 @@
       "description": "A field with text or a button in the same frame, like a site address. Built on UI SDK's Input Group.",
       "docs": "Import it from `@/components/ily2a/input-group`. Props and examples: https://ui.ily2a.net/docs/components/input-group",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -341,8 +341,8 @@
       "description": "A search to type in, with a clear button, and a button that looks like it to open a command menu. Three heights. Built on UI SDK's Input.",
       "docs": "Import it from `@/components/ily2a/search-bar`. Props and examples: https://ui.ily2a.net/docs/components/search-bar",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -628,8 +628,8 @@
       "description": "The ily2a Input's floating label and notched outline on a text area that grows with what's typed, or to the height you drag it to. Built on UI SDK's Textarea.",
       "docs": "Import it from `@/components/ily2a/textarea`. Props and examples: https://ui.ily2a.net/docs/components/textarea",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -670,8 +670,8 @@
       "docs": "Import it from `@/components/ily2a/otp-input`. Props and examples: https://ui.ily2a.net/docs/components/otp-input",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -703,8 +703,8 @@
       "description": "A place to drop files, with a ring per file that fills as it goes up and turns into a tick, and another try if it fails. Built on UI SDK's File Input and Field.",
       "docs": "Import it from `@/components/ily2a/file-upload`. Props and examples: https://ui.ily2a.net/docs/components/file-upload",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -736,8 +736,8 @@
       "description": "An area and a hue to drag in, whose thumb is a drop of the color that swells while it's held, with presets, an eyedropper and a field that reads any CSS color. In the page, or behind a field's swatch. Built on UI SDK's Color Picker.",
       "docs": "Import it from `@/components/ily2a/color-picker`. Props and examples: https://ui.ily2a.net/docs/components/color-picker\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button",
@@ -781,8 +781,8 @@
       "docs": "Import it from `@/components/ily2a/image-cropper`. Props and examples: https://ui.ily2a.net/docs/components/image-cropper",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button",
@@ -822,8 +822,8 @@
       "docs": "Import it from `@/components/ily2a/select`. Props and examples: https://ui.ily2a.net/docs/components/select\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -859,8 +859,8 @@
       "docs": "Import it from `@/components/ily2a/combobox`. Props and examples: https://ui.ily2a.net/docs/components/combobox\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -896,8 +896,8 @@
       "docs": "Import it from `@/components/ily2a/tag-input`. Props and examples: https://ui.ily2a.net/docs/components/tag-input\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -939,8 +939,8 @@
       "docs": "Import it from `@/components/ily2a/checkbox`. Props and examples: https://ui.ily2a.net/docs/components/checkbox",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -968,8 +968,8 @@
       "docs": "Import it from `@/components/ily2a/radio-group`. Props and examples: https://ui.ily2a.net/docs/components/radio-group",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -997,8 +997,8 @@
       "docs": "Import it from `@/components/ily2a/switch`. Props and examples: https://ui.ily2a.net/docs/components/switch",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1026,8 +1026,8 @@
       "docs": "Import it from `@/components/ily2a/slider`. Props and examples: https://ui.ily2a.net/docs/components/slider",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1055,8 +1055,8 @@
       "docs": "Import it from `@/components/ily2a/number-input`. Props and examples: https://ui.ily2a.net/docs/components/number-input",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/input"
@@ -1081,8 +1081,8 @@
       "description": "Stars that draw themselves as you point and fill when you pick. Half stars, and averages to read. Built on UI SDK's Rating.",
       "docs": "Import it from `@/components/ily2a/rating`. Props and examples: https://ui.ily2a.net/docs/components/rating",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1107,8 +1107,8 @@
       "description": "A month of days with a fill that slides to the one you pick, and a band for a range. Built on UI SDK's Calendar and the ily2a Toggle.",
       "docs": "Import it from `@/components/ily2a/calendar`. Props and examples: https://ui.ily2a.net/docs/components/calendar",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/toggle"
@@ -1140,8 +1140,8 @@
       "description": "The ily2a Input's floating label on a field you type a date in, with a calendar that grows out of it. One date, or a start and an end. Built on UI SDK's Date Picker and the ily2a Calendar.",
       "docs": "Import it from `@/components/ily2a/date-picker`. Props and examples: https://ui.ily2a.net/docs/components/date-picker\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/calendar",
@@ -1177,8 +1177,8 @@
       "description": "Tabs with a thumb that slides to the picked one, whatever its width, across or down. Built on UI SDK's Tabs.",
       "docs": "Import it from `@/components/ily2a/tabs`. Props and examples: https://ui.ily2a.net/docs/components/tabs",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1209,8 +1209,8 @@
       "description": "A button that stays on, and groups of them: one at a time, with a thumb that slides to the pick, or several at once. Built on UI SDK's Toggle.",
       "docs": "Import it from `@/components/ily2a/toggle`. Props and examples: https://ui.ily2a.net/docs/components/toggle",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1263,8 +1263,8 @@
       "description": "Pages of something, as buttons or links, with a thumb that slides to the one you're on. Where there's no room it says Page 3 of 10. Built on UI SDK's Pagination and the ily2a Toggle.",
       "docs": "Import it from `@/components/ily2a/pagination`. Props and examples: https://ui.ily2a.net/docs/components/pagination",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/toggle"
@@ -1298,8 +1298,8 @@
       "description": "Rows that open and close smoothly to the height of what's in them. Built on UI SDK's Accordion.",
       "docs": "Import it from `@/components/ily2a/accordion`. Props and examples: https://ui.ily2a.net/docs/components/accordion",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1324,8 +1324,8 @@
       "description": "One panel that opens and closes to the height of what's in it. Built on UI SDK's Collapsible.",
       "docs": "Import it from `@/components/ily2a/collapsible`. Props and examples: https://ui.ily2a.net/docs/components/collapsible",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1350,8 +1350,8 @@
       "description": "Slides you swipe, drag or step through, with a marker that follows your finger and fills with the time when they turn on their own. Built on UI SDK's Carousel.",
       "docs": "Import it from `@/components/ily2a/carousel`. Props and examples: https://ui.ily2a.net/docs/components/carousel",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1391,8 +1391,8 @@
       "docs": "Import it from `@/components/ily2a/dropdown-menu`. Props and examples: https://ui.ily2a.net/docs/components/dropdown-menu\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1424,8 +1424,8 @@
       "description": "The same menu as the dropdown, opened with a right-click or a long press. Built on the Dropdown menu.",
       "docs": "Import it from `@/components/ily2a/context-menu`. Props and examples: https://ui.ily2a.net/docs/components/context-menu\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/dropdown-menu"
@@ -1448,8 +1448,8 @@
       "description": "A panel that grows out of its button and holds anything: a form, a few settings, a note. Built on UI SDK's Popover.",
       "docs": "Import it from `@/components/ily2a/popover`. Props and examples: https://ui.ily2a.net/docs/components/popover\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1479,8 +1479,8 @@
       "description": "A glass preview of where a link goes, on hover or keyboard focus. The link still works. Built on UI SDK's Hover Card.",
       "docs": "Import it from `@/components/ily2a/hover-card`. Props and examples: https://ui.ily2a.net/docs/components/hover-card\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1516,8 +1516,8 @@
       "description": "A glass hint on hover and keyboard focus, with its shortcut. In a group, one tooltip glides from button to button. Built on UI SDK's Tooltip.",
       "docs": "Import it from `@/components/ily2a/tooltip`. Props and examples: https://ui.ily2a.net/docs/components/tooltip\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1549,8 +1549,8 @@
       "description": "A frosted dialog that becomes a sheet on phones, where you drag it down to close, with a body that scrolls between its title and its buttons. Built on UI SDK's Dialog.",
       "docs": "Import it from `@/components/ily2a/dialog`. Props and examples: https://ui.ily2a.net/docs/components/dialog\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1578,8 +1578,8 @@
       "description": "A frosted sheet from the edge of the screen. It stays a sheet on a desktop, and you can drag it back. Built on UI SDK's Drawer.",
       "docs": "Import it from `@/components/ily2a/drawer`. Props and examples: https://ui.ily2a.net/docs/components/drawer\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1607,8 +1607,8 @@
       "description": "A question that wants an answer: it nudges when you press outside, spins while it works, and stays open if that fails. Built on UI SDK's Alert Dialog and the ily2a Button.",
       "docs": "Import it from `@/components/ily2a/alert-dialog`. Props and examples: https://ui.ily2a.net/docs/components/alert-dialog\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button"
@@ -1639,8 +1639,8 @@
       "description": "A ⌘K search over the page, for pages and actions: the highlight glides between results and the letters that match light up. Built on UI SDK's Command and Dialog.",
       "docs": "Import it from `@/components/ily2a/command-menu`. Props and examples: https://ui.ily2a.net/docs/components/command-menu\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1673,8 +1673,8 @@
       "docs": "Import it from `@/components/ily2a/toast`. Props and examples: https://ui.ily2a.net/docs/components/toast\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1733,8 +1733,8 @@
       "docs": "Import it from `@/components/ily2a/progress`. Props and examples: https://ui.ily2a.net/docs/components/progress",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1863,8 +1863,8 @@
       "description": "A hairline between two groups. Set it upright and it takes the height of the row. Built on UI SDK's Separator.",
       "docs": "Import it from `@/components/ily2a/separator`. Props and examples: https://ui.ily2a.net/docs/components/separator",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1889,8 +1889,8 @@
       "description": "A region that scrolls, with a thumb in your theme. Built on UI SDK's Scroll Area.",
       "docs": "Import it from `@/components/ily2a/scroll-area`. Props and examples: https://ui.ily2a.net/docs/components/scroll-area",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -1946,8 +1946,8 @@
       "description": "Somebody's picture, or their initials until it loads, and groups that overlap and step aside for the one you point at. Built on UI SDK's Avatar.",
       "docs": "Import it from `@/components/ily2a/avatar`. Props and examples: https://ui.ily2a.net/docs/components/avatar",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -2002,7 +2002,7 @@
       "docs": "Import it from `@/components/ily2a/conversation`. Props and examples: https://ui.ily2a.net/docs/components/conversation",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button"
@@ -2033,7 +2033,7 @@
       "description": "One message in a chat: yours in a bubble, the assistant's as text whose words fade in evenly behind a small light. It stops, fails and tries again without losing a word.",
       "docs": "Import it from `@/components/ily2a/message`. Props and examples: https://ui.ily2a.net/docs/components/message",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button"
@@ -2091,8 +2091,8 @@
       "docs": "Import it from `@/components/ily2a/prompt-input`. Props and examples: https://ui.ily2a.net/docs/components/prompt-input",
       "dependencies": [
         "motion@^15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button",
@@ -2135,8 +2135,8 @@
       "description": "A file in a chat: its picture or a glyph, its name, and a ring that fills as it goes up and ends as a tick. Built on the ily2a Spinner.",
       "docs": "Import it from `@/components/ily2a/attachment`. Props and examples: https://ui.ily2a.net/docs/components/attachment",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/spinner"
@@ -2168,8 +2168,8 @@
       "description": "What an assistant did before it answered: a light moves down the steps, ticks draw behind it, and the list folds into one line when it's done. Built on UI SDK's Collapsible.",
       "docs": "Import it from `@/components/ily2a/trace`. Props and examples: https://ui.ily2a.net/docs/components/trace",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "files": [
         {
@@ -2204,8 +2204,8 @@
       "description": "Questions from an assistant, one at a time: a tap answers, a tick draws, and the light moves to the next one. Single or several answers, or your own. Built on UI SDK's Radio and Checkbox.",
       "docs": "Import it from `@/components/ily2a/questionnaire`. Props and examples: https://ui.ily2a.net/docs/components/questionnaire",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@ily2a/button"

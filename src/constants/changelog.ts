@@ -45,6 +45,7 @@ export const CHANGELOG: Release[] = [
       "No press goes under 95%, and the Button presses on Space as it does on Enter.",
       "Progress eases forward and jumps back on a reset.",
       "In a list, the last item starts within 300ms. Typed digits in the OTP input no longer pop in.",
+      "Items install UI SDK `0.1.0-beta.26`. Nothing in an older copy needs editing.",
     ],
     fixed: [
       "Windows High Contrast: every focus ring shows, and so does every state that was only a fill: the picked day, tab, page and preset, a pressed toggle, the switch, the slider, the radio's dot, the progress bar, the carousel's dots, the OTP input's caret and the colour picker's colours. Menus mark the highlighted row with an outline. Input, Textarea and Select keep their edge and show their focus, and the Floating nav marks the current item with a bar.",
