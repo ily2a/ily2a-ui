@@ -98,10 +98,12 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     items: [
       { title: "Card", href: "/docs/components/card" },
       { title: "Item", href: "/docs/components/item", keywords: ["list item", "row", "list", "media object", "settings row"] },
+      { title: "Sortable list", href: "/docs/components/sortable-list", keywords: ["drag and drop", "reorder", "sortable", "drag", "dnd", "rank", "ranking", "playlist", "queue", "priorities"] },
+      { title: "Virtual list", href: "/docs/components/virtual-list", keywords: ["virtualized", "virtualization", "windowing", "virtual scroll", "long list", "large list", "infinite scroll", "load more", "log", "find in page"] },
       { title: "Empty", href: "/docs/components/empty", keywords: ["empty state", "no results", "blank", "nothing"] },
       { title: "Table", href: "/docs/components/table", keywords: ["rows", "columns", "grid", "invoices"] },
       { title: "Data table", href: "/docs/components/data-table", keywords: ["datagrid", "data grid", "sortable table", "sort", "filter", "select rows", "pagination"] },
-      { title: "Chart", href: "/docs/components/chart", keywords: ["chart", "graph", "line chart", "bar chart", "area chart", "dataviz", "analytics", "dashboard"] },
+      { title: "Chart", href: "/docs/components/chart", keywords: ["chart", "graph", "line chart", "bar chart", "area chart", "pie chart", "donut chart", "doughnut chart", "dataviz", "analytics", "dashboard"] },
       { title: "Waterfall", href: "/docs/components/waterfall", keywords: ["trace", "timing", "spans", "gantt", "network", "requests", "performance", "flame", "ai", "agent run"] },
       { title: "Code block", href: "/docs/components/code-block", keywords: ["code", "snippet", "terminal", "syntax highlighting", "shiki", "pre"] },
       { title: "Separator", href: "/docs/components/separator", keywords: ["divider", "rule", "hairline", "hr"] },

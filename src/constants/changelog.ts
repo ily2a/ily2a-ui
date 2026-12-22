@@ -20,6 +20,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-23",
+    added: [
+      "Sortable list: a list you put in order, by dragging an item or with the keyboard. The others glide out of its way, and screen readers hear each step.",
+      "Virtual list: a list of any length that renders only the rows in view. Rows can be any height, Find in page can reach every one, and it can load more at the end.",
+    ],
+    changed: [
+      "Chart draws pies and donuts too, with `type=\"pie\"` or `type=\"donut\"`: each row is a slice, and its share shows in the tooltip, in what screen readers hear, and in the table. Nothing in an older copy needs editing; add it again to get them.",
+    ],
+  },
+  {
     date: "2026-12-22",
     breaking: [
       {

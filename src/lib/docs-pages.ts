@@ -94,6 +94,8 @@ export const DOCS_PAGES: Record<string, () => Promise<PageModule>> = {
   "/docs/components/tooltip": () => import("@/app/docs/components/tooltip/page"),
   "/docs/components/trace": () => import("@/app/docs/components/trace/page"),
   "/docs/components/waterfall": () => import("@/app/docs/components/waterfall/page"),
+  "/docs/components/sortable-list": () => import("@/app/docs/components/sortable-list/page"),
+  "/docs/components/virtual-list": () => import("@/app/docs/components/virtual-list/page"),
   "/docs/installation": () => import("@/app/docs/installation/page"),
   "/docs/theming": () => import("@/app/docs/theming/page"),
 }

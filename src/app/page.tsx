@@ -36,6 +36,8 @@ import { SidebarWindowDemo } from "@/components/demos/sidebar-demo"
 import { OnboardingDemo } from "@/components/demos/steps-demo"
 import { TimelineDemo } from "@/components/demos/timeline-demo"
 import { MentionInputDemo } from "@/components/demos/mention-input-demo"
+import { SortableListDemo } from "@/components/demos/sortable-list-demo"
+import { VirtualListDemo } from "@/components/demos/virtual-list-demo"
 import { WaterfallDemo } from "@/components/demos/waterfall-demo"
 import { DoorBackground } from "@/registry/door-background/door-background"
 import { FileTree } from "@/registry/file-tree/file-tree"
@@ -407,6 +409,14 @@ export default async function Home() {
               <ItemRowDemo />
             </Showcase>
 
+            <Showcase name="Sortable list" space={244} note="Drag an item into place, or move it with the keys." href="/docs/components/sortable-list" box="[data-slot=sortable-list-item]">
+              <SortableListDemo />
+            </Showcase>
+
+            <Showcase name="Virtual list" space={224} note="Ten thousand rows, and only the ones in view rendered." href="/docs/components/virtual-list" box="[data-virtual-list]">
+              <VirtualListDemo className="h-56" />
+            </Showcase>
+
             <Showcase name="Empty" note="What a list shows when there's nothing in it." href="/docs/components/empty" box="[data-slot=empty]">
               <EmptyDemo />
             </Showcase>
@@ -419,7 +429,7 @@ export default async function Home() {
               <DataTableDemo />
             </Showcase>
 
-            <Showcase name="Chart" space={360} note="Line, area, and bar charts, with a tooltip that glides." href="/docs/components/chart" className="tab:col-span-2 xl:col-span-3">
+            <Showcase name="Chart" space={360} note="Line, area, bar, pie, and donut charts, with a tooltip that glides." href="/docs/components/chart" className="tab:col-span-2 xl:col-span-3">
               <ChartDemo />
             </Showcase>
 

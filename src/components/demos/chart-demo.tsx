@@ -18,11 +18,21 @@ const SERIES = [
   { key: "mobile", label: "Mobile" },
 ]
 
-const TYPES: ChartType[] = ["line", "area", "bar"]
-const NAMES: Record<ChartType, string> = { line: "Line", area: "Area", bar: "Bar" }
+// A whole split into parts, for a pie or a donut: months would make no sense as slices.
+const SOURCES = [
+  { source: "Search", visits: 4820 },
+  { source: "Direct", visits: 2960 },
+  { source: "Social", visits: 1740 },
+  { source: "Email", visits: 1080 },
+  { source: "Referral", visits: 640 },
+]
+
+const TYPES: ChartType[] = ["line", "area", "bar", "pie", "donut"]
+const NAMES: Record<ChartType, string> = { line: "Line", area: "Area", bar: "Bar", pie: "Pie", donut: "Donut" }
 
 export function ChartDemo() {
   const [type, setType] = useState<ChartType>("line")
+  const round = type === "pie" || type === "donut"
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <ToggleGroup
@@ -35,7 +45,11 @@ export function ChartDemo() {
           <Toggle key={each} value={each} className="px-3">{NAMES[each]}</Toggle>
         ))}
       </ToggleGroup>
-      <Chart type={type} aria-label="Visits by month" data={VISITS} x="month" series={SERIES} />
+      {round ? (
+        <Chart type={type} aria-label="Visits by source" data={SOURCES} x="source" series={[{ key: "visits", label: "Visits" }]} />
+      ) : (
+        <Chart type={type} aria-label="Visits by month" data={VISITS} x="month" series={SERIES} />
+      )}
     </div>
   )
 }
@@ -60,6 +74,19 @@ export function BarChartDemo() {
       x="week"
       series={[{ key: "signups", label: "Sign-ups" }]}
       className="h-56 w-full max-w-2xl"
+    />
+  )
+}
+
+export function DonutChartDemo() {
+  return (
+    <Chart
+      type="donut"
+      aria-label="Visits by source"
+      data={SOURCES}
+      x="source"
+      series={[{ key: "visits", label: "Visits" }]}
+      className="h-72 w-full max-w-md"
     />
   )
 }

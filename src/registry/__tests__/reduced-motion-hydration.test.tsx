@@ -51,6 +51,7 @@ describe("first render with reduced motion", () => {
   it.each<[string, ReactNode]>([
     ["Chart", <Chart key="ui" aria-label="Visits" data={[{ month: "Jan", visits: 3 }, { month: "Feb", visits: 5 }]} x="month" series={[{ key: "visits", label: "Visits" }]} />],
     ["Chart, bars", <Chart key="ui" type="bar" aria-label="Visits" data={[{ month: "Jan", visits: 3 }]} x="month" series={[{ key: "visits", label: "Visits" }]} />],
+    ["Chart, donut", <Chart key="ui" type="donut" aria-label="Visits" data={[{ source: "Search", visits: 3 }, { source: "Direct", visits: 5 }]} x="source" series={[{ key: "visits", label: "Visits" }]} />],
     ["Checkbox", <Checkbox key="ui" label="Releases" />],
     ["OTPInput", <OTPInput key="ui" label="Code" defaultValue="123" />],
     ["ColorPicker", <ColorPicker key="ui" label="Brand" presets={["teal"]} />],

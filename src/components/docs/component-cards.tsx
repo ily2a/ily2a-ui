@@ -20,6 +20,8 @@ import { ImageZoomDemo } from "@/components/demos/image-zoom-demo"
 import { ItemRowDemo } from "@/components/demos/item-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
 import { MentionInputDemo } from "@/components/demos/mention-input-demo"
+import { SortableListDemo } from "@/components/demos/sortable-list-demo"
+import { VirtualListDemo } from "@/components/demos/virtual-list-demo"
 import { WaterfallDemo } from "@/components/demos/waterfall-demo"
 import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
 import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
@@ -512,6 +514,16 @@ const CARDS: Record<string, Card> = {
     preview: <ItemRowDemo />,
     box: "[data-slot=item]",
   },
+  "Sortable list": {
+    note: "A list you put in order: drag an item, or move it with the keys. The others glide out of its way.",
+    preview: <SortableListDemo />,
+    box: "[data-slot=sortable-list-item]",
+  },
+  "Virtual list": {
+    note: "A list of any length that renders only the rows in view.",
+    preview: <VirtualListDemo className="h-56" />,
+    box: "[data-virtual-list]",
+  },
   Empty: {
     note: "What a list shows when there's nothing in it yet.",
     preview: <EmptyDemo />,
@@ -529,7 +541,7 @@ const CARDS: Record<string, Card> = {
     wide: true,
   },
   Chart: {
-    note: "Line, area, and bar charts in your theme's chart colours, with a tooltip that glides.",
+    note: "Line, area, bar, pie, and donut charts in your theme's chart colours, with a tooltip that glides.",
     preview: <ChartDemo />,
     figure: "[data-slot=chart] svg",
     wide: true,

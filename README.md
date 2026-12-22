@@ -122,10 +122,12 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): A frosted card, with a glow that follows you.
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A card for a project, whose picture melts into its text.
 - [Item](https://ui.ily2a.net/docs/components/item): A row with a picture, a title, a line of text, and actions.
+- [Sortable list](https://ui.ily2a.net/docs/components/sortable-list): A list you put in order, by dragging or with the keyboard.
+- [Virtual list](https://ui.ily2a.net/docs/components/virtual-list): A list of any length that renders only the rows in view, and Find in page can reach every one.
 - [Empty](https://ui.ily2a.net/docs/components/empty): What a list shows when there's nothing in it yet.
 - [Table](https://ui.ily2a.net/docs/components/table): Lines things up in columns: a header, the rows, and a total when there is one.
 - [Data table](https://ui.ily2a.net/docs/components/data-table): The Table, with columns that sort, a search, boxes to pick rows, and pages.
-- [Chart](https://ui.ily2a.net/docs/components/chart): Line, area, and bar charts in your theme's chart colours.
+- [Chart](https://ui.ily2a.net/docs/components/chart): Line, area, bar, pie, and donut charts in your theme's chart colours.
 - [Waterfall](https://ui.ily2a.net/docs/components/waterfall): Steps as bars on one time axis, with the steps each one started under it.
 - [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command, or a tool's result, with a title and a copy button.
 - [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.

@@ -2247,7 +2247,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Line, area, and bar charts in your theme's chart colours, with a tooltip that glides from point to point. No chart package.",
+      "description": "Line, area, bar, pie, and donut charts in your theme's chart colours, with a tooltip that glides from point to point. No chart package.",
       "docs": "Import it from `@/components/ily2a/chart`. Props and examples: https://ui.ily2a.net/docs/components/chart",
       "dependencies": [
         "motion@^15.0.2"
@@ -2838,6 +2838,64 @@
           "glass-border": "var(--border)",
           "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "switch-thumb": "color-mix(in oklab, var(--foreground) 35%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "A list you put in order: drag an item, or pick it up with Space and move it with the arrow keys. The others glide out of its way, and screen readers hear each step. Built on UI SDK's reorder behaviour.",
+      "docs": "Import it from `@/components/ily2a/sortable-list`. Props and examples: https://ui.ily2a.net/docs/components/sortable-list",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sortable-list/sortable-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/sortable-list.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual list",
+      "description": "A list of any length that renders only the rows in view, in a region that scrolls with a thumb in your theme. Rows can be any height, and Find in page can reach every one. Built on UI SDK's virtualizer and Scroll Area.",
+      "docs": "Import it from `@/components/ily2a/virtual-list`. Props and examples: https://ui.ily2a.net/docs/components/virtual-list",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/virtual-list/virtual-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/virtual-list.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "scrollbar-hover": "color-mix(in oklab, var(--foreground) 15%, transparent)"
+        },
+        "dark": {
+          "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "scrollbar-hover": "color-mix(in oklab, var(--foreground) 15%, transparent)"
         }
       }
     },

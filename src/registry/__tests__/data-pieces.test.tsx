@@ -148,4 +148,40 @@ describe("Chart", () => {
     render(<Chart aria-label="Visits" data={[]} x="month" series={series} empty="No visits yet." />)
     screen.getByText("No visits yet.")
   })
+
+  describe("as a pie or a donut", () => {
+    const sources = [
+      { source: "Search", visits: 50 },
+      { source: "Direct", visits: 30 },
+      { source: "Social", visits: 20 },
+    ]
+    const visits = [{ key: "visits", label: "Visits" }]
+
+    it("reads each slice with its share, clockwise from the first", async () => {
+      render(<Chart type="pie" aria-label="Visits by source" data={sources} x="source" series={visits} format={(n) => `${n}`} />)
+      const plot = screen.getByRole("slider", { name: "Visits by source" })
+      expect(plot.getAttribute("aria-valuetext")).toBe("Search: Visits 50, 50% of the total")
+      act(() => plot.focus())
+      await act(async () => void fireEvent.keyDown(plot, { key: "ArrowRight" }))
+      expect(plot.getAttribute("aria-valuetext")).toBe("Direct: Visits 30, 30% of the total")
+      await act(async () => void fireEvent.keyDown(plot, { key: "End" }))
+      expect(plot.getAttribute("aria-valuenow")).toBe("3")
+    })
+
+    it("has each slice's share in its table, and only the first series", () => {
+      render(
+        <Chart type="donut" aria-label="Visits by source" data={sources} x="source" series={[...visits, { key: "other", label: "Other" }]} />,
+      )
+      const table = screen.getByRole("table", { name: "Visits by source" })
+      expect(within(table).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual(["source", "Visits", "Share"])
+      expect(within(table).getByRole("rowheader", { name: "Social" }).closest("tr")?.textContent).toBe("Social2020%")
+    })
+
+    it("says so when every slice is empty", () => {
+      const none = sources.map((row) => ({ ...row, visits: 0 }))
+      render(<Chart type="pie" aria-label="Visits by source" data={none} x="source" series={visits} empty="No visits yet." />)
+      screen.getByText("No visits yet.")
+      expect(screen.getByRole("slider", { name: "Visits by source" }).tabIndex).toBe(-1)
+    })
+  })
 })
