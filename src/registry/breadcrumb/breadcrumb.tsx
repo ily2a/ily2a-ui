@@ -26,7 +26,7 @@ export function Breadcrumb({ label = "Breadcrumb", className, children }: Breadc
   const items = Children.toArray(children).filter(isValidElement)
   return (
     <nav aria-label={label} data-slot="breadcrumb" className={cn("w-fit max-w-full min-w-0", className)}>
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+      <ol role="list" className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((item, index) => (
           <li key={item.key} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
             {item}

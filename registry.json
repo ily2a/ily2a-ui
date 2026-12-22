@@ -569,7 +569,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "An app's panel of links beside the page. It closes to its icons, a thumb slides to the page you're on, and in a narrow layout it's a drawer. Built on UI SDK's Drawer and the ily2a Button, Toggle and Tooltip.",
+      "description": "An app's panel of links beside the page. It closes to its icons, a thumb slides to the page you're on, and in a narrow layout it's a drawer. Built on UI SDK's Drawer and the ily2a Button, Toggle, and Tooltip.",
       "docs": "Import it from `@/components/ily2a/sidebar`. Props and examples: https://ui.ily2a.net/docs/components/sidebar\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1115,6 +1115,46 @@
       }
     },
     {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "A text field where @, /, or any character you choose brings up suggestions at the caret, and a pick lands as a chip that moves and deletes as one piece. Commands can ask for what comes after them. Built on UI SDK's Token Input and Trigger Menu.",
+      "docs": "Import it from `@/components/ily2a/mention-input`. Props and examples: https://ui.ily2a.net/docs/components/mention-input\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/mention-input/mention-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/mention-input.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "field-border": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
+      }
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -1205,7 +1245,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "A slider for one value or a range, with a label, a format and an error. Its thumb stretches round its number while it's held. Built on UI SDK's Slider and Field.",
+      "description": "A slider for one value or a range, with a label, a format, and an error. Its thumb stretches round its number while it's held. Built on UI SDK's Slider and Field.",
       "docs": "Import it from `@/components/ily2a/slider`. Props and examples: https://ui.ily2a.net/docs/components/slider",
       "dependencies": [
         "motion@^15.0.2",
@@ -1354,6 +1394,35 @@
       }
     },
     {
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "Time input",
+      "description": "The ily2a Input's floating label on a field you type a time in, a part at a time, on the clock of the reader's language. Arrow keys step each part. Built on UI SDK's Time Input.",
+      "docs": "Import it from `@/components/ily2a/time-input`. Props and examples: https://ui.ily2a.net/docs/components/time-input",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/time-input/time-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/time-input.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        },
+        "dark": {
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)"
+        }
+      }
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -1443,7 +1512,7 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
-      "description": "Buttons, links, toggles and menus in one glass bar with one tab stop: the arrow keys move between them. Built on UI SDK's Toolbar and the ily2a Toggle.",
+      "description": "Buttons, links, toggles, and menus in one glass bar with one tab stop: the arrow keys move between them. Built on UI SDK's Toolbar and the ily2a Toggle.",
       "docs": "Import it from `@/components/ily2a/toolbar`. Props and examples: https://ui.ily2a.net/docs/components/toolbar",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1561,7 +1630,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Slides you swipe, drag or step through, or that turn on their own. A marker follows your finger. Built on UI SDK's Carousel.",
+      "description": "Slides you swipe, drag, or step through, or that turn on their own. A marker follows your finger. Built on UI SDK's Carousel.",
       "docs": "Import it from `@/components/ily2a/carousel`. Props and examples: https://ui.ily2a.net/docs/components/carousel",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1659,7 +1728,7 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "An app's menus in a row, like File, Edit and View, with one tab stop. A thumb slides under the open one as you move along. Built on UI SDK's Menubar and the ily2a Dropdown menu.",
+      "description": "An app's menus in a row, like File, Edit, and View, with one tab stop. A thumb slides under the open one as you move along. Built on UI SDK's Menubar and the ily2a Dropdown menu.",
       "docs": "Import it from `@/components/ily2a/menubar`. Props and examples: https://ui.ily2a.net/docs/components/menubar\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.26",
@@ -1920,7 +1989,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "A short message that comes and goes: saved, sent, failed. Toasts stack, swipe away and follow a promise, with the copy button's tick. Built on UI SDK's Toast.",
+      "description": "A short message that comes and goes: saved, sent, failed. Toasts stack, swipe away, and follow a promise, with the copy button's tick. Built on UI SDK's Toast.",
       "docs": "Import it from `@/components/ily2a/toast`. Props and examples: https://ui.ily2a.net/docs/components/toast\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
       "dependencies": [
         "motion@^15.0.2",
@@ -2178,7 +2247,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Line, area and bar charts in your theme's chart colours, with a tooltip that glides from point to point. No chart package.",
+      "description": "Line, area, and bar charts in your theme's chart colours, with a tooltip that glides from point to point. No chart package.",
       "docs": "Import it from `@/components/ily2a/chart`. Props and examples: https://ui.ily2a.net/docs/components/chart",
       "dependencies": [
         "motion@^15.0.2"
@@ -2285,7 +2354,7 @@
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
-      "description": "A row with a picture or an icon, a title, a line of text and actions. A link in its title makes the whole row a link.",
+      "description": "A row with a picture or an icon, a title, a line of text, and actions. A link in its title makes the whole row a link.",
       "docs": "Import it from `@/components/ily2a/item`. Props and examples: https://ui.ily2a.net/docs/components/item",
       "files": [
         {
@@ -2311,7 +2380,7 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code block",
-      "description": "Code, terminal output or a tool's result, with a title and a copy button. Highlighting comes in your theme's colours. Built on the ily2a Copy button.",
+      "description": "Code, terminal output, or a tool's result, with a title and a copy button. Highlighting comes in your theme's colours. Built on the ily2a Copy button.",
       "docs": "Import it from `@/components/ily2a/code-block`. Props and examples: https://ui.ily2a.net/docs/components/code-block",
       "registryDependencies": [
         "@ily2a/copy-button"
@@ -2739,6 +2808,36 @@
             "opacity": "0.35",
             "scale": "0.7"
           }
+        }
+      }
+    },
+    {
+      "name": "waterfall",
+      "type": "registry:ui",
+      "title": "Waterfall",
+      "description": "Steps as bars on one time axis: when each started, how long it took, and the steps it started, which open from a chevron. One tab stop, then the arrow keys. Built on UI SDK's Waterfall.",
+      "docs": "Import it from `@/components/ily2a/waterfall`. Props and examples: https://ui.ily2a.net/docs/components/waterfall",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/waterfall/waterfall.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/waterfall.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 45%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "switch-thumb": "color-mix(in oklab, var(--foreground) 35%, transparent)"
         }
       }
     },

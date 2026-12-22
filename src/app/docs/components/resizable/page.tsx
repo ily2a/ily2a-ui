@@ -55,7 +55,7 @@ export function Workspace() {
       a11y={
         <>
           <li>The WAI-ARIA window splitter pattern: each handle is a named separator you can focus, and its value is the size of the panel before it.</li>
-          <li>The arrow keys move it, Shift with an arrow a bigger step, Home and End as far as it goes. Enter folds a collapsible panel away and back.</li>
+          <li>The arrow keys move it, Shift with an arrow a bigger step, and Home and End as far as it goes. Enter folds a collapsible panel away and back.</li>
           <li>A folded panel&apos;s content leaves the tab order and the accessibility tree.</li>
           <li>The line lights up while you can take it and while you hold it. In Windows High Contrast it takes the system&apos;s colours.</li>
           <li>With reduced motion on, a key press moves the panels at once.</li>

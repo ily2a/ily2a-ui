@@ -30,6 +30,9 @@ import { Spinner } from "@/registry/spinner/spinner"
 import { TextReveal } from "@/registry/text-reveal/text-reveal"
 import { Switch } from "@/registry/switch/switch"
 import { TagInput } from "@/registry/tag-input/tag-input"
+import { Textarea } from "@/registry/textarea/textarea"
+import { TimeInput } from "@/registry/time-input/time-input"
+import { MentionInput } from "@/registry/mention-input/mention-input"
 
 const motion = vi.hoisted(() => ({ reduced: false }))
 vi.mock("motion/react", async (original) => ({
@@ -84,6 +87,10 @@ describe("first render with reduced motion", () => {
     ["FloatingNav", <FloatingNav key="ui" items={[{ label: "Work", href: "#work" }, { label: "About", href: "/about" }]} />],
     ["GitHubLink", <GitHubLink key="ui" handle="ily2a" activity={null}>GitHub</GitHubLink>],
     ["Input", <Input key="ui" label="Email" defaultValue="a@b.co" />],
+    // The fields below read it through the floating label they share with the Input.
+    ["Textarea", <Textarea key="ui" label="Message" defaultValue="Hi" />],
+    ["TimeInput", <TimeInput key="ui" label="Opens at" defaultValue="09:30" hourCycle={24} />],
+    ["MentionInput", <MentionInput key="ui" label="Comment" triggers={[{ char: "@", items: ["Ana"] }]} />],
     ["RadioGroup", <RadioGroup key="ui" aria-label="Size" defaultValue="s"><Radio value="s" label="Small" /><Radio value="m" label="Medium" /></RadioGroup>],
     ["Select", <Select key="ui" label="Role" items={["Design", "Code"]} defaultValue="Code" />],
     ["Slider", <Slider key="ui" label="Volume" defaultValue={40} />],

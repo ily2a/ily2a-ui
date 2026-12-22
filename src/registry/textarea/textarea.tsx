@@ -100,8 +100,9 @@ export function Textarea({
             className={cn(
               FIELD_CONTROL,
               // See-through borders stand in for the space above and below: text scrolls out of sight under
-              // them, so it never runs into the floated label.
-              "max-h-80 min-h-30 resize-none border-y-[12px] border-transparent py-0",
+              // them, so it never runs into the floated label. High Contrast paints borders, so there they take the
+              // colour it gives the field.
+              "max-h-80 min-h-30 resize-none border-y-[12px] border-transparent py-0 forced-colors:border-[Canvas]",
             )}
           />
           {decoration}

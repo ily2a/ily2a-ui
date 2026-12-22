@@ -19,6 +19,8 @@ import { CropperDemo } from "@/components/demos/cropper-demo"
 import { ImageZoomDemo } from "@/components/demos/image-zoom-demo"
 import { ItemRowDemo } from "@/components/demos/item-demo"
 import { DatePickerDemo } from "@/components/demos/date-picker-demo"
+import { MentionInputDemo } from "@/components/demos/mention-input-demo"
+import { WaterfallDemo } from "@/components/demos/waterfall-demo"
 import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
 import { CollapsibleDemo } from "@/components/demos/collapsible-demo"
 import { ContactFormDemo } from "@/components/demos/contact-form-demo"
@@ -75,6 +77,7 @@ import { Tabs, TabsList, TabsTab } from "@/registry/tabs/tabs"
 import { TextLink } from "@/registry/text-link/text-link"
 import { Textarea } from "@/registry/textarea/textarea"
 import { Timeline, TimelineConnector, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from "@/registry/timeline/timeline"
+import { TimeInput } from "@/registry/time-input/time-input"
 import { Trace, TraceStep } from "@/registry/trace/trace"
 
 const FIELD = "w-full max-w-64"
@@ -114,7 +117,7 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=button-group]",
   },
   Toolbar: {
-    note: "Buttons, toggles and menus in one bar, with one tab stop.",
+    note: "Buttons, toggles, and menus in one bar, with one tab stop.",
     preview: <FormatToolbarDemo />,
     box: "[role=toolbar]",
   },
@@ -166,6 +169,11 @@ const CARDS: Record<string, Card> = {
     preview: <TagDemo />,
     box: "[data-slot=combobox-chips]",
   },
+  "Mention input": {
+    note: "Type @ for people or / for a command, and your pick lands as a chip in the text.",
+    preview: <MentionInputDemo />,
+    box: "[data-slot=token-input-editor]",
+  },
   "Color picker": {
     note: "Drag to a colour, or type one. The thumb is a drop of it, and swells while you hold it.",
     preview: <ColorPickerDemo />,
@@ -185,6 +193,11 @@ const CARDS: Record<string, Card> = {
     note: "A field you type a date in, with a calendar to pick it from. One date, or a start and an end.",
     preview: <DatePickerDemo />,
     box: "input",
+  },
+  "Time input": {
+    note: "A time typed a part at a time, on the clock of the reader's language.",
+    preview: <TimeInput label="Meeting time" defaultValue="09:30" className={FIELD} />,
+    box: "[data-slot=time-input]",
   },
   Calendar: {
     note: "A month of days, with a fill that slides to the one you pick.",
@@ -495,7 +508,7 @@ const CARDS: Record<string, Card> = {
     box: "div",
   },
   Item: {
-    note: "A row with a picture, a title, a line of text and actions.",
+    note: "A row with a picture, a title, a line of text, and actions.",
     preview: <ItemRowDemo />,
     box: "[data-slot=item]",
   },
@@ -516,13 +529,19 @@ const CARDS: Record<string, Card> = {
     wide: true,
   },
   Chart: {
-    note: "Line, area and bar charts in your theme's chart colours, with a tooltip that glides.",
+    note: "Line, area, and bar charts in your theme's chart colours, with a tooltip that glides.",
     preview: <ChartDemo />,
     figure: "[data-slot=chart] svg",
     wide: true,
   },
+  Waterfall: {
+    note: "Steps as bars on one time axis: what ran at the same time, and what held the rest up.",
+    preview: <WaterfallDemo className="max-w-xl" />,
+    parts: { row: "[data-slot=waterfall-row]", bar: "[data-slot=waterfall-bar] > span" },
+    wide: true,
+  },
   "Code block": {
-    note: "Code, a command or a tool's result, with a title and a copy button.",
+    note: "Code, a command, or a tool's result, with a title and a copy button.",
     preview: <CodeBlockDemo />,
     box: "[data-slot=code-block]",
     wide: true,
@@ -661,7 +680,7 @@ const CARDS: Record<string, Card> = {
 export function ComponentCards() {
   const items = COMPONENT_GROUPS.flatMap((group) => group.items)
   return (
-    <ul className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
+    <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
       {items.map(({ title, href }) => {
         const card = CARDS[title]
         if (!card) throw new Error(`${title} is in the docs nav but has no card in component-cards.tsx`)

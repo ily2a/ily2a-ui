@@ -239,13 +239,13 @@ export function DataTable<Row>({
                       }}
                       className={cn(
                         "-mx-2 -my-1 inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 font-medium outline-none select-none",
-                        "transition-colors duration-150 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground motion-reduce:transition-none",
+                        "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
                         "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-                        column.align === "end" && "flex-row-reverse",
                       )}
                     >
+                      {column.align === "end" && <SortArrows direction={direction} />}
                       {column.header}
-                      <SortArrows direction={direction} />
+                      {column.align !== "end" && <SortArrows direction={direction} />}
                     </button>
                   ) : (
                     column.header

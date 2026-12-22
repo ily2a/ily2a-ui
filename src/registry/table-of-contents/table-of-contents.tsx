@@ -106,7 +106,7 @@ export function TableOfContents({ items, label = "On this page", offset = 96, cl
       <p id={titleId} className="text-[11px] leading-[1.5] font-medium tracking-[0.07em] text-muted-foreground uppercase">
         {label}
       </p>
-      <ul>
+      <ul role="list">
         {items.map(({ id, title, level = 2 }) => (
           <li key={id}>
             <a

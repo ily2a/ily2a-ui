@@ -423,7 +423,8 @@ export function Blueprint({ box, parts = NO_PARTS, figure, still = false, reveal
       observer.disconnect()
       clearTimeout(settled)
     }
-  }, [live, box, parts, figure])
+    // Again once what's in it loads: it can fill the height kept for it exactly, and then no size changes.
+  }, [live, box, parts, figure, near])
 
   // A menu or dialog opened from the card keeps it real until it closes. These events don't bubble.
   useEffect(() => {

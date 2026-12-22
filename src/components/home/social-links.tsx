@@ -34,7 +34,7 @@ const PROFILES: { label: string; href: string; handle: string; shapes: Shape[]; 
 /** Where to find the author: each icon and handle is one link to the profile. */
 export function SocialLinks() {
   return (
-    <ul className="flex flex-wrap gap-x-6 tab:gap-x-10">
+    <ul role="list" className="flex flex-wrap gap-x-6 tab:gap-x-10">
       {PROFILES.map(({ label, href, handle, shapes, nudge }) => (
         <li key={label}>
           <a

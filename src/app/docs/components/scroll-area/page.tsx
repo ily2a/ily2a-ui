@@ -16,7 +16,7 @@ export default function ScrollAreaPage() {
       title="Scroll area"
       description={DESCRIPTION}
       tags={["UI SDK", "shadcn registry"]}
-      lead="Give it a height. The thumb shows while there's more, and stands out under a mouse. The wheel, a swipe and the arrow keys scroll it the usual way. For a chat that follows its end, use Conversation."
+      lead="Give it a height. The thumb shows while there's more, and stands out under a mouse. The wheel, a swipe, and the arrow keys scroll it the usual way. For a chat that follows its end, use Conversation."
       preview={<ScrollAreaDemo />}
       previewClassName="items-stretch"
       previewCode={`<ScrollArea label="Release notes" className="h-48">
@@ -50,7 +50,7 @@ export function Notes({ notes }: { notes: Note[] }) {
         <>
           <li>The scrolling part is a region with the label you pass.</li>
           <li>The thumb is hidden from screen readers. They scroll the region.</li>
-          <li>When nothing inside can be tabbed to, the region itself is a tab stop, and the arrow keys, Page Up, Page Down, Home and End scroll it.</li>
+          <li>When nothing inside can be tabbed to, the region itself is a tab stop, and the arrow keys, Page Up, Page Down, Home, and End scroll it.</li>
           <li>The thumb changes on hover only with a mouse or trackpad. With reduced motion on, it appears at once.</li>
         </>
       }

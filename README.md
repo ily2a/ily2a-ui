@@ -6,7 +6,7 @@ Animated React components, made by [Ily Ameur](https://ily2a.net), design engine
 
 **[See them all live at ui.ily2a.net](https://ui.ily2a.net)**
 
-![The button, OTP input and slider, each drawn as a blueprint that turns into the real component under the mouse](.github/readme/components.webp)
+![The button, OTP input, and slider, each drawn as a blueprint that turns into the real component under the mouse](.github/readme/components.webp)
 
 ## Install
 
@@ -53,7 +53,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [GitHub link](https://ui.ily2a.net/docs/components/link#github-link): Your year of contributions, on hover.
 - [Toggle](https://ui.ily2a.net/docs/components/toggle): Stays on. In a group, a thumb slides to your pick.
 - [Button group](https://ui.ily2a.net/docs/components/button-group): Joins a few buttons into one control.
-- [Toolbar](https://ui.ily2a.net/docs/components/toolbar): Buttons, toggles and menus in one bar, with one tab stop.
+- [Toolbar](https://ui.ily2a.net/docs/components/toolbar): Buttons, toggles, and menus in one bar, with one tab stop.
 
 ### Forms
 
@@ -69,6 +69,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Combobox](https://ui.ily2a.net/docs/components/combobox): The Select, but you can type in it.
 - [Autocomplete](https://ui.ily2a.net/docs/components/autocomplete): Suggests as you type, and keeps what you typed.
 - [Tag input](https://ui.ily2a.net/docs/components/tag-input): What you type closes into a tag.
+- [Mention input](https://ui.ily2a.net/docs/components/mention-input): Type @ for people or / for a command, and your pick lands as a chip.
 - [Checkbox](https://ui.ily2a.net/docs/components/checkbox): On or off, a mixed state, and groups. The tick draws itself.
 - [Radio group](https://ui.ily2a.net/docs/components/radio-group): One choice out of a few.
 - [Switch](https://ui.ily2a.net/docs/components/switch): For a setting that's on or off.
@@ -76,6 +77,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Number input](https://ui.ily2a.net/docs/components/number-input): A number you type or step, in any locale.
 - [Rating](https://ui.ily2a.net/docs/components/rating): Stars that draw as you point, and fill when you pick.
 - [Date picker](https://ui.ily2a.net/docs/components/date-picker): Type a date, or pick it. A start and an end too.
+- [Time input](https://ui.ily2a.net/docs/components/time-input): A time typed a part at a time, on the clock of the reader's language.
 - [Calendar](https://ui.ily2a.net/docs/components/calendar): A month of days, for one date or a range.
 - [Color picker](https://ui.ily2a.net/docs/components/color-picker): Drag to a colour, or type one.
 - [File upload](https://ui.ily2a.net/docs/components/file-upload): Drop files, with a ring for how far each one has gone.
@@ -119,12 +121,13 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 
 - [Glass card](https://ui.ily2a.net/docs/components/card#glass-card): A frosted card, with a glow that follows you.
 - [Project card](https://ui.ily2a.net/docs/components/card#project-card): A card for a project, whose picture melts into its text.
-- [Item](https://ui.ily2a.net/docs/components/item): A row with a picture, a title, a line of text and actions.
+- [Item](https://ui.ily2a.net/docs/components/item): A row with a picture, a title, a line of text, and actions.
 - [Empty](https://ui.ily2a.net/docs/components/empty): What a list shows when there's nothing in it yet.
 - [Table](https://ui.ily2a.net/docs/components/table): Lines things up in columns: a header, the rows, and a total when there is one.
 - [Data table](https://ui.ily2a.net/docs/components/data-table): The Table, with columns that sort, a search, boxes to pick rows, and pages.
-- [Chart](https://ui.ily2a.net/docs/components/chart): Line, area and bar charts in your theme's chart colours.
-- [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command or a tool's result, with a title and a copy button.
+- [Chart](https://ui.ily2a.net/docs/components/chart): Line, area, and bar charts in your theme's chart colours.
+- [Waterfall](https://ui.ily2a.net/docs/components/waterfall): Steps as bars on one time axis, with the steps each one started under it.
+- [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command, or a tool's result, with a title and a copy button.
 - [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.
 - [Scroll area](https://ui.ily2a.net/docs/components/scroll-area): A region that scrolls, with a thumb in your theme.
 - [Resizable](https://ui.ily2a.net/docs/components/resizable): Panels with a line between them that you drag, or move with the keys.
@@ -134,7 +137,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Collapsible](https://ui.ily2a.net/docs/components/collapsible): One panel that opens and closes to the height of what's in it.
 - [Steps](https://ui.ily2a.net/docs/components/steps): Numbered steps, joined by a line that fills as each one is done, down or across. A Stepper makes them buttons you move between.
 - [Timeline](https://ui.ily2a.net/docs/components/timeline): What happened and when, down or across: a changelog, a CV, a project's milestones.
-- [Carousel](https://ui.ily2a.net/docs/components/carousel): Slides you swipe, drag or step through.
+- [Carousel](https://ui.ily2a.net/docs/components/carousel): Slides you swipe, drag, or step through.
 - [Image zoom](https://ui.ily2a.net/docs/components/image-zoom): A picture that opens to the whole screen from where it sits.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Middle truncate](https://ui.ily2a.net/docs/components/middle-truncate): Keeps both ends of a long name: invoice-2026…final.pdf.

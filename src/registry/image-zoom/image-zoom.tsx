@@ -149,7 +149,7 @@ export function ImageZoom({ children, zoomSrc, caption, closeLabel = "Close", cl
           className={cn(
             "absolute end-3 top-3 grid size-11 cursor-pointer place-items-center rounded-md bg-(--surface-blur) text-muted-foreground outline-none backdrop-blur-xl active:scale-95",
             BESIDE,
-            "transition-[color,scale,opacity] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
+            "transition-[scale,opacity] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
           )}
         >
           {/* Hugeicons cancel-01. */}

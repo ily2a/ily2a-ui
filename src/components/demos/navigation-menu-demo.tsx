@@ -10,7 +10,7 @@ import {
 } from "@/registry/navigation-menu/navigation-menu"
 
 const COMPONENTS = [
-  { title: "Button", href: "/docs/components/button", description: "Ten looks, three heights and a press that gives." },
+  { title: "Button", href: "/docs/components/button", description: "Ten looks, three heights, and a press that gives." },
   { title: "Dialog", href: "/docs/components/dialog", description: "On a phone, a sheet you drag down." },
   { title: "Tabs", href: "/docs/components/tabs", description: "A thumb that slides to your pick." },
   { title: "Toast", href: "/docs/components/toast", description: "Saved, sent, failed, with the same tick." },
@@ -29,7 +29,7 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-[min(34rem,calc(100vw-3rem))] grid-cols-2 gap-1">
+            <ul role="list" className="grid w-[min(34rem,calc(100vw-3rem))] grid-cols-2 gap-1">
               {COMPONENTS.map((link) => (
                 <li key={link.href}>
                   <NavigationMenuLink href={link.href} description={link.description}>
@@ -43,7 +43,7 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-72 gap-1">
+            <ul role="list" className="grid w-72 gap-1">
               {GUIDES.map((link) => (
                 <li key={link.href}>
                   <NavigationMenuLink href={link.href} description={link.description}>

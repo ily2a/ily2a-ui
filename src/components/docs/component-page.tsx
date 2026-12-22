@@ -8,7 +8,7 @@ import { REGISTRY_URL } from "@/constants/site"
 
 export function Tags({ tags }: { tags: string[] }) {
   return (
-    <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Built with">
+    <ul role="list" className="flex flex-wrap gap-1.5 pt-1" aria-label="Built with">
       {tags.map((tag) => (
         <li key={tag} className="rounded-chip border border-tag-border px-3 py-1.25 text-tag">{tag}</li>
       ))}

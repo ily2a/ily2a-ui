@@ -5,7 +5,7 @@ import { ItemPage } from "@/components/docs/component-page"
 import { Code, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 
-const DESCRIPTION = "Code, terminal output or a tool's result, with a title and a copy button. Highlighting comes in your theme's colours."
+const DESCRIPTION = "Code, terminal output, or a tool's result, with a title and a copy button. Highlighting comes in your theme's colours."
 
 export const metadata: Metadata = { title: "Code block", description: DESCRIPTION }
 

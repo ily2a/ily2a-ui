@@ -140,7 +140,7 @@ export function FloatingNav({
       )}
     >
       {start && <div className="flex shrink-0 items-center">{start}</div>}
-      <ul className="flex shrink-0 items-center gap-1 @lg:gap-2">
+      <ul role="list" className="flex shrink-0 items-center gap-1 @lg:gap-2">
         {items.map((item) => {
           const isCurrent = current === item.href
           return (

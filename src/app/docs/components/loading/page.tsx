@@ -81,7 +81,7 @@ export default function LoadingPage() {
         </Subsection>
         <Subsection
           title="Only when it's slow"
-          lead="Quick work shouldn't flash a spinner. useShowSpinner turns true once the work has taken 300ms, and stays true at least 500ms. Wrap work you start yourself in holdSpinner: it settles with the work, but once a spinner has shown, not before it has stayed, so the result takes its place rather than flashing past it. The Button, OTP input, File upload and Contact form do both already."
+          lead="Quick work shouldn't flash a spinner. useShowSpinner turns true once the work has taken 300ms, and stays true at least 500ms. Wrap work you start yourself in holdSpinner: it settles with the work, but once a spinner has shown, not before it has stayed, so the result takes its place rather than flashing past it. The Button, OTP input, File upload, and Contact form do both already."
         >
           <CodeBlock
             code={`import { Spinner, holdSpinner, useShowSpinner } from "@/components/ily2a/spinner"

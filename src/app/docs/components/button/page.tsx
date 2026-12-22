@@ -104,7 +104,7 @@ export default function ButtonPage() {
       description={DESCRIPTION}
       sections={SECTIONS}
       intro={
-        <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Built with">
+        <ul role="list" className="flex flex-wrap gap-1.5 pt-1" aria-label="Built with">
           {["UI SDK", "Motion 15", "shadcn registry"].map((tag) => (
             <li key={tag} className="rounded-chip border border-tag-border px-3 py-1.25 text-tag">{tag}</li>
           ))}

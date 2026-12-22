@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { ToolbarDemo } from "@/components/demos/toolbar-demo"
 import { ItemPage } from "@/components/docs/component-page"
 
-const DESCRIPTION = "Buttons, toggles and menus in one bar, with one tab stop: the arrow keys move between them."
+const DESCRIPTION = "Buttons, toggles, and menus in one bar, with one tab stop: the arrow keys move between them."
 
 export const metadata: Metadata = { title: "Toolbar", description: DESCRIPTION }
 
@@ -54,10 +54,10 @@ export function Tools({ onSave }: { onSave: () => void }) {
   )
 }`}
       usageLabel="components/tools.tsx"
-      propsLead={<>Also takes UI SDK&apos;s Toolbar props: orientation, loop, disabled. ToolbarButton, ToolbarLink and ToolbarGroup take disabled too, and ToolbarToggleGroup takes the Toggle group&apos;s props.</>}
+      propsLead={<>Also takes UI SDK&apos;s Toolbar props: orientation, loop, disabled. ToolbarButton, ToolbarLink, and ToolbarGroup take disabled too, and ToolbarToggleGroup takes the Toggle group&apos;s props.</>}
       props={[
         { name: "aria-label", type: "string", default: "–", description: "Names the toolbar, like \"Formatting\". Required." },
-        { name: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "36, 44 or 56px tall. Its buttons and toggle groups follow." },
+        { name: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "36, 44, or 56px tall. Its buttons and toggle groups follow." },
         { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "A column, like a canvas's tools. Up and Down move along it then." },
         { name: "render", type: "ReactElement", default: "–", description: "On a ToolbarButton: a menu's trigger, to open the menu from it." },
       ]}
@@ -66,7 +66,7 @@ export function Tools({ onSave }: { onSave: () => void }) {
           <li>The WAI-ARIA toolbar pattern: one Tab stop, then the arrow keys between controls, and Home and End to the first and last.</li>
           <li>Moving never presses a toggle. Space or Enter does.</li>
           <li>A disabled control stays reachable, so you can hear it&apos;s there and off.</li>
-          <li>A button that opens a menu opens it with Enter, Space or the Down arrow, and focus comes back to it when the menu closes.</li>
+          <li>A button that opens a menu opens it with Enter, Space, or the Down arrow, and focus comes back to it when the menu closes.</li>
           <li>Name a button that only has an icon with aria-label, and a toggle group too.</li>
         </>
       }

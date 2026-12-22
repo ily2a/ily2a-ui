@@ -23,7 +23,7 @@ export default function NavigationMenuPage() {
       <NavigationMenuContent>
         <ul className="grid w-[34rem] grid-cols-2 gap-1">
           <li>
-            <NavigationMenuLink href="/docs/components/button" description="Ten looks, three heights and a press that gives.">
+            <NavigationMenuLink href="/docs/components/button" description="Ten looks, three heights, and a press that gives.">
               Button
             </NavigationMenuLink>
           </li>

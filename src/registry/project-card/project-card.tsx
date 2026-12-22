@@ -86,7 +86,7 @@ function unwrap(node: ReactElement<Record<string, unknown>> | undefined) {
 function TagList({ tags, className }: { tags: string[]; className?: string }) {
   if (!tags.length) return null
   return (
-    <ul className={cn("flex flex-wrap gap-1.5", className)}>
+    <ul role="list" className={cn("flex flex-wrap gap-1.5", className)}>
       {tags.map((tag) => (
         <li key={tag} className="rounded-lg bg-primary px-3 py-1.25 text-sm leading-[1.4] font-medium tracking-[-0.01em] text-primary-foreground">
           {tag}

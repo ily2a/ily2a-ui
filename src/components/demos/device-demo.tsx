@@ -18,7 +18,7 @@ export function Checklist() {
           <p className="text-40 font-bold -tracking-1 @3xl:text-[64px]">Launch day</p>
           <p className="text-20 text-muted-foreground @3xl:text-32">{done.length} of {TASKS.length} done</p>
         </div>
-        <ul className="flex flex-col gap-3">
+        <ul role="list" className="flex flex-col gap-3">
           {TASKS.map((task) => {
             const checked = done.includes(task)
             return (

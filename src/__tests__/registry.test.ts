@@ -137,6 +137,13 @@ describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path)))
     expect(named).toEqual([])
   })
 
+  it('reads a state from its own part, not from in-data-[…]', () => {
+    // in-* matches any ancestor, and a dialog, drawer or panel around the item carries data-open too (a Combobox's
+    // arrow turned in an open Dialog). Name a group on the part instead: group/arrow, group-data-[open]/arrow:.
+    const any = source.match(/\bin-data-\[(?:open|closed|checked|unchecked|selected|pressed|expanded|active|highlighted|disabled)\]:/g) ?? []
+    expect(any).toEqual([])
+  })
+
   it('uses shadcn colour variables, never raw colours', () => {
     // bg-primary, text-muted-foreground, var(--ring)… pick up the installing app's theme.
     const raw = source.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/gi) ?? []

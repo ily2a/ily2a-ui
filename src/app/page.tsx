@@ -10,6 +10,7 @@ import { Breadcrumb, BreadcrumbItem } from "@/registry/breadcrumb/breadcrumb"
 import { Fieldset, FieldsetRow } from "@/registry/fieldset/fieldset"
 import { Input } from "@/registry/input/input"
 import { NativeSelect } from "@/registry/native-select/native-select"
+import { TimeInput } from "@/registry/time-input/time-input"
 import { ButtonGroupDemo } from "@/components/demos/button-group-demo"
 import { ChartDemo } from "@/components/demos/chart-demo"
 import { DataTableDemo } from "@/components/demos/data-table-demo"
@@ -34,6 +35,8 @@ import { ShimmerDemo } from "@/components/demos/shimmer-demo"
 import { SidebarWindowDemo } from "@/components/demos/sidebar-demo"
 import { OnboardingDemo } from "@/components/demos/steps-demo"
 import { TimelineDemo } from "@/components/demos/timeline-demo"
+import { MentionInputDemo } from "@/components/demos/mention-input-demo"
+import { WaterfallDemo } from "@/components/demos/waterfall-demo"
 import { DoorBackground } from "@/registry/door-background/door-background"
 import { FileTree } from "@/registry/file-tree/file-tree"
 import { fetchGitHubActivity } from "@/registry/github-link/github-activity"
@@ -129,7 +132,7 @@ export default async function Home() {
           </div>
 
           {/* A phone gets the first eight: all of them in one column is a very long way down. */}
-          <ul className="grid grid-flow-dense grid-cols-1 gap-4 max-tab:[&>li:nth-child(n+9)]:hidden tab:grid-cols-2 xl:grid-cols-3">
+          <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-4 max-tab:[&>li:nth-child(n+9)]:hidden tab:grid-cols-2 xl:grid-cols-3">
             {/* The ones that surprise come first, then the docs' order. */}
             <Showcase name="Button" note="Ten looks, a press that gives, a spotlight." href="/docs/components/button" box="button" className="tab:col-span-2">
               <Cards.ButtonCard />
@@ -230,6 +233,10 @@ export default async function Home() {
               <Cards.TagDemo />
             </Showcase>
 
+            <Showcase name="Mention input" note="Type @ for people or / for a command." href="/docs/components/mention-input" box="[data-slot=token-input-editor]" className="xl:col-span-2">
+              <MentionInputDemo />
+            </Showcase>
+
             <Showcase name="Select" note="One of a few options, in a list that unrolls." href="/docs/components/select" box="button">
               <Cards.SelectCard />
             </Showcase>
@@ -250,7 +257,11 @@ export default async function Home() {
               <Autocomplete label="City" items={["Lisbon", "London", "Lyon", "Madrid", "Marrakesh", "Milan", "Paris", "Porto", "Rabat"]} className="w-full max-w-64" />
             </Showcase>
 
-            <Showcase name="Checkbox" note="On, off or mixed, with a tick that draws itself." href="/docs/components/checkbox" parts={{ box: "[role=checkbox]" }}>
+            <Showcase name="Time input" note="A time typed a part at a time, on the reader's clock." href="/docs/components/time-input" box="[data-slot=time-input]">
+              <TimeInput label="Meeting time" defaultValue="09:30" className="w-full max-w-64" />
+            </Showcase>
+
+            <Showcase name="Checkbox" note="On, off, or mixed, with a tick that draws itself." href="/docs/components/checkbox" parts={{ box: "[role=checkbox]" }}>
               <Cards.CheckboxCard />
             </Showcase>
 
@@ -392,7 +403,7 @@ export default async function Home() {
               <Cards.ProjectCardCard />
             </Showcase>
 
-            <Showcase name="Item" note="A row with a picture, a title and actions." href="/docs/components/item" box="[data-slot=item]">
+            <Showcase name="Item" note="A row with a picture, a title, and actions." href="/docs/components/item" box="[data-slot=item]">
               <ItemRowDemo />
             </Showcase>
 
@@ -404,12 +415,16 @@ export default async function Home() {
               <TableDemo />
             </Showcase>
 
-            <Showcase name="Data table" space={430} note="Sorts, searches, picks and pages the rows." href="/docs/components/data-table" className="tab:col-span-2 xl:col-span-3">
+            <Showcase name="Data table" space={430} note="Sorts, searches, picks, and pages the rows." href="/docs/components/data-table" className="tab:col-span-2 xl:col-span-3">
               <DataTableDemo />
             </Showcase>
 
-            <Showcase name="Chart" space={360} note="Line, area and bar charts, with a tooltip that glides." href="/docs/components/chart" className="tab:col-span-2 xl:col-span-3">
+            <Showcase name="Chart" space={360} note="Line, area, and bar charts, with a tooltip that glides." href="/docs/components/chart" className="tab:col-span-2 xl:col-span-3">
               <ChartDemo />
+            </Showcase>
+
+            <Showcase name="Waterfall" space={260} note="Steps on one time axis: what ran together, and what held the rest up." href="/docs/components/waterfall" className="tab:col-span-2 xl:col-span-3">
+              <WaterfallDemo className="max-w-3xl" />
             </Showcase>
 
             <Showcase name="Code block" space={310} note="Code or a command, with a title and a copy button." href="/docs/components/code-block" box="[data-slot=code-block]" className="tab:col-span-2">
@@ -525,7 +540,7 @@ export default async function Home() {
 
         <section aria-labelledby="built-on" className={`${GUTTER} flex flex-col gap-8 pb-24`}>
           <h2 id="built-on" className="scroll-mt-24 heading-section text-foreground">Built on</h2>
-          <ul className="grid grid-cols-1 gap-4 tab:grid-cols-3">
+          <ul role="list" className="grid grid-cols-1 gap-4 tab:grid-cols-3">
             {[
               { title: "UI SDK", body: "Keyboard, focus, dismissal and ARIA, tested against the WAI-ARIA patterns.", href: "https://ui-sdk.dev", link: "ui-sdk.dev" },
               { title: "Motion", body: "The presses, lifts and glides, with reduced motion respected.", href: "https://motion.dev", link: "motion.dev" },

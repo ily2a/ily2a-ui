@@ -79,20 +79,21 @@ describe("FileUpload", () => {
     act(() => context.onProgress(0.42))
     screen.getByText("42%")
     await act(async () => finish())
-    screen.getByText("notes.txt uploaded")
+    // A slow run gives the spinner time to show, and then holdSpinner keeps the result back for its 500ms.
+    await screen.findByText("notes.txt uploaded", undefined, { timeout: 2000 })
   })
 
   it("offers another try after a failure, and keeps the keyboard on the row", async () => {
     const onUpload = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(undefined)
     const { container } = render(<FileUpload label="Files" onUpload={onUpload} />)
     await pick(container, file)
-    screen.getByText("notes.txt didn't upload")
+    await screen.findByText("notes.txt didn't upload", undefined, { timeout: 2000 })
     const retry = screen.getByRole("button", { name: "Try again notes.txt" })
     const row = retry.closest("[data-slot=file-input-item]")
     await act(async () => fireEvent.click(retry))
     expect(onUpload).toHaveBeenCalledTimes(2)
     expect(document.activeElement).toBe(row)
-    screen.getByText("notes.txt uploaded")
+    await screen.findByText("notes.txt uploaded", undefined, { timeout: 2000 })
   })
 
   it("stops the upload of a removed file, and says why one is left out", async () => {

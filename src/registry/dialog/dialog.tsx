@@ -58,7 +58,7 @@ export function DialogContent({ closeLabel = "Close", className, children, ...pr
         {children}
         <SdkDialogClose
           aria-label={closeLabel}
-          className="absolute top-4 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[color,scale] duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
+          className="absolute top-4 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[scale] duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 5L5 19M5 5L19 19" />

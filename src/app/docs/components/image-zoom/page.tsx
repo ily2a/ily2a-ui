@@ -26,7 +26,7 @@ import { ImageZoom } from "@/components/ily2a/image-zoom"
 export function CheckoutShot() {
   return (
     <ImageZoom zoomSrc="/work/checkout-full.png" caption="The new checkout, on one screen.">
-      <Image src="/work/checkout.png" alt="The checkout: the basket, the address and the card on one screen" width={640} height={400} className="rounded-xl" />
+      <Image src="/work/checkout.png" alt="The checkout: the basket, the address, and the card on one screen" width={640} height={400} className="rounded-xl" />
     </ImageZoom>
   )
 }`}

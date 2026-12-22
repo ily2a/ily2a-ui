@@ -59,7 +59,7 @@ export default function Page() {
       ]}
       a11y={
         <>
-          <li>The WAI-ARIA combobox pattern: focus stays in the field, the arrow keys move through the suggestions, Enter picks and Escape closes.</li>
+          <li>The WAI-ARIA combobox pattern: focus stays in the field, the arrow keys move through the suggestions, Enter picks, and Escape closes.</li>
           <li>Screen readers hear how many suggestions are left as you type.</li>
           <li>What you type stays when you leave, even when it matches nothing: it&apos;s a text field first.</li>
           <li>The cross that empties it is a named button, and shows only while there&apos;s text.</li>

@@ -73,7 +73,7 @@ export function NavigationMenu({ className, children, side, align = "start", ...
 }
 
 export function NavigationMenuList({ className, ...props }: Styled<ComponentProps<typeof SdkNavigationMenuList>>) {
-  return <SdkNavigationMenuList {...props} className={cn("flex items-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch", className)} />
+  return <SdkNavigationMenuList role="list" {...props} className={cn("flex items-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch", className)} />
 }
 
 /** A trigger and its panel, or one link. */

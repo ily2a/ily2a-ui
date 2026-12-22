@@ -81,7 +81,7 @@ export default function AgentsPage() {
           page button beside each title copies it, to paste in a chat.
         </Lead>
         <Bullets>
-          <li>The words, the code and the props. The live demos stay on the page, but their code is there.</li>
+          <li>The words, the code, and the props. The live demos stay on the page, but their code is there.</li>
           <li>
             {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- TextLink fills the link with its children */}
             <TextLink variant="content" render={<a href="/llms-full.txt" />}>llms-full.txt</TextLink> has every page in

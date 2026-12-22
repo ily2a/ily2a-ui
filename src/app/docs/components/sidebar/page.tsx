@@ -45,7 +45,7 @@ export default function SidebarPage() {
     …
   </SidebarInset>
 </SidebarProvider>`}
-      install="It lands in components/ily2a/sidebar.tsx, brings the Button, Toggle and Tooltip it's built on, and installs UI SDK for you."
+      install="It lands in components/ily2a/sidebar.tsx, brings the Button, Toggle, and Tooltip it's built on, and installs UI SDK for you."
       usage={`"use client"
 
 import Link from "next/link"
@@ -124,7 +124,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <li>Closed to its icons, every link keeps its name, and a tooltip shows it on hover and keyboard focus.</li>
           <li>In a narrow layout it&apos;s a drawer from the start edge: focus moves into it, Escape closes it, and following a link closes it too.</li>
           <li>Closed to nothing, it can&apos;t be reached by Tab or a screen reader.</li>
-          <li>In Windows High Contrast the current page takes the system&apos;s highlight. With reduced motion on, it opens, closes and moves the thumb without sliding.</li>
+          <li>In Windows High Contrast the current page takes the system&apos;s highlight. With reduced motion on, it opens, closes, and moves the thumb without sliding.</li>
         </>
       }
     >

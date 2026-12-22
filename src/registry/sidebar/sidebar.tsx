@@ -148,7 +148,7 @@ const DRAWER = [
 ].join(" ")
 
 const CLOSE =
-  "grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[color,scale] duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
+  "grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[scale] duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
 
 export type SidebarProps = Omit<ComponentProps<"nav">, "aria-label"> & {
   /** Names it for screen readers, like "Workspace". */

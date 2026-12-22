@@ -13,7 +13,7 @@ export default function DataTablePage() {
       title="Data table"
       description={DESCRIPTION}
       tags={["UI SDK", "Motion 15", "shadcn registry"]}
-      lead="For invoices, orders, members: rows you come back to and look through. You describe the columns; it sorts, filters, picks and pages the rows you pass, in the browser, which suits hundreds of them. For more, page them on the server with the Table and Pagination. For rows that only need showing, the Table is enough."
+      lead="For invoices, orders, members: rows you come back to and look through. You describe the columns; it sorts, filters, picks, and pages the rows you pass, in the browser, which suits hundreds of them. For more, page them on the server with the Table and Pagination. For rows that only need showing, the Table is enough."
       preview={<DataTableDemo />}
       previewCode={`const columns: DataTableColumn<Invoice>[] = [
   { key: "id", header: "Invoice", sortable: true },
@@ -32,7 +32,7 @@ export default function DataTablePage() {
   pageSize={5}
   actions={(picked) => <Button size="sm" variant="glass" disabled={!picked.length}>Send a reminder</Button>}
 />`}
-      install="It lands in components/ily2a/data-table.tsx, and brings the Table, Checkbox, Search bar and Pagination it's built from."
+      install="It lands in components/ily2a/data-table.tsx, and brings the Table, Checkbox, Search bar, and Pagination it's built from."
       usage={`"use client"
 
 import { DataTable, type DataTableColumn } from "@/components/ily2a/data-table"
@@ -70,7 +70,7 @@ export function Members({ members }: { members: Member[] }) {
           <li>A real table. A sortable header is a button, and its column says which way it sorts with aria-sort.</li>
           <li>Each row&apos;s box is named after its row, like Select INV-1042, and the header&apos;s box picks every row shown, or says it&apos;s mixed.</li>
           <li>The line under the table is a status: screen readers hear how many rows are left, or picked, as it changes.</li>
-          <li>Sorting, searching and changing page leave focus where it was.</li>
+          <li>Sorting, searching, and changing page leave focus where it was.</li>
         </>
       }
     />

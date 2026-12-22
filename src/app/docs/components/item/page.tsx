@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { ItemDemo } from "@/components/demos/item-demo"
 import { ItemPage } from "@/components/docs/component-page"
 
-const DESCRIPTION = "A row with a picture or an icon, a title, a line of text and actions. A link in its title makes the whole row a link."
+const DESCRIPTION = "A row with a picture or an icon, a title, a line of text, and actions. A link in its title makes the whole row a link."
 
 export const metadata: Metadata = { title: "Item", description: DESCRIPTION }
 

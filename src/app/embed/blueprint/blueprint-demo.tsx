@@ -13,7 +13,7 @@ export function BlueprintDemo() {
   const [round, setRound] = useState(0)
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4 tab:gap-8 tab:px-8">
-      <ul key={round} className="grid w-full grid-cols-1 gap-4 tab:grid-cols-2">
+      <ul role="list" key={round} className="grid w-full grid-cols-1 gap-4 tab:grid-cols-2">
         <Blueprint reveal parts={{ box: "[data-slot=otp-input-slot]" }} footer={name("OTP input")}>
           <OTPDemo />
         </Blueprint>

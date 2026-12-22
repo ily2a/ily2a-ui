@@ -42,7 +42,7 @@ export function HeroPicker() {
           </div>
         </div>
         <nav aria-label="Backgrounds" className="absolute inset-x-0 bottom-4 flex justify-center px-3">
-          <ul className="flex flex-wrap justify-center gap-1 rounded-control border border-glass-border bg-surface-blur p-1 backdrop-blur-bar">
+          <ul role="list" className="flex flex-wrap justify-center gap-1 rounded-control border border-glass-border bg-surface-blur p-1 backdrop-blur-bar">
             {HEROES.map((hero) => (
               <li key={hero.name}>
                 <a

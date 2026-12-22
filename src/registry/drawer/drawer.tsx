@@ -32,7 +32,7 @@ const GRIP = [
 ].join(" ")
 
 const CLOSE = [
-  "absolute top-4 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[color,scale] duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
+  "absolute top-4 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-[scale] duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
   "group-data-[side=left]/drawer:right-auto group-data-[side=left]/drawer:left-3",
 ].join(" ")
 

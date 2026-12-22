@@ -226,7 +226,7 @@ export function Checkout({ onOrder }: { onOrder: () => void }) {
         title="The Stepper's props"
         lead={
           <>
-            Stepper takes UI SDK&apos;s props too, such as <Code>linear</Code>, <Code>loop</Code> and <Code>controller</Code>. Put Back and Next after the list.
+            Stepper takes UI SDK&apos;s props too, such as <Code>linear</Code>, <Code>loop</Code>, and <Code>controller</Code>. Put Back and Next after the list.
           </>
         }
       >

@@ -14,7 +14,7 @@ const NOTES = [
 export function ScrollAreaDemo({ className }: { className?: string }) {
   return (
     <ScrollArea label="Release notes" className={cn("h-48 w-full max-w-72", className)}>
-      <ul className="flex flex-col gap-4 p-4">
+      <ul role="list" className="flex flex-col gap-4 p-4">
         {NOTES.map(([version, text]) => (
           <li key={version} className="flex flex-col gap-1">
             <p className="text-sm font-medium text-foreground">{version}</p>
@@ -39,7 +39,7 @@ const MONTHS = [
 export function ScrollAreaRowDemo() {
   return (
     <ScrollArea label="Income by month" axes="horizontal" className="w-full max-w-sm rounded-xl border border-(--glass-border)">
-      <ul className="flex gap-3 p-4">
+      <ul role="list" className="flex gap-3 p-4">
         {MONTHS.map(([month, total]) => (
           <li key={month} className="flex w-32 flex-col gap-1 rounded-lg border border-(--glass-border) px-4 py-3">
             <p className="text-sm text-muted-foreground">{month}</p>

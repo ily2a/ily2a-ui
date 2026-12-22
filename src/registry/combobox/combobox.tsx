@@ -169,11 +169,12 @@ export function Combobox({
                   <path d="M19 5L5 19M5 5L19 19" />
                 </svg>
               </ComboboxClear>
-              <ComboboxTrigger aria-label={openLabel} className={cn(ICON_BUTTON, "-m-0.5 p-0.5 peer-data-[slot=combobox-clear]:hidden")}>
+              <ComboboxTrigger aria-label={openLabel} className={cn(ICON_BUTTON, "group/arrow -m-0.5 p-0.5 peer-data-[slot=combobox-clear]:hidden")}>
+                {/* Its own button's state: a dialog or a panel around the field is open too, and says so the same way. */}
                 <svg
                   {...ICON}
                   aria-hidden="true"
-                  className="size-5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] in-data-[open]:rotate-180 motion-reduce:transition-none"
+                  className="size-5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[open]/arrow:rotate-180 motion-reduce:transition-none"
                 >
                   <path d="M5.99977 9.00005L11.9998 15L17.9998 9" />
                 </svg>

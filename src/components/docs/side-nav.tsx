@@ -24,7 +24,7 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
       {DOCS_NAV.map((group) => (
         <div key={group.title} className="flex flex-col gap-3">
           <h2 className="text-eyebrow text-muted-foreground">{group.title}</h2>
-          <ul>
+          <ul role="list">
             {group.items.map(({ title, href }) => (
               <li key={title}>
                 <Link

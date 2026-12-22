@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { MenubarDemo } from "@/components/demos/menubar-demo"
 import { ItemPage } from "@/components/docs/component-page"
 
-const DESCRIPTION = "An app's menus in a row, like File, Edit and View. A thumb slides under the open one as you move along."
+const DESCRIPTION = "An app's menus in a row, like File, Edit, and View. A thumb slides under the open one as you move along."
 
 export const metadata: Metadata = { title: "Menubar", description: DESCRIPTION }
 
@@ -68,7 +68,7 @@ export function EditorMenus({ onNew, onUndo }: { onNew: () => void; onUndo: () =
       propsLead={<>Also takes UI SDK&apos;s Menubar props: orientation, loop, disabled, modal. The items take the Dropdown menu&apos;s: icon, shortcut, destructive, disabled.</>}
       props={[
         { name: "aria-label", type: "string", default: "–", description: "Names the bar, like \"Editor\"." },
-        { name: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "36, 44 or 56px tall." },
+        { name: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "36, 44, or 56px tall." },
         { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "A column of menus. Up and Down move between them then." },
         { name: "shortcut", type: "string", default: "–", description: "On an item: its keys, like \"mod+s\", shown as ⌘S on a Mac and Ctrl+S elsewhere. Your app listens for them." },
       ]}

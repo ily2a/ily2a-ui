@@ -58,7 +58,7 @@ export default function Page() {
       a11y={
         <>
           <li>A real select, named by its label. Every browser and screen reader already knows it.</li>
-          <li>Arrow keys, typing and Enter work as the system has them. On a phone, the system picker opens.</li>
+          <li>Arrow keys, typing, and Enter work as the system has them. On a phone, the system picker opens.</li>
           <li>The error is tied to the field with aria-describedby, and the field is marked invalid while it shows.</li>
           <li>A form reset puts the label back where it belongs.</li>
         </>
