@@ -1,6 +1,6 @@
 import type { SVGProps } from "react"
 
-// Hugeicons Pro, stroke rounded, inlined: the repo carries no icon package.
+// Hugeicons Pro, stroke rounded (arrows stroke standard), inlined: the repo carries no icon package.
 type IconProps = SVGProps<SVGSVGElement>
 
 function Icon({ paths, ...props }: IconProps & { paths: string[] }) {
@@ -47,5 +47,5 @@ export function CloseIcon(props: IconProps) {
 }
 
 export function ArrowUpIcon(props: IconProps) {
-  return <Icon {...props} paths={["M12 5.5V19", "M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11"]} />
+  return <Icon {...props} paths={["M12 5.5V19", "M18 11L12 5L6 11"]} />
 }

@@ -190,12 +190,12 @@ export function Carousel({
                 <CarouselPrevious aria-label={previousLabel} className={BUTTON}>
                   {/* Hugeicons arrow-left-01 and -right-01. */}
                   <svg {...STROKE} className={cn(ARROW, "motion-safe:group-not-data-[disabled]/step:group-active/step:-translate-x-0.5 motion-safe:rtl:group-not-data-[disabled]/step:group-active/step:translate-x-0.5")}>
-                    <path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" />
+                    <path d="M15 6L9 12.0001L15 18" />
                   </svg>
                 </CarouselPrevious>
                 <CarouselNext aria-label={nextLabel} className={BUTTON}>
                   <svg {...STROKE} className={cn(ARROW, "motion-safe:group-not-data-[disabled]/step:group-active/step:translate-x-0.5 motion-safe:rtl:group-not-data-[disabled]/step:group-active/step:-translate-x-0.5")}>
-                    <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" />
+                    <path d="M9.00005 6L15 12L9 18" />
                   </svg>
                 </CarouselNext>
               </div>

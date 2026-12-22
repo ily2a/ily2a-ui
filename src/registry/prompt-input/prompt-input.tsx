@@ -22,7 +22,7 @@ const SHOWN = { pathLength: 1, pathSpacing: 1, opacity: 1 }
 const GONE = { pathLength: 0, pathSpacing: 1, opacity: 0 }
 
 // Hugeicons: arrow-up-02, and stop, a little smaller about its centre.
-const ARROW = ["M12 5.5V19", "M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11"]
+const ARROW = ["M12 5.5V19", "M18 11L12 5L6 11"]
 const STOP = ["M5.2 12C5.2 9.213 5.2 7.819 5.892 6.831C6.148 6.466 6.466 6.148 6.831 5.892C7.819 5.2 9.213 5.2 12 5.2C14.787 5.2 16.181 5.2 17.169 5.892C17.534 6.148 17.852 6.466 18.108 6.831C18.8 7.819 18.8 9.213 18.8 12C18.8 14.787 18.8 16.181 18.108 17.169C17.852 17.534 17.534 17.852 17.169 18.108C16.181 18.8 14.787 18.8 12 18.8C9.213 18.8 7.819 18.8 6.831 18.108C6.466 17.852 6.148 17.534 5.892 17.169C5.2 16.181 5.2 14.787 5.2 12Z"]
 
 function defaultRejectMessage(file: File, reason: string) {

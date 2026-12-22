@@ -66,6 +66,7 @@ export const CHANGELOG: Release[] = [
       "In a list, the last item starts within 300ms. Typed digits in the OTP input no longer pop in.",
       "Items install UI SDK `0.1.0-beta.26`. Nothing in an older copy needs editing.",
       "Attachment and File upload cut a long file name in the middle, so its end and its extension stay. They bring Middle truncate along.",
+      "Arrows and chevrons have straight sides, like the other icons: Accordion, Back to top, Breadcrumb, Calendar and Date picker, Carousel, Collapsible, Combobox, Conversation, Data table, Dropdown menu, File tree, Native select, Navigation menu, Pagination, Prompt input, Select and Trace. Nothing in an older copy needs editing.",
     ],
     fixed: [
       "Screen readers hear a pause between a Tooltip's words and its shortcut, where the two ran together.",
@@ -82,6 +83,7 @@ export const CHANGELOG: Release[] = [
       "Firefox no longer empties a Textarea when dictation lands in it.",
       "The picked tab, page and toggle, the rail of a Slider or a Progress bar, and the days inside a Calendar's range stand out from what's around them by 3:1, as WCAG asks. An older copy keeps its colours until you change `--switch-thumb`, `--slider-track` and `--calendar-range` in your CSS: the Theming page has the new ones. The Color picker's checks keep their quiet colour, in a `--checkerboard` of their own.",
       "Booking button, Conversation, Floating nav, Message and Trace bring no lint warnings into your app. Their `eslint-disable` comments named rules a new Next.js app leaves off. In an older copy, delete those comments.",
+      "With reduced motion on, the Floating nav's first render matches the server's, so React no longer warns that the page doesn't match. It still appears at once.",
     ],
   },
   {

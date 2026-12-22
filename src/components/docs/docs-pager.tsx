@@ -26,12 +26,12 @@ const STROKE = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke
 
 // Hugeicons arrow-left-01 and -right-01 on the buttons, -02 on the cards.
 const CHEVRON: Record<Direction, string> = {
-  previous: "M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18",
-  next: "M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18",
+  previous: "M15 6L9 12.0001L15 18",
+  next: "M9.00005 6L15 12L9 18",
 }
 const ARROW: Record<Direction, string[]> = {
-  previous: ["M5.5 12.002H19", "M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195"],
-  next: ["M18.5 12L4.99997 12", "M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6"],
+  previous: ["M5.5 12L19 12", "M11 18L5 12L11 6"],
+  next: ["M18.5 11.9995L5 11.9995", "M13 17.9995L19 11.9995L13 5.99951"],
 }
 
 function useNeighbours(): Partial<Record<Direction, Neighbour>> {

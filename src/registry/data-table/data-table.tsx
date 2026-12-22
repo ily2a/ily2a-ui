@@ -111,8 +111,8 @@ function SortArrows({ direction }: { direction?: DataTableSort["direction"] }) {
   const part = "transition-opacity duration-200 motion-reduce:transition-none"
   return (
     <svg {...STROKE} className="-me-1 size-4 shrink-0">
-      <path d="M8 9.5C8 9.5 10.946 6 12 6C13.054 6 16 9.5 16 9.5" className={cn(part, direction === "ascending" ? "opacity-100" : "opacity-40")} />
-      <path d="M16 14.5C16 14.5 13.054 18 12 18C10.946 18 8 14.5 8 14.5" className={cn(part, direction === "descending" ? "opacity-100" : "opacity-40")} />
+      <path d="M8 9.5L12 6L16 9.5" className={cn(part, direction === "ascending" ? "opacity-100" : "opacity-40")} />
+      <path d="M16 14.5L12 18L8 14.5" className={cn(part, direction === "descending" ? "opacity-100" : "opacity-40")} />
     </svg>
   )
 }

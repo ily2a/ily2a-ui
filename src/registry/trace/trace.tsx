@@ -34,7 +34,7 @@ function Chevron() {
       strokeWidth={1.5}
       className={cn("size-4 shrink-0 text-muted-foreground transition-[rotate] group-data-[open]/trigger:rotate-180", EASE)}
     >
-      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" />
+      <path d="M5.99977 9.00005L11.9998 15L17.9998 9" />
     </svg>
   )
 }

@@ -171,7 +171,7 @@ export function Conversation({
           className="overflow-visible rounded-full after:absolute after:-inset-1.25"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 18.502V5.00195M18 13.002C18 13.002 13.5811 19.0019 12 19.002C10.4188 19.002 6 13.002 6 13.002" />
+            <path d="M12 18.5V5M18 13L12 19L6 13" />
           </svg>
           {unseen && <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-primary shadow-[0_0_12px_2px_var(--brand-glow-strong)]" />}
         </Button>

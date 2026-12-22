@@ -158,7 +158,7 @@ export function DropdownMenuSubTrigger({ icon, className, children, ...props }: 
       {icon && <MenuItemIcon className={ICON}>{icon}</MenuItemIcon>}
       {children}
       <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-auto size-4 shrink-0 text-muted-foreground rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" />
+        <path d="M9.00005 6L15 12L9 18" />
       </svg>
     </MenuSubTrigger>
   )

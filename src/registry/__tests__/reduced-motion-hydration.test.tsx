@@ -1,7 +1,20 @@
 import { renderToString } from "react-dom/server"
 import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
+import { BackToTop } from "@/registry/back-to-top/back-to-top"
 import { Chart } from "@/registry/chart/chart"
+import { Combobox } from "@/registry/combobox/combobox"
+import { ContactButton } from "@/registry/contact-button/contact-button"
+import { DeviceFrame, DeviceSwitch } from "@/registry/device-frame/device-frame"
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/registry/dropdown-menu/dropdown-menu"
+import { FloatingNav } from "@/registry/floating-nav/floating-nav"
+import { GitHubLink } from "@/registry/github-link/github-link"
+import { Input } from "@/registry/input/input"
+import { Radio, RadioGroup } from "@/registry/radio-group/radio-group"
+import { Select } from "@/registry/select/select"
+import { Slider } from "@/registry/slider/slider"
+import { TableOfContents } from "@/registry/table-of-contents/table-of-contents"
+import { Toaster } from "@/registry/toast/toast"
 import { Checkbox } from "@/registry/checkbox/checkbox"
 import { OTPInput } from "@/registry/otp-input/otp-input"
 import { ColorField, ColorPicker } from "@/registry/color-picker/color-picker"
@@ -54,6 +67,28 @@ describe("first render with reduced motion", () => {
     ["TagInput", <TagInput key="ui" label="Skills" defaultValue={["Motion"]} suggestions={["React"]} />],
     ["TextReveal", <TextReveal key="ui" lit>One small light.</TextReveal>],
     ["Switch", <Switch key="ui" label="Music" />],
+    ["BackToTop", <BackToTop key="ui" />],
+    ["Combobox", <Combobox key="ui" label="Country" items={["France", "Japan"]} defaultValue="Japan" />],
+    ["ContactButton", <ContactButton key="ui" />],
+    ["DeviceFrame", <DeviceFrame key="ui" device="phone">Hi</DeviceFrame>],
+    ["DeviceSwitch", <DeviceSwitch key="ui" value="phone" onValueChange={() => {}} />],
+    ["DropdownMenu, open", (
+      <DropdownMenu key="ui" defaultOpen>
+        <DropdownMenuTrigger>Menu</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Rename</DropdownMenuItem>
+          <DropdownMenuCheckboxItem value="grid" defaultChecked>Show grid</DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )],
+    ["FloatingNav", <FloatingNav key="ui" items={[{ label: "Work", href: "#work" }, { label: "About", href: "/about" }]} />],
+    ["GitHubLink", <GitHubLink key="ui" handle="ily2a" activity={null}>GitHub</GitHubLink>],
+    ["Input", <Input key="ui" label="Email" defaultValue="a@b.co" />],
+    ["RadioGroup", <RadioGroup key="ui" aria-label="Size" defaultValue="s"><Radio value="s" label="Small" /><Radio value="m" label="Medium" /></RadioGroup>],
+    ["Select", <Select key="ui" label="Role" items={["Design", "Code"]} defaultValue="Code" />],
+    ["Slider", <Slider key="ui" label="Volume" defaultValue={40} />],
+    ["TableOfContents", <TableOfContents key="ui" items={[{ id: "a", title: "A" }, { id: "b", title: "B" }]} />],
+    ["Toaster", <Toaster key="ui" />],
   ])("%s matches the server's", (_, ui) => {
     expect(html(ui, true)).toBe(html(ui, false))
   })

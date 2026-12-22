@@ -115,7 +115,7 @@ export function NativeSelect({ label, description, error, className, disabled, v
             strokeLinejoin="round"
             className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
           >
-            <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" />
+            <path d="M5.99977 9.00005L11.9998 15L17.9998 9" />
           </svg>
           {decoration}
         </div>

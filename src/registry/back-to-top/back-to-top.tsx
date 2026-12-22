@@ -14,7 +14,7 @@ function ArrowUpIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 5.5V19" />
-      <path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" />
+      <path d="M18 11L12 5L6 11" />
     </svg>
   )
 }

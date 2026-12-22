@@ -29,8 +29,8 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
     items: [
       { title: "Input", href: "/docs/components/input" },
       { title: "Input group", href: "/docs/components/input-group", keywords: ["addon", "prefix", "suffix", "input addon"] },
-      { title: "Fieldset", href: "/docs/components/fieldset", keywords: ["field set", "fieldset", "legend", "group", "address", "form section"] },
       { title: "Textarea", href: "/docs/components/textarea" },
+      { title: "Fieldset", href: "/docs/components/fieldset", keywords: ["field set", "fieldset", "legend", "group", "address", "form section"] },
       { title: "Contact form", href: "/docs/components/contact-form", keywords: ["contact", "form", "email", "message", "send", "get in touch"] },
       { title: "Search bar", href: "/docs/components/search-bar", keywords: ["search field", "filter", "find"] },
       { title: "OTP input", href: "/docs/components/otp-input", keywords: ["otp", "one-time code", "verification code", "confirmation code", "2fa", "pin", "code input"] },

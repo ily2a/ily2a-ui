@@ -21,7 +21,7 @@ export function OpenMenu() {
       <p className={MENU_ITEM}>Duplicate</p>
       <p className={MENU_ITEM}>
         Share
-        <svg {...STROKE} className="ml-auto size-4 text-muted-foreground"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" /></svg>
+        <svg {...STROKE} className="ml-auto size-4 text-muted-foreground"><path d="M9.00005 6L15 12L9 18" /></svg>
       </p>
       <div className="mx-2.5 my-1 h-px bg-glass-border" />
       <p className={`${MENU_ITEM} text-destructive`}>Delete</p>

@@ -9,7 +9,7 @@ const LINK = "text-muted-foreground no-underline transition-colors duration-200 
 function Chevron() {
   return (
     <svg {...STROKE} className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100">
-      <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" />
+      <path d="M9.00005 6L15 12L9 18" />
     </svg>
   )
 }

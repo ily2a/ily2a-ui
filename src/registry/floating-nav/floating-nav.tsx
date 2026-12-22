@@ -178,9 +178,10 @@ export function FloatingNav({
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 @container px-4">
       <motion.div
         className="flex justify-center"
-        initial={skip || reduced ? false : { y: HIDDEN_Y }}
+        // Reduced motion changes only the transition: the server can't know about it, so the first render is the same.
+        initial={skip ? false : { y: HIDDEN_Y }}
         animate={{ y: 0 }}
-        transition={{ ...SPRING_NAV, delay }}
+        transition={reduced ? { duration: 0 } : { ...SPRING_NAV, delay }}
       >
         {bar}
       </motion.div>

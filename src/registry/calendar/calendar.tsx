@@ -108,7 +108,7 @@ function Month({ month, mode, children }: { month: string; mode: Mode; children:
 function Chevron() {
   return (
     <svg {...STROKE} className="pointer-events-none absolute inset-y-0 end-1.5 my-auto size-4 text-muted-foreground">
-      <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" />
+      <path d="M5.99977 9.00005L11.9998 15L17.9998 9" />
     </svg>
   )
 }
@@ -132,7 +132,7 @@ export function CalendarMonths({ mode = "single", months = 1, selects = false, p
         <CalendarPrevious aria-label={previousLabel} className={STEP}>
           {/* Hugeicons arrow-left-01 and -right-01. */}
           <svg {...STROKE} className={cn(ARROW, "motion-safe:group-not-data-[disabled]/step:group-active/step:-translate-x-0.5 motion-safe:rtl:group-not-data-[disabled]/step:group-active/step:translate-x-0.5")}>
-            <path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" />
+            <path d="M15 6L9 12.0001L15 18" />
           </svg>
         </CalendarPrevious>
         <CalendarHeading render={<div />} className={selects ? "sr-only" : "text-sm leading-[1.4] font-medium text-foreground"} />
@@ -144,7 +144,7 @@ export function CalendarMonths({ mode = "single", months = 1, selects = false, p
         )}
         <CalendarNext aria-label={nextLabel} className={STEP}>
           <svg {...STROKE} className={cn(ARROW, "motion-safe:group-not-data-[disabled]/step:group-active/step:translate-x-0.5 motion-safe:rtl:group-not-data-[disabled]/step:group-active/step:-translate-x-0.5")}>
-            <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" />
+            <path d="M9.00005 6L15 12L9 18" />
           </svg>
         </CalendarNext>
       </div>
