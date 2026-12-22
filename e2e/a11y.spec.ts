@@ -17,7 +17,21 @@ for (const path of PAGES) {
     await page.goto(path, { waitUntil: "networkidle" })
     await page.locator("main").first().waitFor()
     // UI SDK makes a viewport that scrolls a tab stop once it has measured it, after the first paint.
-    await page.evaluate(() => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))))
+    // Two frames weren't enough on CI's slower machine with the overview's 103 previews: wait for it.
+    // A viewport that never gets there times out here, and axe below still reports it.
+    await page
+      .waitForFunction(
+        () =>
+          [...document.querySelectorAll<HTMLElement>("[data-slot=scroll-area-viewport]")].every(
+            (viewport) =>
+              viewport.tabIndex >= 0 ||
+              (viewport.scrollHeight <= viewport.clientHeight && viewport.scrollWidth <= viewport.clientWidth) ||
+              !!viewport.querySelector("a[href], button, input, select, textarea, [tabindex]"),
+          ),
+        undefined,
+        { timeout: 5000 },
+      )
+      .catch(() => {})
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       // Next's dev overlay, when the check runs on the dev server.
