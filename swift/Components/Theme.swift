@@ -23,6 +23,8 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var glassFill: Color { foreground.opacity(0.04) }
     var fieldBorder: Color { primary.opacity(0.5) }
     var switchThumb: Color { isAmethyst ? Color(hex: 0x606F7B) : foreground.opacity(0.35) }
+    var sliderTrack: Color { isAmethyst ? Color(hex: 0x5A6874) : foreground.opacity(0.32) }
+    var itemHighlight: Color { foreground.opacity(0.08) }
     var glow: Color { primary.opacity(0.55) }
     var ctaTop: Color { isAmethyst ? Color(hex: 0xEEECF3) : primary.mix(with: .white, by: 0.75) }
     var darkFill: Color { isAmethyst ? Color(hex: 0x6C6284) : primary.mix(with: .black, by: 0.4) }
@@ -48,11 +50,24 @@ extension EnvironmentValues {
     @Entry var ily2aTheme = Ily2aTheme()
     /// Buttons take the whole width, as in a dialog's stacked footer.
     @Entry var ily2aFullWidth = false
+    @Entry var ily2aError: String?
 }
 
 extension View {
     func ily2aTheme(_ theme: Ily2aTheme) -> some View {
         environment(\.ily2aTheme, theme)
+    }
+
+    /// What's wrong with a checkbox or a switch: it shows as invalid, with the line under it, while it's set.
+    func ily2aError(_ error: String?) -> some View {
+        environment(\.ily2aError, error).announces(error)
+    }
+
+    /// VoiceOver reads an error out the moment it's set.
+    func announces(_ error: String?) -> some View {
+        onChange(of: error) { _, error in
+            if let error { AccessibilityNotification.Announcement(error).post() }
+        }
     }
 
     /// The system font at a size from the web's scale. It's built on the nearest of Apple's text styles,

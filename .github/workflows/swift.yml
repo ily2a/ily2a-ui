@@ -34,6 +34,8 @@ jobs:
           - { name: surfaces, tests: testToggle testDialog }
           - { name: scene, tests: testHero testTint, still: true }
           - { name: tour, tests: testLargeText, video: true }
+          - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
+          - { name: lists, tests: testSelect testTabs testToast testFormsLargeText }
     defaults:
       run:
         working-directory: swift

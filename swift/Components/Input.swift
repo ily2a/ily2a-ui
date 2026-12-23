@@ -4,10 +4,7 @@ import SwiftUI
 struct Input: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var focused: Bool
-    @State private var labelWidth: CGFloat = 0
-    @State private var height: CGFloat = 48
 
     private let label: LocalizedStringKey
     @Binding private var text: String
@@ -27,27 +24,13 @@ struct Input: View {
         self.error = error
     }
 
-    private static let labelScale: CGFloat = 0.8
-    private static let inset: CGFloat = 14
-
-    private var floated: Bool { focused || !text.isEmpty }
-    private var motion: Animation? { reduceMotion ? nil : Ily2aMotion.ease }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             field
-            if let description {
-                Text(description).foregroundStyle(theme.mutedForeground).accessibilityHidden(true)
-            }
-            if let error {
-                Text(error).foregroundStyle(theme.destructive).accessibilityHidden(true)
-            }
+            FieldMessages(description: description, error: error)
         }
-        .ily2aFont(12)
         .opacity(isEnabled ? 1 : 0.5)
-        .onChange(of: error) { _, error in
-            if let error { AccessibilityNotification.Announcement(error).post() }
-        }
+        .announces(error)
     }
 
     private var field: some View {
@@ -59,21 +42,51 @@ struct Input: View {
         .ily2aFont(16)
         .foregroundStyle(theme.foreground)
         .tint(theme.primary)
-        .padding(.horizontal, Self.inset)
-        .padding(.vertical, 12)
-        .frame(minHeight: 48)
-        .background(theme.field, in: RoundedRectangle(cornerRadius: theme.radius))
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
-        .overlay {
-            NotchedOutline(radius: theme.radius, start: Self.inset - 4, gap: floated ? labelWidth * Self.labelScale + 8 : 0)
-                .stroke(edge, style: StrokeStyle(lineWidth: 1, lineCap: .round))
-                .animation(motion, value: edge)
-        }
-        .overlay(alignment: .leading) { floatingLabel }
+        .modifier(FloatingField(label: label, floated: focused || !text.isEmpty, active: focused, invalid: error != nil))
         .contentShape(Rectangle())
         .onTapGesture { focused = true }
         .accessibilityLabel(Text(label))
         .accessibilityHint(hint)
+    }
+
+    private var hint: Text {
+        if let error { Text(error) } else if let description { Text(description) } else { Text(verbatim: "") }
+    }
+}
+
+/// The box of a field: its fill, its outline, and the label that floats into it. Select wears it too.
+struct FloatingField: ViewModifier {
+    @Environment(\.ily2aTheme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var labelWidth: CGFloat = 0
+    @State private var height: CGFloat = 48
+
+    let label: LocalizedStringKey
+    /// Up in the outline, instead of resting in the field.
+    let floated: Bool
+    /// Focused, or open.
+    let active: Bool
+    let invalid: Bool
+
+    private static var labelScale: CGFloat { 0.8 }
+    private static var inset: CGFloat { 14 }
+
+    private var motion: Animation? { reduceMotion ? nil : Ily2aMotion.ease }
+    private var edge: Color { invalid ? theme.destructive : active ? theme.primary : theme.fieldBorder }
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, Self.inset)
+            .padding(.vertical, 12)
+            .frame(minHeight: 48)
+            .background(theme.field, in: RoundedRectangle(cornerRadius: theme.radius))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+            .overlay {
+                NotchedOutline(radius: theme.radius, start: Self.inset - 4, gap: floated ? labelWidth * Self.labelScale + 8 : 0)
+                    .stroke(edge, style: StrokeStyle(lineWidth: 1, lineCap: .round))
+                    .animation(motion, value: edge)
+            }
+            .overlay(alignment: .leading) { floatingLabel }
     }
 
     private var floatingLabel: some View {
@@ -81,22 +94,36 @@ struct Input: View {
             .ily2aFont(16)
             .lineLimit(1)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { labelWidth = $0 }
-            .foregroundStyle(error != nil ? theme.destructive : focused ? theme.primary : theme.mutedForeground)
+            .foregroundStyle(invalid ? theme.destructive : active ? theme.primary : theme.mutedForeground)
             .scaleEffect(floated ? Self.labelScale : 1, anchor: .leading)
             .offset(y: floated ? -height / 2 : 0)
             .padding(.horizontal, Self.inset)
             .animation(motion, value: floated)
-            .animation(motion, value: focused)
+            .animation(motion, value: active)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
+}
 
-    private var edge: Color {
-        error != nil ? theme.destructive : focused ? theme.primary : theme.fieldBorder
-    }
+/// The lines under a field. VoiceOver hears them as the field's hint.
+struct FieldMessages: View {
+    @Environment(\.ily2aTheme) private var theme
 
-    private var hint: Text {
-        if let error { Text(error) } else if let description { Text(description) } else { Text(verbatim: "") }
+    var description: LocalizedStringKey?
+    var error: String?
+
+    var body: some View {
+        // A group with nothing in it takes no space from the stack it's in.
+        Group {
+            if let description {
+                Text(description).foregroundStyle(theme.mutedForeground)
+            }
+            if let error {
+                Text(error).foregroundStyle(theme.destructive)
+            }
+        }
+        .ily2aFont(12)
+        .accessibilityHidden(true)
     }
 }
 

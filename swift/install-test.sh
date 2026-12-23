@@ -22,16 +22,26 @@ struct StockApp: App {
     @State private var name = ""
     @State private var on = false
     @State private var open = false
+    @State private var volume = 40.0
+    @State private var role: String?
+    @State private var tab = 1
 
     var body: some Scene {
         WindowGroup {
             VStack {
                 Input("Name", text: $name)
                 Toggle("On", isOn: $on).toggleStyle(.ily2a)
+                Toggle("Checked", isOn: $on).toggleStyle(.ily2aCheckbox)
+                Toggle("Switched", isOn: $on).toggleStyle(.ily2aSwitch)
+                Ily2aSlider("Volume", value: $volume)
+                Select("Role", selection: $role, options: ["Designer", "Engineer"])
+                Tabs("Steps", selection: $tab) { Text("One").tag(1) } panel: { Text("\($0)") }
+                Button("Toast") { toast("Saved", type: .success) }.buttonStyle(.ily2a)
                 Button("Open") { open = true }.buttonStyle(.ily2a(.glass))
                 // The app's own button keeps Apple's look.
                 Button("Apple's") {}
             }
+            .toaster()
             .heroText()
             .eventHorizonBackground()
             .dialog("Title", isPresented: $open) { Text("Body") } footer: { Button("Done") { open = false } }
@@ -41,7 +51,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog event-horizon-background; do
+for item in button input toggle dialog checkbox switch slider select tabs toast event-horizon-background; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort

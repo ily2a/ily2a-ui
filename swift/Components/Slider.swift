@@ -1,0 +1,243 @@
+import SwiftUI
+
+/// A track with a thumb, or a range with two. Hold a thumb and it opens round its number;
+/// pull past an end and the track gives a little. (Not called Slider: that would replace Apple's in your app.)
+struct Ily2aSlider: View {
+    @Environment(\.ily2aTheme) private var theme
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @GestureState private var touching = false
+    /// The thumb under the finger. In a range where both sit on one value, it waits to see which way it goes.
+    @State private var held: Int?
+    /// How far the track is pulled past an end: before the start is negative.
+    @State private var stretch: CGFloat = 0
+    @State private var width: CGFloat = 0
+    @State private var heldWidths: [Int: CGFloat] = [:]
+
+    private let label: LocalizedStringKey
+    private let values: [Binding<Double>]
+    private let thumbLabels: [LocalizedStringKey]
+    private let bounds: ClosedRange<Double>
+    private let step: Double?
+    private let description: LocalizedStringKey?
+    private let error: String?
+    private let format: (Double) -> String
+
+    /// - Parameters:
+    ///   - step: The values it stops at, counted from the start. Without one, it stops anywhere.
+    ///   - description: A line under the track.
+    ///   - error: What's wrong. The slider shows as invalid while it's set.
+    ///   - format: How the number reads, beside the label, in the thumb, and to VoiceOver.
+    init(
+        _ label: LocalizedStringKey, value: Binding<Double>, in bounds: ClosedRange<Double> = 0...100, step: Double? = 1,
+        description: LocalizedStringKey? = nil, error: String? = nil, format: @escaping (Double) -> String = Ily2aSlider.plain
+    ) {
+        self.init(label: label, values: [value], thumbLabels: [], bounds: bounds, step: step, description: description, error: error, format: format)
+    }
+
+    /// Two thumbs, which stop at each other. `thumbLabels` tell them apart for VoiceOver.
+    init(
+        _ label: LocalizedStringKey, range: Binding<ClosedRange<Double>>, in bounds: ClosedRange<Double> = 0...100, step: Double? = 1,
+        thumbLabels: (LocalizedStringKey, LocalizedStringKey) = ("Minimum", "Maximum"),
+        description: LocalizedStringKey? = nil, error: String? = nil, format: @escaping (Double) -> String = Ily2aSlider.plain
+    ) {
+        let low = Binding { range.wrappedValue.lowerBound } set: { range.wrappedValue = min($0, range.wrappedValue.upperBound)...range.wrappedValue.upperBound }
+        let high = Binding { range.wrappedValue.upperBound } set: { range.wrappedValue = range.wrappedValue.lowerBound...max($0, range.wrappedValue.lowerBound) }
+        self.init(
+            label: label, values: [low, high], thumbLabels: [thumbLabels.0, thumbLabels.1], bounds: bounds, step: step,
+            description: description, error: error, format: format
+        )
+    }
+
+    private init(
+        label: LocalizedStringKey, values: [Binding<Double>], thumbLabels: [LocalizedStringKey], bounds: ClosedRange<Double>, step: Double?,
+        description: LocalizedStringKey?, error: String?, format: @escaping (Double) -> String
+    ) {
+        self.label = label
+        self.values = values
+        self.thumbLabels = thumbLabels
+        self.bounds = bounds
+        self.step = step
+        self.description = description
+        self.error = error
+        self.format = format
+    }
+
+    nonisolated static func plain(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0...2))) }
+
+    private static var dot: CGFloat { 20 }
+    private static var give: CGFloat { 8 }
+
+    private var motion: Animation? { reduceMotion ? nil : Ily2aMotion.ease }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 24) {
+                    name
+                    Spacer(minLength: 0)
+                    reading
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    name
+                    reading
+                }
+            }
+            .accessibilityHidden(true)
+            control
+            VStack(alignment: .leading, spacing: 4) {
+                if let description {
+                    Text(description).foregroundStyle(theme.mutedForeground)
+                }
+                if let error {
+                    Text(error).foregroundStyle(theme.destructive)
+                }
+            }
+            .ily2aFont(12)
+            .accessibilityHidden(true)
+        }
+        .opacity(isEnabled ? 1 : 0.5)
+        .announces(error)
+    }
+
+    private var name: some View {
+        Text(label).ily2aFont(16).foregroundStyle(theme.foreground)
+    }
+
+    private var reading: some View {
+        Text(values.map { format($0.wrappedValue) }.joined(separator: " – "))
+            .ily2aFont(14)
+            .monospacedDigit()
+            .foregroundStyle(theme.mutedForeground)
+    }
+
+    private var control: some View {
+        let start = values.count == 1 ? min(0, stretch) : centre(0)
+        let end = centre(values.count - 1)
+        return ZStack(alignment: .leading) {
+            Capsule()
+                .fill(error == nil ? theme.sliderTrack : theme.destructive.opacity(0.4))
+                .frame(height: 6)
+                .padding(.leading, min(0, stretch))
+                .padding(.trailing, -max(0, stretch))
+            Capsule()
+                .fill(theme.primary)
+                .frame(width: max(0, end - start), height: 6)
+                .offset(x: start)
+            ForEach(values.indices, id: \.self) { index in
+                thumb(index).zIndex(held == index ? 1 : 0)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 44)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .contentShape(Rectangle())
+        .gesture(drag)
+        .onChange(of: touching) { _, touching in
+            // Let go, or taken over by a scroll.
+            if !touching { release() }
+        }
+        // Its start is on the left, where the drag counts from.
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func thumb(_ index: Int) -> some View {
+        let value = values[index]
+        let open = held == index
+        let text = format(value.wrappedValue)
+        // Open, it stays between the ends of the track.
+        let reach = max(Self.dot, heldWidths[index] ?? Self.dot) / 2
+        let centre = centre(index)
+        let shown = open && width > reach * 2 ? min(max(centre, reach + min(0, stretch)), width - reach + max(0, stretch)) : centre
+        return Text(text)
+            .ily2aFont(12, weight: .bold)
+            .monospacedDigit()
+            .lineLimit(1)
+            .fixedSize()
+            .foregroundStyle(theme.primaryForeground)
+            .padding(.horizontal, 10)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { heldWidths[index] = $0 }
+            .opacity(open ? 1 : 0)
+            .frame(width: open ? max(28, heldWidths[index] ?? 28) : Self.dot)
+            .frame(minHeight: open ? 28 : Self.dot, maxHeight: open ? nil : Self.dot)
+            .background { Capsule().fill(theme.primary).shadow(color: .black.opacity(0.3), radius: 2, y: 1) }
+            .clipShape(Capsule())
+            .animation(motion, value: open)
+            // It takes 44pt for a finger, and for VoiceOver's box.
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+            .accessibilityRepresentation { native(index, value) }
+            .offset(x: shown - 22)
+    }
+
+    /// What VoiceOver gets: Apple's own slider, swiped up and down.
+    @ViewBuilder private func native(_ index: Int, _ value: Binding<Double>) -> some View {
+        let name = thumbLabels.isEmpty ? Text(label) : Text("\(Text(label)), \(Text(thumbLabels[index]))")
+        Group {
+            if let step {
+                Slider(value: value, in: bounds, step: step) { name }
+            } else {
+                Slider(value: value, in: bounds) { name }
+            }
+        }
+        .accessibilityLabel(name)
+        .accessibilityValue(format(value.wrappedValue))
+        .accessibilityHint(error.map { Text($0) } ?? description.map { Text($0) } ?? Text(verbatim: ""))
+    }
+
+    /// Where a thumb's middle sits. At the ends, the thumb's edge meets the track's.
+    private func centre(_ index: Int) -> CGFloat {
+        let span = bounds.upperBound - bounds.lowerBound
+        let part = span > 0 ? (values[index].wrappedValue - bounds.lowerBound) / span : 0
+        let x = Self.dot / 2 + min(1, max(0, part)) * max(0, width - Self.dot)
+        return x + (stretch < 0 ? (part <= 0 ? stretch : 0) : part >= 1 ? stretch : 0)
+    }
+
+    private func value(at x: CGFloat) -> Double {
+        let part = min(1, max(0, (x - Self.dot / 2) / max(1, width - Self.dot)))
+        let raw = bounds.lowerBound + part * (bounds.upperBound - bounds.lowerBound)
+        guard let step, step > 0 else { return raw }
+        return min(bounds.upperBound, bounds.lowerBound + ((raw - bounds.lowerBound) / step).rounded() * step)
+    }
+
+    private var drag: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($touching) { _, touching, _ in touching = true }
+            .onChanged { move in
+                if held == nil { held = nearest(to: move) }
+                guard let held else { return }
+                var next = value(at: move.location.x)
+                if held == 0, values.count > 1 { next = min(next, values[1].wrappedValue) }
+                if held == 1 { next = max(next, values[0].wrappedValue) }
+                if next != values[held].wrappedValue { values[held].wrappedValue = next }
+                pull(move.location.x, by: held)
+            }
+    }
+
+    private func nearest(to move: DragGesture.Value) -> Int? {
+        guard values.count > 1 else { return 0 }
+        let low = centre(0), high = centre(1), x = move.startLocation.x
+        guard low == high else { return abs(x - low) <= abs(x - high) ? 0 : 1 }
+        // Both on one value: the way it goes, or the side it was pressed on, says which.
+        let way = abs(x - low) > Self.dot / 2 ? x - low : move.translation.width
+        return way == 0 ? nil : way < 0 ? 0 : 1
+    }
+
+    /// Past an end, the track gives less and less. In a range, only the thumb that can reach that end pulls on it.
+    private func pull(_ x: CGFloat, by index: Int) {
+        guard !reduceMotion else { return }
+        func give(_ past: CGFloat) -> CGFloat { Self.give * (1 - exp(-past / 120)) }
+        if x < 0, index == 0 {
+            stretch = -give(-x)
+        } else if x > width, index == values.count - 1 {
+            stretch = give(x - width)
+        } else {
+            stretch = 0
+        }
+    }
+
+    private func release() {
+        held = nil
+        guard stretch != 0 else { return }
+        withAnimation(.interpolatingSpring(stiffness: 260, damping: 26)) { stretch = 0 }
+    }
+}

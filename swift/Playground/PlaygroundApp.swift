@@ -12,6 +12,7 @@ struct PlaygroundApp: App {
     var body: some Scene {
         WindowGroup {
             Playground(page: Page(rawValue: UserDefaults.standard.string(forKey: "page") ?? ""))
+                .toaster()
                 .ily2aTheme(theme)
                 .tint(theme.primary)
                 .preferredColorScheme(.dark)
@@ -21,6 +22,7 @@ struct PlaygroundApp: App {
 
 enum Page: String, CaseIterable, Identifiable {
     case hero, button, input, toggle, dialog
+    case checkbox, `switch`, slider, select, tabs, toast
 
     var id: Self { self }
     var title: String { rawValue.capitalized }
@@ -55,6 +57,12 @@ struct PageView: View {
         case .input: sheet { InputPage() }
         case .toggle: sheet { TogglePage() }
         case .dialog: DialogPage()
+        case .checkbox: sheet { CheckboxPage() }
+        case .switch: sheet { SwitchPage() }
+        case .slider: sheet { SliderPage() }
+        case .select: sheet { SelectPage() }
+        case .tabs: sheet { TabsPage() }
+        case .toast: sheet { ToastPage() }
         }
     }
 
@@ -211,5 +219,144 @@ struct DialogPage: View {
             Button("Cancel") { open = false }.buttonStyle(.ily2a(.surface))
             Button("Save") { open = false }.buttonStyle(.ily2a)
         }
+    }
+}
+
+struct CheckboxPage: View {
+    private struct Topic: Identifiable {
+        let id: String
+        var isOn: Bool
+    }
+
+    @State private var copy = true
+    @State private var terms = false
+    @State private var topics = [Topic(id: "Replies", isOn: true), Topic(id: "Releases", isOn: false), Topic(id: "Tips", isOn: false)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Toggle("Send me a copy", isOn: $copy)
+            Toggle("I've read the terms", isOn: $terms)
+                .ily2aError(terms ? nil : "Read the terms first.")
+            Toggle("Remember this phone", isOn: .constant(true)).disabled(true)
+            CheckboxGroup("Email me about") {
+                Toggle("Everything", sources: $topics, isOn: \.isOn)
+                Group {
+                    Toggle("Replies", isOn: $topics[0].isOn)
+                    Toggle(isOn: $topics[1].isOn) {
+                        Text("Releases")
+                        Text("Once a month at most.")
+                    }
+                    Toggle("Tips", isOn: $topics[2].isOn)
+                }
+                .padding(.leading, 32)
+            }
+        }
+        .toggleStyle(.ily2aCheckbox)
+    }
+}
+
+struct SwitchPage: View {
+    @State private var quiet = true
+    @State private var digest = false
+    @State private var location = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Toggle(isOn: $quiet) {
+                Text("Reduce the noise")
+                Text("Only replies and mentions.")
+            }
+            Toggle("Weekly digest", isOn: $digest)
+            Toggle("Share my location", isOn: $location)
+                .ily2aError(location ? nil : "Turn this on to find people nearby.")
+            Toggle("Sound", isOn: .constant(true)).disabled(true)
+        }
+        .toggleStyle(.ily2aSwitch)
+    }
+}
+
+struct SliderPage: View {
+    @State private var volume = 40.0
+    @State private var price = 40.0...120.0
+    @State private var speed = 1.0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Ily2aSlider("Volume", value: $volume)
+            Ily2aSlider("Price", range: $price, in: 0...200, step: 5, thumbLabels: ("Lowest price", "Highest price"), description: "Per night, with taxes.") {
+                $0.formatted(.currency(code: "EUR").precision(.fractionLength(0)))
+            }
+            Ily2aSlider("Speed", value: $speed, in: 0.5...2, step: 0.25, error: speed > 1.5 ? "Too fast to follow." : nil) {
+                "\($0.formatted())×"
+            }
+            Ily2aSlider("Brightness", value: .constant(70)).disabled(true)
+        }
+    }
+}
+
+struct SelectPage: View {
+    @State private var role: String?
+    @State private var plan: String? = "pro"
+    @State private var days: Set<String> = ["Monday", "Friday"]
+    @State private var city: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Select("Role", selection: $role, options: ["Designer", "Engineer", "Design engineer"], prompt: "Pick one", description: "What you do most days.")
+            Select("Plan", selection: $plan, groups: [
+                SelectGroup("For you", options: [SelectOption("Free", value: "free"), SelectOption("Pro", value: "pro")]),
+                SelectGroup("For a team", options: [SelectOption("Studio", value: "studio"), SelectOption("Enterprise", value: "enterprise", disabled: true)]),
+            ])
+            Select("Days", selection: $days, options: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"])
+            Select("City", selection: $city, options: ["Lisbon", "Paris", "Tunis"], error: city == nil ? "Pick a city." : nil)
+            Select("Country", selection: $city, options: ["Portugal"]).disabled(true)
+        }
+    }
+}
+
+struct TabsPage: View {
+    @Environment(\.ily2aTheme) private var theme
+    @State private var step = "design"
+    @State private var month = "March"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 40) {
+            Tabs("Process", selection: $step) {
+                Text("Design").tag("design")
+                Text("Build it").tag("build")
+                Text("Ship").tag("ship")
+            } panel: { step in
+                Text(step == "design" ? "Draw it until it's obvious." : step == "build" ? "Then make it move like it should." : "Then let people break it.")
+                    .ily2aFont(16)
+                    .foregroundStyle(theme.mutedForeground)
+            }
+            // Wider than a phone, so it scrolls.
+            Tabs("Month", selection: $month) {
+                ForEach(["January", "February", "March", "April", "May", "June"], id: \.self) { Text($0).tag($0) }
+            }
+        }
+    }
+}
+
+struct ToastPage: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button("Plain") { toast("Project deleted") }
+            Button("Success") { toast("Changes saved", type: .success) }
+            Button("Error") { toast("Couldn't save", description: "Check your connection, then try again.", type: .error) }
+            Button("Warning") { toast("Almost out of space", type: .warning) }
+            Button("Info") { toast("A new version is ready", type: .info) }
+            Button("With a button") {
+                toast("Message archived", action: ToastAction("Undo") { toast("Message restored", type: .success) })
+            }
+            Button("Loading, then saved") {
+                let id = toast("Saving your changes", type: .loading)
+                Task {
+                    try? await Task.sleep(for: .seconds(2))
+                    toast("Changes saved", type: .success, id: id)
+                }
+            }
+        }
+        .buttonStyle(.ily2a(.surface))
     }
 }

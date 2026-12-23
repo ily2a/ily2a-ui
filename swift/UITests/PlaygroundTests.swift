@@ -125,6 +125,162 @@ final class PlaygroundTests: XCTestCase {
         XCTAssert(app.buttons["Save"].isHittable)
     }
 
+    func testCheckbox() throws {
+        let app = open("checkbox")
+        let copy = app.switches["Send me a copy"]
+        XCTAssert(copy.waitForExistence(timeout: 20))
+        keep("checkbox")
+        try audit(app, "checkbox")
+        copy.tap()
+        XCTAssertEqual(copy.value as? String, "Not checked")
+        // The parent: a dash while only some are on, and a tap checks them all.
+        let all = app.switches["Everything"]
+        XCTAssertEqual(all.value as? String, "Mixed")
+        all.tap()
+        XCTAssertEqual(all.value as? String, "Checked")
+        XCTAssertEqual(app.switches["Tips"].value as? String, "Checked")
+        sleep(1)
+        keep("checkbox-pressed")
+    }
+
+    func testSwitch() throws {
+        let app = open("switch")
+        let digest = app.switches["Weekly digest"]
+        XCTAssert(digest.waitForExistence(timeout: 20))
+        keep("switch")
+        try audit(app, "switch")
+        digest.tap()
+        XCTAssertEqual(digest.value as? String, "1")
+        sleep(1)
+        keep("switch-pressed")
+    }
+
+    func testSlider() throws {
+        let app = open("slider")
+        let volume = app.sliders["Volume"]
+        XCTAssert(volume.waitForExistence(timeout: 20))
+        keep("slider")
+        try audit(app, "slider")
+        XCTAssertEqual(volume.value as? String, "40")
+        let from = volume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 80, dy: 0)))
+        let louder = Double(volume.value as? String ?? "") ?? 0
+        print("SLIDER 40 to \(louder)")
+        XCTAssertGreaterThan(louder, 55)
+        // Thrown far past the end, it stops there.
+        volume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 600, dy: 0)))
+        XCTAssertEqual(volume.value as? String, "100")
+        // Two thumbs stop at each other.
+        let low = app.sliders["Price, Lowest price"], high = app.sliders["Price, Highest price"]
+        let start = low.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 300, dy: 0)))
+        print("SLIDER low \(low.value ?? "") high \(high.value ?? "")")
+        XCTAssertEqual(low.value as? String, high.value as? String)
+        sleep(1)
+        keep("slider-dragged")
+    }
+
+    func testSelect() throws {
+        let app = open("select")
+        let role = app.buttons["Role"]
+        XCTAssert(role.waitForExistence(timeout: 20))
+        keep("select")
+        try audit(app, "select")
+        role.tap()
+        let engineer = app.buttons["Engineer"]
+        XCTAssert(engineer.waitForExistence(timeout: 5))
+        sleep(1)
+        keep("select-open")
+        // The list hangs from the field: 6pt under it, words in line with the field's.
+        print("GRID role \(role.frame) row \(engineer.frame)")
+        try audit(app, "select")
+        engineer.tap()
+        XCTAssert(engineer.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(role.value as? String, "Engineer")
+        // Several: it stays open, and a tap outside closes it.
+        app.buttons["Days"].tap()
+        XCTAssert(app.buttons["Tuesday"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Monday"].isSelected)
+        app.buttons["Tuesday"].tap()
+        XCTAssert(app.buttons["Tuesday"].isSelected)
+        sleep(1)
+        keep("select-several")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.97)).tap()
+        XCTAssert(app.buttons["Tuesday"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["Days"].value as? String, "Monday, Tuesday, Friday")
+    }
+
+    func testTabs() throws {
+        let app = open("tabs")
+        let ship = app.buttons["Ship"]
+        XCTAssert(ship.waitForExistence(timeout: 20))
+        keep("tabs")
+        try audit(app, "tabs")
+        ship.tap()
+        XCTAssert(ship.isSelected)
+        XCTAssert(app.staticTexts["Then let people break it."].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Draw it until it's obvious."].exists)
+        sleep(1)
+        keep("tabs-pressed")
+    }
+
+    func testToast() throws {
+        let app = open("toast")
+        let plain = app.buttons["Plain"]
+        XCTAssert(plain.waitForExistence(timeout: 20))
+        app.buttons["Error"].tap()
+        XCTAssert(app.staticTexts["Couldn't save"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("toast-error")
+        // It goes by itself.
+        XCTAssert(app.staticTexts["Couldn't save"].waitForNonExistence(timeout: 12))
+        plain.tap()
+        app.buttons["Success"].tap()
+        app.buttons["Info"].tap()
+        sleep(1)
+        keep("toast-stack")
+        let info = app.staticTexts["A new version is ready"]
+        info.tap()
+        sleep(1)
+        keep("toast-open")
+        // Swiped down, it leaves.
+        let from = info.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 120)))
+        XCTAssert(info.waitForNonExistence(timeout: 5))
+        app.buttons["With a button"].tap()
+        XCTAssert(app.buttons["Undo"].waitForExistence(timeout: 5))
+        app.buttons["Undo"].tap()
+        XCTAssert(app.staticTexts["Message restored"].waitForExistence(timeout: 5))
+        app.buttons["Loading, then saved"].tap()
+        XCTAssert(app.staticTexts["Saving your changes"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Changes saved"].waitForExistence(timeout: 6))
+        try audit(app, "toast")
+    }
+
+    func testFormsTint() {
+        for page in ["checkbox", "switch", "slider", "tabs"] {
+            _ = open(page, ["-tint", "YES"])
+            sleep(2)
+            keep("tint-\(page)")
+        }
+    }
+
+    func testFormsLargeText() {
+        for page in ["checkbox", "switch", "slider", "select", "tabs", "toast"] {
+            let app = open(page, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            sleep(3)
+            if page == "select" {
+                app.buttons["Role"].tap()
+                sleep(1)
+            }
+            if page == "toast" {
+                app.buttons["Success"].tap()
+                sleep(1)
+            }
+            keep("large-\(page)")
+        }
+    }
+
     func testTint() {
         for page in ["hero", "button", "toggle"] {
             _ = open(page, ["-tint", "YES"])

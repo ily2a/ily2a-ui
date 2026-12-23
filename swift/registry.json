@@ -95,6 +95,104 @@
       ]
     },
     {
+      "name": "swift-checkbox",
+      "type": "registry:item",
+      "title": "Checkbox",
+      "description": "A style for SwiftUI's Toggle: a box whose tick draws itself on, with a mixed state and groups.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Checkbox.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Checkbox.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-switch",
+      "type": "registry:item",
+      "title": "Switch",
+      "description": "A style for SwiftUI's Toggle: the thumb stretches while it's held, and shows a tick once it's on.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Switch.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Switch.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-slider",
+      "type": "registry:item",
+      "title": "Slider",
+      "description": "For one value or a range. The thumb opens round its number while you hold it.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Slider.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Slider.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-select",
+      "type": "registry:item",
+      "title": "Select",
+      "description": "The Input's floating label and outline, on a field whose list unrolls from it.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-input.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Select.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Select.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-tabs",
+      "type": "registry:item",
+      "title": "Tabs",
+      "description": "Tabs that switch what's under them, with a thumb that slides to the pick.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Tabs.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Tabs.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-toast",
+      "type": "registry:item",
+      "title": "Toast",
+      "description": "Short messages that stack, open up at a tap, and swipe away.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-spinner.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Toast.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Toast.swift"
+        }
+      ]
+    },
+    {
       "name": "swift-event-horizon-background",
       "type": "registry:item",
       "title": "Event horizon",
