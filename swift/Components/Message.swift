@@ -146,10 +146,11 @@ struct Message<Above: View, Actions: View>: View {
             .tint(theme.primary)
             .textSelection(.enabled)
         if sender == .user {
+            let round = theme.radius * 1.5
             words
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
-                .background(theme.message, in: UnevenRoundedRectangle(topLeadingRadius: 12, bottomLeadingRadius: 12, bottomTrailingRadius: 4, topTrailingRadius: 12))
+                .background(theme.message, in: UnevenRoundedRectangle(topLeadingRadius: round, bottomLeadingRadius: round, bottomTrailingRadius: theme.radius / 2, topTrailingRadius: round))
                 .padding(.leading, 48)
         } else {
             words.frame(maxWidth: .infinity, alignment: .leading)

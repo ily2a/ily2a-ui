@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension EnvironmentValues {
+    /// Already in a panel, like the DateField's, so the calendar leaves its own box off.
+    @Entry var ily2aInPanel = false
+}
+
 /// A month of days to pick from: one, several, or a range. Swipe it sideways, or use its arrows, to turn the month.
 /// The first day of the week and the names follow the phone's language. (Not called Calendar: that's Apple's.)
 struct Ily2aCalendar: View {
@@ -7,6 +12,7 @@ struct Ily2aCalendar: View {
     @Environment(\.calendar) private var calendar
     @Environment(\.locale) private var locale
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.ily2aInPanel) private var inPanel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var thumb
     /// Any day of the month on show. Nil until it's turned, so it follows the pick.
@@ -69,6 +75,8 @@ struct Ily2aCalendar: View {
             }
         }
         .padding(8)
+        .background { if !inPanel { box.fill(theme.card) } }
+        .overlay { if !inPanel { box.strokeBorder(theme.border) } }
         // The numbers sit in a grid of seven, so they grow a little and stop.
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .frame(maxWidth: 400)
@@ -76,6 +84,8 @@ struct Ily2aCalendar: View {
         .simultaneousGesture(swipe)
         .opacity(isEnabled ? 1 : 0.5)
     }
+
+    private var box: RoundedRectangle { RoundedRectangle(cornerRadius: theme.radius * 1.5) }
 
     private var month: Date { startOfMonth(turnedTo ?? pending ?? firstPick ?? .now) }
 

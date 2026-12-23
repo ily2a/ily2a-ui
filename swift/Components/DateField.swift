@@ -127,6 +127,7 @@ struct DateField: View {
             }
         }
         .padding(4)
+        .environment(\.ily2aInPanel, true)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(label))
     }

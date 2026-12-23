@@ -94,7 +94,9 @@ A trial of the library for iOS, as source people copy: `swift/Components`, liste
 - **The Dialog isn't Apple's sheet:** iOS floats that 8pt from the screen's edges, shrunk, with its own glass behind ours. The panel stands 20pt from the edges with 24 inside, and everything in it shares the same edges.
 - **Icons are `Glyph("M…")`,** from the SVG path of the web's icon. No SF Symbols in a component. A Glyph is a `Shape`, so `trim` draws it on.
 - **What loops runs on `TimelineView(.animation)`,** never `repeatForever`: the tests wait for the app to come to rest, and that never does.
-- **What VoiceOver hears is a clear element over the control,** when the drawing is made of parts (a slider, a rating): `Color.clear.accessibilityElement()`, with the drawing hidden. Hidden words inside a Button's label still reach the audit.
+- **What VoiceOver hears is a clear element over the control,** when the drawing is made of parts (a slider, a rating): `Color.clear.accessibilityElement()`, with the drawing hidden. It goes over the view that takes the drag, not inside it: a lone element there grows to the whole view. Hidden words inside a Button's label still reach the audit.
+- **A closure that isn't a view goes last in an init,** after the `@ViewBuilder` ones. Swift gives an unnamed trailing closure to the first one that fits, so a Trace in a Message's braces landed in `onRetry`, and never showed.
+- **What passes by itself is slowed in the tests,** with the playground's `-pace` (`open("toast", ["-pace", "4"])`). A busy Mac can take ten seconds to look, and a toast is gone in five.
 - **The backgrounds are the web's shaders,** each a `…Scene` function on `Ily2aScene.h` and a `place` in `sceneBackground`. They take no pointer. Drawn at 1.5 pixels a point, as on the web, then stretched. When a shader changes there, change it here.
 - **Look at the screenshots before calling a change done.** The dialog's margins measured right while a second box showed behind it.
 
