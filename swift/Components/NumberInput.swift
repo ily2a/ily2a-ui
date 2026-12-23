@@ -15,23 +15,26 @@ struct NumberInput: View {
     private let bounds: ClosedRange<Double>
     private let step: Double
     private let fraction: Int
+    private let prompt: LocalizedStringKey?
     private let description: LocalizedStringKey?
     private let error: String?
 
     /// - Parameters:
     ///   - bounds: The least and the most it takes. What's typed past them is brought back when the field is left.
     ///   - fraction: How many digits it keeps after the point.
+    ///   - prompt: An example, shown on focus while it's empty.
     ///   - description: A line under the field.
     ///   - error: What's wrong. The field shows as invalid while it's set, and VoiceOver reads it out.
     init(
         _ label: LocalizedStringKey, value: Binding<Double?>, in bounds: ClosedRange<Double> = 0...1_000_000, step: Double = 1, fraction: Int = 0,
-        description: LocalizedStringKey? = nil, error: String? = nil
+        prompt: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, error: String? = nil
     ) {
         self.label = label
         self._value = value
         self.bounds = bounds
         self.step = step
         self.fraction = fraction
+        self.prompt = prompt
         self.description = description
         self.error = error
     }
@@ -55,7 +58,7 @@ struct NumberInput: View {
     }
 
     private var field: some View {
-        TextField(text: $draft, prompt: Text(verbatim: "")) { Text(label) }
+        TextField(text: $draft, prompt: focused ? prompt.map { Text($0).foregroundStyle(theme.mutedForeground) } : Text(verbatim: "")) { Text(label) }
             .textFieldStyle(.plain)
             .keyboardType(bounds.lowerBound < 0 ? .numbersAndPunctuation : fraction > 0 ? .decimalPad : .numberPad)
             .focused($focused)

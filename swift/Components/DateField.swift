@@ -29,6 +29,7 @@ struct DateField: View {
     private let label: LocalizedStringKey
     private let pick: Pick
     private let bounds: ClosedRange<Date>?
+    private let monthPicker: Bool
     private let isUnavailable: (Date) -> Bool
     private let prompt: LocalizedStringKey?
     private let description: LocalizedStringKey?
@@ -36,33 +37,35 @@ struct DateField: View {
 
     /// - Parameters:
     ///   - bounds: The first and last day that can be picked.
+    ///   - monthPicker: The month's name opens wheels for the month and the year, for days far away like a birthday.
     ///   - isUnavailable: Days that can't be picked. They're crossed out.
     ///   - presets: Dates to pick in one press, under the calendar.
     ///   - prompt: Shown while it's open and empty.
     ///   - description: A line under the field.
     ///   - error: What's wrong. The field shows as invalid while it's set.
     init(
-        _ label: LocalizedStringKey, selection: Binding<Date?>, in bounds: ClosedRange<Date>? = nil, isUnavailable: @escaping (Date) -> Bool = { _ in false },
+        _ label: LocalizedStringKey, selection: Binding<Date?>, in bounds: ClosedRange<Date>? = nil, monthPicker: Bool = false, isUnavailable: @escaping (Date) -> Bool = { _ in false },
         presets: [DatePreset<Date>] = [], prompt: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, error: String? = nil
     ) {
-        self.init(label: label, pick: .one(selection, presets), bounds: bounds, isUnavailable: isUnavailable, prompt: prompt, description: description, error: error)
+        self.init(label: label, pick: .one(selection, presets), bounds: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable, prompt: prompt, description: description, error: error)
     }
 
     /// Two dates in one field, like a stay.
     init(
-        _ label: LocalizedStringKey, range: Binding<ClosedRange<Date>?>, in bounds: ClosedRange<Date>? = nil, isUnavailable: @escaping (Date) -> Bool = { _ in false },
+        _ label: LocalizedStringKey, range: Binding<ClosedRange<Date>?>, in bounds: ClosedRange<Date>? = nil, monthPicker: Bool = false, isUnavailable: @escaping (Date) -> Bool = { _ in false },
         presets: [DatePreset<ClosedRange<Date>>] = [], prompt: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, error: String? = nil
     ) {
-        self.init(label: label, pick: .range(range, presets), bounds: bounds, isUnavailable: isUnavailable, prompt: prompt, description: description, error: error)
+        self.init(label: label, pick: .range(range, presets), bounds: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable, prompt: prompt, description: description, error: error)
     }
 
     private init(
-        label: LocalizedStringKey, pick: Pick, bounds: ClosedRange<Date>?, isUnavailable: @escaping (Date) -> Bool,
+        label: LocalizedStringKey, pick: Pick, bounds: ClosedRange<Date>?, monthPicker: Bool, isUnavailable: @escaping (Date) -> Bool,
         prompt: LocalizedStringKey?, description: LocalizedStringKey?, error: String?
     ) {
         self.label = label
         self.pick = pick
         self.bounds = bounds
+        self.monthPicker = monthPicker
         self.isUnavailable = isUnavailable
         self.prompt = prompt
         self.description = description
@@ -119,10 +122,10 @@ struct DateField: View {
         VStack(spacing: 8) {
             switch pick {
             case .one(let day, let presets):
-                Ily2aCalendar(selection: closing(day), in: bounds, isUnavailable: isUnavailable)
+                Ily2aCalendar(selection: closing(day), in: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable)
                 buttons(presets.map { preset in (preset.label, { closing(day).wrappedValue = preset.value }) })
             case .range(let range, let presets):
-                Ily2aCalendar(range: closing(range), in: bounds, isUnavailable: isUnavailable)
+                Ily2aCalendar(range: closing(range), in: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable)
                 buttons(presets.map { preset in (preset.label, { closing(range).wrappedValue = preset.value }) })
             }
         }

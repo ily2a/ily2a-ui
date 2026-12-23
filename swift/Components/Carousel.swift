@@ -6,7 +6,7 @@ struct Carousel<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var page: Int? = 0
-    /// Where the slides are between two pages, from 0, on every frame of a swipe.
+    /// Where the slides are between two pages, from 0, on every frame of a swipe. Going round, it runs a little past both ends.
     @State private var at: CGFloat = 0
     @State private var width: CGFloat = 0
     @State private var paused = false
@@ -17,6 +17,7 @@ struct Carousel<Content: View>: View {
     private let label: LocalizedStringKey
     private let perView: Int
     private let interval: Duration?
+    private let loop: Bool
     private let content: Content
 
     private static var spacing: CGFloat { 16 }
@@ -28,30 +29,57 @@ struct Carousel<Content: View>: View {
     ///   - perView: How many show at once where there's room for them. A phone held upright shows one.
     ///   - autoplay: How long each slide stays before the next one comes. It stops for a finger, for VoiceOver, and
     ///     under Reduce Motion, and shows a button that pauses it.
-    init(_ label: LocalizedStringKey, perView: Int = 1, autoplay: Duration? = nil, @ViewBuilder content: () -> Content) {
+    ///   - loop: The first slide comes after the last, both ways.
+    init(_ label: LocalizedStringKey, perView: Int = 1, autoplay: Duration? = nil, loop: Bool = false, @ViewBuilder content: () -> Content) {
         self.label = label
         self.perView = max(1, perView)
         self.interval = autoplay
+        self.loop = loop
         self.content = content()
     }
 
     /// Fewer where there's no room: it's the carousel's own width that counts.
     private var columns: Int { min(perView, width >= 1024 ? 4 : width >= 768 ? 3 : width >= 448 ? 2 : 1) }
 
+    /// How far it goes, and how it ends.
+    private struct Track {
+        let count: Int
+        let columns: Int
+        let loops: Bool
+
+        var last: Int { max(0, count - columns) }
+        /// Where it can stop.
+        var stops: Int { loops ? count : last + 1 }
+        /// The empty places past each end, where the slides from the other end stand in while it goes round.
+        var spare: Int { loops ? columns + 1 : 0 }
+
+        /// The slide a place stands for.
+        func wrapped(_ place: Int) -> Int { loops ? ((place % count) + count) % count : min(place, last) }
+    }
+
     var body: some View {
         Group(subviews: content) { slides in
-            let last = max(0, slides.count - columns)
+            let track = Track(count: slides.count, columns: columns, loops: loop && slides.count > columns)
             VStack(spacing: 16) {
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: Self.spacing) {
-                        ForEach(Array(slides.enumerated()), id: \.offset) { index, slide in
-                            slide
-                                .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
-                                .id(index)
-                                .accessibilityElement(children: .contain)
-                                .accessibilityLabel(Text("\(index + 1) of \(slides.count)"))
-                                // Only what's on show, so VoiceOver steps to the next with the arrows or a scroll.
-                                .accessibilityHidden(index < current(last) || index >= current(last) + columns)
+                        ForEach(-track.spare..<slides.count + track.spare, id: \.self) { place in
+                            if (0..<slides.count).contains(place) {
+                                slides[place]
+                                    .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
+                                    .modifier(GoRound(count: track.loops ? slides.count : 0, columns: columns, spacing: Self.spacing))
+                                    .id(place)
+                                    .accessibilityElement(children: .contain)
+                                    .accessibilityLabel(Text("\(place + 1) of \(slides.count)"))
+                                    // Only what's on show, so VoiceOver steps to the next with the arrows or a scroll.
+                                    .accessibilityHidden(!shows(place, track))
+                            } else {
+                                Color.clear
+                                    .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
+                                    .frame(height: 1)
+                                    .id(place)
+                                    .accessibilityHidden(true)
+                            }
                         }
                     }
                     .scrollTargetLayout()
@@ -64,16 +92,19 @@ struct Carousel<Content: View>: View {
                     let step = (geometry.containerSize.width + Self.spacing) / CGFloat(columns)
                     return step > 0 ? geometry.contentOffset.x / step : 0
                 } action: { _, place in
-                    at = min(max(0, place), CGFloat(last))
+                    at = track.loops ? place - CGFloat(track.spare) : min(max(0, place), CGFloat(track.last))
                 }
-                .onScrollPhaseChange { _, phase in touching = phase != .idle }
+                .onScrollPhaseChange { _, phase in
+                    touching = phase != .idle
+                    if phase == .idle { land(track) }
+                }
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .accessibilityScrollAction { edge in
-                    if edge == .trailing { go(1, last) } else if edge == .leading { go(-1, last) }
+                    if edge == .trailing { go(1, track) } else if edge == .leading { go(-1, track) }
                 }
-                if last > 0 { controls(last) }
+                if track.last > 0 { controls(track) }
             }
-            .task(id: Playing(on: plays && !paused && !touching, page: current(last))) { await play(last) }
+            .task(id: Playing(on: plays && !paused && !touching, page: current(track))) { await play(track) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(label))
@@ -86,34 +117,51 @@ struct Carousel<Content: View>: View {
 
     private var plays: Bool { interval != nil && !reduceMotion && !voiceOver }
 
-    private func current(_ last: Int) -> Int { min(page ?? 0, last) }
+    private func current(_ track: Track) -> Int { track.wrapped(page ?? 0) }
 
-    private func go(_ by: Int, _ last: Int) { show(min(last, max(0, current(last) + by))) }
-
-    private func show(_ next: Int) {
-        spent = 0
-        withAnimation(reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.4)) { page = next }
+    private func shows(_ slide: Int, _ track: Track) -> Bool {
+        let first = current(track)
+        return track.loops ? track.wrapped(slide - first) < columns : slide >= first && slide < first + columns
     }
 
-    private func play(_ last: Int) async {
-        guard plays, !paused, !touching, last > 0, let interval else { return }
+    private func go(_ by: Int, _ track: Track) {
+        // Pressed again before it has landed, it can be one past the end already, and there's room for one more.
+        show(track.loops ? min(track.count + 1, max(-2, (page ?? 0) + by)) : min(track.last, max(0, current(track) + by)), track)
+    }
+
+    private func show(_ next: Int, _ track: Track) {
+        spent = 0
+        // With nothing moving, there's no going round to see.
+        withAnimation(reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.4)) { page = reduceMotion ? track.wrapped(next) : next }
+    }
+
+    /// Gone round, it swaps the empty place it's on for the real one, which looks the same.
+    private func land(_ track: Track) {
+        guard track.loops, let page, !(0..<track.count).contains(page) else { return }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { self.page = track.wrapped(page) }
+    }
+
+    private func play(_ track: Track) async {
+        guard plays, !paused, !touching, track.last > 0, let interval else { return }
         let seconds = Double(interval.components.seconds) + Double(interval.components.attoseconds) / 1e18
         // It picks up where it was paused.
         let start = Date.now.addingTimeInterval(-spent * seconds)
         while !Task.isCancelled {
             spent = min(1, Date.now.timeIntervalSince(start) / seconds)
-            if spent >= 1 { return show(current(last) >= last ? 0 : current(last) + 1) }
+            if spent >= 1 { return track.loops || current(track) < track.last ? go(1, track) : show(0, track) }
             try? await Task.sleep(for: .milliseconds(33))
         }
     }
 
-    private func controls(_ last: Int) -> some View {
+    private func controls(_ track: Track) -> some View {
         HStack(spacing: 8) {
             Group {
-                if last + 1 > Self.maxDots {
-                    Text("\(current(last) + 1) of \(last + 1)").ily2aFont(14, weight: .medium).monospacedDigit().foregroundStyle(theme.mutedForeground)
+                if track.stops > Self.maxDots {
+                    Text("\(current(track) + 1) of \(track.stops)").ily2aFont(14, weight: .medium).monospacedDigit().foregroundStyle(theme.mutedForeground)
                 } else {
-                    dots(last)
+                    dots(track)
                 }
             }
             // Each slide already says which it is.
@@ -124,44 +172,63 @@ struct Carousel<Content: View>: View {
                     .buttonStyle(StepFace(lean: 0))
                     .accessibilityLabel(paused ? Text("Play") : Text("Pause"))
             }
-            Button { go(-1, last) } label: { Glyph.left.icon(20) }
+            Button { go(-1, track) } label: { Glyph.left.icon(20) }
                 .buttonStyle(StepFace(lean: reduceMotion ? 0 : -2))
                 .flipsForRightToLeftLayoutDirection(true)
-                .disabled(current(last) == 0)
+                .disabled(!track.loops && current(track) == 0)
                 .accessibilityLabel(Text("Previous slide"))
-            Button { go(1, last) } label: { Glyph.right.icon(20) }
+            Button { go(1, track) } label: { Glyph.right.icon(20) }
                 .buttonStyle(StepFace(lean: reduceMotion ? 0 : 2))
                 .flipsForRightToLeftLayoutDirection(true)
-                .disabled(current(last) >= last)
+                .disabled(!track.loops && current(track) >= track.last)
                 .accessibilityLabel(Text("Next slide"))
         }
     }
 
-    private func dots(_ last: Int) -> some View {
+    /// How near the marker is to a dot, from 0 on it to 1 a dot away. Going round, the last is beside the first.
+    private func away(_ index: Int, _ track: Track) -> CGFloat {
+        let far = abs(at - CGFloat(index))
+        return min(1, track.loops ? min(far, abs(CGFloat(track.count) - far)) : far)
+    }
+
+    private func dots(_ track: Track) -> some View {
         HStack(spacing: 0) {
-            ForEach(0...last, id: \.self) { index in
+            ForEach(0..<track.stops, id: \.self) { index in
                 Circle()
                     .fill(theme.mutedForeground)
                     // The marker covers the one it's on.
-                    .opacity(min(1, abs(at - CGFloat(index))))
+                    .opacity(away(index, track))
                     .frame(width: 6, height: 6)
                     .frame(width: 24, height: 44)
                     .contentShape(Rectangle())
-                    .onTapGesture { show(index) }
+                    .onTapGesture { show(index, track) }
             }
         }
         .overlay(alignment: .leading) {
-            Capsule()
-                .fill(plays ? theme.line : theme.primary)
-                .overlay(alignment: .leading) {
-                    // Playing, it fills as the slide's time goes by.
-                    if plays { Rectangle().fill(theme.primary).frame(width: 20 * spent) }
+            ZStack(alignment: .leading) {
+                marker(at)
+                if track.loops {
+                    // One leaves past the last dot as the other comes in before the first.
+                    marker(at - CGFloat(track.count))
+                    marker(at + CGFloat(track.count))
                 }
-                .clipShape(Capsule())
-                .frame(width: 20, height: 6)
-                .offset(x: 2 + at * 24)
-                .allowsHitTesting(false)
+            }
+            .frame(width: CGFloat(track.stops) * 24, alignment: .leading)
+            .clipped()
+            .allowsHitTesting(false)
         }
+    }
+
+    private func marker(_ place: CGFloat) -> some View {
+        Capsule()
+            .fill(plays ? theme.line : theme.primary)
+            .overlay(alignment: .leading) {
+                // Playing, it fills as the slide's time goes by.
+                if plays { Rectangle().fill(theme.primary).frame(width: 20 * spent) }
+            }
+            .clipShape(Capsule())
+            .frame(width: 20, height: 6)
+            .offset(x: 2 + place * 24)
     }
 
     // Hugeicons' pause and play.
@@ -174,6 +241,27 @@ struct Carousel<Content: View>: View {
 
     private static var playGlyph: Glyph {
         Glyph("M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z")
+    }
+}
+
+/// Past an end, each slide is drawn where the next round would have it. Drawn only: its place in the row stays.
+private struct GoRound: ViewModifier {
+    @Environment(\.layoutDirection) private var direction
+    /// 0 when it doesn't go round.
+    let count: Int
+    let columns: Int
+    let spacing: CGFloat
+
+    func body(content: Content) -> some View {
+        let round = CGFloat(count), show = CGFloat(columns), gap = spacing, forward = direction == .leftToRight
+        content.visualEffect { slide, place in
+            let step = place.size.width + gap
+            let left = place.frame(in: .scrollView(axis: .horizontal)).minX / step
+            // How many slides past the first one on show.
+            let at = forward ? left : show - 1 - left
+            let turns: CGFloat = round == 0 ? 0 : at < -0.999 ? 1 : at > round - 0.999 ? -1 : 0
+            return slide.offset(x: turns * round * step * (forward ? 1 : -1))
+        }
     }
 }
 

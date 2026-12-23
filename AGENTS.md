@@ -102,6 +102,7 @@ A trial of the library for iOS, as source people copy: `swift/Components`, liste
 - **What passes by itself is slowed in the tests,** with the playground's `-pace` (`open("toast", ["-pace", "4"])`). A busy Mac can take ten seconds to look, and a toast is gone in five.
 - **No backgrounds here:** they stay on the web (the owner's call, 2026-12-23). Their Metal versions are in the history, at `2a8fb01`.
 - **A drag in something that scrolls is UIKit's long press** (`UIGestureRecognizerRepresentable`, as in Sortable list): a swipe before its time stays the scroll view's, where SwiftUI's own drag takes it.
+- **It does what the web's does, but for these, on purpose:** a press where the web hovers; swipes and VoiceOver's actions for keys; a Textarea that grows with no grip; a crop frame that stays while the photo moves; dates picked, not typed; one month at a time; no drop or paste of files in the Prompt input; no control of your own in an Attachment. Anything else missing is a gap: say so in the docs or build it.
 - **Look at the screenshots before calling a change done.** The dialog's margins measured right while a second box showed behind it.
 
 ## Design tokens

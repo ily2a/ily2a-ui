@@ -40,6 +40,42 @@ extension View {
     }
 }
 
+/// A button that waits for its own work: `TaskButton("Save") { await save() }`. While it runs, presses do nothing, and
+/// the ily2a styles show their spinner. For work that starts somewhere else, use `.ily2aLoading(_:)`.
+struct TaskButton<Label: View>: View {
+    @State private var busy = false
+
+    private let role: ButtonRole?
+    private let action: @MainActor () async -> Void
+    private let label: Label
+
+    init(role: ButtonRole? = nil, action: @escaping @MainActor () async -> Void, @ViewBuilder label: () -> Label) {
+        self.role = role
+        self.action = action
+        self.label = label()
+    }
+
+    var body: some View {
+        Button(role: role) {
+            guard !busy else { return }
+            busy = true
+            Task {
+                await action()
+                busy = false
+            }
+        } label: {
+            label
+        }
+        .ily2aLoading(busy)
+    }
+}
+
+extension TaskButton where Label == Text {
+    init(_ title: LocalizedStringKey, role: ButtonRole? = nil, action: @escaping @MainActor () async -> Void) {
+        self.init(role: role, action: action) { Text(title) }
+    }
+}
+
 private extension Ily2aButtonStyle.Size {
     var height: CGFloat {
         switch self {

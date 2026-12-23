@@ -31,15 +31,15 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - { name: controls, tests: testButton testInput testToggle testDialog }
+          - { name: controls, tests: testButton testInput testToggle testDialog testTaskButton testToggleSeveral testSpinnerFills }
           - { name: looks, tests: testTint testMoreTint testLargeText, still: true, video: true }
           - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
           - { name: fields, tests: testTextarea testRadio testOTP testSearch testAccordion testProgress testFieldsLargeText }
-          - { name: lists, tests: testSelect testTabs testToast testSortable testSortableScrolls testFormsLargeText }
-          - { name: pickers, tests: testAvatar testBadge testAlert testSkeleton testCalendar testDate testCarousel }
-          - { name: entries, tests: testCombobox testNumber testRating testSteps testTags testZoom testPickersLargeText }
-          - { name: chat, tests: testConversation testMessage testPrompt testAttachment testShimmer testTrace testCopy }
-          - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testChatLargeText }
+          - { name: lists, tests: testSelect testTabs testTabsVertical testToast testSortable testSortableScrolls testFormsLargeText }
+          - { name: pickers, tests: testAvatar testBadge testAlert testSkeleton testCalendar testDate testMonthPicker testCarousel testCarouselLoops }
+          - { name: entries, tests: testCombobox testComboboxGroups testNumber testRating testSteps testTags testZoom testZoomSharpens testPickersLargeText }
+          - { name: chat, tests: testConversation testConversationPins testMessage testPrompt testPromptPhotos testAttachment testShimmer testTrace testCopy }
+          - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testMentionLoads testChatLargeText }
     defaults:
       run:
         working-directory: swift

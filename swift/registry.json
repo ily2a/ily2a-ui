@@ -20,7 +20,7 @@
       "name": "swift-spinner",
       "type": "registry:item",
       "title": "Spinner",
-      "description": "A ring that spins, shown only once work has taken 300ms.",
+      "description": "A ring that spins, fills with your progress, and ends as a tick.",
       "files": [
         {
           "path": "Components/Spinner.swift",
@@ -33,7 +33,7 @@
       "name": "swift-button",
       "type": "registry:item",
       "title": "Button",
-      "description": "A style for SwiftUI's Button: seven variants, three heights, and a loading state.",
+      "description": "A style for SwiftUI's Button: seven variants, three heights, and a loading state. And a button that waits for its own work.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-spinner.json"
@@ -164,7 +164,7 @@
       "name": "swift-tabs",
       "type": "registry:item",
       "title": "Tabs",
-      "description": "Tabs that switch what's under them, with a thumb that slides to the pick.",
+      "description": "Tabs that switch what's under them or beside them, with a thumb that slides to the pick.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json"
       ],
@@ -402,7 +402,7 @@
       "name": "swift-calendar",
       "type": "registry:item",
       "title": "Calendar",
-      "description": "A month to pick one day, several, or a range from.",
+      "description": "A month to pick one day, several, or a range from, with wheels for one far away.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-glyph.json"
@@ -439,7 +439,7 @@
       "name": "swift-carousel",
       "type": "registry:item",
       "title": "Carousel",
-      "description": "Slides to swipe through, with arrows, dots, and autoplay.",
+      "description": "Slides to swipe through, with arrows, dots, autoplay, and a loop.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-glyph.json"
@@ -456,11 +456,12 @@
       "name": "swift-combobox",
       "type": "registry:item",
       "title": "Combobox",
-      "description": "A field that filters its options as you type.",
+      "description": "A field that filters its options as you type, in groups if you like.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-input.json",
-        "https://ui.ily2a.net/r/swift-glyph.json"
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-spinner.json"
       ],
       "files": [
         {
@@ -548,7 +549,7 @@
       "name": "swift-image-zoom",
       "type": "registry:item",
       "title": "Image zoom",
-      "description": "A picture that opens full screen, to pinch and drag.",
+      "description": "A picture that opens full screen, to pinch and drag, with a bigger file if you have one.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-button.json",
@@ -605,7 +606,7 @@
       "name": "swift-prompt-input",
       "type": "registry:item",
       "title": "Prompt input",
-      "description": "Where you write to an assistant: it grows, takes files, and its arrow turns into a stop.",
+      "description": "Where you write to an assistant: it grows, takes files and photos, and its arrow turns into a stop.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-button.json",
@@ -800,7 +801,7 @@
       "name": "swift-mention-input",
       "type": "registry:item",
       "title": "Mention input",
-      "description": "A text box where @, or any character you choose, brings up suggestions.",
+      "description": "A text box where @, or any character you choose, brings up suggestions, yours or from your server.",
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-input.json",
