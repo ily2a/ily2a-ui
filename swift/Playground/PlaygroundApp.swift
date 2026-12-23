@@ -11,7 +11,13 @@ struct PlaygroundApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Playground(page: Page(rawValue: UserDefaults.standard.string(forKey: "page") ?? ""))
+            Group {
+                if let clip = Clip(rawValue: UserDefaults.standard.string(forKey: "clip") ?? "") {
+                    ClipStage(clip: clip)
+                } else {
+                    Playground(page: Page(rawValue: UserDefaults.standard.string(forKey: "page") ?? ""))
+                }
+            }
                 .toaster()
                 .ily2aTheme(theme)
                 .tint(theme.primary)
