@@ -65,17 +65,6 @@ jobs:
             -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
           grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
           exit $status
-      - name: Record a tour
-        if: ${{ !cancelled() && matrix.video && env.PHONE }}
-        run: |
-          xcrun simctl io "$PHONE" recordVideo --codec hevc --force out/raw.mov & video=$!
-          status=0
-          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
-            -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testTour > out/tour.log 2>&1 || status=$?
-          kill -INT $video; wait $video || true
-          avconvert --source out/raw.mov --output out/tour.mp4 --preset PresetHEVC1920x1080 --replace
-          ls -la out
-          exit $status
       - name: Reduce Motion
         if: ${{ !cancelled() && matrix.still && env.PHONE }}
         run: |
@@ -102,6 +91,22 @@ jobs:
                       if name.endswith(".png"): shutil.copy(manifest.parent / a["exportedFileName"], shots / name)
           PY
           ls out/screenshots
+      - name: Record a tour
+        if: ${{ !cancelled() && matrix.video && env.PHONE }}
+        timeout-minutes: 8
+        run: |
+          xcrun simctl io "$PHONE" recordVideo --codec hevc --force out/raw.mov & video=$!
+          status=0
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+            -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testTour > out/tour.log 2>&1 || status=$?
+          # The recorder doesn't always stop when asked: give it 30 seconds to finish the file.
+          kill -INT $video || true
+          for _ in $(seq 30); do kill -0 $video 2>/dev/null || break; sleep 1; done
+          kill -9 $video 2>/dev/null || true
+          # A video that didn't come out whole fails nothing: the test above is what counts.
+          avconvert --source out/raw.mov --output out/tour.mp4 --preset PresetHEVC1920x1080 --replace || echo '::warning::No video this time.'
+          ls -la out
+          exit $status
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
