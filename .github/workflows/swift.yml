@@ -4,7 +4,7 @@ name: Swift
 # screenshots and a video of it as the run's artifact.
 on:
   push:
-    branches: [main, swift-trial]
+    branches: [main]
     paths: [swift/**, .github/workflows/swift.yml]
   pull_request:
     paths: [swift/**, .github/workflows/swift.yml]
@@ -27,6 +27,8 @@ jobs:
     # A Mac each, at once: a simulator is slow to start and slow to use.
     strategy:
       fail-fast: false
+      # GitHub cancels a job that waits 15 minutes for a Mac, and it has few of these.
+      max-parallel: 2
       matrix:
         include:
           - { name: controls, tests: testButton testInput }
