@@ -98,15 +98,23 @@ private extension Ily2aButtonStyle.Size {
     }
 }
 
-/// Gives the label a point more than it asked for, inside the same button. Between two pixels, a word given exactly
-/// its own width can lose its last letters to "…".
+/// Lets a label that fits take its own width, both when it's measured and when it's placed. Between two pixels, a word
+/// offered a hair less than it needs loses its last letters to "…".
 private nonisolated struct Roomy: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        subviews.first?.sizeThatFits(proposal) ?? .zero
+        guard let label = subviews.first else { return .zero }
+        return label.sizeThatFits(roomy(proposal, for: label))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(width: bounds.width + 1, height: bounds.height))
+        guard let label = subviews.first else { return }
+        label.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: roomy(ProposedViewSize(bounds.size), for: label))
+    }
+
+    /// The offer, without its width when that's within a point of the label's own.
+    private func roomy(_ proposal: ProposedViewSize, for label: LayoutSubview) -> ProposedViewSize {
+        guard let width = proposal.width, abs(width - label.sizeThatFits(.unspecified).width) <= 1 else { return proposal }
+        return ProposedViewSize(width: nil, height: proposal.height)
     }
 }
 
