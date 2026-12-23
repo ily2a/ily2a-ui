@@ -24,19 +24,19 @@ struct Scene {
 };
 
 // smoothstep, defined when the edges run backwards too.
-float ease(float from, float to, float x) {
+[[maybe_unused]] float ease(float from, float to, float x) {
     float t = saturate((x - from) / (to - from));
     return t * t * (3.0 - 2.0 * t);
 }
-float wrap(float x, float by) {
+[[maybe_unused]] float wrap(float x, float by) {
     return x - by * floor(x / by);
 }
-float hash(float2 p) {
+[[maybe_unused]] float hash(float2 p) {
     float3 q = fract(float3(p.xyx) * 0.1031);
     q += dot(q, q.yzx + 33.33);
     return fract((q.x + q.y) * q.z);
 }
-float noise(float2 p) {
+[[maybe_unused]] float noise(float2 p) {
     float2 i = floor(p);
     float2 f = fract(p);
     f = f * f * (3.0 - 2.0 * f);
@@ -48,21 +48,21 @@ float noise(float2 p) {
     h.xy = mix(h.xz, h.yw, f.x);
     return mix(h.x, h.y, f.y);
 }
-float fbm(float2 p) {
+[[maybe_unused]] float fbm(float2 p) {
     return (noise(p) * 0.5 + noise(p * 2.03 + 17.1) * 0.25 + noise(p * 4.12 + 41.7) * 0.125) / 0.875;
 }
-float box(float2 p, float2 b, float r) {
+[[maybe_unused]] float box(float2 p, float2 b, float r) {
     float2 q = abs(p) - b + r;
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
-float2x2 turn(float a) {
+[[maybe_unused]] float2x2 turn(float a) {
     float c = cos(a);
     float s = sin(a);
     return float2x2(float2(c, s), float2(-s, c));
 }
 
 // The colours as a loop: violet, brand, light, cool, dark, and round.
-float3 ramp(Scene scene, float t) {
+[[maybe_unused]] float3 ramp(Scene scene, float t) {
     t = fract(t) * 5.0;
     float3 c = mix(scene.violet, scene.brand, ease(0.0, 1.0, t));
     c = mix(c, scene.light, ease(1.0, 2.0, t));
@@ -71,13 +71,13 @@ float3 ramp(Scene scene, float t) {
     return mix(c, scene.violet, ease(4.0, 5.0, t));
 }
 // Glass bends each channel by its own amount: where the ramp turns, it splits.
-float3 prism(Scene scene, float t, float split) {
+[[maybe_unused]] float3 prism(Scene scene, float t, float split) {
     float3 c = ramp(scene, t);
     return mix(c, float3(ramp(scene, t + split).r, c.g, ramp(scene, t - split).b), 0.6);
 }
 
 // px: how much of a cell one point covers
-float3 starField(Scene scene, float2 g, float density, float px) {
+[[maybe_unused]] float3 starField(Scene scene, float2 g, float density, float px) {
     float2 id = floor(g);
     float h = hash(id);
     if (h > density) return float3(0.0);
@@ -88,12 +88,12 @@ float3 starField(Scene scene, float2 g, float density, float px) {
     float twinkle = 0.65 + 0.35 * sin(scene.time * (0.6 + size * 1.5) + h * 900.0);
     return mix(scene.cool, scene.light, size) * core * twinkle * (0.25 + 0.75 * size * size);
 }
-float3 stars(Scene scene, float2 p, float cells, float density) {
+[[maybe_unused]] float3 stars(Scene scene, float2 p, float cells, float density) {
     return starField(scene, p * cells, density, cells / scene.size.y * scene.pixel);
 }
 
 // Someone in a long coat with their back to you, feet at 0, one unit tall
-float person(float2 q) {
+[[maybe_unused]] float person(float2 q) {
     float x = abs(q.x);
     float y = q.y;
     float wide = mix(0.048, 0.066, ease(0.02, 0.40, y));
@@ -107,13 +107,13 @@ float person(float2 q) {
 }
 
 // Where the hero's words are, so a scene can hold back behind them
-float behindText(Scene scene, float2 p) {
+[[maybe_unused]] float behindText(Scene scene, float2 p) {
     float2 mid = (scene.text.xy + scene.text.zw) * 0.5;
     float2 reach = (scene.text.zw - scene.text.xy) * 0.5;
     return ease(0.26, -0.05, box(p - mid, reach * float2(0.92, 0.8), 0.12));
 }
 
-half4 finish(Scene scene, float3 col, float2 p, float grain, float melt) {
+[[maybe_unused]] half4 finish(Scene scene, float3 col, float2 p, float grain, float melt) {
     col *= 1.0 - 0.30 * ease(0.55, 1.25, length(p * float2(0.85, 1.1)));
     col += (grain - 0.5) * 0.040;
     // The scene ends in the page's own colour

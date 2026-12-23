@@ -76,7 +76,7 @@ private struct AlertDialogPanel: View {
                 ScrollView { panel }
             }
             .frame(maxWidth: 440)
-            .keyframeAnimator(initialValue: CGFloat(1), trigger: nudges) { view, scale in
+            .keyframeAnimator(initialValue: CGFloat(1), trigger: nudges) { [reduceMotion] view, scale in
                 view.scaleEffect(reduceMotion ? 1 : scale)
             } keyframes: { _ in
                 KeyframeTrack {

@@ -106,10 +106,11 @@ struct CodeBlock: View {
 
     private var lines: [AttributedString] {
         var lines: [AttributedString] = []
-        var rest = (highlighted ?? AttributedString(code))[...]
-        while let end = rest.characters.firstIndex(where: \.isNewline) {
-            lines.append(AttributedString(rest[..<end]))
-            rest = rest[rest.characters.index(after: end)...]
+        let all: AttributedString = highlighted ?? AttributedString(code)
+        var rest: AttributedSubstring = all[all.startIndex..<all.endIndex]
+        while let end = rest.characters.firstIndex(where: { $0.isNewline }) {
+            lines.append(AttributedString(all[rest.startIndex..<end]))
+            rest = all[rest.characters.index(after: end)..<all.endIndex]
         }
         // A newline at the very end isn't one more line.
         if !rest.characters.isEmpty || lines.isEmpty { lines.append(AttributedString(rest)) }

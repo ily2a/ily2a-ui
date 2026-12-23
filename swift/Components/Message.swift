@@ -1,5 +1,9 @@
 import SwiftUI
 
+nonisolated enum MessageSender: Sendable {
+    case user, assistant
+}
+
 /// thinking: no words yet. writing: they're coming. stopped: somebody pressed Stop.
 nonisolated enum MessageStatus: Equatable, Sendable {
     case thinking, writing, done, stopped
@@ -10,17 +14,13 @@ nonisolated enum MessageStatus: Equatable, Sendable {
 /// One message in a chat. Yours goes in a bubble at the end. The assistant's is plain text, the full width, and its
 /// words come in evenly, behind a small light. VoiceOver hears the whole answer once, when it ends.
 struct Message<Above: View, Actions: View>: View {
-    enum Sender {
-        case user, assistant
-    }
-
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// How many of its words are on show. Answers arrive in bursts: this hands them out evenly, a moment behind.
     @State private var count: Int
     @State private var arrived = false
 
-    private let sender: Sender
+    private let sender: MessageSender
     private let text: String
     private let markdown: Bool
     private let status: MessageStatus
@@ -34,7 +34,7 @@ struct Message<Above: View, Actions: View>: View {
     ///   - above: What sits over the words: a Trace, or the files you sent.
     ///   - actions: Buttons under the answer, like a Copy button, once it has ended.
     init(
-        _ text: String, from sender: Sender, markdown: Bool = false, status: MessageStatus = .done, onRetry: (() -> Void)? = nil,
+        _ text: String, from sender: MessageSender, markdown: Bool = false, status: MessageStatus = .done, onRetry: (() -> Void)? = nil,
         @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() }
     ) {
         self.text = text
