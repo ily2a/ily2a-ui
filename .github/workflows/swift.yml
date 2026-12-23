@@ -25,13 +25,16 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     timeout-minutes: 30
-    # A Mac each, at once. Only two: a job that waits 15 minutes for one is dropped.
+    # A Mac each, at once. Few of them: a job that waits 15 minutes for one is dropped.
     strategy:
       fail-fast: false
       matrix:
         include:
           - { name: controls, tests: testButton testInput testToggle testDialog }
           - { name: scene, tests: testHero testTint testLargeText, still: true, video: true }
+          - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
+          - { name: fields, tests: testTextarea testRadio testOTP testSearch testAccordion testProgress testFieldsLargeText }
+          - { name: lists, tests: testSelect testTabs testToast testFormsLargeText }
     defaults:
       run:
         working-directory: swift

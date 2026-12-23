@@ -24,7 +24,13 @@ final class PlaygroundTests: XCTestCase {
     /// On a stacked copy of the page, but for the dialog, which is audited open.
     private func audit(_ app: XCUIApplication, _ page: String) throws {
         if page != "dialog" { sleep(1) }
-        try app.performAccessibilityAudit { issue in
+        // A new simulator's own notifications slide over the page.
+        let banner = XCUIApplication(bundleIdentifier: "com.apple.springboard").descendants(matching: .any)["NotificationShortLookView"].firstMatch
+        if banner.exists {
+            banner.swipeUp()
+            sleep(1)
+        }
+        func run() throws { try app.performAccessibilityAudit { issue in
             print("AUDIT \(page): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
             // A disabled control has no contrast to meet (WCAG 1.4.3).
             if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
@@ -32,8 +38,42 @@ final class PlaygroundTests: XCTestCase {
             if issue.auditType == .contrast, ["Glass", "GitHub"].contains(issue.element?.label) { return true }
             // These change layout as the text grows, so it loses them half-way. testLargeText shows that they grow.
             if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Cancel", "Save"].contains(issue.element?.label) { return true }
+            // Tabs cut by the screen's edge, which scroll.
+            if issue.auditType == .contrast, page == "tabs", ["January", "February", "March", "April", "May", "June"].contains(issue.element?.label) { return true }
+            // The real field is see-through on purpose: the boxes over it draw its characters.
+            if page == "otp", issue.element?.elementType == .textField, [.contrast, .textClipped].contains(issue.auditType) { return true }
+            // A placeholder can't wrap. The field's name is read whole.
+            if page == "search", issue.auditType == .textClipped { return true }
+            // A slider's words are read with its thumb, so they aren't elements of their own.
+            if page == "slider", issue.auditType == .elementDetection, issue.element == nil { return true }
             // Words in a dialog you can drag: nothing to tap.
             return issue.auditType == .hitRegion && issue.element?.elementType == .staticText
+        } }
+        do {
+            try run()
+        } catch let error as NSError where error.code == -56 {
+            // It ran out of time, on a slow Mac: once more.
+            try run()
+        }
+    }
+
+    /// A control by how its label starts: a line under it is read with it.
+    private func control(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+        let types = [XCUIElement.ElementType.switch, .toggle].map(\.rawValue)
+        return app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@ AND elementType IN %@", label, types)).firstMatch
+    }
+
+    private func thumb(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND value != nil", label)).firstMatch
+    }
+
+    /// iOS gives a toggle's value as a number, or as the words VoiceOver says.
+    private func state(_ control: XCUIElement) -> String {
+        switch control.value as? String ?? "" {
+        case "0", "Off", "Not checked": "off"
+        case "1", "On", "Checked": "on"
+        case "2", "Mixed": "mixed"
+        case let other: other
         }
     }
 
@@ -123,6 +163,293 @@ final class PlaygroundTests: XCTestCase {
         sleep(1)
         keep("dialog-keyboard")
         XCTAssert(app.buttons["Save"].isHittable)
+    }
+
+    func testCheckbox() throws {
+        let app = open("checkbox")
+        let copy = control(app, "Send me a copy")
+        XCTAssert(copy.waitForExistence(timeout: 20))
+        keep("checkbox")
+        try audit(app, "checkbox")
+        copy.tap()
+        XCTAssertEqual(state(copy), "off")
+        // The parent: a dash while only some are on, and a tap checks them all.
+        let all = control(app, "Everything")
+        XCTAssertEqual(state(all), "mixed")
+        all.tap()
+        XCTAssertEqual(state(all), "on")
+        XCTAssertEqual(state(control(app, "Tips")), "on")
+        sleep(1)
+        keep("checkbox-pressed")
+    }
+
+    func testSwitch() throws {
+        let app = open("switch")
+        let digest = control(app, "Weekly digest")
+        XCTAssert(digest.waitForExistence(timeout: 20))
+        keep("switch")
+        try audit(app, "switch")
+        digest.tap()
+        XCTAssertEqual(state(digest), "on")
+        sleep(1)
+        keep("switch-pressed")
+    }
+
+    func testSlider() throws {
+        let app = open("slider")
+        let volume = thumb(app, "Volume")
+        XCTAssert(volume.waitForExistence(timeout: 20))
+        keep("slider")
+        try audit(app, "slider")
+        XCTAssertEqual(volume.value as? String, "40")
+        // VoiceOver's box is the thumb's, 44pt square.
+        print("GRID thumb \(volume.frame)")
+        XCTAssertEqual(volume.frame.width, 44, accuracy: 0.5)
+        let from = volume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 80, dy: 0)))
+        let louder = Double(volume.value as? String ?? "") ?? 0
+        print("SLIDER 40 to \(louder)")
+        XCTAssertGreaterThan(louder, 55)
+        // Thrown far past the end, it stops there.
+        volume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 600, dy: 0)))
+        XCTAssertEqual(volume.value as? String, "100")
+        // Two thumbs stop at each other.
+        let low = thumb(app, "Price, Lowest price"), high = thumb(app, "Price, Highest price")
+        let start = low.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 300, dy: 0)))
+        print("SLIDER low \(low.value ?? "") high \(high.value ?? "")")
+        XCTAssertEqual(low.value as? String, high.value as? String)
+        sleep(1)
+        keep("slider-dragged")
+    }
+
+    func testSelect() throws {
+        let app = open("select")
+        let role = app.buttons["Role"]
+        XCTAssert(role.waitForExistence(timeout: 20))
+        keep("select")
+        try audit(app, "select")
+        role.tap()
+        let engineer = app.buttons["Engineer"]
+        XCTAssert(engineer.waitForExistence(timeout: 5))
+        sleep(1)
+        keep("select-open")
+        // The list hangs from the field: 6pt under it, words in line with the field's.
+        print("GRID role \(role.frame) row \(engineer.frame)")
+        try audit(app, "select")
+        engineer.tap()
+        // By another row: the field itself answers to "Engineer" now.
+        XCTAssert(app.buttons["Design engineer"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(role.value as? String, "Engineer")
+        // Several: it stays open, and a tap outside closes it.
+        app.buttons["Days"].tap()
+        XCTAssert(app.buttons["Tuesday"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Monday"].isSelected)
+        app.buttons["Tuesday"].tap()
+        XCTAssert(app.buttons["Tuesday"].isSelected)
+        sleep(1)
+        keep("select-several")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.97)).tap()
+        XCTAssert(app.buttons["Tuesday"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["Days"].value as? String, "Monday, Tuesday, Friday")
+    }
+
+    func testTabs() throws {
+        let app = open("tabs")
+        let ship = app.buttons["Ship"]
+        XCTAssert(ship.waitForExistence(timeout: 20))
+        keep("tabs")
+        try audit(app, "tabs")
+        ship.tap()
+        XCTAssert(ship.isSelected)
+        XCTAssert(app.staticTexts["Then let people break it."].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Draw it until it's obvious."].exists)
+        sleep(1)
+        keep("tabs-pressed")
+    }
+
+    func testToast() throws {
+        let app = open("toast")
+        let plain = app.buttons["Plain"]
+        XCTAssert(plain.waitForExistence(timeout: 20))
+        app.buttons["Error"].tap()
+        XCTAssert(app.staticTexts["Couldn't save"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("toast-error")
+        // It goes by itself.
+        XCTAssert(app.staticTexts["Couldn't save"].waitForNonExistence(timeout: 12))
+        plain.tap()
+        app.buttons["Success"].tap()
+        app.buttons["Info"].tap()
+        sleep(1)
+        keep("toast-stack")
+        let info = app.staticTexts["A new version is ready"]
+        info.tap()
+        sleep(1)
+        keep("toast-open")
+        // Swiped down, it leaves.
+        let from = info.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 120)))
+        XCTAssert(info.waitForNonExistence(timeout: 5))
+        app.buttons["Undo"].tap()
+        XCTAssert(app.buttons["Bring it back"].waitForExistence(timeout: 5))
+        app.buttons["Bring it back"].tap()
+        XCTAssert(app.staticTexts["Message restored"].waitForExistence(timeout: 5))
+        app.buttons["Loading, then saved"].tap()
+        XCTAssert(app.staticTexts["Saving your changes"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Changes saved"].waitForExistence(timeout: 6))
+        // Audited with one that stays: the others leave half-way through.
+        app.launch()
+        app.buttons["Until it's closed"].tap()
+        XCTAssert(app.staticTexts["Backups are off"].waitForExistence(timeout: 5))
+        sleep(1)
+        try audit(app, "toast")
+        app.buttons["Close"].tap()
+        XCTAssert(app.staticTexts["Backups are off"].waitForNonExistence(timeout: 5))
+    }
+
+    func testFormsTint() {
+        for page in ["checkbox", "switch", "slider", "tabs"] {
+            _ = open(page, ["-tint", "YES"])
+            sleep(2)
+            keep("tint-\(page)")
+        }
+    }
+
+    func testFormsLargeText() {
+        for page in ["checkbox", "switch", "slider", "select", "tabs", "toast"] {
+            let app = open(page, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            sleep(3)
+            if page == "select" {
+                app.buttons["Role"].tap()
+                sleep(1)
+            }
+            if page == "toast" {
+                app.buttons["Success"].tap()
+                sleep(1)
+            }
+            keep("large-\(page)")
+        }
+    }
+
+    func testTextarea() throws {
+        let app = open("textarea")
+        // A text field that grows reads as a text view.
+        let message = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Your message' AND (elementType == 49 OR elementType == 52)")).firstMatch
+        XCTAssert(message.waitForExistence(timeout: 20))
+        keep("textarea")
+        try audit(app, "textarea")
+        message.tap()
+        sleep(1)
+        let before = message.frame.height
+        let bio = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Short bio' AND (elementType == 49 OR elementType == 52)")).firstMatch
+        let bioBefore = bio.frame.height
+        message.typeText("One\nTwo\nThree\nFour\nFive\nSix")
+        sleep(1)
+        keep("textarea-filled")
+        print("GRID textarea \(before) to \(message.frame.height)")
+        XCTAssertGreaterThan(message.frame.height, before)
+        // Only the one that's typed in grows.
+        XCTAssertEqual(bio.frame.height, bioBefore, accuracy: 0.5)
+    }
+
+    func testRadio() throws {
+        let app = open("radio")
+        let phone = app.buttons["Phone"]
+        XCTAssert(phone.waitForExistence(timeout: 20))
+        keep("radio")
+        try audit(app, "radio")
+        XCTAssert(app.buttons["Email"].isSelected)
+        phone.tap()
+        XCTAssert(phone.isSelected)
+        XCTAssertFalse(app.buttons["Email"].isSelected)
+        app.buttons["Small"].tap()
+        XCTAssert(app.buttons["Small"].isSelected)
+        sleep(1)
+        keep("radio-pressed")
+    }
+
+    func testOTP() throws {
+        let app = open("otp")
+        let code = app.textFields["Login code"]
+        XCTAssert(code.waitForExistence(timeout: 20))
+        keep("otp")
+        try audit(app, "otp")
+        code.tap()
+        sleep(1)
+        code.typeText("12")
+        keep("otp-typing")
+        // Wrong: it says so, and empties itself, ready for another try.
+        code.typeText("3999")
+        XCTAssert(app.staticTexts["That's not the code. Try again."].waitForExistence(timeout: 5) || code.value as? String != "123999")
+        sleep(3)
+        keep("otp-wrong")
+        XCTAssertNotEqual(code.value as? String, "123999")
+        code.typeText("123456")
+        XCTAssert(app.staticTexts["Welcome back."].waitForExistence(timeout: 8))
+        XCTAssertEqual(code.value as? String, "123456")
+        keep("otp-right")
+    }
+
+    func testSearch() throws {
+        let app = open("search")
+        let search = app.searchFields["Search components"].exists ? app.searchFields["Search components"] : app.textFields["Search components"]
+        XCTAssert(search.waitForExistence(timeout: 20))
+        keep("search")
+        try audit(app, "search")
+        search.tap()
+        search.typeText("button")
+        XCTAssert(app.staticTexts["Looking for button."].exists)
+        sleep(1)
+        keep("search-typing")
+        app.buttons["Clear search"].firstMatch.tap()
+        XCTAssert(app.staticTexts["Type to search."].waitForExistence(timeout: 5))
+        // The keyboard stays up.
+        search.typeText("a")
+        XCTAssert(app.staticTexts["Looking for a."].waitForExistence(timeout: 5))
+    }
+
+    func testAccordion() throws {
+        let app = open("accordion")
+        let match = app.buttons["Will it match my app?"]
+        XCTAssert(match.waitForExistence(timeout: 20))
+        keep("accordion")
+        try audit(app, "accordion")
+        let first = app.staticTexts["Yes. It's copied into your app, and it's yours to change."]
+        XCTAssert(first.exists)
+        match.tap()
+        XCTAssertEqual(match.value as? String, "Expanded")
+        // One at a time.
+        XCTAssert(first.waitForNonExistence(timeout: 5))
+        app.buttons["How long does it take?"].tap()
+        app.buttons["How much is it?"].tap()
+        XCTAssert(app.staticTexts["It depends."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Two weeks."].exists)
+        sleep(1)
+        keep("accordion-open")
+    }
+
+    func testProgress() throws {
+        let app = open("progress")
+        XCTAssert(app.buttons["Finish"].waitForExistence(timeout: 20))
+        keep("progress")
+        try audit(open("progress", ["-stack", "YES"]), "progress")
+        app.launch()
+        app.buttons["Add 25%"].tap()
+        sleep(1)
+        keep("progress-further")
+        app.buttons["Finish"].tap()
+        sleep(1)
+        keep("progress-done")
+        XCTAssertEqual(app.progressIndicators["Exporting video"].value as? String, "100%")
+    }
+
+    func testFieldsLargeText() {
+        for page in ["textarea", "radio", "otp", "search", "accordion", "progress"] {
+            _ = open(page, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            sleep(3)
+            keep("large-\(page)")
+        }
     }
 
     func testTint() {
