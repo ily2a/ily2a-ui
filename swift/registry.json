@@ -292,27 +292,6 @@
       ]
     },
     {
-      "name": "swift-event-horizon-background",
-      "type": "registry:item",
-      "title": "Event horizon",
-      "description": "A black hole's ring of light, drawn in Metal behind your words.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/EventHorizonBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/EventHorizonBackground.swift"
-        },
-        {
-          "path": "Components/EventHorizon.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/EventHorizon.metal"
-        }
-      ]
-    },
-    {
       "name": "swift-glyph",
       "type": "registry:item",
       "title": "Glyph",
@@ -351,27 +330,6 @@
           "path": "Components/ChatLight.swift",
           "type": "registry:file",
           "target": "~/Ily2a/ChatLight.swift"
-        }
-      ]
-    },
-    {
-      "name": "swift-scene",
-      "type": "registry:item",
-      "title": "Scene",
-      "description": "What the backgrounds share: the canvas, the clock, and the Metal helpers.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-theme.json"
-      ],
-      "files": [
-        {
-          "path": "Components/SceneBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/SceneBackground.swift"
-        },
-        {
-          "path": "Components/Ily2aScene.h",
-          "type": "registry:file",
-          "target": "~/Ily2a/Ily2aScene.h"
         }
       ]
     },
@@ -857,170 +815,19 @@
       ]
     },
     {
-      "name": "swift-door-background",
+      "name": "swift-sortable-list",
       "type": "registry:item",
-      "title": "Door",
-      "description": "A glass door on a night horizon, with light running out of it.",
+      "title": "Sortable list",
+      "description": "A list you put in order by dragging, whose other rows glide out of the way.",
       "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json"
       ],
       "files": [
         {
-          "path": "Components/DoorBackground.swift",
+          "path": "Components/SortableList.swift",
           "type": "registry:file",
-          "target": "~/Ily2a/DoorBackground.swift"
-        },
-        {
-          "path": "Components/Door.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/Door.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-fold-background",
-      "type": "registry:item",
-      "title": "Fold",
-      "description": "A river of data that falls from the sky and turns to liquid.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/FoldBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/FoldBackground.swift"
-        },
-        {
-          "path": "Components/Fold.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/Fold.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-black-hole-background",
-      "type": "registry:item",
-      "title": "Black hole",
-      "description": "A black hole over a glittering plain.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/BlackHoleBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/BlackHoleBackground.swift"
-        },
-        {
-          "path": "Components/BlackHole.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/BlackHole.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-signal-background",
-      "type": "registry:item",
-      "title": "Signal",
-      "description": "A head made of night sky, whose signal breaks into waves.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/SignalBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/SignalBackground.swift"
-        },
-        {
-          "path": "Components/Signal.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/Signal.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-gallery-background",
-      "type": "registry:item",
-      "title": "Gallery",
-      "description": "An endless gallery of glass panes, each open on another sky.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/GalleryBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/GalleryBackground.swift"
-        },
-        {
-          "path": "Components/Gallery.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/Gallery.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-beams-background",
-      "type": "registry:item",
-      "title": "Beams",
-      "description": "Wide beams of light running into a black hole.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/BeamsBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/BeamsBackground.swift"
-        },
-        {
-          "path": "Components/Beams.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/Beams.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-wall-background",
-      "type": "registry:item",
-      "title": "Wall",
-      "description": "A curved wall of old screens, each playing its own sky.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/WallBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/WallBackground.swift"
-        },
-        {
-          "path": "Components/Wall.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/Wall.metal"
-        }
-      ]
-    },
-    {
-      "name": "swift-city-background",
-      "type": "registry:item",
-      "title": "City",
-      "description": "A night city hanging upside down over you.",
-      "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-scene.json"
-      ],
-      "files": [
-        {
-          "path": "Components/CityBackground.swift",
-          "type": "registry:file",
-          "target": "~/Ily2a/CityBackground.swift"
-        },
-        {
-          "path": "Components/City.metal",
-          "type": "registry:file",
-          "target": "~/Ily2a/City.metal"
+          "target": "~/Ily2a/SortableList.swift"
         }
       ]
     }

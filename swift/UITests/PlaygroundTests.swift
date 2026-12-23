@@ -35,8 +35,8 @@ final class PlaygroundTests: XCTestCase {
             print("AUDIT \(page): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
             // A disabled control has no contrast to meet (WCAG 1.4.3).
             if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
-            // It misreads text on glass, on some runs: both of these buttons measure over 14:1 in the screenshots.
-            if issue.auditType == .contrast, ["Glass", "GitHub"].contains(issue.element?.label) { return true }
+            // It misreads text on glass, on some runs: this button measures over 14:1 in the screenshots.
+            if issue.auditType == .contrast, issue.element?.label == "Glass" { return true }
             // The same glass, which it misreads on iOS 27: over 13:1 there on the first two, and 16:1 on iOS 26 for all three.
             if issue.auditType == .contrast, let glass = ["copy": "Copy the command", "message": "Try again", "confirm": "Cancel"][page], issue.element?.label == glass { return true }
             // White on the page's near-black, over 15:1 in the screenshots.
@@ -97,13 +97,6 @@ final class PlaygroundTests: XCTestCase {
         case "2", "Mixed": "mixed"
         case let other: other
         }
-    }
-
-    func testHero() throws {
-        _ = open("hero")
-        sleep(5)
-        keep("hero")
-        try audit(open("hero", ["-stack", "YES"]), "hero")
     }
 
     func testButton() throws {
@@ -487,7 +480,7 @@ final class PlaygroundTests: XCTestCase {
     }
 
     func testTint() {
-        for page in ["hero", "button", "toggle"] {
+        for page in ["button", "toggle"] {
             _ = open(page, ["-tint", "YES"])
             sleep(4)
             keep("tint-\(page)")
@@ -495,7 +488,7 @@ final class PlaygroundTests: XCTestCase {
     }
 
     func testLargeText() {
-        for page in ["hero", "button", "input", "toggle", "dialog"] {
+        for page in ["button", "input", "toggle", "dialog"] {
             let app = open(page, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             sleep(3)
             if page == "dialog" {
@@ -510,8 +503,6 @@ final class PlaygroundTests: XCTestCase {
 
     /// What the workflow records.
     func testTour() {
-        _ = open("hero")
-        sleep(6)
         var app = open("button")
         sleep(1)
         app.buttons["Primary"].press(forDuration: 0.4)
@@ -538,19 +529,19 @@ final class PlaygroundTests: XCTestCase {
 
     /// Run on its own, once the workflow has turned Reduce Motion on.
     func testReduceMotion() {
-        _ = open("hero")
+        _ = open("shimmer")
         sleep(4)
         let first = XCUIScreen.main.screenshot().image
-        keep("still-hero")
+        keep("still-shimmer")
         sleep(2)
         let second = XCUIScreen.main.screenshot().image
         // Below the status bar, whose clock moves.
-        XCTAssertEqual(lower(first), lower(second), "The scene moves under Reduce Motion")
+        XCTAssertEqual(lower(first), lower(second), "The shimmer moves under Reduce Motion")
     }
 
     private func lower(_ image: UIImage) -> Data? {
         guard let whole = image.cgImage else { return nil }
-        let half = CGRect(x: 0, y: whole.height / 4, width: whole.width, height: whole.height / 2)
+        let half = CGRect(x: 0, y: whole.height / 12, width: whole.width, height: whole.height / 2)
         return whole.cropping(to: half).flatMap { UIImage(cgImage: $0).pngData() }
     }
 }

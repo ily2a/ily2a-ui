@@ -32,6 +32,7 @@ struct MorePage: View {
         case .confirm: ConfirmPage()
         case .code: CodePage()
         case .mention: MentionPage()
+        case .sortable: SortablePage()
         default: EmptyView()
         }
     }
@@ -547,32 +548,31 @@ struct MentionPage: View {
     }
 }
 
-/// A background behind a site's first words.
-struct ScenePage: View {
+struct SortablePage: View {
+    private struct Track: Identifiable {
+        let id: String
+        let length: String
+    }
+
     @Environment(\.ily2aTheme) private var theme
-    let page: Page
+    @State private var tracks = [
+        Track(id: "Slow Signal", length: "3:42"), Track(id: "Glass Hours", length: "4:05"), Track(id: "Violet Static", length: "2:58"),
+        Track(id: "Paper Moons", length: "3:16"), Track(id: "Low Tide", length: "5:01"),
+    ]
+    @State private var locked = [Track(id: "Side A", length: "18:20"), Track(id: "Side B", length: "17:04")]
 
     var body: some View {
-        let words = ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(page.title).ily2aFont(32, weight: .bold).tracking(-0.32).accessibilityAddTraits(.isHeader)
-                Text("Drawn in Metal, behind your words.").ily2aFont(16)
-            }
-            .heroText()
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 24) {
+            SortableList("Up next", items: $tracks) { line($0) }
+            Text("Order: \(tracks.map(\.id).joined(separator: ", "))").ily2aFont(14).foregroundStyle(theme.mutedForeground)
+            SortableList("Locked", items: $locked) { line($0) }.disabled(true)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .foregroundStyle(theme.foreground)
-        switch page {
-        case .door: words.doorBackground()
-        case .fold: words.foldBackground()
-        case .blackHole: words.blackHoleBackground()
-        case .signal: words.signalBackground()
-        case .gallery: words.galleryBackground()
-        case .beams: words.beamsBackground()
-        case .wall: words.wallBackground()
-        default: words.cityBackground()
+    }
+
+    private func line(_ track: Track) -> some View {
+        HStack(spacing: 12) {
+            Text(track.id).frame(maxWidth: .infinity, alignment: .leading)
+            Text(track.length).monospacedDigit().foregroundStyle(theme.mutedForeground)
         }
     }
 }

@@ -99,7 +99,8 @@ A trial of the library for iOS, as source people copy: `swift/Components`, liste
 - **Two views in a `background(alignment:)` or an `overlay(alignment:)` go in a `ZStack` with that alignment:** without it they're centred on each other (the Trace's light sat 9pt under its step).
 - **A closure that isn't a view goes last in an init,** after the `@ViewBuilder` ones. Swift gives an unnamed trailing closure to the first one that fits, so a Trace in a Message's braces landed in `onRetry`, and never showed. Of two that can both be left out, the one that braces should mean comes first (an Attachment's `onRemove`).
 - **What passes by itself is slowed in the tests,** with the playground's `-pace` (`open("toast", ["-pace", "4"])`). A busy Mac can take ten seconds to look, and a toast is gone in five.
-- **The backgrounds are the web's shaders,** each a `…Scene` function on `Ily2aScene.h` and a `place` in `sceneBackground`. They take no pointer. Drawn at 1.5 pixels a point, as on the web, then stretched. When a shader changes there, change it here.
+- **No backgrounds here:** they stay on the web (the owner's call, 2026-12-23). Their Metal versions are in the history, at `2a8fb01`.
+- **A drag in something that scrolls is UIKit's long press** (`UIGestureRecognizerRepresentable`, as in Sortable list): a swipe before its time stays the scroll view's, where SwiftUI's own drag takes it.
 - **Look at the screenshots before calling a change done.** The dialog's margins measured right while a second box showed behind it.
 
 ## Design tokens

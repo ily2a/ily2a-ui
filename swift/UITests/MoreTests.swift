@@ -332,20 +332,33 @@ extension PlaygroundTests {
         XCTAssertEqual((box.value as? String)?.trimmingCharacters(in: .whitespaces), "Ask")
     }
 
-    private func scenes(_ pages: [String]) throws {
-        for page in pages {
-            let app = open(page)
-            sleep(6)
-            keep(page)
-            try audit(app, page)
-        }
+    func testSortable() throws {
+        let app = try check("sortable") { any($0, "Up next") }
+        func row(_ name: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", name + ",")).firstMatch }
+        func order(_ names: String) -> XCUIElement { app.staticTexts["Order: " + names] }
+        XCTAssert(row("Slow Signal").exists)
+        // By its grip: at once.
+        let grip = row("Slow Signal").coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: 20, dy: 0))
+        grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 0, dy: 100)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        XCTAssert(order("Glass Hours, Violet Static, Slow Signal, Paper Moons, Low Tide").waitForExistence(timeout: 20))
+        sleep(1)
+        keep("sortable-moved")
+        // Anywhere on it, after a moment, and up past the end.
+        let last = row("Low Tide").coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5))
+        last.press(forDuration: 0.6, thenDragTo: last.withOffset(CGVector(dx: 0, dy: -260)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        XCTAssert(order("Low Tide, Glass Hours, Violet Static, Slow Signal, Paper Moons").waitForExistence(timeout: 20))
+        // A swipe scrolls, and moves nothing. Neither does a row that's off.
+        let middle = row("Violet Static").coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5))
+        middle.press(forDuration: 0, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: 120)), withVelocity: .fast, thenHoldForDuration: 0)
+        let off = row("Side A").coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5))
+        off.press(forDuration: 0.6, thenDragTo: off.withOffset(CGVector(dx: 0, dy: 60)))
+        sleep(1)
+        XCTAssert(order("Low Tide, Glass Hours, Violet Static, Slow Signal, Paper Moons").exists)
+        XCTAssertLessThan(row("Side A").frame.minY, row("Side B").frame.minY)
     }
 
-    func testScenes() throws { try scenes(["door", "fold", "blackHole", "signal"]) }
-    func testMoreScenes() throws { try scenes(["gallery", "beams", "wall", "city"]) }
-
     func testMoreTint() {
-        for page in ["avatar", "calendar", "steps", "message", "questionnaire", "door", "city"] {
+        for page in ["avatar", "calendar", "steps", "message", "questionnaire", "sortable"] {
             _ = open(page, ["-tint", "YES"])
             sleep(4)
             keep("tint-\(page)")
@@ -361,5 +374,5 @@ extension PlaygroundTests {
     }
 
     func testPickersLargeText() { large(["avatar", "badge", "alert", "calendar", "date", "carousel", "combobox", "number", "rating", "steps", "tags"]) }
-    func testChatLargeText() { large(["conversation", "message", "prompt", "attachment", "trace", "copy", "timeline", "reveal", "questionnaire", "cropper", "confirm", "code", "mention"]) }
+    func testChatLargeText() { large(["conversation", "message", "prompt", "attachment", "trace", "copy", "timeline", "reveal", "questionnaire", "cropper", "confirm", "code", "mention", "sortable"]) }
 }

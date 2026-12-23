@@ -21,20 +21,18 @@ struct PlaygroundApp: App {
 }
 
 enum Page: String, CaseIterable, Identifiable {
-    case hero, button, input, toggle, dialog
+    case button, input, toggle, dialog
     case checkbox, `switch`, slider, select, tabs, toast
     case textarea, radio, otp, search, accordion, progress
     case avatar, badge, alert, skeleton, calendar, date, carousel
     case combobox, number, rating, steps, tags, zoom
     case conversation, message, prompt, attachment, shimmer, trace
     case copy, timeline, reveal, questionnaire, cropper
-    case confirm, code, mention
-    case door, fold, blackHole, signal, gallery, beams, wall, city
+    case confirm, code, mention, sortable
 
     var id: Self { self }
     var title: String {
         switch self {
-        case .hero: "Event horizon"
         case .otp: "OTP input"
         case .radio: "Radio group"
         case .search: "Search bar"
@@ -46,10 +44,10 @@ enum Page: String, CaseIterable, Identifiable {
         case .copy: "Copy button"
         case .reveal: "Text reveal"
         case .cropper: "Image cropper"
-        case .blackHole: "Black hole"
         case .confirm: "Alert dialog"
         case .code: "Code block"
         case .mention: "Mention input"
+        case .sortable: "Sortable list"
         default: rawValue.capitalized
         }
     }
@@ -79,7 +77,6 @@ struct PageView: View {
 
     var body: some View {
         switch page {
-        case .hero: HeroPage()
         case .button: sheet { ButtonPage() }
         case .input: sheet { InputPage() }
         case .toggle: sheet { TogglePage() }
@@ -97,7 +94,6 @@ struct PageView: View {
         case .accordion: sheet { AccordionPage() }
         case .progress: sheet { ProgressPage() }
         case .conversation: ConversationPage().foregroundStyle(theme.foreground).background(theme.background)
-        case .door, .fold, .blackHole, .signal, .gallery, .beams, .wall, .city: ScenePage(page: page)
         default: sheet { MorePage(page: page) }
         }
     }
@@ -126,39 +122,6 @@ struct Row<Content: View>: View {
                 VStack(alignment: .leading, spacing: 12) { content }
             }
         }
-    }
-}
-
-struct HeroPage: View {
-    @Environment(\.ily2aTheme) private var theme
-
-    var body: some View {
-        // With very large text the words are taller than the screen, so they scroll over the scene.
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Components with a dark side")
-                        .ily2aFont(32, weight: .bold)
-                        .tracking(-0.32)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("ily2a/ui, now in SwiftUI.")
-                        .ily2aFont(16)
-                        .foregroundStyle(theme.mutedForeground)
-                }
-                Row { actions }
-            }
-            .heroText()
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .foregroundStyle(theme.foreground)
-        .eventHorizonBackground()
-    }
-
-    @ViewBuilder private var actions: some View {
-        Button("Browse components") {}.buttonStyle(.ily2a(.cta))
-        Button("GitHub") {}.buttonStyle(.ily2a(.glass))
     }
 }
 
@@ -250,12 +213,11 @@ struct DialogPage: View {
     @State private var name = "Portfolio"
 
     var body: some View {
-        // Over the scene, so the glass has something to bend.
         VStack {
             Button("Rename project") { open = true }.buttonStyle(.ily2a(.surface))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .eventHorizonBackground()
+        .background(theme.background)
         .dialog("Rename project", description: "Everyone on the team sees the new name.", isPresented: $open) {
             Input("Project name", text: $name)
         } footer: {

@@ -32,21 +32,19 @@ jobs:
       matrix:
         include:
           - { name: controls, tests: testButton testInput testToggle testDialog }
-          - { name: scene, tests: testHero testTint testLargeText, still: true, video: true }
+          - { name: looks, tests: testTint testMoreTint testLargeText, still: true, video: true }
           - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
           - { name: fields, tests: testTextarea testRadio testOTP testSearch testAccordion testProgress testFieldsLargeText }
-          - { name: lists, tests: testSelect testTabs testToast testFormsLargeText }
+          - { name: lists, tests: testSelect testTabs testToast testSortable testFormsLargeText }
           - { name: pickers, tests: testAvatar testBadge testAlert testSkeleton testCalendar testDate testCarousel }
           - { name: entries, tests: testCombobox testNumber testRating testSteps testTags testZoom testPickersLargeText }
           - { name: chat, tests: testConversation testMessage testPrompt testAttachment testShimmer testTrace testCopy }
           - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testChatLargeText }
-          - { name: scenes, tests: testScenes testMoreScenes testMoreTint }
     defaults:
       run:
         working-directory: swift
     steps:
       - uses: actions/checkout@v7
-      - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       # The project is for iOS 27, and Xcode picks a simulator by what the project says, not the command.
       - run: sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 27.0/IPHONEOS_DEPLOYMENT_TARGET = 26.0/' Playground.xcodeproj/project.pbxproj
       - name: Build
@@ -140,6 +138,5 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
-      - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       - run: bash install-test.sh
         working-directory: swift
