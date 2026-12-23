@@ -26,6 +26,12 @@ struct StockApp: App {
     @State private var role: String?
     @State private var tab = 1
     @State private var fields = false
+    @State private var more = false
+    @State private var number: Double? = 1
+    @State private var stars = 3
+    @State private var day: Date?
+    @State private var tags = ["One"]
+    @State private var crop = ImageCrop()
 
     var body: some Scene {
         WindowGroup {
@@ -55,6 +61,48 @@ struct StockApp: App {
                     ProgressView("Exporting", value: 0.4).progressViewStyle(.ily2a)
                 }
             }
+            .sheet(isPresented: $more) {
+                ScrollView {
+                    Avatar("Ada Lovelace")
+                    Badge("New", dot: .live)
+                    Ily2aAlert("Saved", kind: .success)
+                    SkeletonText()
+                    Ily2aCalendar(selection: $day)
+                    DateField("Day", selection: $day)
+                    Carousel("Slides") { Text("One"); Text("Two") }
+                    Combobox("City", selection: $role, options: ["Paris", "Tunis"])
+                    NumberInput("Guests", value: $number)
+                    Rating("Stay", value: $stars)
+                    Steps { Step("One", status: .complete) }
+                }
+                .doorBackground()
+            }
+            .sheet(isPresented: $on) {
+                ScrollView {
+                    TagInput("Tags", tags: $tags)
+                    PasswordInput("Password", text: $name)
+                    ImageZoom(UIImage(), label: "Nothing")
+                    Attachment("File.pdf", size: 1200)
+                    Text("Writing…").shimmer()
+                    Trace("Looked it up") { TraceStep("Read the docs") }
+                    CopyButton(text: "Copied")
+                    CodeBlock("let a = 1", title: "a.swift")
+                    MentionInput("Comment", text: .constant(AttributedString()), triggers: [MentionTrigger("@", options: [MentionOption("Ada")])])
+                    EventTimeline("Activity") { TimelineEvent("Launch") }
+                    TextReveal("Hello")
+                    Questionnaire([Question(id: "a", title: "Which?", options: ["This", "That"])]) { _ in }
+                    ImageCropper("Photo", image: UIImage(), crop: $crop)
+                }
+                .signalBackground()
+            }
+            .sheet(isPresented: $on) {
+                VStack {
+                    Conversation { Message("Hello", from: .user) }
+                    PromptInput { _, _ in }
+                }
+                .foldBackground().blackHoleBackground().galleryBackground().beamsBackground().wallBackground().cityBackground()
+            }
+            .alertDialog("Sure?", isPresented: .constant(false), confirm: "Yes") {}
             .dialog("Title", isPresented: $open) { Text("Body") } footer: { Button("Done") { open = false } }
         }
     }
@@ -62,7 +110,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress event-horizon-background; do
+for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress event-horizon-background avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input door-background fold-background black-hole-background signal-background gallery-background beams-background wall-background city-background; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort

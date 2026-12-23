@@ -24,9 +24,35 @@ enum Page: String, CaseIterable, Identifiable {
     case hero, button, input, toggle, dialog
     case checkbox, `switch`, slider, select, tabs, toast
     case textarea, radio, otp, search, accordion, progress
+    case avatar, badge, alert, skeleton, calendar, date, carousel
+    case combobox, number, rating, steps, tags, zoom
+    case conversation, message, prompt, attachment, shimmer, trace
+    case copy, timeline, reveal, questionnaire, cropper
+    case confirm, code, mention
+    case door, fold, blackHole, signal, gallery, beams, wall, city
 
     var id: Self { self }
-    var title: String { self == .otp ? "OTP" : rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .hero: "Event horizon"
+        case .otp: "OTP input"
+        case .radio: "Radio group"
+        case .search: "Search bar"
+        case .date: "Date field"
+        case .number: "Number input"
+        case .tags: "Tag input"
+        case .zoom: "Image zoom"
+        case .prompt: "Prompt input"
+        case .copy: "Copy button"
+        case .reveal: "Text reveal"
+        case .cropper: "Image cropper"
+        case .blackHole: "Black hole"
+        case .confirm: "Alert dialog"
+        case .code: "Code block"
+        case .mention: "Mention input"
+        default: rawValue.capitalized
+        }
+    }
 }
 
 struct Playground: View {
@@ -70,6 +96,9 @@ struct PageView: View {
         case .search: sheet { SearchPage() }
         case .accordion: sheet { AccordionPage() }
         case .progress: sheet { ProgressPage() }
+        case .conversation: ConversationPage().foregroundStyle(theme.foreground).background(theme.background)
+        case .door, .fold, .blackHole, .signal, .gallery, .beams, .wall, .city: ScenePage(page: page)
+        default: sheet { MorePage(page: page) }
         }
     }
 
@@ -168,6 +197,7 @@ struct InputPage: View {
     @State private var name = ""
     @State private var email = "ily@"
     @State private var city = ""
+    @State private var password = "correct horse"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -178,6 +208,8 @@ struct InputPage: View {
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
             Input("City", text: $city).disabled(true)
+            PasswordInput("Password", text: $password, description: "Eight characters at least.")
+                .textContentType(.password)
         }
     }
 }
@@ -185,6 +217,9 @@ struct InputPage: View {
 struct TogglePage: View {
     @State private var bold = true
     @State private var italic = false
+    @State private var wraps = false
+    @State private var small = true
+    @State private var large = true
     @State private var alignment: String? = "left"
 
     var body: some View {
@@ -192,12 +227,12 @@ struct TogglePage: View {
             Row {
                 Toggle(isOn: $bold) { Label("Bold", systemImage: "bold").labelStyle(.iconOnly) }
                 Toggle(isOn: $italic) { Label("Italic", systemImage: "italic").labelStyle(.iconOnly) }
-                Toggle("Wrap lines", isOn: $italic)
+                Toggle("Wrap lines", isOn: $wraps)
             }
             .toggleStyle(.ily2a)
             Row {
-                Toggle("Small", isOn: $bold).toggleStyle(.ily2a(size: .sm))
-                Toggle("Large", isOn: $bold).toggleStyle(.ily2a(size: .lg))
+                Toggle("Small", isOn: $small).toggleStyle(.ily2a(size: .sm))
+                Toggle("Large", isOn: $large).toggleStyle(.ily2a(size: .lg))
                 Toggle("Off", isOn: .constant(false)).toggleStyle(.ily2a).disabled(true)
             }
             ToggleGroup("Text alignment", selection: $alignment) {
@@ -346,16 +381,21 @@ struct TabsPage: View {
     }
 }
 
+/// The tests slow down what passes by itself: a busy Mac can take longer than that to look.
+let pace = max(1, UserDefaults.standard.double(forKey: "pace"))
+
 struct ToastPage: View {
+    private let stay = Duration.seconds(5 * pace)
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Button("Plain") { toast("Project deleted") }
-            Button("Success") { toast("Changes saved", type: .success) }
-            Button("Error") { toast("Couldn't save", description: "Check your connection, then try again.", type: .error) }
-            Button("Warning") { toast("Almost out of space", type: .warning) }
-            Button("Info") { toast("A new version is ready", type: .info) }
+            Button("Plain") { toast("Project deleted", duration: stay) }
+            Button("Success") { toast("Changes saved", type: .success, duration: stay) }
+            Button("Error") { toast("Couldn't save", description: "Check your connection, then try again.", type: .error, duration: stay) }
+            Button("Warning") { toast("Almost out of space", type: .warning, duration: stay) }
+            Button("Info") { toast("A new version is ready", type: .info, duration: stay) }
             Button("Undo") {
-                toast("Message archived", action: ToastAction("Bring it back") { toast("Message restored", type: .success) })
+                toast("Message archived", duration: stay, action: ToastAction("Bring it back") { toast("Message restored", type: .success, duration: stay) })
             }
             Button("Until it's closed") {
                 toast("Backups are off", description: "Turn them on in Settings.", type: .warning, duration: nil)
@@ -363,8 +403,8 @@ struct ToastPage: View {
             Button("Loading, then saved") {
                 let id = toast("Saving your changes", type: .loading)
                 Task {
-                    try? await Task.sleep(for: .seconds(2))
-                    toast("Changes saved", type: .success, id: id)
+                    try? await Task.sleep(for: .seconds(2 * pace))
+                    toast("Changes saved", type: .success, duration: stay, id: id)
                 }
             }
         }

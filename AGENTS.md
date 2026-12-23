@@ -86,12 +86,20 @@ Don't wait to be asked. Before you say a task is finished, check it yourself and
 
 A trial of the library for iOS, as source people copy: `swift/Components`, listed in `swift/registry.json` (not published yet). `swift/Playground` shows them to us, and nobody installs it. Minimum iOS 27. There's no Mac here: `.github/workflows/swift.yml` builds on GitHub's (the pages on iOS 26, whose Macs have no queue; the install on Xcode 27), uses every page in a simulator, runs Apple's accessibility audit, and keeps screenshots and a video as the run's artifacts. `swift/install-test.sh` installs every item into an empty Xcode app with stock shadcn.
 
-- **Never name a type after one of SwiftUI's** (`Button`, `Toggle`): in the app that copies it, ours would replace Apple's everywhere. Those are styles: `.buttonStyle(.ily2a(.glass))`, `.toggleStyle(.ily2a)`.
-- **Colours come from `Ily2aTheme`,** under shadcn's names. ily2a's own primary gets its exact shades; any other gets shades made from it.
+- **Never name a type after one of Apple's** (`Button`, `Toggle`): in the app that copies it, ours would replace Apple's everywhere. Those are styles: `.buttonStyle(.ily2a(.glass))`, `.toggleStyle(.ily2a)`. Where a style can't do it, the name changes: `Ily2aSlider`, `Ily2aAlert`, `Ily2aCalendar`, `DateField`, `EventTimeline`.
+- **Colours come from `Ily2aTheme`,** under shadcn's names. ily2a's own primary gets its exact shades; any other gets shades made from it. No `.black.opacity(…)` in a component: edges, shadows, and lines are roles of the theme, and that's where Increase Contrast makes them stronger, for every component at once.
 - **An item's dependencies are full URLs** (`https://ui.ily2a.net/r/swift-theme.json`): an Xcode project has no `components.json`, and `@ily2a/…` needs one.
 - **`nonisolated` on plain value types** (a theme, a `Shape`): a new Xcode project puts everything on the main actor, and the components have to build there and in Swift 6.
 - **Type through `ily2aFont`,** which grows with the reader's text size. A row that can run out of room stacks (`ViewThatFits`).
 - **The Dialog isn't Apple's sheet:** iOS floats that 8pt from the screen's edges, shrunk, with its own glass behind ours. The panel stands 20pt from the edges with 24 inside, and everything in it shares the same edges.
+- **Icons are `Glyph("M…")`,** from the SVG path of the web's icon. No SF Symbols in a component. A Glyph is a `Shape`, so `trim` draws it on.
+- **What loops runs on `TimelineView(.animation)`,** never `repeatForever`: the tests wait for the app to come to rest, and that never does.
+- **What VoiceOver hears is a clear element over the control,** when the drawing is made of parts (a slider, a rating): `Color.clear.accessibilityElement()`, with the drawing hidden. It goes over the view that takes the drag, not inside it: a lone element there grows to the whole view. Hidden words inside a Button's label still reach the audit.
+- **`accessibilityElement()` never goes on a `Button`:** VoiceOver finds two, one in the other. A label is enough. Words read through one (`Search the docs, running`) take `.isStaticText`, or they count as something to tap.
+- **Two views in a `background(alignment:)` or an `overlay(alignment:)` go in a `ZStack` with that alignment:** without it they're centred on each other (the Trace's light sat 9pt under its step).
+- **A closure that isn't a view goes last in an init,** after the `@ViewBuilder` ones. Swift gives an unnamed trailing closure to the first one that fits, so a Trace in a Message's braces landed in `onRetry`, and never showed. Of two that can both be left out, the one that braces should mean comes first (an Attachment's `onRemove`).
+- **What passes by itself is slowed in the tests,** with the playground's `-pace` (`open("toast", ["-pace", "4"])`). A busy Mac can take ten seconds to look, and a toast is gone in five.
+- **The backgrounds are the web's shaders,** each a `…Scene` function on `Ily2aScene.h` and a `place` in `sceneBackground`. They take no pointer. Drawn at 1.5 pixels a point, as on the web, then stretched. When a shader changes there, change it here.
 - **Look at the screenshots before calling a change done.** The dialog's margins measured right while a second box showed behind it.
 
 ## Design tokens

@@ -115,7 +115,7 @@ private struct ButtonFace: View {
     private var edge: Color {
         switch variant {
         case .glass, .surface: contrast == .increased ? theme.foreground.opacity(0.6) : theme.border
-        case .cta: pressed ? theme.primary : .white.opacity(0.3)
+        case .cta: pressed ? theme.primary : theme.ctaEdge
         case .ghost: pressed ? theme.pressedIcon : .clear
         case .primary, .dark, .destructive: .clear
         }

@@ -90,14 +90,14 @@ float3 skyAt(float2 q, float px, Sky sky) {
 
 [[ stitchable ]] half4 eventHorizon(
     float2 position, half4 colour,
-    float2 size, float scale, float time, float open, float4 text, float4 place,
+    float2 size, float2 scale, float time, float open, float4 text, float4 place,
     half4 inkColour, half4 deep, half4 shade, half4 violet, half4 brand, half4 cool, half4 light
 ) {
     Sky sky = { time, float3(deep.rgb), float3(shade.rgb), float3(violet.rgb), float3(brand.rgb), float3(cool.rgb), float3(light.rgb) };
     float3 ink = float3(inkColour.rgb);
 
     float2 p = float2(position.x - 0.5 * size.x, 0.5 * size.y - position.y) / size.y;
-    float grain = hash(floor(position * scale) + fract(time) * 61.0);
+    float grain = hash(floor(position * scale.x) + fract(time) * 61.0);
     float radius = place.z;
     float px = 1.0 / (size.y * radius); // one point, in radii
     float2 d = (p - place.xy) / radius;

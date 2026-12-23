@@ -136,6 +136,15 @@ struct Ily2aSlider: View {
             // Let go, or taken over by a scroll.
             if !touching { release() }
         }
+        .accessibilityHidden(true)
+        // Over the drag, not under it: a lone thumb's box would grow to the whole track.
+        .overlay(alignment: .leading) {
+            ZStack(alignment: .leading) {
+                ForEach(values.indices, id: \.self) { index in
+                    spoken(index).frame(width: 44, height: 44).offset(x: centre(index) - 22)
+                }
+            }
+        }
         // Its start is on the left, where the drag counts from.
         .environment(\.layoutDirection, .leftToRight)
     }
@@ -159,14 +168,12 @@ struct Ily2aSlider: View {
             .opacity(open ? 1 : 0)
             .frame(width: open ? max(28, heldWidths[index] ?? 28) : Self.dot)
             .frame(minHeight: open ? 28 : Self.dot, maxHeight: open ? nil : Self.dot)
-            .background { Capsule().fill(theme.primary).shadow(color: .black.opacity(0.3), radius: 2, y: 1) }
+            .background { Capsule().fill(theme.primary).shadow(color: theme.shadow, radius: 2, y: 1) }
             .clipShape(Capsule())
             .animation(motion, value: open)
             // It takes 44pt for a finger, and for VoiceOver's box.
             .frame(width: 44, height: 44)
             .contentShape(Rectangle())
-            .accessibilityHidden(true)
-            .overlay { spoken(index) }
             .offset(x: shown - 22)
     }
 
