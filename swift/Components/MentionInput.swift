@@ -77,8 +77,8 @@ struct MentionInput: View {
     private var isEmpty: Bool { text.characters.isEmpty }
 
     var body: some View {
-        let typing = focused ? typing : nil
-        let matches = typing.map(matches) ?? []
+        let typing = focused ? self.typing : nil
+        let matches = typing.map { self.matches($0) } ?? []
         VStack(alignment: .leading, spacing: 8) {
             box
             SuggestionList(
