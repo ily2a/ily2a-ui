@@ -111,8 +111,9 @@ struct Select<Value: Hashable & Sendable>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button { open() } label: { field }
-                .buttonStyle(FieldPress())
+            // Not a Button: VoiceOver would find the floated label inside it as a text of its own.
+            field
+                .onTapGesture { open() }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
                 // One element: the floated label and the pick aren't read a second time.
                 .accessibilityElement(children: .ignore)
@@ -178,11 +179,6 @@ struct Select<Value: Hashable & Sendable>: View {
         transaction.disablesAnimations = true
         withTransaction(transaction) { covered = on }
     }
-}
-
-/// The field answers through its label and outline, so a press adds nothing.
-private struct FieldPress: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View { configuration.label }
 }
 
 private struct SelectList<Value: Hashable & Sendable>: View {

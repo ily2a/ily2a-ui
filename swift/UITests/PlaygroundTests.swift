@@ -47,7 +47,18 @@ final class PlaygroundTests: XCTestCase {
 
     /// A control by how its label starts: a line under it is read with it.
     private func control(_ app: XCUIApplication, _ label: String) -> XCUIElement {
-        app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
+        let types = [XCUIElement.ElementType.switch, .toggle].map(\.rawValue)
+        return app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@ AND elementType IN %@", label, types)).firstMatch
+    }
+
+    /// iOS gives a toggle's value as a number, or as the words VoiceOver says.
+    private func state(_ control: XCUIElement) -> String {
+        switch control.value as? String ?? "" {
+        case "0", "Off", "Not checked": "off"
+        case "1", "On", "Checked": "on"
+        case "2", "Mixed": "mixed"
+        case let other: other
+        }
     }
 
     func testHero() throws {
@@ -145,13 +156,13 @@ final class PlaygroundTests: XCTestCase {
         keep("checkbox")
         try audit(app, "checkbox")
         copy.tap()
-        XCTAssertEqual(copy.value as? String, "Not checked")
+        XCTAssertEqual(state(copy), "off")
         // The parent: a dash while only some are on, and a tap checks them all.
         let all = control(app, "Everything")
-        XCTAssertEqual(all.value as? String, "Mixed")
+        XCTAssertEqual(state(all), "mixed")
         all.tap()
-        XCTAssertEqual(all.value as? String, "Checked")
-        XCTAssertEqual(control(app, "Tips").value as? String, "Checked")
+        XCTAssertEqual(state(all), "on")
+        XCTAssertEqual(state(control(app, "Tips")), "on")
         sleep(1)
         keep("checkbox-pressed")
     }
@@ -163,7 +174,7 @@ final class PlaygroundTests: XCTestCase {
         keep("switch")
         try audit(app, "switch")
         digest.tap()
-        XCTAssertEqual(digest.value as? String, "On")
+        XCTAssertEqual(state(digest), "on")
         sleep(1)
         keep("switch-pressed")
     }
@@ -208,7 +219,8 @@ final class PlaygroundTests: XCTestCase {
         print("GRID role \(role.frame) row \(engineer.frame)")
         try audit(app, "select")
         engineer.tap()
-        XCTAssert(engineer.waitForNonExistence(timeout: 5))
+        // By another row: the field itself answers to "Engineer" now.
+        XCTAssert(app.buttons["Design engineer"].waitForNonExistence(timeout: 5))
         XCTAssertEqual(role.value as? String, "Engineer")
         // Several: it stays open, and a tap outside closes it.
         app.buttons["Days"].tap()
