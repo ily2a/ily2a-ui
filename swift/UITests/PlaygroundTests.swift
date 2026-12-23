@@ -28,8 +28,8 @@ final class PlaygroundTests: XCTestCase {
             print("AUDIT \(page): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
             // A disabled control has no contrast to meet (WCAG 1.4.3).
             if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
-            // It misreads text on glass: the Glass button's measures 14:1 in the screenshot.
-            if issue.auditType == .contrast, issue.element?.label == "Glass" { return true }
+            // It misreads text on glass, on some runs: both of these buttons measure over 14:1 in the screenshots.
+            if issue.auditType == .contrast, ["Glass", "GitHub"].contains(issue.element?.label) { return true }
             // These change layout as the text grows, so it loses them half-way. testLargeText shows that they grow.
             if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Cancel", "Save"].contains(issue.element?.label) { return true }
             // Tabs cut by the screen's edge, which scroll.
