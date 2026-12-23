@@ -127,7 +127,7 @@ This repo and the portfolio both run Motion 15. Coming from 14, watch for:
 ## Tooling
 
 - Node 26, npm. TypeScript runs twice on purpose: `npm run typecheck` uses TS7 native (`@typescript/native`); `typescript` is the TS6 API shim that typescript-eslint and `next build` need. Don't merge the two aliases.
-- ESLint is held at 9 (the plugins don't support 10 yet).
+- ESLint 10. Three plugins (react, import, jsx-a11y) still say they stop at 9, so `overrides` in `package.json` puts them on 10: keep it until they catch up.
 - Tests: Vitest, `src/**/__tests__/**/*.test.{ts,tsx}`, Node by default; add `// @vitest-environment jsdom` for component tests. On Windows, run them from an uppercase `C:\` path (PowerShell does this itself); a lowercase `c:` cwd makes Vitest fail with "failed to find the runner".
 
 <!-- BEGIN:nextjs-agent-rules -->
