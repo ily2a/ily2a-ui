@@ -88,7 +88,8 @@ struct Conversation<Content: View>: View {
             .opacity(away ? 1 : 0)
             .allowsHitTesting(away)
             .accessibilityHidden(!away)
-            .animation(Ily2aMotion.ease, value: away)
+            // Quicker out than in.
+            .animation(.timingCurve(0.23, 1, 0.32, 1, duration: away ? 0.2 : 0.15), value: away)
     }
 }
 
