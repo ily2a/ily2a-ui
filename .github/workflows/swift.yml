@@ -59,7 +59,7 @@ jobs:
           mkdir -p out
           only=(); for test in ${{ matrix.tests }}; do only+=("-only-testing:UITests/PlaygroundTests/$test"); done
           status=0
-          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+          xcodebuild test-without-building IPHONEOS_DEPLOYMENT_TARGET=26.0 -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO "${only[@]}" \
             -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
           grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
@@ -69,7 +69,7 @@ jobs:
         run: |
           xcrun simctl spawn "$PHONE" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
           status=0
-          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+          xcodebuild test-without-building IPHONEOS_DEPLOYMENT_TARGET=26.0 -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testReduceMotion \
             -resultBundlePath out/still.xcresult > out/still.log 2>&1 || status=$?
           grep -E 'error:|Test Case.*(passed|failed)|\*\*' out/still.log || tail -50 out/still.log
@@ -96,7 +96,7 @@ jobs:
         run: |
           xcrun simctl io "$PHONE" recordVideo --codec hevc --force out/raw.mov & video=$!
           status=0
-          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+          xcodebuild test-without-building IPHONEOS_DEPLOYMENT_TARGET=26.0 -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testTour > out/tour.log 2>&1 || status=$?
           # The recorder doesn't always stop when asked: give it 30 seconds to finish the file.
           kill -INT $video || true
