@@ -82,6 +82,18 @@ Don't wait to be asked. Before you say a task is finished, check it yourself and
 - A new or changed item: its line in the changelog, and `npm run test:install` when its dependencies or imports changed.
 - The portfolio and the Pencil file stay untouched. If the pen is now behind the library, say so.
 
+## SwiftUI (`swift/`)
+
+A trial of the library for iOS, as source people copy: `swift/Components`, listed in `swift/registry.json` (not published yet). `swift/Playground` shows them to us, and nobody installs it. Minimum iOS 27. There's no Mac here: `.github/workflows/swift.yml` builds on GitHub's (the pages on iOS 26, whose Macs have no queue; the install on Xcode 27), uses every page in a simulator, runs Apple's accessibility audit, and keeps screenshots and a video as the run's artifacts. `swift/install-test.sh` installs every item into an empty Xcode app with stock shadcn.
+
+- **Never name a type after one of SwiftUI's** (`Button`, `Toggle`): in the app that copies it, ours would replace Apple's everywhere. Those are styles: `.buttonStyle(.ily2a(.glass))`, `.toggleStyle(.ily2a)`.
+- **Colours come from `Ily2aTheme`,** under shadcn's names. ily2a's own primary gets its exact shades; any other gets shades made from it.
+- **An item's dependencies are full URLs** (`https://ui.ily2a.net/r/swift-theme.json`): an Xcode project has no `components.json`, and `@ily2a/…` needs one.
+- **`nonisolated` on plain value types** (a theme, a `Shape`): a new Xcode project puts everything on the main actor, and the components have to build there and in Swift 6.
+- **Type through `ily2aFont`,** which grows with the reader's text size. A row that can run out of room stacks (`ViewThatFits`).
+- **The Dialog isn't Apple's sheet:** iOS floats that 8pt from the screen's edges, shrunk, with its own glass behind ours. The panel stands 20pt from the edges with 24 inside, and everything in it shares the same edges.
+- **Look at the screenshots before calling a change done.** The dialog's margins measured right while a second box showed behind it.
+
 ## Design tokens
 
 The docs site's theme is the part of the portfolio's design system it uses, same values and names: `src/app/globals.css` (colours, radius, blur, z-index, type, breakpoints). `src/constants/tokens.ts` mirrors `--background` for Next.js metadata. Motion timings live in each component, since it's copied into other apps. Three layers: primitives (first `:root`), colour roles pointing at one primitive each (second `:root`, shadcn's contract first), and `@theme inline` exposing each role as `--color-<role>: var(--<role>)` plus the other roles and scales. The portfolio uses the same colour names since 2026-12-16 (`card`, `foreground`, `primary`, `scene-1…7`…), as `--color-<role>` in its one `@theme` block. The Pencil file has them too since 2026-12-22. `src/constants/__tests__/design-tokens.test.ts` and `tokens.test.ts` enforce it.

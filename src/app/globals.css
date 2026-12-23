@@ -8,6 +8,7 @@
 @source not "../../README.md";
 @source not "../../AGENTS.md";
 @source not "../../CLAUDE.md";
+@source not "../../swift";
 
 /* A mouse or trackpad is present: for layouts that only work with
    hover. Touch phones and tablets never match. */
