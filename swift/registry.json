@@ -805,6 +805,58 @@
       ]
     },
     {
+      "name": "swift-alert-dialog",
+      "type": "registry:item",
+      "title": "Alert dialog",
+      "description": "A question that wants an answer: it stays open if what it does fails.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-button.json"
+      ],
+      "files": [
+        {
+          "path": "Components/AlertDialog.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/AlertDialog.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-code-block",
+      "type": "registry:item",
+      "title": "Code block",
+      "description": "Code, terminal output, or a tool's result, with a title and a copy button.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "Components/CodeBlock.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/CodeBlock.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-mention-input",
+      "type": "registry:item",
+      "title": "Mention input",
+      "description": "A text box where @, or any character you choose, brings up suggestions.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-input.json",
+        "https://ui.ily2a.net/r/swift-combobox.json"
+      ],
+      "files": [
+        {
+          "path": "Components/MentionInput.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/MentionInput.swift"
+        }
+      ]
+    },
+    {
       "name": "swift-door-background",
       "type": "registry:item",
       "title": "Door",

@@ -121,6 +121,8 @@ struct SuggestionList: View {
     var picked: Set<String> = []
     let isOpen: Bool
     let empty: LocalizedStringKey
+    /// A second line for some of them.
+    var details: [String: String] = [:]
     let pick: (String) -> Void
 
     private static var tallest: CGFloat { 240 }
@@ -158,7 +160,12 @@ struct SuggestionList: View {
         let isOn = picked.contains(option)
         return Button { pick(option) } label: {
             HStack(spacing: 12) {
-                Text(marked(option)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(marked(option))
+                    if let detail = details[option] { Text(verbatim: detail).ily2aFont(14).foregroundStyle(theme.mutedForeground) }
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 if isOn { Glyph.tick.icon(16, weight: 2.25).foregroundStyle(theme.primary) }
             }
             .ily2aFont(16)
@@ -166,6 +173,7 @@ struct SuggestionList: View {
         }
         .buttonStyle(SuggestionPress())
         .accessibilityLabel(Text(verbatim: option))
+        .accessibilityValue(Text(verbatim: details[option] ?? ""))
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 

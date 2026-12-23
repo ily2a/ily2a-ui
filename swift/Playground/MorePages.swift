@@ -29,6 +29,9 @@ struct MorePage: View {
         case .reveal: RevealPage()
         case .questionnaire: QuestionnairePage()
         case .cropper: CropperPage()
+        case .confirm: ConfirmPage()
+        case .code: CodePage()
+        case .mention: MentionPage()
         default: EmptyView()
         }
     }
@@ -482,6 +485,62 @@ struct CropperPage: View {
                 Image(uiImage: saved).resizable().frame(width: 120, height: 120).clipShape(Circle())
                     .accessibilityLabel(Text("The saved photo"))
             }
+        }
+    }
+}
+
+struct ConfirmPage: View {
+    private struct Offline: Error {}
+    @State private var open = false
+    @State private var tries = 0
+    @State private var deleted = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Button("Delete project") { open = true }.buttonStyle(.ily2a(.destructive))
+            Text(deleted ? "The project is gone." : "The first try fails, the second works.").ily2aFont(14)
+        }
+        .alertDialog("Delete this project?", description: "Its files go too, and there's no way back.", isPresented: $open, confirm: "Delete it") {
+            try await Task.sleep(for: .seconds(1))
+            tries += 1
+            if tries == 1 { throw Offline() }
+            deleted = true
+        }
+    }
+}
+
+struct CodePage: View {
+    private let swift = "struct Hello: View {\n    var body: some View {\n        Text(\"Hello, and thank you for reading this long line\")\n    }\n}"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            CodeBlock(swift, title: "Hello.swift", lineNumbers: true)
+            CodeBlock("npx shadcn add button\nnpx shadcn add input", prompt: "$")
+            CodeBlock((1...20).map { "Line \($0)" }.joined(separator: "\n"), title: "Output", wrap: true, maxLines: 4)
+        }
+    }
+}
+
+struct MentionPage: View {
+    @Environment(\.ily2aTheme) private var theme
+    @State private var text = AttributedString()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            MentionInput(
+                "Comment", text: $text,
+                triggers: [
+                    MentionTrigger("@", options: [
+                        MentionOption("Ada Lovelace", description: "Engineering"),
+                        MentionOption("Grace Hopper", description: "Navy"),
+                        MentionOption("Kofi Mensah", description: "Design"),
+                    ]),
+                    MentionTrigger("/", options: [MentionOption("assign"), MentionOption("close")]),
+                ],
+                prompt: "Type @ for people", description: "And / for commands."
+            )
+            Text(text.mentions.isEmpty ? "Nobody named yet." : "Named: \(text.mentions.map(\.label).joined(separator: ", "))")
+                .ily2aFont(14).foregroundStyle(theme.mutedForeground)
         }
     }
 }

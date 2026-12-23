@@ -282,6 +282,54 @@ extension PlaygroundTests {
         XCTAssert(any(app, "The saved photo").exists)
     }
 
+    func testConfirm() throws {
+        let app = try check("confirm") { $0.buttons["Delete project"] }
+        app.buttons["Delete project"].tap()
+        XCTAssert(app.buttons["Delete it"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("confirm-open")
+        try audit(app, "confirm")
+        // A tap outside doesn't close it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
+        sleep(1)
+        XCTAssert(app.buttons["Delete it"].exists)
+        // It fails, says so, and stays.
+        app.buttons["Delete it"].tap()
+        XCTAssert(app.staticTexts["That didn't work. Try again."].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("confirm-failed")
+        app.buttons["Delete it"].tap()
+        XCTAssert(app.staticTexts["The project is gone."].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Delete it"].waitForNonExistence(timeout: 5))
+    }
+
+    func testCode() throws {
+        let app = try check("code") { $0.buttons["Copy code"].firstMatch }
+        app.buttons["Copy code"].firstMatch.tap()
+        XCTAssert(app.buttons["Copied"].waitForExistence(timeout: 2))
+    }
+
+    func testMention() throws {
+        let app = try check("mention") { $0.textViews["Comment"] }
+        let box = app.textViews["Comment"]
+        box.tap()
+        box.typeText("Ask @ko")
+        XCTAssert(app.buttons["Kofi Mensah"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Ada Lovelace"].exists)
+        sleep(1)
+        keep("mention-open")
+        app.buttons["Kofi Mensah"].tap()
+        XCTAssert(app.staticTexts["Named: Kofi Mensah"].waitForExistence(timeout: 5))
+        box.typeText("today")
+        XCTAssertEqual(box.value as? String, "Ask @Kofi Mensah today")
+        sleep(1)
+        keep("mention-picked")
+        // Back into the name, it goes whole.
+        box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 7))
+        XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 5))
+        XCTAssertEqual((box.value as? String)?.trimmingCharacters(in: .whitespaces), "Ask")
+    }
+
     private func scenes(_ pages: [String]) throws {
         for page in pages {
             let app = open(page)
@@ -311,5 +359,5 @@ extension PlaygroundTests {
     }
 
     func testPickersLargeText() { large(["avatar", "badge", "alert", "calendar", "date", "carousel", "combobox", "number", "rating", "steps", "tags"]) }
-    func testChatLargeText() { large(["conversation", "message", "prompt", "attachment", "trace", "copy", "timeline", "reveal", "questionnaire", "cropper"]) }
+    func testChatLargeText() { large(["conversation", "message", "prompt", "attachment", "trace", "copy", "timeline", "reveal", "questionnaire", "cropper", "confirm", "code", "mention"]) }
 }

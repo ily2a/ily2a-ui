@@ -28,6 +28,7 @@ enum Page: String, CaseIterable, Identifiable {
     case combobox, number, rating, steps, tags, zoom
     case conversation, message, prompt, attachment, shimmer, trace
     case copy, timeline, reveal, questionnaire, cropper
+    case confirm, code, mention
     case door, fold, blackHole, signal, gallery, beams, wall, city
 
     var id: Self { self }
@@ -46,6 +47,9 @@ enum Page: String, CaseIterable, Identifiable {
         case .reveal: "Text reveal"
         case .cropper: "Image cropper"
         case .blackHole: "Black hole"
+        case .confirm: "Alert dialog"
+        case .code: "Code block"
+        case .mention: "Mention input"
         default: rawValue.capitalized
         }
     }

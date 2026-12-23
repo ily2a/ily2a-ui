@@ -86,6 +86,8 @@ struct StockApp: App {
                     Text("Writing…").shimmer()
                     Trace("Looked it up") { TraceStep("Read the docs") }
                     CopyButton(text: "Copied")
+                    CodeBlock("let a = 1", title: "a.swift")
+                    MentionInput("Comment", text: .constant(AttributedString()), triggers: [MentionTrigger("@", options: [MentionOption("Ada")])])
                     EventTimeline("Activity") { TimelineEvent("Launch") }
                     TextReveal("Hello")
                     Questionnaire([Question(id: "a", title: "Which?", options: ["This", "That"])]) { _ in }
@@ -100,6 +102,7 @@ struct StockApp: App {
                 }
                 .foldBackground().blackHoleBackground().galleryBackground().beamsBackground().wallBackground().cityBackground()
             }
+            .alertDialog("Sure?", isPresented: .constant(false), confirm: "Yes") {}
             .dialog("Title", isPresented: $open) { Text("Body") } footer: { Button("Done") { open = false } }
         }
     }
@@ -107,7 +110,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress event-horizon-background avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper door-background fold-background black-hole-background signal-background gallery-background beams-background wall-background city-background; do
+for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress event-horizon-background avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input door-background fold-background black-hole-background signal-background gallery-background beams-background wall-background city-background; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort
