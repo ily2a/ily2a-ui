@@ -36,6 +36,8 @@ final class PlaygroundTests: XCTestCase {
             if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
             // It misreads text on glass, on some runs: both of these buttons measure over 14:1 in the screenshots.
             if issue.auditType == .contrast, ["Glass", "GitHub"].contains(issue.element?.label) { return true }
+            // White on the page's near-black, over 15:1 in the screenshots.
+            if issue.auditType == .contrast, page == "checkbox", issue.element?.label == "Tips" { return true }
             // These change layout as the text grows, so it loses them half-way. testLargeText shows that they grow.
             if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Cancel", "Save"].contains(issue.element?.label) { return true }
             // Tabs cut by the screen's edge, which scroll.
