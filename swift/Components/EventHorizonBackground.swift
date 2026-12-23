@@ -104,7 +104,7 @@ private struct EventHorizon: View {
 private extension Ily2aTheme {
     /// Seven colours from the darkest to the lightest. ily2a's own with its amethyst, or made from your primary.
     func scene(in environment: EnvironmentValues) -> [Color] {
-        if primary == Self.amethyst {
+        if isAmethyst {
             return [
                 background,
                 Color(red: 0.180, green: 0.161, blue: 0.216),

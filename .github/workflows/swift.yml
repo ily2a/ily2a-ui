@@ -61,7 +61,7 @@ jobs:
           xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO "${only[@]}" \
             -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
-          grep -E 'AUDIT|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
+          grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
           exit $status
       - name: Record a tour
         if: ${{ !cancelled() && matrix.video && env.PHONE }}

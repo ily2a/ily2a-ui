@@ -86,6 +86,15 @@ final class PlaygroundTests: XCTestCase {
         XCTAssert(app.buttons["Save"].waitForExistence(timeout: 10))
         sleep(1)
         keep("dialog")
+        // The grid: the panel 20pt from the screen's sides, and 24 inside it (23 once iOS has shrunk the sheet).
+        let field = app.textFields["Project name"].frame
+        let save = app.buttons["Save"].frame
+        let screen = app.frame
+        print("GRID field \(field) save \(save) close \(app.buttons["Close"].frame) screen \(screen)")
+        XCTAssertEqual(field.minX, 43, accuracy: 1)
+        XCTAssertEqual(screen.maxX - field.maxX, 43, accuracy: 1)
+        XCTAssertEqual(save.maxX, field.maxX, accuracy: 1)
+        XCTAssertEqual(screen.maxY - save.maxY, 43, accuracy: 1)
         try audit(app, "dialog")
         app.buttons["Close"].tap()
         XCTAssert(app.buttons["Save"].waitForNonExistence(timeout: 5))

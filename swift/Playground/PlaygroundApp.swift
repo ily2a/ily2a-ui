@@ -59,7 +59,7 @@ struct PageView: View {
 
     private func sheet(@ViewBuilder _ content: () -> some View) -> some View {
         ScrollView {
-            content().padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            content().padding(20).frame(maxWidth: .infinity, alignment: .leading)
         }
         .foregroundStyle(theme.foreground)
         .background(theme.background)
@@ -87,8 +87,8 @@ struct HeroPage: View {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Components with a dark side")
-                        .ily2aFont(40, weight: .bold)
-                        .tracking(-0.8)
+                        .ily2aFont(32, weight: .bold)
+                        .tracking(-0.32)
                         .accessibilityAddTraits(.isHeader)
                     Text("ily2a/ui, now in SwiftUI.")
                         .ily2aFont(16)
@@ -97,7 +97,7 @@ struct HeroPage: View {
                 Row { actions }
             }
             .heroText()
-            .padding(24)
+            .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollBounceBehavior(.basedOnSize)

@@ -22,13 +22,16 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var surfaceBlur: Color { card.opacity(0.5) }
     var glassFill: Color { foreground.opacity(0.04) }
     var fieldBorder: Color { primary.opacity(0.5) }
-    var switchThumb: Color { foreground.opacity(0.35) }
+    var switchThumb: Color { isAmethyst ? Color(hex: 0x606F7B) : foreground.opacity(0.35) }
     var glow: Color { primary.opacity(0.55) }
-    var ctaTop: Color { primary.mix(with: .white, by: 0.75) }
-    var darkFill: Color { primary.mix(with: .black, by: 0.4) }
-    var onDarkFill: Color { primary.mix(with: .white, by: 0.85) }
-    var pressedIcon: Color { primary.mix(with: .white, by: 0.9) }
-    var iconShade: Color { primary.mix(with: .black, by: 0.75) }
+    var ctaTop: Color { isAmethyst ? Color(hex: 0xEEECF3) : primary.mix(with: .white, by: 0.75) }
+    var darkFill: Color { isAmethyst ? Color(hex: 0x6C6284) : primary.mix(with: .black, by: 0.4) }
+    var onDarkFill: Color { isAmethyst ? Color(hex: 0xEEECF3) : primary.mix(with: .white, by: 0.85) }
+    var pressedIcon: Color { isAmethyst ? Color(hex: 0xF6F6F9) : primary.mix(with: .white, by: 0.9) }
+    var iconShade: Color { isAmethyst ? Color(hex: 0x2E2937) : primary.mix(with: .black, by: 0.75) }
+
+    /// With ily2a's own primary, its exact shades; with yours, shades made from it.
+    var isAmethyst: Bool { primary == Self.amethyst }
 }
 
 nonisolated extension Color {

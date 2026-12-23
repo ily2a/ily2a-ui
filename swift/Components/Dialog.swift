@@ -20,6 +20,7 @@ private struct DialogPanel<Content: View, Footer: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var headerHeight: CGFloat = 0
     @State private var bodyHeight: CGFloat = 0
     @State private var footerHeight: CGFloat = 0
@@ -32,12 +33,15 @@ private struct DialogPanel<Content: View, Footer: View>: View {
 
     private static var top: CGFloat { 36 }
     private static var gap: CGFloat { 20 }
+    private static var inset: CGFloat { 24 }
 
-    /// 24pt under the buttons, the home bar's own space included.
-    private var bottom: CGFloat { max(0, 24 - safeArea) }
+    /// iOS floats a small sheet 8pt from the screen's edges, a little shrunk, with no setting for it.
+    /// So its own background is clear, and the panel stands inside it, 20pt from the edges.
+    private var margin: CGFloat { sizeClass == .compact ? 12.5 : 0 }
 
     private var height: CGFloat {
-        Self.top + headerHeight + bodyHeight + footerHeight + bottom
+        // A detent leaves out the safe area, which the panel reaches into.
+        max(1, Self.top + headerHeight + bodyHeight + footerHeight + Self.inset + margin - safeArea)
     }
 
     var body: some View {
@@ -62,17 +66,22 @@ private struct DialogPanel<Content: View, Footer: View>: View {
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { footerHeight = $0 }
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, Self.inset)
         .padding(.top, Self.top)
-        .padding(.bottom, bottom)
-        .frame(maxHeight: .infinity, alignment: .top)
-        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeArea = $0 }
+        .padding(.bottom, Self.inset)
+        .background { panel }
         .overlay(alignment: .topTrailing) { closeButton }
         .foregroundStyle(theme.foreground)
+        .padding(.horizontal, margin)
+        .padding(.bottom, margin)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .ignoresSafeArea(.container, edges: .bottom)
+        .background {
+            Color.clear.onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeArea = $0 }
+        }
         .presentationDetents([.height(height)])
         .presentationDragIndicator(.visible)
-        .presentationCornerRadius(theme.radius * 1.5)
-        .presentationBackground { background }
+        .presentationBackground(.clear)
     }
 
     private var header: some View {
@@ -97,11 +106,12 @@ private struct DialogPanel<Content: View, Footer: View>: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(Text("Close"))
-        .padding(.top, 16)
-        .padding(.trailing, 12)
+        // The cross itself lines up with the title, and with the edge of what's under it.
+        .padding(.top, 26)
+        .padding(.trailing, 8)
     }
 
-    @ViewBuilder private var background: some View {
+    @ViewBuilder private var panel: some View {
         let shape = RoundedRectangle(cornerRadius: theme.radius * 1.5)
         Group {
             if reduceTransparency {
@@ -111,7 +121,6 @@ private struct DialogPanel<Content: View, Footer: View>: View {
             }
         }
         .overlay { shape.strokeBorder(theme.primary) }
-        .ignoresSafeArea()
     }
 }
 
