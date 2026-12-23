@@ -65,8 +65,10 @@ nonisolated struct MentionTrigger: Sendable {
 }
 
 extension AttributedString {
-    /// Who and what is named in it, in order.
-    nonisolated var mentions: [Mention] { runs.compactMap { $0[MentionKey.self] } }
+    /// Who and what is named in it, in order. Not a name that has just lost a letter: it's on its way out.
+    nonisolated var mentions: [Mention] {
+        runs.compactMap { run in run[MentionKey.self].flatMap { String(self[run.range].characters) == $0.text ? $0 : nil } }
+    }
 }
 
 /// A text box where @, / or any character you choose brings up suggestions. A pick lands in one piece: it's
@@ -80,6 +82,9 @@ struct MentionInput<Icon: View>: View {
     @State private var loaded: [MentionOption] = []
     @State private var answered: Search?
     @State private var spinning = false
+    /// Waits for the keys to rest, and how long the text was before the first of them.
+    @State private var mending: Task<Void, Never>?
+    @State private var lengthBefore: Int?
 
     private let label: LocalizedStringKey
     @Binding private var text: AttributedString
@@ -141,11 +146,17 @@ struct MentionInput<Icon: View>: View {
         }
         .showsSpinner(while: searching && matches.isEmpty, $spinning)
         .task(id: search) { await ask(search) }
-        .onChange(of: text) { before, now in
-            let shorter = now.characters.count < before.characters.count
-            // Once the key is done: Apple's text view is still at work on it here, and it closes the app when its text
-            // changes under it.
-            Task { mend(shorter: shorter) }
+        .onChange(of: text) { before, _ in
+            // Once the keys rest: Apple's text view closes the app when its text gets shorter between two quick ones.
+            if lengthBefore == nil { lengthBefore = before.characters.count }
+            mending?.cancel()
+            mending = Task {
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled else { return }
+                let shorter = text.characters.count < lengthBefore ?? 0
+                lengthBefore = nil
+                mend(shorter: shorter)
+            }
         }
     }
 
@@ -264,7 +275,6 @@ struct MentionInput<Icon: View>: View {
 
     /// A mention that lost a letter goes whole. One that was typed into is only text from then on.
     private func mend(shorter: Bool) {
-        // The text as it is, not as it was when it changed: with delete held down, more of it is gone already.
         let now = text
         guard let broken = now.runs.first(where: { run in
             run[MentionKey.self].map { String(now[run.range].characters) != $0.text } ?? false

@@ -217,7 +217,9 @@ final class ClipTests: XCTestCase {
         enter("today")
         erase(20)
         leave()
+    }
 
+    func test9Chat() {
         open("prompt")
         let message = NSPredicate(format: "label == 'Message' AND (elementType == 49 OR elementType == 52)")
         at(app.descendants(matching: .any).matching(message).firstMatch).tap()

@@ -329,6 +329,8 @@ extension PlaygroundTests {
         // Back into the name, it goes whole.
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 7))
         XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 20))
+        // The rest of the name goes once the keys rest.
+        sleep(1)
         XCTAssertEqual((box.value as? String)?.trimmingCharacters(in: .whitespaces), "Ask")
         // Delete held down over a name: more goes while the name does.
         box.typeText("@gr")
@@ -336,6 +338,7 @@ extension PlaygroundTests {
         XCTAssert(app.staticTexts["Named: Grace Hopper"].waitForExistence(timeout: 20))
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30))
         XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 20), "It closed")
+        sleep(1)
         XCTAssertEqual(box.value as? String ?? "", "")
     }
 

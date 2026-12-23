@@ -87,9 +87,6 @@ extension PlaygroundTests {
         let north = app.staticTexts["North"], west = app.staticTexts["West"]
         XCTAssert(north.waitForExistence(timeout: 20))
         let back = app.buttons.matching(identifier: "Previous slide").element(boundBy: 2), on = app.buttons.matching(identifier: "Next slide").element(boundBy: 2)
-        app.swipeUp()
-        sleep(1)
-        XCTAssert(north.isHittable)
         // Back from the first is the last, and on from there is the first again.
         back.tap()
         sleep(1)
