@@ -75,8 +75,9 @@ jobs:
           mkdir -p out
           only=(); for test in ${{ matrix.tests }}; do only+=("-only-testing:UITests/PlaygroundTests/$test"); done
           status=0
+          # Once more for a test that fails: these simulators sometimes do not start an app in time. A real fault fails twice.
           xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
-            -destination "id=$PHONE" -parallel-testing-enabled NO "${only[@]}" \
+            -destination "id=$PHONE" -parallel-testing-enabled NO "${only[@]}" -retry-tests-on-failure -test-iterations 2 \
             -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
           grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
           exit $status

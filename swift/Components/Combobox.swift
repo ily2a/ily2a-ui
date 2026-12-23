@@ -42,7 +42,7 @@ struct Combobox: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            VStack(spacing: 6) {
+            VStack(spacing: 0) {
                 field
                 SuggestionList(
                     label: label, options: matches, query: query == selection ? "" : query, picked: selection.map { [$0] } ?? [], isOpen: focused, empty: empty
@@ -151,6 +151,8 @@ struct SuggestionList: View {
                 .transition(reduceMotion ? .opacity : .asymmetric(insertion: .modifier(active: Unroll(part: 0), identity: Unroll(part: 1)), removal: .opacity))
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(Text(label))
+                // Its own gap, so a closed list takes no space.
+                .padding(.top, 6)
             }
         }
         .animation(isOpen ? Ily2aMotion.ease : .timingCurve(0.23, 1, 0.32, 1, duration: 0.15), value: isOpen)

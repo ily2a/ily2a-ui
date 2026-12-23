@@ -80,12 +80,14 @@ struct MentionInput: View {
         let typing = focused ? self.typing : nil
         let matches = typing.map { self.matches($0) } ?? []
         VStack(alignment: .leading, spacing: 8) {
-            box
-            SuggestionList(
-                label: label, options: matches.map(\.label), query: typing?.query ?? "", isOpen: !matches.isEmpty, empty: "Nothing matches.",
-                details: Dictionary(matches.compactMap { match in match.description.map { (match.label, $0) } }, uniquingKeysWith: { first, _ in first })
-            ) { picked in
-                if let typing, let option = matches.first(where: { $0.label == picked }) { insert(option, typing) }
+            VStack(spacing: 0) {
+                box
+                SuggestionList(
+                    label: label, options: matches.map(\.label), query: typing?.query ?? "", isOpen: !matches.isEmpty, empty: "Nothing matches.",
+                    details: Dictionary(matches.compactMap { match in match.description.map { (match.label, $0) } }, uniquingKeysWith: { first, _ in first })
+                ) { picked in
+                    if let typing, let option = matches.first(where: { $0.label == picked }) { insert(option, typing) }
+                }
             }
             FieldMessages(description: description, error: error)
         }

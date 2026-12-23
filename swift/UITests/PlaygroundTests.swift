@@ -40,6 +40,14 @@ final class PlaygroundTests: XCTestCase {
             if issue.auditType == .contrast, page == "checkbox", issue.element?.label == "Tips" { return true }
             // These change layout as the text grows, so it loses them half-way. testLargeText shows that they grow.
             if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Cancel", "Save"].contains(issue.element?.label) { return true }
+            // An Alert's button moves under its words as they grow, which loses them the same way.
+            if issue.auditType == .dynamicType, page == "alert" { return true }
+            // Capped on purpose: initials and a step's number stay in their circle, and a month's grid in the screen.
+            if issue.auditType == .dynamicType, ["avatar", "calendar", "date"].contains(page), issue.element?.elementType == .staticText { return true }
+            if issue.auditType == .dynamicType, page == "steps", Int(issue.element?.label ?? "") != nil { return true }
+            // The number is drawn over a see-through field, so it can roll. And a step's box holds its circle and line too.
+            if issue.auditType == .contrast, page == "number", issue.element?.elementType == .textField { return true }
+            if issue.auditType == .contrast, page == "steps", ["Name", "Plan", "Review"].contains(issue.element?.label) { return true }
             // Tabs cut by the screen's edge, which scroll.
             if issue.auditType == .contrast, page == "tabs", ["January", "February", "March", "April", "May", "June"].contains(issue.element?.label) { return true }
             // The real field is see-through on purpose: the boxes over it draw its characters.

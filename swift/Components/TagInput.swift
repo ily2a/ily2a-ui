@@ -54,7 +54,7 @@ struct TagInput: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            VStack(spacing: 6) {
+            VStack(spacing: 0) {
                 box
                 SuggestionList(
                     label: label, options: matches, query: text,
