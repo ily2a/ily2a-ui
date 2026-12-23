@@ -34,6 +34,7 @@ struct CopyButton: View {
             }
         }
         .buttonStyle(.ily2a(iconOnly ? .ghost : .glass, size: iconOnly ? .icon : .default))
+        .accessibilityLabel(copied ? Text(copiedLabel) : Text(label))
         .background {
             // A ring runs out past the edge on every press.
             if !iconOnly, !reduceMotion, presses > 0 { CopyRing(shape: shape).id(presses) }
@@ -42,10 +43,6 @@ struct CopyButton: View {
             if !iconOnly { shape.strokeBorder(theme.primary).opacity(copied ? 1 : 0).allowsHitTesting(false) }
         }
         .animation(.timingCurve(0.23, 1, 0.32, 1, duration: 0.45), value: copied)
-        .accessibilityElement()
-        .accessibilityLabel(copied ? Text(copiedLabel) : Text(label))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { copy() }
         .task(id: presses) {
             guard copied else { return }
             try? await Task.sleep(for: .milliseconds(1200))

@@ -81,6 +81,7 @@ struct Message<Above: View, Actions: View>: View {
                     .padding(.leading, 4)
                     .accessibilityElement()
                     .accessibilityLabel(Text("Thinking…"))
+                    .accessibilityAddTraits(.isStaticText)
             }
             if let note {
                 Flow(spacing: 12) {
@@ -93,7 +94,8 @@ struct Message<Above: View, Actions: View>: View {
                     if let onRetry { Button("Try again", action: onRetry).buttonStyle(.ily2a(.glass, size: .sm)) }
                 }
             }
-            if hasEnded { HStack(spacing: 4) { actions }.transition(.opacity) }
+            // An icon button's icon sits in its middle: this brings it nearer to the words' edge.
+            if hasEnded { HStack(spacing: 4) { actions }.padding(.leading, sender == .assistant ? -8 : 0).transition(.opacity) }
         }
         .frame(maxWidth: .infinity, alignment: sender == .user ? .trailing : .leading)
         .accessibilityElement(children: .contain)

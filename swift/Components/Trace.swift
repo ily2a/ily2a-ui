@@ -63,9 +63,12 @@ struct Trace<Content: View>: View {
                     step
                         .padding(.bottom, last ? 4 : 16)
                         .background(alignment: .topLeading) {
-                            Color.clear.frame(width: 20, height: 20).matchedGeometryEffect(id: step.id, in: places)
-                            if !last {
-                                Rectangle().fill(theme.line).frame(width: 1).padding(.top, 24).padding(.bottom, 4).padding(.leading, 9.5)
+                            // Its own stack: two views in a background are centred on each other, whatever its alignment.
+                            ZStack(alignment: .topLeading) {
+                                Color.clear.frame(width: 20, height: 20).matchedGeometryEffect(id: step.id, in: places)
+                                if !last {
+                                    Rectangle().fill(theme.line).frame(width: 1).padding(.top, 24).padding(.bottom, 4).padding(.leading, 9.5)
+                                }
                             }
                         }
                 }
@@ -145,6 +148,7 @@ struct TraceStep<Detail: View>: View {
         .multilineTextAlignment(.leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(title), \(Text(spoken))"))
+        .accessibilityAddTraits(Detail.self == EmptyView.self ? .isStaticText : [])
         .accessibilityValue(Text(verbatim: description ?? ""))
     }
 
