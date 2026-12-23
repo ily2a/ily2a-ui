@@ -30,12 +30,12 @@ struct Message<Above: View, Actions: View>: View {
 
     /// - Parameters:
     ///   - markdown: Reads bold, links, and `code` in it.
-    ///   - onRetry: Offers another try after an error or a stop.
     ///   - above: What sits over the words: a Trace, or the files you sent.
     ///   - actions: Buttons under the answer, like a Copy button, once it has ended.
+    ///   - onRetry: Offers another try after an error or a stop. (Last, or a Trace in braces would land in it.)
     init(
-        _ text: String, from sender: MessageSender, markdown: Bool = false, status: MessageStatus = .done, onRetry: (() -> Void)? = nil,
-        @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() }
+        _ text: String, from sender: MessageSender, markdown: Bool = false, status: MessageStatus = .done,
+        @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() }, onRetry: (() -> Void)? = nil
     ) {
         self.text = text
         self.sender = sender

@@ -80,7 +80,7 @@ final class PlaygroundTests: XCTestCase {
     }
 
     func testHero() throws {
-        let app = open("hero")
+        _ = open("hero")
         sleep(5)
         keep("hero")
         try audit(open("hero", ["-stack", "YES"]), "hero")

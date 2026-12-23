@@ -326,12 +326,12 @@ struct ConversationPage: View {
         text = ""
         status = .thinking
         work = Task {
-            try? await Task.sleep(for: .seconds(1.2))
+            try? await Task.sleep(for: .seconds(1.2 * pace))
             for part in answer.split(separator: " ", omittingEmptySubsequences: false) {
                 guard !Task.isCancelled else { return }
                 status = .writing
                 text += (text.isEmpty ? "" : " ") + part
-                try? await Task.sleep(for: .milliseconds(40))
+                try? await Task.sleep(for: .seconds(0.04 * pace))
             }
             if !Task.isCancelled { status = .done }
         }
@@ -420,11 +420,13 @@ struct TracePage: View {
 
 struct CopyPage: View {
     @Environment(\.ily2aTheme) private var theme
+    @State private var copies = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            CopyButton("Copy the command", text: "npx shadcn add button")
+            CopyButton("Copy the command", text: "npx shadcn add button") { copies += 1 }
             CopyButton("Copy the link", text: "https://ui.ily2a.net", iconOnly: true)
+            Text(copies == 0 ? "Nothing copied yet." : copies == 1 ? "Copied once." : "Copied \(copies) times.").ily2aFont(14).foregroundStyle(theme.mutedForeground)
         }
     }
 }

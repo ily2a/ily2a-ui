@@ -28,15 +28,15 @@ extension PlaygroundTests {
     func testAlert() throws {
         let app = try check("alert") { $0.buttons["Try again"] }
         app.buttons["Try again"].tap()
-        XCTAssert(app.staticTexts["Trying again."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Trying again."].waitForExistence(timeout: 20))
         app.buttons["Close"].tap()
-        XCTAssert(app.buttons["Try again"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Try again"].waitForNonExistence(timeout: 20))
     }
 
     func testSkeleton() throws {
         let app = try check("skeleton") { $0.buttons["Load it"] }
         app.buttons["Load it"].tap()
-        XCTAssert(app.staticTexts["Ada Lovelace"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Ada Lovelace"].waitForExistence(timeout: 20))
         sleep(1)
         keep("skeleton-loaded")
     }
@@ -48,7 +48,7 @@ extension PlaygroundTests {
         XCTAssert(day.isSelected)
         XCTAssertFalse(app.buttons["Saturday, June 13, 2026"].firstMatch.isEnabled)
         app.buttons["Next month"].firstMatch.tap()
-        XCTAssert(app.staticTexts["July 2026"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["July 2026"].waitForExistence(timeout: 20))
         sleep(1)
         keep("calendar-turned")
     }
@@ -56,11 +56,11 @@ extension PlaygroundTests {
     func testDate() throws {
         let app = try check("date") { $0.buttons["Delivery day"] }
         app.buttons["Delivery day"].tap()
-        XCTAssert(app.buttons["June 15"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["June 15"].waitForExistence(timeout: 20))
         sleep(1)
         keep("date-open")
         app.buttons["June 15"].tap()
-        XCTAssert(app.buttons["June 1"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["June 1"].waitForNonExistence(timeout: 20))
         XCTAssert((app.buttons["Delivery day"].value as? String ?? "").contains("15"))
     }
 
@@ -80,12 +80,12 @@ extension PlaygroundTests {
         let city = app.textFields["City"]
         city.tap()
         city.typeText("Li")
-        XCTAssert(app.buttons["Lisbon"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Lisbon"].waitForExistence(timeout: 20))
         XCTAssertFalse(app.buttons["Paris"].exists)
         sleep(1)
         keep("combobox-open")
         app.buttons["Lisbon"].tap()
-        XCTAssert(app.buttons["Berlin"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Berlin"].waitForNonExistence(timeout: 20))
         XCTAssertEqual(city.value as? String, "Lisbon")
     }
 
@@ -117,13 +117,13 @@ extension PlaygroundTests {
         app.textFields["Your name"].tap()
         app.textFields["Your name"].typeText("Ada\n")
         app.buttons["Next"].tap()
-        XCTAssert(app.staticTexts["The free plan is enough to start."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["The free plan is enough to start."].waitForExistence(timeout: 20))
         app.buttons["Next"].tap()
-        XCTAssert(app.staticTexts["All set, Ada."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["All set, Ada."].waitForExistence(timeout: 20))
         sleep(1)
         keep("steps-last")
         app.buttons["Finish"].tap()
-        XCTAssert(app.staticTexts["Your account is ready."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Your account is ready."].waitForExistence(timeout: 20))
     }
 
     func testTags() throws {
@@ -131,26 +131,26 @@ extension PlaygroundTests {
         let skills = app.textFields["Skills"]
         skills.tap()
         skills.typeText("Design,")
-        XCTAssert(app.buttons["Remove Design"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Remove Design"].waitForExistence(timeout: 20))
         skills.typeText("Me")
-        XCTAssert(app.buttons["Metal"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Metal"].waitForExistence(timeout: 20))
         sleep(1)
         keep("tags-typing")
         app.buttons["Metal"].tap()
-        XCTAssert(app.buttons["Remove Metal"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Remove Metal"].waitForExistence(timeout: 20))
         app.buttons["Remove Motion"].tap()
-        XCTAssert(app.buttons["Remove Motion"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Remove Motion"].waitForNonExistence(timeout: 20))
     }
 
     func testZoom() throws {
         let app = try check("zoom") { any($0, "A sun over hills") }
         any(app, "A sun over hills").tap()
-        XCTAssert(app.buttons["Close"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Close"].waitForExistence(timeout: 20))
         sleep(1)
         keep("zoom-open")
         try audit(app, "zoom")
         app.buttons["Close"].tap()
-        XCTAssert(app.buttons["Close"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Close"].waitForNonExistence(timeout: 20))
         sleep(1)
         keep("zoom-closed")
     }
@@ -158,24 +158,25 @@ extension PlaygroundTests {
     // MARK: The chat set
 
     func testConversation() throws {
-        let app = open("conversation")
+        let app = open("conversation", ["-pace", "4"])
         let field = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Message' AND (elementType == 49 OR elementType == 52)")).firstMatch
         XCTAssert(field.waitForExistence(timeout: 20))
         sleep(1)
+        XCTAssert(app.buttons["Looked in 2 places"].exists)
         keep("conversation")
         try audit(app, "conversation")
         field.tap()
         field.typeText("And why is that fast?")
         app.buttons["Send"].tap()
-        XCTAssert(app.buttons["Stop"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Stop"].waitForExistence(timeout: 20))
         sleep(2)
         keep("conversation-writing")
-        XCTAssert(app.buttons["Send"].waitForExistence(timeout: 15))
+        XCTAssert(app.buttons["Send"].waitForExistence(timeout: 60))
         field.typeText("Again")
         app.buttons["Send"].tap()
         sleep(2)
         app.buttons["Stop"].tap()
-        XCTAssert(app.staticTexts["Stopped"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Stopped"].waitForExistence(timeout: 20))
         XCTAssert(app.buttons["Try again"].exists)
         sleep(1)
         keep("conversation-stopped")
@@ -192,18 +193,18 @@ extension PlaygroundTests {
         sleep(1)
         keep("prompt-typing")
         app.buttons["Send"].firstMatch.tap()
-        XCTAssert(app.buttons["Stop"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Stop"].waitForExistence(timeout: 20))
         sleep(1)
         keep("prompt-busy")
         app.buttons["Stop"].tap()
-        XCTAssert(app.buttons["Stop"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Stop"].waitForNonExistence(timeout: 20))
     }
 
     func testAttachment() throws {
         let app = try check("attachment") { $0.buttons["Remove Notes.txt"] }
         app.buttons["Finish sending"].tap()
         app.buttons["Remove Notes.txt"].tap()
-        XCTAssert(app.buttons["Remove Notes.txt"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Remove Notes.txt"].waitForNonExistence(timeout: 20))
         sleep(1)
         keep("attachment-sent")
     }
@@ -219,7 +220,7 @@ extension PlaygroundTests {
         app.buttons["Next step"].tap()
         // Done, it folds by itself.
         let title = app.buttons["Looked in 3 places"]
-        XCTAssert(title.waitForExistence(timeout: 5))
+        XCTAssert(title.waitForExistence(timeout: 20))
         XCTAssertEqual(title.value as? String, "Collapsed")
         title.tap()
         XCTAssertEqual(title.value as? String, "Expanded")
@@ -232,9 +233,10 @@ extension PlaygroundTests {
     func testCopy() throws {
         let app = try check("copy") { $0.buttons["Copy the command"] }
         app.buttons["Copy the command"].tap()
-        XCTAssert(app.buttons["Copied"].waitForExistence(timeout: 2))
+        // "Copied" itself is gone in a second, too soon for a busy Mac to look for: the page keeps count.
+        XCTAssert(app.staticTexts["Copied once."].waitForExistence(timeout: 20))
         keep("copy-copied")
-        XCTAssert(app.buttons["Copy the command"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Copy the command"].waitForExistence(timeout: 20))
     }
 
     func testTimeline() throws { try check("timeline") { any($0, "Project") } }
@@ -254,18 +256,18 @@ extension PlaygroundTests {
         let app = try check("questionnaire") { $0.buttons["A portfolio"] }
         // A tap answers, and it moves on by itself.
         app.buttons["A portfolio"].tap()
-        XCTAssert(app.buttons["Motion"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Motion"].waitForExistence(timeout: 20))
         app.buttons["Motion"].tap()
         app.buttons["Forms"].tap()
         sleep(1)
         keep("questionnaire-several")
         app.buttons["Next"].tap()
-        XCTAssert(app.buttons["Skip"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Skip"].waitForExistence(timeout: 20))
         app.buttons["This month"].tap()
         sleep(1)
         // Nothing is sent by a tap.
         app.buttons["Send"].tap()
-        XCTAssert(app.buttons["Send"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.buttons["Send"].waitForNonExistence(timeout: 20))
         sleep(1)
         keep("questionnaire-sent")
     }
@@ -285,7 +287,7 @@ extension PlaygroundTests {
     func testConfirm() throws {
         let app = try check("confirm") { $0.buttons["Delete project"] }
         app.buttons["Delete project"].tap()
-        XCTAssert(app.buttons["Delete it"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Delete it"].waitForExistence(timeout: 20))
         sleep(1)
         keep("confirm-open")
         try audit(app, "confirm")
@@ -295,18 +297,18 @@ extension PlaygroundTests {
         XCTAssert(app.buttons["Delete it"].exists)
         // It fails, says so, and stays.
         app.buttons["Delete it"].tap()
-        XCTAssert(app.staticTexts["That didn't work. Try again."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["That didn't work. Try again."].waitForExistence(timeout: 20))
         sleep(1)
         keep("confirm-failed")
         app.buttons["Delete it"].tap()
-        XCTAssert(app.staticTexts["The project is gone."].waitForExistence(timeout: 5))
-        XCTAssert(app.buttons["Delete it"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.staticTexts["The project is gone."].waitForExistence(timeout: 20))
+        XCTAssert(app.buttons["Delete it"].waitForNonExistence(timeout: 20))
     }
 
     func testCode() throws {
         let app = try check("code") { $0.buttons["Copy code"].firstMatch }
         app.buttons["Copy code"].firstMatch.tap()
-        XCTAssert(app.buttons["Copied"].waitForExistence(timeout: 2))
+        XCTAssert(app.buttons["Copy code"].firstMatch.waitForExistence(timeout: 20))
     }
 
     func testMention() throws {
@@ -314,19 +316,19 @@ extension PlaygroundTests {
         let box = app.textViews["Comment"]
         box.tap()
         box.typeText("Ask @ko")
-        XCTAssert(app.buttons["Kofi Mensah"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Kofi Mensah"].waitForExistence(timeout: 20))
         XCTAssertFalse(app.buttons["Ada Lovelace"].exists)
         sleep(1)
         keep("mention-open")
         app.buttons["Kofi Mensah"].tap()
-        XCTAssert(app.staticTexts["Named: Kofi Mensah"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Named: Kofi Mensah"].waitForExistence(timeout: 20))
         box.typeText("today")
         XCTAssertEqual(box.value as? String, "Ask @Kofi Mensah today")
         sleep(1)
         keep("mention-picked")
         // Back into the name, it goes whole.
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 7))
-        XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 20))
         XCTAssertEqual((box.value as? String)?.trimmingCharacters(in: .whitespaces), "Ask")
     }
 

@@ -86,8 +86,13 @@ struct PasswordInput: View {
                     .ily2aFont(16)
                     .foregroundStyle(theme.foreground)
                     .tint(theme.primary)
+                    // A finger, and VoiceOver, get the height of the box, not of the dots.
+                    .padding(.vertical, 13)
+                    .contentShape(Rectangle())
+                    .onTapGesture { focus = visible ? .shown : .hidden }
                     .accessibilityLabel(Text(label))
                     .accessibilityHint(error.map { Text($0) } ?? description.map { Text($0) } ?? Text(verbatim: ""))
+                    .padding(.vertical, -13)
                 // It keeps its name while the password shows: VoiceOver says whether it's on.
                 Button {
                     let typing = focus != nil
