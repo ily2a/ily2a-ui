@@ -1,7 +1,8 @@
 import SwiftUI
 
 // Shows the components to us; nobody installs it.
-// Launch arguments: `-page button` opens one page, `-tint YES` tries another app's primary.
+// Launch arguments: `-page button` opens one page, `-tint YES` tries another app's primary,
+// and `-stack YES` keeps every row stacked.
 @main
 struct PlaygroundApp: App {
     private let theme = UserDefaults.standard.bool(forKey: "tint")
@@ -71,9 +72,14 @@ struct Row<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { content }
+        // Apple's audit grows the text and looks for each element again, which it can't do across a change of layout.
+        if UserDefaults.standard.bool(forKey: "stack") {
             VStack(alignment: .leading, spacing: 12) { content }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { content }
+                VStack(alignment: .leading, spacing: 12) { content }
+            }
         }
     }
 }

@@ -71,7 +71,7 @@ jobs:
           xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testTour > out/tour.log 2>&1 || status=$?
           kill -INT $video; wait $video || true
-          avconvert --source out/raw.mov --output out/tour.mp4 --preset Preset1280x720 --replace
+          avconvert --source out/raw.mov --output out/tour.mp4 --preset PresetHEVC1920x1080 --replace
           ls -la out
           exit $status
       - name: Reduce Motion
