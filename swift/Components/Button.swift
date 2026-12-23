@@ -62,6 +62,18 @@ private extension Ily2aButtonStyle.Size {
     }
 }
 
+/// Gives the label a point more than it asked for, inside the same button. Between two pixels, a word given exactly
+/// its own width can lose its last letters to "…".
+private nonisolated struct Roomy: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(proposal) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(width: bounds.width + 1, height: bounds.height))
+    }
+}
+
 private struct ButtonFace: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.ily2aLoading) private var loading
@@ -79,7 +91,7 @@ private struct ButtonFace: View {
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: theme.radius) }
 
     var body: some View {
-        configuration.label
+        Roomy { HStack { configuration.label } }
             .multilineTextAlignment(.center)
             .opacity(spinning ? 0 : 1)
             .overlay {
