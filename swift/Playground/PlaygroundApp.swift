@@ -217,6 +217,9 @@ struct InputPage: View {
 struct TogglePage: View {
     @State private var bold = true
     @State private var italic = false
+    @State private var wraps = false
+    @State private var small = true
+    @State private var large = true
     @State private var alignment: String? = "left"
 
     var body: some View {
@@ -224,12 +227,12 @@ struct TogglePage: View {
             Row {
                 Toggle(isOn: $bold) { Label("Bold", systemImage: "bold").labelStyle(.iconOnly) }
                 Toggle(isOn: $italic) { Label("Italic", systemImage: "italic").labelStyle(.iconOnly) }
-                Toggle("Wrap lines", isOn: $italic)
+                Toggle("Wrap lines", isOn: $wraps)
             }
             .toggleStyle(.ily2a)
             Row {
-                Toggle("Small", isOn: $bold).toggleStyle(.ily2a(size: .sm))
-                Toggle("Large", isOn: $bold).toggleStyle(.ily2a(size: .lg))
+                Toggle("Small", isOn: $small).toggleStyle(.ily2a(size: .sm))
+                Toggle("Large", isOn: $large).toggleStyle(.ily2a(size: .lg))
                 Toggle("Off", isOn: .constant(false)).toggleStyle(.ily2a).disabled(true)
             }
             ToggleGroup("Text alignment", selection: $alignment) {
