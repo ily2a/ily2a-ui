@@ -25,15 +25,13 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     timeout-minutes: 30
-    # A Mac each, at once: a simulator is slow to start and slow to use.
+    # A Mac each, at once. Few of them: a job that waits 15 minutes for one is dropped.
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: controls, tests: testButton testInput }
-          - { name: surfaces, tests: testToggle testDialog }
-          - { name: scene, tests: testHero testTint, still: true }
-          - { name: tour, tests: testLargeText, video: true }
+          - { name: controls, tests: testButton testInput testToggle testDialog }
+          - { name: scene, tests: testHero testTint testLargeText, still: true, video: true }
           - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
           - { name: lists, tests: testSelect testTabs testToast testFormsLargeText }
     defaults:
@@ -42,11 +40,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      # The project is for iOS 27, and Xcode picks a simulator by what the project says, not the command.
+      - run: sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 27.0/IPHONEOS_DEPLOYMENT_TARGET = 26.0/' Playground.xcodeproj/project.pbxproj
       - name: Build
         run: |
           set -o pipefail
           xcodebuild build-for-testing -project Playground.xcodeproj -scheme Playground \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build IPHONEOS_DEPLOYMENT_TARGET=26.0 2>&1 | grep -E 'error|warning|\*\*' | sort -u
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build 2>&1 | grep -E 'error|warning|\*\*' | sort -u
       - name: Boot an iPhone
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c "
@@ -61,7 +61,7 @@ jobs:
           mkdir -p out
           only=(); for test in ${{ matrix.tests }}; do only+=("-only-testing:UITests/PlaygroundTests/$test"); done
           status=0
-          xcodebuild test-without-building IPHONEOS_DEPLOYMENT_TARGET=26.0 -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO "${only[@]}" \
             -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
           grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
@@ -71,7 +71,7 @@ jobs:
         run: |
           xcrun simctl spawn "$PHONE" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
           status=0
-          xcodebuild test-without-building IPHONEOS_DEPLOYMENT_TARGET=26.0 -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testReduceMotion \
             -resultBundlePath out/still.xcresult > out/still.log 2>&1 || status=$?
           grep -E 'error:|Test Case.*(passed|failed)|\*\*' out/still.log || tail -50 out/still.log
@@ -98,7 +98,7 @@ jobs:
         run: |
           xcrun simctl io "$PHONE" recordVideo --codec hevc --force out/raw.mov & video=$!
           status=0
-          xcodebuild test-without-building IPHONEOS_DEPLOYMENT_TARGET=26.0 -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testTour > out/tour.log 2>&1 || status=$?
           # The recorder doesn't always stop when asked: give it 30 seconds to finish the file.
           kill -INT $video || true
