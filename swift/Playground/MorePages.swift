@@ -559,6 +559,7 @@ struct SortablePage: View {
         Track(id: "Slow Signal", length: "3:42"), Track(id: "Glass Hours", length: "4:05"), Track(id: "Violet Static", length: "2:58"),
         Track(id: "Paper Moons", length: "3:16"), Track(id: "Low Tide", length: "5:01"),
     ]
+    @State private var all = (1...30).map { Track(id: "Track \($0)", length: "3:\(9 + $0)") }
     @State private var locked = [Track(id: "Side A", length: "18:20"), Track(id: "Side B", length: "17:04")]
 
     var body: some View {
@@ -566,6 +567,8 @@ struct SortablePage: View {
             SortableList("Up next", items: $tracks) { line($0) }
             Text("Order: \(tracks.map(\.id).joined(separator: ", "))").ily2aFont(14).foregroundStyle(theme.mutedForeground)
             SortableList("Locked", items: $locked) { line($0) }.disabled(true)
+            // Longer than the screen: dragged to its edge, a row takes the page along.
+            SortableList("All tracks", items: $all) { line($0) }
         }
     }
 

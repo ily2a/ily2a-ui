@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A list you put in order. Take a row by its grip, or hold it anywhere for a moment, and drag: the others glide out of
-/// its way. A quick swipe still scrolls. VoiceOver moves a row with its actions.
+/// its way, and near the screen's edge the page scrolls along. A quick swipe still scrolls. VoiceOver moves a row with its actions.
 struct SortableList<Item: Identifiable, Row: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -74,7 +74,7 @@ struct SortableList<Item: Identifiable, Row: View>: View {
         .background { shape.fill(theme.card).overlay { shape.fill(theme.itemHighlight).opacity(lifted ? 1 : 0) }.shadow(color: lifted ? theme.shadow : .clear, radius: 16, y: 8) }
         .overlay { shape.strokeBorder(theme.border) }
         .contentShape(shape)
-        .gesture(Hold(seconds: 0.25, isEnabled: isEnabled) { follow(item.id, $0) })
+        .gesture(Hold(seconds: 0.25, isEnabled: isEnabled, room: { room(item.id) }) { follow(item.id, $0) })
         .accessibilityElement(children: .combine)
         .accessibilityValue(Text("\(place + 1) of \(items.count)"))
         .accessibilityHint(isEnabled ? Text("Use the actions to move it.") : Text(verbatim: ""))
@@ -92,7 +92,7 @@ struct SortableList<Item: Identifiable, Row: View>: View {
             Color.clear
                 .frame(width: 44)
                 .contentShape(Rectangle())
-                .gesture(Hold(seconds: 0, isEnabled: isEnabled) { follow(item.id, $0) })
+                .gesture(Hold(seconds: 0, isEnabled: isEnabled, room: { room(item.id) }) { follow(item.id, $0) })
                 .accessibilityHidden(true)
         }
     }
@@ -107,6 +107,14 @@ struct SortableList<Item: Identifiable, Row: View>: View {
     /// How far a row stands from its place, to make room.
     private func shift(_ id: Item.ID) -> CGFloat {
         moving == nil ? 0 : top(id, in: draft) - top(id, in: ids)
+    }
+
+    /// How far a row can go and still be in the list. The page scrolls along until then.
+    private func room(_ id: Item.ID) -> ClosedRange<CGFloat>? {
+        guard held, moving == id else { return nil }
+        let up = top(id, in: ids)
+        let last = ids.filter { $0 != id }.reduce(0) { $0 + (heights[$1] ?? 44) + gap }
+        return -up...max(-up, last - up)
     }
 
     private func follow(_ id: Item.ID, _ step: Hold.Step) {
@@ -191,20 +199,18 @@ struct SortableList<Item: Identifiable, Row: View>: View {
 private struct Hold: UIGestureRecognizerRepresentable {
     enum Step {
         case began
-        /// Points down from where it began.
+        /// Points down the page from where it began, with what the page scrolled since.
         case moved(CGFloat)
         case ended(dropped: Bool)
     }
 
-    final class Coordinator {
-        var start: CGFloat = 0
-    }
-
     let seconds: Double
     let isEnabled: Bool
+    /// How far the row can go. Nothing when another one is being dragged.
+    let room: () -> ClosedRange<CGFloat>?
     let act: (Step) -> Void
 
-    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> EdgeScroll { EdgeScroll() }
 
     func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
         let recognizer = UILongPressGestureRecognizer()
@@ -218,16 +224,92 @@ private struct Hold: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        let edge = context.coordinator
         // In the window: the row itself moves.
-        let y = recognizer.location(in: nil).y
+        let point = recognizer.location(in: nil)
         switch recognizer.state {
         case .began:
-            context.coordinator.start = y
             act(.began)
-        case .changed: act(.moved(y - context.coordinator.start))
-        case .ended: act(.ended(dropped: true))
-        case .cancelled, .failed: act(.ended(dropped: false))
+            edge.begin(at: point, in: recognizer.view?.window, room: room) { act(.moved($0)) }
+        case .changed: edge.move(to: point.y)
+        case .ended:
+            edge.end()
+            act(.ended(dropped: true))
+        case .cancelled, .failed:
+            edge.end()
+            act(.ended(dropped: false))
         default: break
         }
+    }
+}
+
+/// Scrolls the page while the finger is near its top or its bottom, faster the nearer it is.
+@MainActor private final class EdgeScroll: NSObject {
+    private static let zone: CGFloat = 64
+    /// Points a second, at the very edge.
+    private static let speed: CGFloat = 800
+
+    private weak var page: UIScrollView?
+    private var link: CADisplayLink?
+    private var start: CGFloat = 0
+    private var finger: CGFloat = 0
+    private var startOffset: CGFloat = 0
+    private var room: () -> ClosedRange<CGFloat>? = { nil }
+    private var moved: (CGFloat) -> Void = { _ in }
+
+    private var distance: CGFloat { finger - start + (page?.contentOffset.y ?? 0) - startOffset }
+
+    func begin(at point: CGPoint, in window: UIWindow?, room: @escaping () -> ClosedRange<CGFloat>?, moved: @escaping (CGFloat) -> Void) {
+        end()
+        self.room = room
+        self.moved = moved
+        start = point.y
+        finger = point.y
+        // The nearest view around the row that scrolls up and down.
+        var view = window?.hitTest(point, with: nil)
+        while let current = view {
+            if let scroll = current as? UIScrollView, scroll.isScrollEnabled, Self.offsets(scroll).upperBound > Self.offsets(scroll).lowerBound {
+                page = scroll
+                break
+            }
+            view = current.superview
+        }
+        startOffset = page?.contentOffset.y ?? 0
+        guard page != nil else { return }
+        let link = CADisplayLink(target: self, selector: #selector(tick))
+        link.add(to: .main, forMode: .common)
+        self.link = link
+    }
+
+    func move(to y: CGFloat) {
+        finger = y
+        moved(distance)
+    }
+
+    func end() {
+        link?.invalidate()
+        link = nil
+        page = nil
+    }
+
+    private static func offsets(_ page: UIScrollView) -> ClosedRange<CGFloat> {
+        let top = -page.adjustedContentInset.top
+        return top...max(top, page.contentSize.height + page.adjustedContentInset.bottom - page.bounds.height)
+    }
+
+    @objc private func tick(_ link: CADisplayLink) {
+        guard let page, let limits = self.room() else { return }
+        let seen = page.convert(page.bounds.inset(by: page.adjustedContentInset), to: nil)
+        // Only the way the finger went: a row picked up beside an edge stays put.
+        var pull: CGFloat = 0
+        if finger > start, distance < limits.upperBound { pull = max(0, min(1, (finger - seen.maxY) / Self.zone + 1)) }
+        if finger < start, distance > limits.lowerBound { pull = -max(0, min(1, (seen.minY - finger) / Self.zone + 1)) }
+        guard pull != 0 else { return }
+        let offsets = Self.offsets(page)
+        let now = page.contentOffset.y
+        let next = min(max(now + pull * Self.speed * (link.targetTimestamp - link.timestamp), offsets.lowerBound), offsets.upperBound)
+        guard next != now else { return }
+        page.contentOffset.y = next
+        moved(distance)
     }
 }

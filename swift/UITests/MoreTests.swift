@@ -357,6 +357,28 @@ extension PlaygroundTests {
         XCTAssertLessThan(row("Side A").frame.minY, row("Side B").frame.minY)
     }
 
+    /// Held at the screen's edge, a row takes the page along, down to the list's end and back.
+    func testSortableScrolls() {
+        let app = open("sortable")
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Track 1,'")).firstMatch
+        XCTAssert(row.waitForExistence(timeout: 20))
+        XCTAssertEqual(row.value as? String, "1 of 30")
+        func drag(to y: CGFloat) {
+            let corner = app.coordinate(withNormalizedOffset: .zero)
+            let grip = corner.withOffset(CGVector(dx: 40, dy: row.frame.midY))
+            grip.press(forDuration: 0.05, thenDragTo: corner.withOffset(CGVector(dx: 40, dy: y)), withVelocity: .default, thenHoldForDuration: 4)
+            sleep(1)
+        }
+        drag(to: app.frame.height - 45)
+        keep("sortable-end")
+        XCTAssertEqual(row.value as? String, "30 of 30")
+        XCTAssert(row.isHittable, "It left the screen")
+        drag(to: 70)
+        keep("sortable-start")
+        XCTAssertEqual(row.value as? String, "1 of 30")
+        XCTAssert(row.isHittable, "It left the screen")
+    }
+
     func testMoreTint() {
         for page in ["avatar", "calendar", "steps", "message", "questionnaire", "sortable"] {
             _ = open(page, ["-tint", "YES"])

@@ -35,7 +35,7 @@ jobs:
           - { name: looks, tests: testTint testMoreTint testLargeText, still: true, video: true }
           - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
           - { name: fields, tests: testTextarea testRadio testOTP testSearch testAccordion testProgress testFieldsLargeText }
-          - { name: lists, tests: testSelect testTabs testToast testSortable testFormsLargeText }
+          - { name: lists, tests: testSelect testTabs testToast testSortable testSortableScrolls testFormsLargeText }
           - { name: pickers, tests: testAvatar testBadge testAlert testSkeleton testCalendar testDate testCarousel }
           - { name: entries, tests: testCombobox testNumber testRating testSteps testTags testZoom testPickersLargeText }
           - { name: chat, tests: testConversation testMessage testPrompt testAttachment testShimmer testTrace testCopy }
