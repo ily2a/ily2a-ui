@@ -51,6 +51,10 @@ struct SearchBar: View {
                 .ily2aFont(size == .sm ? 14 : 16)
                 .foregroundStyle(theme.foreground)
                 .tint(theme.primary)
+                // 44pt for VoiceOver too, in a bar that's less.
+                .frame(minHeight: max(44, size.height))
+                .contentShape(Rectangle())
+                .padding(.vertical, min(0, (size.height - 44) / 2))
                 .accessibilityLabel(Text(label))
                 .accessibilityAddTraits(.isSearchField)
             if !text.isEmpty { clear }

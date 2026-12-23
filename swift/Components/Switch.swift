@@ -3,8 +3,6 @@ import SwiftUI
 /// ily2a's switch, for SwiftUI's own Toggle: `Toggle("Weekly digest", isOn: $digest).toggleStyle(.ily2aSwitch)`.
 /// The label starts the row and the switch ends it. A second Text in the label is the line under it.
 struct Ily2aSwitchStyle: ToggleStyle {
-    @Environment(\.ily2aError) private var error
-
     func makeBody(configuration: Configuration) -> some View {
         Button {
             configuration.isOn.toggle()
@@ -12,11 +10,11 @@ struct Ily2aSwitchStyle: ToggleStyle {
             configuration.label
         }
         .buttonStyle(SwitchFace(isOn: configuration.isOn))
-        .accessibilityRepresentation {
-            Toggle(isOn: configuration.$isOn) { configuration.label }
-                .toggleStyle(.switch)
-                .accessibilityHint(error.map { Text($0) } ?? Text(verbatim: ""))
-        }
+        // One element, over the whole row, with its lines read in order.
+        .accessibilityElement(children: .combine)
+        .accessibilityRemoveTraits(.isButton)
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityValue(configuration.isOn ? Text("On") : Text("Off"))
     }
 }
 

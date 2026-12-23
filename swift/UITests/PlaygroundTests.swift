@@ -32,9 +32,22 @@ final class PlaygroundTests: XCTestCase {
             if issue.auditType == .contrast, issue.element?.label == "Glass" { return true }
             // These change layout as the text grows, so it loses them half-way. testLargeText shows that they grow.
             if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Cancel", "Save"].contains(issue.element?.label) { return true }
+            // Tabs cut by the screen's edge, which scroll.
+            if issue.auditType == .contrast, page == "tabs", ["January", "February", "March", "April", "May", "June"].contains(issue.element?.label) { return true }
+            // The real field is see-through on purpose: the boxes over it draw its characters.
+            if page == "otp", issue.element?.elementType == .textField, [.contrast, .textClipped].contains(issue.auditType) { return true }
+            // A placeholder can't wrap. The field's name is read whole.
+            if page == "search", issue.auditType == .textClipped { return true }
+            // A slider's words are read with its thumb, so they aren't elements of their own.
+            if page == "slider", issue.auditType == .elementDetection, issue.element == nil { return true }
             // Words in a dialog you can drag: nothing to tap.
             return issue.auditType == .hitRegion && issue.element?.elementType == .staticText
         }
+    }
+
+    /// A control by how its label starts: a line under it is read with it.
+    private func control(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+        app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
     }
 
     func testHero() throws {
@@ -127,30 +140,30 @@ final class PlaygroundTests: XCTestCase {
 
     func testCheckbox() throws {
         let app = open("checkbox")
-        let copy = app.switches["Send me a copy"]
+        let copy = control(app, "Send me a copy")
         XCTAssert(copy.waitForExistence(timeout: 20))
         keep("checkbox")
         try audit(app, "checkbox")
         copy.tap()
         XCTAssertEqual(copy.value as? String, "Not checked")
         // The parent: a dash while only some are on, and a tap checks them all.
-        let all = app.switches["Everything"]
+        let all = control(app, "Everything")
         XCTAssertEqual(all.value as? String, "Mixed")
         all.tap()
         XCTAssertEqual(all.value as? String, "Checked")
-        XCTAssertEqual(app.switches["Tips"].value as? String, "Checked")
+        XCTAssertEqual(control(app, "Tips").value as? String, "Checked")
         sleep(1)
         keep("checkbox-pressed")
     }
 
     func testSwitch() throws {
         let app = open("switch")
-        let digest = app.switches["Weekly digest"]
+        let digest = control(app, "Weekly digest")
         XCTAssert(digest.waitForExistence(timeout: 20))
         keep("switch")
         try audit(app, "switch")
         digest.tap()
-        XCTAssertEqual(digest.value as? String, "1")
+        XCTAssertEqual(digest.value as? String, "On")
         sleep(1)
         keep("switch-pressed")
     }
@@ -247,14 +260,21 @@ final class PlaygroundTests: XCTestCase {
         let from = info.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 120)))
         XCTAssert(info.waitForNonExistence(timeout: 5))
-        app.buttons["With a button"].tap()
-        XCTAssert(app.buttons["Undo"].waitForExistence(timeout: 5))
         app.buttons["Undo"].tap()
+        XCTAssert(app.buttons["Bring it back"].waitForExistence(timeout: 5))
+        app.buttons["Bring it back"].tap()
         XCTAssert(app.staticTexts["Message restored"].waitForExistence(timeout: 5))
         app.buttons["Loading, then saved"].tap()
         XCTAssert(app.staticTexts["Saving your changes"].waitForExistence(timeout: 5))
         XCTAssert(app.staticTexts["Changes saved"].waitForExistence(timeout: 6))
+        // Audited with one that stays: the others leave half-way through.
+        app.launch()
+        app.buttons["Until it's closed"].tap()
+        XCTAssert(app.staticTexts["Backups are off"].waitForExistence(timeout: 5))
+        sleep(1)
         try audit(app, "toast")
+        app.buttons["Close"].tap()
+        XCTAssert(app.staticTexts["Backups are off"].waitForNonExistence(timeout: 5))
     }
 
     func testFormsTint() {
@@ -378,7 +398,8 @@ final class PlaygroundTests: XCTestCase {
         let app = open("progress")
         XCTAssert(app.buttons["Finish"].waitForExistence(timeout: 20))
         keep("progress")
-        try audit(app, "progress")
+        try audit(open("progress", ["-stack", "YES"]), "progress")
+        app.launch()
         app.buttons["Add 25%"].tap()
         sleep(1)
         keep("progress-further")

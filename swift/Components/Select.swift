@@ -36,6 +36,7 @@ struct Select<Value: Hashable & Sendable>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var isOpen = false
     /// The clear cover the list stands on. It goes once the list has rolled up.
     @State private var covered = false
@@ -113,9 +114,13 @@ struct Select<Value: Hashable & Sendable>: View {
             Button { open() } label: { field }
                 .buttonStyle(FieldPress())
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+                // One element: the floated label and the pick aren't read a second time.
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(.isButton)
                 .accessibilityLabel(Text(label))
                 .accessibilityValue(Text(verbatim: reading))
                 .accessibilityHint(hint)
+                .accessibilityAction { open() }
             FieldMessages(description: description, error: error)
         }
         .opacity(isEnabled ? 1 : 0.5)
@@ -144,7 +149,8 @@ struct Select<Value: Hashable & Sendable>: View {
                 }
             }
             .ily2aFont(16)
-            .lineLimit(1)
+            // With very large text, a pick that doesn't fit wraps instead of being cut.
+            .lineLimit(textSize.isAccessibilitySize ? nil : 1)
             .frame(maxWidth: .infinity, alignment: .leading)
             Chevron()
                 .stroke(theme.mutedForeground, style: StrokeStyle(lineWidth: 1.25, lineCap: .round, lineJoin: .round))

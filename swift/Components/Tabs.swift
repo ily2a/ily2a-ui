@@ -33,16 +33,14 @@ struct Tabs<Value: Hashable, Content: View, Panel: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             // Too wide for its place, it scrolls, and keeps the pick in view.
-            ViewThatFits(in: .horizontal) {
-                row
-                ScrollViewReader { reader in
-                    ScrollView(.horizontal) { row }
-                        .scrollIndicators(.hidden)
-                        .onAppear { reader.scrollTo(AnyHashable(selection), anchor: .center) }
-                        .onChange(of: selection) { _, pick in
-                            withAnimation(reduceMotion ? nil : Ily2aMotion.ease) { reader.scrollTo(AnyHashable(pick), anchor: .center) }
-                        }
-                }
+            ScrollViewReader { reader in
+                ScrollView(.horizontal) { row }
+                    .scrollIndicators(.hidden)
+                    .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                    .onAppear { reader.scrollTo(AnyHashable(selection), anchor: .center) }
+                    .onChange(of: selection) { _, pick in
+                        withAnimation(reduceMotion ? nil : Ily2aMotion.ease) { reader.scrollTo(AnyHashable(pick), anchor: .center) }
+                    }
             }
             .opacity(isEnabled ? 1 : 0.5)
             .accessibilityElement(children: .contain)
@@ -97,6 +95,7 @@ private struct TabFace: ButtonStyle {
         configuration.label
             .ily2aFont(14, weight: .medium)
             .lineLimit(1)
+            .fixedSize()
             .padding(.horizontal, 12)
             .frame(minWidth: 64, minHeight: 38)
             // With no pointer to hover, the press is what lights it up.

@@ -3,8 +3,6 @@ import SwiftUI
 /// ily2a's checkbox, for SwiftUI's own Toggle: `Toggle("Send me a copy", isOn: $copy).toggleStyle(.ily2aCheckbox)`.
 /// A second Text in the label is the line under it. `Toggle(sources:isOn:)` shows a dash while only some are on.
 struct Ily2aCheckboxStyle: ToggleStyle {
-    @Environment(\.ily2aError) private var error
-
     func makeBody(configuration: Configuration) -> some View {
         Button {
             configuration.isOn.toggle()
@@ -12,12 +10,11 @@ struct Ily2aCheckboxStyle: ToggleStyle {
             configuration.label
         }
         .buttonStyle(CheckboxFace(mark: configuration.isMixed ? .dash : configuration.isOn ? .tick : nil))
-        .accessibilityRepresentation {
-            Toggle(isOn: configuration.$isOn) { configuration.label }
-                .toggleStyle(.switch)
-                .accessibilityValue(configuration.isMixed ? Text("Mixed") : configuration.isOn ? Text("Checked") : Text("Not checked"))
-                .accessibilityHint(error.map { Text($0) } ?? Text(verbatim: ""))
-        }
+        // One element, over the whole row, with its lines read in order.
+        .accessibilityElement(children: .combine)
+        .accessibilityRemoveTraits(.isButton)
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityValue(configuration.isMixed ? Text("Mixed") : configuration.isOn ? Text("Checked") : Text("Not checked"))
     }
 }
 

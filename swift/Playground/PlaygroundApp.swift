@@ -354,8 +354,11 @@ struct ToastPage: View {
             Button("Error") { toast("Couldn't save", description: "Check your connection, then try again.", type: .error) }
             Button("Warning") { toast("Almost out of space", type: .warning) }
             Button("Info") { toast("A new version is ready", type: .info) }
-            Button("With a button") {
-                toast("Message archived", action: ToastAction("Undo") { toast("Message restored", type: .success) })
+            Button("Undo") {
+                toast("Message archived", action: ToastAction("Bring it back") { toast("Message restored", type: .success) })
+            }
+            Button("Until it's closed") {
+                toast("Backups are off", description: "Turn them on in Settings.", type: .warning, duration: nil)
             }
             Button("Loading, then saved") {
                 let id = toast("Saving your changes", type: .loading)
