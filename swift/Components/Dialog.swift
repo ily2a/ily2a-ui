@@ -51,6 +51,8 @@ private struct DialogPanel<Content: View, Footer: View>: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.horizontalSizeClass) private var sizeClass
+    /// Around the middle. It grows with the text, so a field's floated label keeps clear of what's above it.
+    @ScaledMetric(relativeTo: .callout) private var gap = 20
     @State private var shown = false
     @State private var drag: CGFloat = 0
     @State private var bodyHeight: CGFloat = 0
@@ -66,8 +68,6 @@ private struct DialogPanel<Content: View, Footer: View>: View {
     /// From the screen's edges, and inside the panel.
     private static var margin: CGFloat { 20 }
     private static var inset: CGFloat { 24 }
-    private static var gap: CGFloat { 20 }
-
     private var isSheet: Bool { sizeClass == .compact }
 
     var body: some View {
@@ -108,14 +108,14 @@ private struct DialogPanel<Content: View, Footer: View>: View {
             ScrollView {
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, Self.gap)
+                    .padding(.vertical, min(gap, 40))
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bodyHeight = $0 }
             }
             .scrollBounceBehavior(.basedOnSize)
             .frame(maxHeight: bodyHeight)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) { footer }.frame(maxWidth: .infinity, alignment: .trailing)
-                VStack(spacing: 12) { footer }.frame(maxWidth: .infinity)
+                VStack(spacing: 12) { footer }.environment(\.ily2aFullWidth, true)
             }
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -161,11 +161,12 @@ private struct DialogPanel<Content: View, Footer: View>: View {
                 .ily2aFont(20, weight: .bold)
                 .tracking(-0.2)
                 .accessibilityAddTraits(.isHeader)
+                // Clear of the cross.
+                .padding(.trailing, 48)
             if let description {
                 Text(description).ily2aFont(14).foregroundStyle(theme.mutedForeground)
             }
         }
-        .padding(.trailing, 48)
     }
 
     private var closeButton: some View {

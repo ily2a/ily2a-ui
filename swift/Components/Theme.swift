@@ -46,6 +46,8 @@ nonisolated extension Color {
 
 extension EnvironmentValues {
     @Entry var ily2aTheme = Ily2aTheme()
+    /// Buttons take the whole width, as in a dialog's stacked footer.
+    @Entry var ily2aFullWidth = false
 }
 
 extension View {

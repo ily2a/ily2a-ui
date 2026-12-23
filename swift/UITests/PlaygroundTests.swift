@@ -28,7 +28,7 @@ final class PlaygroundTests: XCTestCase {
             print("AUDIT \(page): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
             // A disabled control has no contrast to meet (WCAG 1.4.3).
             if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
-            // It misreads text on glass: the Glass button's measures 15:1 in the screenshot.
+            // It misreads text on glass: the Glass button's measures 14:1 in the screenshot.
             return issue.auditType == .contrast && issue.element?.label == "Glass"
         }
     }
@@ -136,6 +136,8 @@ final class PlaygroundTests: XCTestCase {
             if page == "dialog" {
                 app.buttons["Rename project"].tap()
                 sleep(2)
+                XCTAssertEqual(app.buttons["Cancel"].frame.width, app.textFields["Project name"].frame.width, accuracy: 0.5)
+                XCTAssertEqual(app.buttons["Save"].frame.width, app.textFields["Project name"].frame.width, accuracy: 0.5)
             }
             keep("large-\(page)")
         }

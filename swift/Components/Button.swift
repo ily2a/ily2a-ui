@@ -65,6 +65,7 @@ private extension Ily2aButtonStyle.Size {
 private struct ButtonFace: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.ily2aLoading) private var loading
+    @Environment(\.ily2aFullWidth) private var fullWidth
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorSchemeContrast) private var contrast
@@ -88,7 +89,7 @@ private struct ButtonFace: View {
             .tracking(-0.16)
             .padding(.horizontal, size.padding)
             .padding(.vertical, 6)
-            .frame(minWidth: size.isIcon ? size.height : nil, minHeight: size.height)
+            .frame(minWidth: size.isIcon ? size.height : nil, maxWidth: fullWidth && !size.isIcon ? .infinity : nil, minHeight: size.height)
             .foregroundStyle(text)
             .background { fill }
             .overlay { shape.strokeBorder(edge) }
