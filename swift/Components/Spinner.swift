@@ -43,7 +43,7 @@ struct Spinner: View {
         .accessibilityElement()
         .accessibilityLabel(label.map { Text($0) } ?? Text(verbatim: ""))
         .accessibilityValue(done ? Text("Done") : progress == nil ? Text("In progress") : Text(part, format: .percent.precision(.fractionLength(0))))
-        .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityAddTraits([.updatesFrequently, .isStaticText])
         .accessibilityHidden(label == nil)
     }
 

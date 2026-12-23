@@ -42,7 +42,7 @@ final class PlaygroundTests: XCTestCase {
             // White on the page's near-black, over 15:1 in the screenshots.
             if issue.auditType == .contrast, page == "checkbox", issue.element?.label == "Tips" { return true }
             // These change layout as the text grows, so it loses them half-way. testLargeText shows that they grow.
-            if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Cancel", "Save"].contains(issue.element?.label) { return true }
+            if issue.auditType == .dynamicType, ["Left", "Center", "Right", "Friday", "Saturday", "Sunday", "Cancel", "Save"].contains(issue.element?.label) { return true }
             // An Alert's button moves under its words as they grow, which loses them the same way.
             if issue.auditType == .dynamicType, page == "alert" { return true }
             // Capped on purpose: initials and a step's number stay in their circle, and a month's grid in the screen.
@@ -528,7 +528,8 @@ final class PlaygroundTests: XCTestCase {
     }
 
     /// Run on its own, once the workflow has turned Reduce Motion on.
-    func testReduceMotion() {
+    func testReduceMotion() throws {
+        try XCTSkipUnless(UIAccessibility.isReduceMotionEnabled, "Turn Reduce Motion on first: the workflow does.")
         _ = open("shimmer")
         sleep(4)
         let first = XCUIScreen.main.screenshot().image

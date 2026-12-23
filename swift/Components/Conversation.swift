@@ -71,7 +71,7 @@ struct Conversation<Content: View>: View {
         .defaultScrollAnchor(.top, for: .alignment)
         .scrollDismissesKeyboard(.interactively)
         .onScrollGeometryChange(for: ScrollEnd.self) { view in
-            ScrollEnd(height: view.contentSize.height, view: view.containerSize.height - view.contentInsets.top - view.contentInsets.bottom, left: view.contentSize.height + view.contentInsets.bottom - view.visibleRect.maxY)
+            ScrollEnd(height: view.contentSize.height, view: view.visibleRect.height - view.contentInsets.top - view.contentInsets.bottom, left: view.contentSize.height + view.contentInsets.bottom - view.visibleRect.maxY)
         } action: { before, now in
             atEnd = now.left < 24
             view = now.view

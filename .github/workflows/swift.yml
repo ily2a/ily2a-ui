@@ -104,7 +104,9 @@ jobs:
           xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
             -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testReduceMotion \
             -resultBundlePath out/still.xcresult > out/still.log 2>&1 || status=$?
-          grep -E 'error:|Test Case.*(passed|failed)|\*\*' out/still.log || tail -50 out/still.log
+          grep -E 'error:|Test Case.*(passed|failed|skipped)|\*\*' out/still.log || tail -50 out/still.log
+          # Skipped, it has checked nothing.
+          grep -q 'Test Case.*passed' out/still.log || status=1
           exit $status
       - name: Screenshots
         if: ${{ !cancelled() }}
