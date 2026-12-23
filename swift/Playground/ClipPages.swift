@@ -43,6 +43,7 @@ struct ClipStage: View {
                     .padding(20)
                     .padding(.bottom, clip.place == .bottom ? 160 : 0)
             }
+            heartbeat
             if !started { marker }
         }
         .foregroundStyle(theme.foreground)
@@ -53,6 +54,22 @@ struct ClipStage: View {
             await hold(1.5)
             started = true
         }
+    }
+
+    /// The simulator only writes a frame down when something changes, and a frame late. A dot that never rests,
+    /// above what the videos show, keeps it writing.
+    private var heartbeat: some View {
+        TimelineView(.animation) { context in
+            Rectangle()
+                .fill(Int(context.date.timeIntervalSinceReferenceDate * 30) % 2 == 0 ? Color.black : Color.white)
+                .frame(width: 3, height: 3)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(.leading, 60)
+        .padding(.top, 20)
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     /// Says where a clip starts in a long recording, and which one: its number, in six bars.

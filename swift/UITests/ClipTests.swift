@@ -103,7 +103,8 @@ final class ClipTests: XCTestCase {
         rest(1)
 
         open("slider")
-        let volume = at(thumb("Volume")), low = at(thumb("Price, Lowest price")), high = at(thumb("Price, Highest price"))
+        // Where 40 is on the first track.
+        let volume = point(166, 123), low = at(thumb("Price, Lowest price")), high = at(thumb("Price, Highest price"))
         drag(volume, 120, 0)
         drag(low, 60, 0)
         drag(high, 80, 0)
@@ -134,9 +135,8 @@ final class ClipTests: XCTestCase {
         rest(1)
 
         open("rating")
-        let stay = any("Your stay")
-        let third = at(stay, 0.5), fifth = at(stay, 0.9)
-        drag(third, fifth.screenPoint.x - third.screenPoint.x, 0, speed: 160)
+        let third = point(150, 131)
+        drag(third, 111, 0, speed: 160)
         rest(0.5)
         tap(third)
         rest(1)
