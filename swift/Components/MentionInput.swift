@@ -96,7 +96,7 @@ struct MentionInput: View {
         .onChange(of: matches.count) { before, now in
             if before == 0, now > 0 { AccessibilityNotification.Announcement(String(localized: "Suggestions: \(now)")).post() }
         }
-        .onChange(of: text) { before, now in mend(now, shorter: now.characters.count < before.characters.count) }
+        .onChange(of: text) { before, now in mend(shorter: now.characters.count < before.characters.count) }
     }
 
     private var box: some View {
@@ -167,6 +167,8 @@ struct MentionInput: View {
 
     /// Swaps some of the text, and leaves the cursor after it.
     private func replace(_ range: Range<Int>, with new: AttributedString) {
+        // Places found a moment ago can be past the end of a text that has got shorter since.
+        guard range.upperBound <= text.characters.count else { return }
         var next = text
         let from = next.index(next.startIndex, offsetByCharacters: range.lowerBound), to = next.index(next.startIndex, offsetByCharacters: range.upperBound)
         next.replaceSubrange(from..<to, with: new)
@@ -176,7 +178,9 @@ struct MentionInput: View {
     }
 
     /// A mention that lost a letter goes whole. One that was typed into is only text from then on.
-    private func mend(_ now: AttributedString, shorter: Bool) {
+    private func mend(shorter: Bool) {
+        // The text as it is, not as it was when it changed: with delete held down, more of it is gone already.
+        let now = text
         guard let broken = now.runs.first(where: { run in
             run[MentionKey.self].map { String(now[run.range].characters) != $0.text } ?? false
         }) else { return }

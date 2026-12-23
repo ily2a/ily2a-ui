@@ -330,6 +330,13 @@ extension PlaygroundTests {
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 7))
         XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 20))
         XCTAssertEqual((box.value as? String)?.trimmingCharacters(in: .whitespaces), "Ask")
+        // Delete held down over a name: more goes while the name does.
+        box.typeText("@gr")
+        app.buttons["Grace Hopper"].tap()
+        XCTAssert(app.staticTexts["Named: Grace Hopper"].waitForExistence(timeout: 20))
+        box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30))
+        XCTAssert(app.staticTexts["Nobody named yet."].waitForExistence(timeout: 20), "It closed")
+        XCTAssertEqual(box.value as? String ?? "", "")
     }
 
     func testSortable() throws {
