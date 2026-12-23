@@ -278,15 +278,20 @@ final class PlaygroundTests: XCTestCase {
     }
 
     func testToast() throws {
-        let app = open("toast")
+        let app = open("toast", ["-pace", "4"])
         let plain = app.buttons["Plain"]
-        XCTAssert(plain.waitForExistence(timeout: 20))
+        XCTAssert(plain.waitForExistence(timeout: 40))
         app.buttons["Error"].tap()
-        XCTAssert(app.staticTexts["Couldn't save"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Couldn't save"].waitForExistence(timeout: 40))
         sleep(1)
         keep("toast-error")
         // It goes by itself.
-        XCTAssert(app.staticTexts["Couldn't save"].waitForNonExistence(timeout: 12))
+        XCTAssert(app.staticTexts["Couldn't save"].waitForNonExistence(timeout: 40))
+        app.terminate()
+        // From here they stay, so they're all there to look at.
+        app.launchArguments = ["-page", "toast", "-pace", "12"]
+        app.launch()
+        XCTAssert(plain.waitForExistence(timeout: 40))
         plain.tap()
         app.buttons["Success"].tap()
         app.buttons["Info"].tap()
@@ -299,22 +304,22 @@ final class PlaygroundTests: XCTestCase {
         // Swiped down, it leaves.
         let from = info.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 120)))
-        XCTAssert(info.waitForNonExistence(timeout: 5))
+        XCTAssert(info.waitForNonExistence(timeout: 40))
         app.buttons["Undo"].tap()
-        XCTAssert(app.buttons["Bring it back"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Bring it back"].waitForExistence(timeout: 40))
         app.buttons["Bring it back"].tap()
-        XCTAssert(app.staticTexts["Message restored"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Message restored"].waitForExistence(timeout: 40))
         app.buttons["Loading, then saved"].tap()
-        XCTAssert(app.staticTexts["Saving your changes"].waitForExistence(timeout: 5))
-        XCTAssert(app.staticTexts["Changes saved"].waitForExistence(timeout: 6))
+        XCTAssert(app.staticTexts["Saving your changes"].waitForExistence(timeout: 40))
+        XCTAssert(app.staticTexts["Changes saved"].waitForExistence(timeout: 40))
         // Audited with one that stays: the others leave half-way through.
         app.launch()
         app.buttons["Until it's closed"].tap()
-        XCTAssert(app.staticTexts["Backups are off"].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Backups are off"].waitForExistence(timeout: 40))
         sleep(1)
         try audit(app, "toast")
         app.buttons["Close"].tap()
-        XCTAssert(app.staticTexts["Backups are off"].waitForNonExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Backups are off"].waitForNonExistence(timeout: 40))
     }
 
     func testFormsTint() {

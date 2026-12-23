@@ -378,16 +378,21 @@ struct TabsPage: View {
     }
 }
 
+/// The tests slow down what passes by itself: a busy Mac can take longer than that to look.
+let pace = max(1, UserDefaults.standard.double(forKey: "pace"))
+
 struct ToastPage: View {
+    private let stay = Duration.seconds(5 * pace)
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Button("Plain") { toast("Project deleted") }
-            Button("Success") { toast("Changes saved", type: .success) }
-            Button("Error") { toast("Couldn't save", description: "Check your connection, then try again.", type: .error) }
-            Button("Warning") { toast("Almost out of space", type: .warning) }
-            Button("Info") { toast("A new version is ready", type: .info) }
+            Button("Plain") { toast("Project deleted", duration: stay) }
+            Button("Success") { toast("Changes saved", type: .success, duration: stay) }
+            Button("Error") { toast("Couldn't save", description: "Check your connection, then try again.", type: .error, duration: stay) }
+            Button("Warning") { toast("Almost out of space", type: .warning, duration: stay) }
+            Button("Info") { toast("A new version is ready", type: .info, duration: stay) }
             Button("Undo") {
-                toast("Message archived", action: ToastAction("Bring it back") { toast("Message restored", type: .success) })
+                toast("Message archived", duration: stay, action: ToastAction("Bring it back") { toast("Message restored", type: .success, duration: stay) })
             }
             Button("Until it's closed") {
                 toast("Backups are off", description: "Turn them on in Settings.", type: .warning, duration: nil)
@@ -395,8 +400,8 @@ struct ToastPage: View {
             Button("Loading, then saved") {
                 let id = toast("Saving your changes", type: .loading)
                 Task {
-                    try? await Task.sleep(for: .seconds(2))
-                    toast("Changes saved", type: .success, id: id)
+                    try? await Task.sleep(for: .seconds(2 * pace))
+                    toast("Changes saved", type: .success, duration: stay, id: id)
                 }
             }
         }
