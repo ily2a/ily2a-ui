@@ -24,7 +24,8 @@ final class PlaygroundTests: XCTestCase {
     private func audit(_ app: XCUIApplication, _ page: String) throws {
         try app.performAccessibilityAudit { issue in
             print("AUDIT \(page): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
-            return false
+            // A disabled control has no contrast to meet (WCAG 1.4.3).
+            return issue.auditType == .contrast && issue.element?.isEnabled == false
         }
     }
 
@@ -108,6 +109,34 @@ final class PlaygroundTests: XCTestCase {
             }
             keep("large-\(page)")
         }
+    }
+
+    /// What the workflow records.
+    func testTour() {
+        _ = open("hero")
+        sleep(6)
+        var app = open("button")
+        sleep(1)
+        app.buttons["Primary"].press(forDuration: 0.4)
+        app.buttons["Cta"].press(forDuration: 0.6)
+        app.buttons["Ghost"].press(forDuration: 0.4)
+        app.buttons["Send message"].tap()
+        sleep(4)
+        app = open("input")
+        app.textFields["Name"].tap()
+        app.textFields["Name"].typeText("Ily")
+        sleep(1)
+        app = open("toggle")
+        app.switches["Italic"].tap()
+        for name in ["Right", "Left", "Center"] {
+            app.buttons[name].tap()
+        }
+        app = open("dialog")
+        sleep(3)
+        app.buttons["Rename project"].tap()
+        sleep(2)
+        app.buttons["Close"].tap()
+        sleep(1)
     }
 
     /// Run on its own, once the workflow has turned Reduce Motion on.

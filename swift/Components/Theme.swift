@@ -50,19 +50,16 @@ extension View {
         environment(\.ily2aTheme, theme)
     }
 
-    /// The system font at a size from the web's scale, growing with the reader's text size.
+    /// The system font at a size from the web's scale. It's built on the nearest of Apple's text styles,
+    /// so it grows with the reader's text size as that style does: a title less than small print.
     func ily2aFont(_ size: CGFloat, weight: Font.Weight = .regular) -> some View {
-        modifier(ScaledFont(size: size, weight: weight))
-    }
-}
-
-private struct ScaledFont: ViewModifier {
-    @ScaledMetric(relativeTo: .body) private var scale = 1.0
-    let size: CGFloat
-    let weight: Font.Weight
-
-    func body(content: Content) -> some View {
-        content.font(.system(size: size * scale, weight: weight))
+        let (style, points): (Font, CGFloat) = switch size {
+        case ..<13: (.caption, 12)
+        case ..<18: (.callout, 16)
+        case ..<28: (.title3, 20)
+        default: (.largeTitle, 34)
+        }
+        return font((size == points ? style : style.scaled(by: size / points)).weight(weight))
     }
 }
 

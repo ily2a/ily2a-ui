@@ -21,8 +21,18 @@ env:
 
 jobs:
   playground:
+    name: ${{ matrix.name }}
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 30
+    # A Mac each, at once: a simulator is slow to start and slow to use.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: controls, tests: testButton testInput }
+          - { name: surfaces, tests: testToggle testDialog }
+          - { name: scene, tests: testHero testTint, still: true }
+          - { name: tour, tests: testLargeText, video: true }
     defaults:
       run:
         working-directory: swift
@@ -43,19 +53,29 @@ jobs:
                   print(next(d['udid'] for d in devices if d['name'] == 'iPhone 18 Pro'))")
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$id" -b
-      - name: Use every page
+      - name: Use the pages
         run: |
           mkdir -p out
-          xcrun simctl io "$PHONE" recordVideo --codec h264 --force out/playground.mp4 & video=$!
+          only=(); for test in ${{ matrix.tests }}; do only+=("-only-testing:UITests/PlaygroundTests/$test"); done
           status=0
           xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
-            -destination "id=$PHONE" -parallel-testing-enabled NO -skip-testing:UITests/PlaygroundTests/testReduceMotion \
+            -destination "id=$PHONE" -parallel-testing-enabled NO "${only[@]}" \
             -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
-          kill -INT $video; wait $video || true
           grep -E 'AUDIT|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
           exit $status
+      - name: Record a tour
+        if: ${{ !cancelled() && matrix.video && env.PHONE }}
+        run: |
+          xcrun simctl io "$PHONE" recordVideo --codec hevc --force out/raw.mov & video=$!
+          status=0
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+            -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testTour > out/tour.log 2>&1 || status=$?
+          kill -INT $video; wait $video || true
+          avconvert --source out/raw.mov --output out/tour.mp4 --preset Preset1280x720 --replace
+          ls -la out
+          exit $status
       - name: Reduce Motion
-        if: ${{ !cancelled() && env.PHONE }}
+        if: ${{ !cancelled() && matrix.still && env.PHONE }}
         run: |
           xcrun simctl spawn "$PHONE" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
           status=0
@@ -68,7 +88,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           for run in pages still; do
-            [ -d out/$run.xcresult ] && xcrun xcresulttool export attachments --path out/$run.xcresult --output-path out/$run
+            if [ -d out/$run.xcresult ]; then xcrun xcresulttool export attachments --path out/$run.xcresult --output-path out/$run; fi
           done
           python3 - <<'PY'
           import json, pathlib, re, shutil
@@ -83,10 +103,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: playground
+          name: ${{ matrix.name }}
           path: |
             swift/out/screenshots
-            swift/out/*.mp4
+            swift/out/tour.mp4
             swift/out/*.log
 
   install:

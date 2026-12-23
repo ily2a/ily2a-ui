@@ -66,28 +66,41 @@ struct PageView: View {
     }
 }
 
+/// Side by side, or stacked when there's no room.
+struct Row<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { content }
+            VStack(alignment: .leading, spacing: 12) { content }
+        }
+    }
+}
+
 struct HeroPage: View {
     @Environment(\.ily2aTheme) private var theme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Components with a dark side")
-                    .ily2aFont(40, weight: .bold)
-                    .tracking(-0.8)
-                    .accessibilityAddTraits(.isHeader)
-                Text("ily2a/ui, now in SwiftUI.")
-                    .ily2aFont(16)
-                    .foregroundStyle(theme.mutedForeground)
+        // With very large text the words are taller than the screen, so they scroll over the scene.
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Components with a dark side")
+                        .ily2aFont(40, weight: .bold)
+                        .tracking(-0.8)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("ily2a/ui, now in SwiftUI.")
+                        .ily2aFont(16)
+                        .foregroundStyle(theme.mutedForeground)
+                }
+                Row { actions }
             }
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) { actions }
-                VStack(alignment: .leading, spacing: 12) { actions }
-            }
+            .heroText()
+            .padding(24)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .heroText()
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(theme.foreground)
         .eventHorizonBackground()
     }
@@ -104,12 +117,9 @@ struct ButtonPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             ForEach(Ily2aButtonStyle.Variant.allCases, id: \.self) { variant in
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 12) { row(variant) }
-                    VStack(alignment: .leading, spacing: 12) { row(variant) }
-                }
+                Row { row(variant) }
             }
-            HStack(alignment: .bottom, spacing: 12) {
+            Row {
                 Button("Small") {}.buttonStyle(.ily2a(size: .sm))
                 Button("Default") {}.buttonStyle(.ily2a)
                 Button("Large") {}.buttonStyle(.ily2a(size: .lg))
@@ -157,13 +167,13 @@ struct TogglePage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            HStack(spacing: 12) {
+            Row {
                 Toggle(isOn: $bold) { Label("Bold", systemImage: "bold").labelStyle(.iconOnly) }
                 Toggle(isOn: $italic) { Label("Italic", systemImage: "italic").labelStyle(.iconOnly) }
                 Toggle("Wrap lines", isOn: $italic)
             }
             .toggleStyle(.ily2a)
-            HStack(spacing: 12) {
+            Row {
                 Toggle("Small", isOn: $bold).toggleStyle(.ily2a(size: .sm))
                 Toggle("Large", isOn: $bold).toggleStyle(.ily2a(size: .lg))
                 Toggle("Off", isOn: .constant(false)).toggleStyle(.ily2a).disabled(true)
@@ -190,7 +200,7 @@ struct DialogPage: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .eventHorizonBackground()
         .dialog("Rename project", description: "Everyone on the team sees the new name.", isPresented: $open) {
-            Input("Project name", text: $name).padding(.top, 8)
+            Input("Project name", text: $name)
         } footer: {
             Button("Cancel") { open = false }.buttonStyle(.ily2a(.surface))
             Button("Save") { open = false }.buttonStyle(.ily2a)

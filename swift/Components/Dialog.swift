@@ -23,6 +23,7 @@ private struct DialogPanel<Content: View, Footer: View>: View {
     @State private var headerHeight: CGFloat = 0
     @State private var bodyHeight: CGFloat = 0
     @State private var footerHeight: CGFloat = 0
+    @State private var safeArea: CGFloat = 0
 
     let title: LocalizedStringKey
     let description: LocalizedStringKey?
@@ -30,26 +31,29 @@ private struct DialogPanel<Content: View, Footer: View>: View {
     let footer: Footer
 
     private static var top: CGFloat { 36 }
-    private static var bottom: CGFloat { 24 }
     private static var gap: CGFloat { 20 }
 
+    /// 24pt under the buttons, the home bar's own space included.
+    private var bottom: CGFloat { max(0, 24 - safeArea) }
+
     private var height: CGFloat {
-        Self.top + headerHeight + Self.gap + bodyHeight + Self.gap + footerHeight + Self.bottom
+        Self.top + headerHeight + bodyHeight + footerHeight + bottom
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Self.gap) {
+        VStack(alignment: .leading, spacing: 0) {
             header
                 .fixedSize(horizontal: false, vertical: true)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-            // Only the middle scrolls, under a title and over buttons that stay put.
+            // Only the middle scrolls, under a title and over buttons that stay put. The gaps
+            // around it are its own, so what stands out of it, like a field's label, isn't cut.
             ScrollView {
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, Self.gap)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bodyHeight = $0 }
             }
             .scrollBounceBehavior(.basedOnSize)
-            .scrollClipDisabled(false)
             .frame(maxHeight: bodyHeight)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) { footer }.frame(maxWidth: .infinity, alignment: .trailing)
@@ -60,8 +64,9 @@ private struct DialogPanel<Content: View, Footer: View>: View {
         }
         .padding(.horizontal, 24)
         .padding(.top, Self.top)
-        .padding(.bottom, Self.bottom)
+        .padding(.bottom, bottom)
         .frame(maxHeight: .infinity, alignment: .top)
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeArea = $0 }
         .overlay(alignment: .topTrailing) { closeButton }
         .foregroundStyle(theme.foreground)
         .presentationDetents([.height(height)])
