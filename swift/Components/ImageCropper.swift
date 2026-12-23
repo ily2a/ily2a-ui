@@ -59,7 +59,8 @@ struct ImageCropper: View {
     var body: some View {
         VStack(spacing: 8) {
             box
-            HStack(spacing: 4) {
+            // The buttons line up with the track, not with the words over it.
+            HStack(alignment: .bottom, spacing: 4) {
                 Ily2aSlider("Zoom", value: Binding { crop.zoom } set: { zoom(to: $0) }, in: 1...maxZoom, step: nil) {
                     $0.formatted(.percent.precision(.fractionLength(0)))
                 }

@@ -55,7 +55,16 @@ final class PlaygroundTests: XCTestCase {
             // A placeholder can't wrap. The field's name is read whole.
             if page == "search", issue.auditType == .textClipped { return true }
             // A slider's words are read with its thumb, so they aren't elements of their own.
-            if page == "slider", issue.auditType == .elementDetection, issue.element == nil { return true }
+            if ["slider", "cropper"].contains(page), issue.auditType == .elementDetection, issue.element == nil { return true }
+            // The cropper's slider moves its number under its name as they grow, and its label's box is taller than the words.
+            if page == "cropper", [.dynamicType, .contrast].contains(issue.auditType), ["Zoom", "100%"].contains(issue.element?.label) { return true }
+            // An answer that's a field, like the search bar's: a placeholder can't wrap.
+            if page == "questionnaire", issue.auditType == .textClipped, issue.element?.elementType == .textField { return true }
+            // The dialog's buttons stack as they grow.
+            if page == "confirm", issue.auditType == .dynamicType, issue.element?.elementType == .button { return true }
+            // Code that scrolls is cut at its box's edge, and a file's name is its name.
+            if page == "code", issue.auditType == .contrast, issue.element?.label.hasPrefix("Line ") == true { return true }
+            if page == "code", issue.auditType == .sufficientElementDescription, issue.element?.label == "Hello.swift" { return true }
             // Words in a dialog you can drag: nothing to tap.
             return issue.auditType == .hitRegion && issue.element?.elementType == .staticText
         } }

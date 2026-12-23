@@ -13,6 +13,7 @@ struct Attachment: View {
 
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var spinning = false
 
     private let name: String
@@ -25,9 +26,9 @@ struct Attachment: View {
     /// - Parameters:
     ///   - size: In bytes.
     ///   - image: A picture of it, in place of the file glyph.
+    ///   - onRemove: Shows a button that takes it away. It comes first, so it's what braces without a name mean.
     ///   - onRetry: Shows a button beside the error that tries again.
-    ///   - onRemove: Shows a button that takes it away.
-    init(_ name: String, size: Int? = nil, image: Image? = nil, progress: Progress? = nil, onRetry: (() -> Void)? = nil, onRemove: (() -> Void)? = nil) {
+    init(_ name: String, size: Int? = nil, image: Image? = nil, progress: Progress? = nil, onRemove: (() -> Void)? = nil, onRetry: (() -> Void)? = nil) {
         self.name = name
         self.size = size
         self.image = image
@@ -36,31 +37,40 @@ struct Attachment: View {
         self.onRemove = onRemove
     }
 
+    @ViewBuilder private var retry: some View {
+        if failure != nil, let onRetry {
+            Button(action: onRetry) {
+                Text("Try again").ily2aFont(12, weight: .bold).underline().foregroundStyle(theme.foreground).fixedSize().frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Try again: \(name)"))
+        }
+    }
+
     private var isSending: Bool { if case .sending = progress { true } else { false } }
     private var failure: String? { if case .failed(let why) = progress { why } else { nil } }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: theme.radius)
+        // With very large text it takes the whole width, and its button goes under the words.
+        let large = textSize.isAccessibilitySize
         HStack(spacing: 10) {
             tile
             VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: name).ily2aFont(14, weight: .medium).foregroundStyle(theme.foreground).lineLimit(1).truncationMode(.middle)
-                if let line {
-                    Text(verbatim: line)
-                        .ily2aFont(12)
-                        .monospacedDigit()
-                        .foregroundStyle(failure == nil ? theme.mutedForeground : theme.foreground)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: name).ily2aFont(14, weight: .medium).foregroundStyle(theme.foreground).lineLimit(1).truncationMode(.middle)
+                    if let line {
+                        Text(verbatim: line)
+                            .ily2aFont(12)
+                            .monospacedDigit()
+                            .foregroundStyle(failure == nil ? theme.mutedForeground : theme.foreground)
+                    }
                 }
+                .accessibilityElement(children: .combine)
+                if large { retry }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            if failure != nil, let onRetry {
-                Button(action: onRetry) {
-                    Text("Try again").ily2aFont(12, weight: .bold).underline().foregroundStyle(theme.foreground).frame(minHeight: 44).contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Try again: \(name)"))
-            }
+            if !large { retry }
             if let onRemove {
                 Button(action: onRemove) {
                     Glyph.close.icon(18).foregroundStyle(theme.mutedForeground).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -72,7 +82,8 @@ struct Attachment: View {
         }
         .padding(6)
         .padding(.trailing, 8)
-        .frame(width: 240)
+        .frame(width: large ? nil : 240)
+        .frame(maxWidth: large ? .infinity : nil)
         .frame(minHeight: 48)
         .background(theme.glassFill, in: shape)
         .overlay { shape.strokeBorder(failure == nil ? theme.border : theme.destructive) }
