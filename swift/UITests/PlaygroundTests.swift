@@ -24,7 +24,13 @@ final class PlaygroundTests: XCTestCase {
     /// On a stacked copy of the page, but for the dialog, which is audited open.
     private func audit(_ app: XCUIApplication, _ page: String) throws {
         if page != "dialog" { sleep(1) }
-        try app.performAccessibilityAudit { issue in
+        // A new simulator's own notifications slide over the page.
+        let banner = XCUIApplication(bundleIdentifier: "com.apple.springboard").descendants(matching: .any)["NotificationShortLookView"].firstMatch
+        if banner.exists {
+            banner.swipeUp()
+            sleep(1)
+        }
+        func run() throws { try app.performAccessibilityAudit { issue in
             print("AUDIT \(page): \(issue.compactDescription) | \(issue.element?.debugDescription.prefix(160) ?? "no element")")
             // A disabled control has no contrast to meet (WCAG 1.4.3).
             if issue.auditType == .contrast, issue.element?.isEnabled == false { return true }
@@ -42,6 +48,12 @@ final class PlaygroundTests: XCTestCase {
             if page == "slider", issue.auditType == .elementDetection, issue.element == nil { return true }
             // Words in a dialog you can drag: nothing to tap.
             return issue.auditType == .hitRegion && issue.element?.elementType == .staticText
+        } }
+        do {
+            try run()
+        } catch let error as NSError where error.code == -56 {
+            // It ran out of time, on a slow Mac: once more.
+            try run()
         }
     }
 
@@ -49,6 +61,10 @@ final class PlaygroundTests: XCTestCase {
     private func control(_ app: XCUIApplication, _ label: String) -> XCUIElement {
         let types = [XCUIElement.ElementType.switch, .toggle].map(\.rawValue)
         return app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@ AND elementType IN %@", label, types)).firstMatch
+    }
+
+    private func thumb(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND value != nil", label)).firstMatch
     }
 
     /// iOS gives a toggle's value as a number, or as the words VoiceOver says.
@@ -181,11 +197,14 @@ final class PlaygroundTests: XCTestCase {
 
     func testSlider() throws {
         let app = open("slider")
-        let volume = app.sliders["Volume"]
+        let volume = thumb(app, "Volume")
         XCTAssert(volume.waitForExistence(timeout: 20))
         keep("slider")
         try audit(app, "slider")
         XCTAssertEqual(volume.value as? String, "40")
+        // VoiceOver's box is the thumb's, 44pt square.
+        print("GRID thumb \(volume.frame)")
+        XCTAssertEqual(volume.frame.width, 44, accuracy: 0.5)
         let from = volume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 80, dy: 0)))
         let louder = Double(volume.value as? String ?? "") ?? 0
@@ -195,7 +214,7 @@ final class PlaygroundTests: XCTestCase {
         volume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 600, dy: 0)))
         XCTAssertEqual(volume.value as? String, "100")
         // Two thumbs stop at each other.
-        let low = app.sliders["Price, Lowest price"], high = app.sliders["Price, Highest price"]
+        let low = thumb(app, "Price, Lowest price"), high = thumb(app, "Price, Highest price")
         let start = low.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 300, dy: 0)))
         print("SLIDER low \(low.value ?? "") high \(high.value ?? "")")
@@ -323,11 +342,15 @@ final class PlaygroundTests: XCTestCase {
         message.tap()
         sleep(1)
         let before = message.frame.height
+        let bio = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Short bio' AND (elementType == 49 OR elementType == 52)")).firstMatch
+        let bioBefore = bio.frame.height
         message.typeText("One\nTwo\nThree\nFour\nFive\nSix")
         sleep(1)
         keep("textarea-filled")
         print("GRID textarea \(before) to \(message.frame.height)")
         XCTAssertGreaterThan(message.frame.height, before)
+        // Only the one that's typed in grows.
+        XCTAssertEqual(bio.frame.height, bioBefore, accuracy: 0.5)
     }
 
     func testRadio() throws {

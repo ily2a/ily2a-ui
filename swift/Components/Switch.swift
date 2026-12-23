@@ -28,6 +28,8 @@ private struct SwitchFace: ButtonStyle {
     @Environment(\.labelsVisibility) private var labels
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// As tall as the label's first line, so what's beside it sits in its middle.
+    @ScaledMetric(relativeTo: .callout) private var line = 21
 
     let isOn: Bool
 
@@ -50,10 +52,8 @@ private struct SwitchFace: ButtonStyle {
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            // As tall as the label's first line, so the switch sits in its middle.
-            Text(verbatim: " ")
-                .ily2aFont(16)
-                .frame(width: 44)
+            Color.clear
+                .frame(width: 44, height: line)
                 .overlay { track(held: configuration.isPressed) }
         }
         .padding(.vertical, 10)

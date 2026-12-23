@@ -111,17 +111,21 @@ struct Select<Value: Hashable & Sendable>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            // Not a Button: VoiceOver would find the floated label inside it as a text of its own.
             field
+                .accessibilityHidden(true)
                 .onTapGesture { open() }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
-                // One element: the floated label and the pick aren't read a second time.
-                .accessibilityElement(children: .ignore)
-                .accessibilityAddTraits(.isButton)
-                .accessibilityLabel(Text(label))
-                .accessibilityValue(Text(verbatim: reading))
-                .accessibilityHint(hint)
-                .accessibilityAction { open() }
+                .overlay {
+                    // What VoiceOver gets: one button. In a real one, it would find the floated label as a text of its own.
+                    Color.clear
+                        .allowsHitTesting(false)
+                        .accessibilityElement()
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityLabel(Text(label))
+                        .accessibilityValue(Text(verbatim: reading))
+                        .accessibilityHint(hint)
+                        .accessibilityAction { open() }
+                }
             FieldMessages(description: description, error: error)
         }
         .opacity(isEnabled ? 1 : 0.5)

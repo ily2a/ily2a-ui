@@ -107,7 +107,8 @@ struct OTPInput: View {
     }
 
     private var field: some View {
-        TextField(text: $code) { Text(label) }
+        // An empty prompt, or its label would show between the boxes.
+        TextField(text: $code, prompt: Text(verbatim: "")) { Text(label) }
             .textFieldStyle(.plain)
             .textContentType(.oneTimeCode)
             .keyboardType(digitsOnly ? .numberPad : .asciiCapable)

@@ -40,6 +40,8 @@ struct Textarea: View {
             }
             .textFieldStyle(.plain)
             .lineLimit(lines)
+            // As tall as its own lines, whatever room there is.
+            .fixedSize(horizontal: false, vertical: true)
             .focused($focused)
             .ily2aFont(16)
             .foregroundStyle(theme.foreground)

@@ -60,15 +60,15 @@ private struct CheckboxFace: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// It grows with the text beside it, up to half as big again.
     @ScaledMetric(relativeTo: .callout) private var scaled = 20
+    /// As tall as the label's first line, so what's beside it sits in its middle.
+    @ScaledMetric(relativeTo: .callout) private var line = 21
 
     let mark: Mark?
 
     func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            // As tall as the label's first line, so the box sits in its middle.
-            Text(verbatim: " ")
-                .ily2aFont(16)
-                .frame(width: min(scaled, 30))
+            Color.clear
+                .frame(width: min(scaled, 30), height: line)
                 .overlay { box(pressed: configuration.isPressed) }
             VStack(alignment: .leading, spacing: 4) {
                 Group(subviews: configuration.label) { lines in

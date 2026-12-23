@@ -165,23 +165,37 @@ struct Ily2aSlider: View {
             // It takes 44pt for a finger, and for VoiceOver's box.
             .frame(width: 44, height: 44)
             .contentShape(Rectangle())
-            .accessibilityRepresentation { native(index, value) }
+            .accessibilityHidden(true)
+            .overlay { spoken(index) }
             .offset(x: shown - 22)
     }
 
-    /// What VoiceOver gets: Apple's own slider, swiped up and down.
-    @ViewBuilder private func native(_ index: Int, _ value: Binding<Double>) -> some View {
-        let name = thumbLabels.isEmpty ? Text(label) : Text("\(Text(label)), \(Text(thumbLabels[index]))")
-        Group {
-            if let step {
-                Slider(value: value, in: bounds, step: step) { name }
-            } else {
-                Slider(value: value, in: bounds) { name }
+    /// What VoiceOver gets: a value to swipe up and down, by a step, or a tenth of the way without one.
+    private func spoken(_ index: Int) -> some View {
+        let value = values[index]
+        return Color.clear
+            .allowsHitTesting(false)
+            .accessibilityElement()
+            .accessibilityLabel(thumbLabels.isEmpty ? Text(label) : Text("\(Text(label)), \(Text(thumbLabels[index]))"))
+            .accessibilityValue(format(value.wrappedValue))
+            .accessibilityHint(error.map { Text($0) } ?? description.map { Text($0) } ?? Text(verbatim: ""))
+            .accessibilityAdjustableAction { direction in
+                guard isEnabled else { return }
+                let by = step ?? (bounds.upperBound - bounds.lowerBound) / 10
+                switch direction {
+                case .increment: set(index, value.wrappedValue + by)
+                case .decrement: set(index, value.wrappedValue - by)
+                @unknown default: break
+                }
             }
-        }
-        .accessibilityLabel(name)
-        .accessibilityValue(format(value.wrappedValue))
-        .accessibilityHint(error.map { Text($0) } ?? description.map { Text($0) } ?? Text(verbatim: ""))
+    }
+
+    /// Kept between the ends, and on its side of the other thumb.
+    private func set(_ index: Int, _ value: Double) {
+        let low = index == 1 ? values[0].wrappedValue : bounds.lowerBound
+        let high = index == 0 && values.count > 1 ? values[1].wrappedValue : bounds.upperBound
+        let next = max(low, min(high, value))
+        if next != values[index].wrappedValue { values[index].wrappedValue = next }
     }
 
     /// Where a thumb's middle sits. At the ends, the thumb's edge meets the track's.
@@ -205,10 +219,7 @@ struct Ily2aSlider: View {
             .onChanged { move in
                 if held == nil { held = nearest(to: move) }
                 guard let held else { return }
-                var next = value(at: move.location.x)
-                if held == 0, values.count > 1 { next = min(next, values[1].wrappedValue) }
-                if held == 1 { next = max(next, values[0].wrappedValue) }
-                if next != values[held].wrappedValue { values[held].wrappedValue = next }
+                set(held, value(at: move.location.x))
                 pull(move.location.x, by: held)
             }
     }
