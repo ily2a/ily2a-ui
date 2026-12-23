@@ -104,7 +104,7 @@ private struct TabFace: ButtonStyle {
                 if isOn {
                     RoundedRectangle(cornerRadius: theme.radius - 2)
                         .fill(theme.switchThumb)
-                        .shadow(color: .black.opacity(0.3), radius: 1, y: 1)
+                        .shadow(color: theme.shadow, radius: 1, y: 1)
                         .matchedGeometryEffect(id: "thumb", in: thumb)
                 }
             }

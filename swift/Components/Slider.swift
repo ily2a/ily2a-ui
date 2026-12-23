@@ -159,7 +159,7 @@ struct Ily2aSlider: View {
             .opacity(open ? 1 : 0)
             .frame(width: open ? max(28, heldWidths[index] ?? 28) : Self.dot)
             .frame(minHeight: open ? 28 : Self.dot, maxHeight: open ? nil : Self.dot)
-            .background { Capsule().fill(theme.primary).shadow(color: .black.opacity(0.3), radius: 2, y: 1) }
+            .background { Capsule().fill(theme.primary).shadow(color: theme.shadow, radius: 2, y: 1) }
             .clipShape(Capsule())
             .animation(motion, value: open)
             // It takes 44pt for a finger, and for VoiceOver's box.

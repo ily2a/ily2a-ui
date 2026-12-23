@@ -4,6 +4,7 @@ import SwiftUI
 /// the rest follow: `.ily2aTheme(Ily2aTheme(primary: .orange, primaryForeground: .black))`.
 nonisolated struct Ily2aTheme: Equatable, Sendable {
     static let amethyst = Color(hex: 0xB2ADC7)
+    private static let edge = Color.white.opacity(0.08).underIncreasedContrast(.white.opacity(0.6))
 
     var background = Color(hex: 0x0D1012)
     var foreground = Color(hex: 0xF3F5F6)
@@ -13,7 +14,9 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var mutedForeground = Color(hex: 0x95ABBA)
     var destructive = Color(hex: 0xFF2244)
     var destructiveForeground = Color(hex: 0x0D1012)
-    var border = Color.white.opacity(0.08)
+    /// Edges and dividers. Under Increase Contrast they stand out, wherever they're drawn.
+    var border = Ily2aTheme.edge
+    var shadow = Color.black.opacity(0.3)
     var field = Color(hex: 0x121619)
     /// The corner of a button or a field. Smaller and larger corners follow it.
     var radius: CGFloat = 8
@@ -21,7 +24,18 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     // Roles shadcn has no name for, built from the ones above.
     var surfaceBlur: Color { card.opacity(0.5) }
     var glassFill: Color { foreground.opacity(0.04) }
-    var fieldBorder: Color { primary.opacity(0.5) }
+    var fieldBorder: Color { primary.opacity(0.5).underIncreasedContrast(primary) }
+    /// A badge's outline, and other edges that stand on their own.
+    var tagBorder: Color { isAmethyst ? Color(hex: 0x5A6874).underIncreasedContrast(mutedForeground) : foreground.opacity(0.35).underIncreasedContrast(mutedForeground) }
+    var borderHover: Color { foreground.opacity(0.25).underIncreasedContrast(foreground.opacity(0.8)) }
+    var imageOutline: Color { foreground.opacity(0.1) }
+    var ctaEdge: Color { .white.opacity(0.3) }
+    /// Behind initials, a file's glyph, or something that's loading.
+    var quietFill: Color { foreground.opacity(0.08) }
+    /// The line that joins steps, and the current slide's dot.
+    var line: Color { foreground.opacity(0.12).underIncreasedContrast(foreground.opacity(0.6)) }
+    var rangeFill: Color { primary.opacity(0.55) }
+    var message: Color { primary.opacity(0.13) }
     var switchThumb: Color { isAmethyst ? Color(hex: 0x606F7B) : foreground.opacity(0.35) }
     var sliderTrack: Color { isAmethyst ? Color(hex: 0x5A6874) : foreground.opacity(0.32) }
     var itemHighlight: Color { foreground.opacity(0.08) }
@@ -37,6 +51,11 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
 }
 
 nonisolated extension Color {
+    /// This colour, or another one while the phone's Increase Contrast is on.
+    func underIncreasedContrast(_ strong: Color) -> Color {
+        Color(uiColor: UIColor { $0.accessibilityContrast == .high ? UIColor(strong) : UIColor(self) })
+    }
+
     fileprivate init(hex: UInt32) {
         self.init(
             red: Double(hex >> 16 & 0xFF) / 255,

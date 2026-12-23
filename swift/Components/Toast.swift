@@ -167,7 +167,7 @@ private struct ToastCard: View {
             .overlay { shape.strokeBorder(edge).animation(.easeOut(duration: 0.4), value: item.type) }
             .background { if item.type == .success, !reduceMotion { SuccessRing(radius: theme.radius * 1.5) } }
             .compositingGroup()
-            .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
+            .shadow(color: theme.shadow, radius: 16, y: 8)
             .contentShape(shape)
             .offset(swipe)
             .opacity(thrown ? 0 : 1)

@@ -221,7 +221,7 @@ private struct SelectList<Value: Hashable & Sendable>: View {
                 .accessibilityHidden(true)
             list(tall)
                 .frame(width: field.width, height: tall)
-                .background { panel.fill(theme.card).shadow(color: .black.opacity(0.3), radius: 16, y: 8) }
+                .background { panel.fill(theme.card).shadow(color: theme.shadow, radius: 16, y: 8) }
                 .overlay { panel.strokeBorder(theme.fieldBorder) }
                 // It unrolls from the field's edge. The mask reaches past the list, for its shadow.
                 .mask {

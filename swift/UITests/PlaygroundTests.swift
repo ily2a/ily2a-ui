@@ -7,14 +7,14 @@ final class PlaygroundTests: XCTestCase {
         continueAfterFailure = true
     }
 
-    private func open(_ page: String, _ arguments: [String] = []) -> XCUIApplication {
+    func open(_ page: String, _ arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-page", page] + arguments
         app.launch()
         return app
     }
 
-    private func keep(_ name: String) {
+    func keep(_ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name
         shot.lifetime = .keepAlways
@@ -22,7 +22,7 @@ final class PlaygroundTests: XCTestCase {
     }
 
     /// On a stacked copy of the page, but for the dialog, which is audited open.
-    private func audit(_ app: XCUIApplication, _ page: String) throws {
+    func audit(_ app: XCUIApplication, _ page: String) throws {
         if page != "dialog" { sleep(1) }
         // A new simulator's own notifications slide over the page.
         let banner = XCUIApplication(bundleIdentifier: "com.apple.springboard").descendants(matching: .any)["NotificationShortLookView"].firstMatch
@@ -58,17 +58,17 @@ final class PlaygroundTests: XCTestCase {
     }
 
     /// A control by how its label starts: a line under it is read with it.
-    private func control(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+    func control(_ app: XCUIApplication, _ label: String) -> XCUIElement {
         let types = [XCUIElement.ElementType.switch, .toggle].map(\.rawValue)
         return app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@ AND elementType IN %@", label, types)).firstMatch
     }
 
-    private func thumb(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+    func thumb(_ app: XCUIApplication, _ label: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND value != nil", label)).firstMatch
     }
 
     /// iOS gives a toggle's value as a number, or as the words VoiceOver says.
-    private func state(_ control: XCUIElement) -> String {
+    func state(_ control: XCUIElement) -> String {
         switch control.value as? String ?? "" {
         case "0", "Off", "Not checked": "off"
         case "1", "On", "Checked": "on"
@@ -109,6 +109,13 @@ final class PlaygroundTests: XCTestCase {
         name.typeText("Ily")
         XCTAssertEqual(name.value as? String, "Ily")
         keep("input-filled")
+        // The eye shows the password, and hides it again.
+        XCTAssert(app.secureTextFields["Password"].exists)
+        app.buttons["Show password"].tap()
+        XCTAssertEqual(app.textFields["Password"].value as? String, "correct horse")
+        keep("input-password")
+        app.buttons["Show password"].tap()
+        XCTAssert(app.secureTextFields["Password"].waitForExistence(timeout: 5))
     }
 
     func testToggle() throws {

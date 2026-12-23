@@ -1,0 +1,315 @@
+import XCTest
+
+/// The components that came after the first eighteen, tested the same way.
+extension PlaygroundTests {
+    /// Opens a page, waits for something on it, keeps a picture, and audits it.
+    @discardableResult
+    private func check(_ page: String, _ first: (XCUIApplication) -> XCUIElement) throws -> XCUIApplication {
+        let app = open(page)
+        XCTAssert(first(app).waitForExistence(timeout: 20), "\(page) didn't open")
+        sleep(1)
+        keep(page)
+        try audit(app, page)
+        return app
+    }
+
+    private func any(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    func testAvatar() throws {
+        let app = try check("avatar") { any($0, "Ada Lovelace") }
+        // Three of five, then how many are left.
+        XCTAssert(any(app, "and 2 more").exists)
+    }
+
+    func testBadge() throws { try check("badge") { $0.staticTexts["Draft"] } }
+
+    func testAlert() throws {
+        let app = try check("alert") { $0.buttons["Try again"] }
+        app.buttons["Try again"].tap()
+        XCTAssert(app.staticTexts["Trying again."].waitForExistence(timeout: 5))
+        app.buttons["Close"].tap()
+        XCTAssert(app.buttons["Try again"].waitForNonExistence(timeout: 5))
+    }
+
+    func testSkeleton() throws {
+        let app = try check("skeleton") { $0.buttons["Load it"] }
+        app.buttons["Load it"].tap()
+        XCTAssert(app.staticTexts["Ada Lovelace"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("skeleton-loaded")
+    }
+
+    func testCalendar() throws {
+        let app = try check("calendar") { $0.staticTexts["June 2026"].firstMatch }
+        let day = app.buttons["Friday, June 12, 2026"].firstMatch
+        day.tap()
+        XCTAssert(day.isSelected)
+        XCTAssertFalse(app.buttons["Saturday, June 13, 2026"].firstMatch.isEnabled)
+        app.buttons["Next month"].firstMatch.tap()
+        XCTAssert(app.staticTexts["July 2026"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("calendar-turned")
+    }
+
+    func testDate() throws {
+        let app = try check("date") { $0.buttons["Delivery day"] }
+        app.buttons["Delivery day"].tap()
+        XCTAssert(app.buttons["June 15"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("date-open")
+        app.buttons["June 15"].tap()
+        XCTAssert(app.buttons["June 1"].waitForNonExistence(timeout: 5))
+        XCTAssert((app.buttons["Delivery day"].value as? String ?? "").contains("15"))
+    }
+
+    func testCarousel() throws {
+        let app = try check("carousel") { $0.buttons["Next slide"].firstMatch }
+        app.buttons["Next slide"].firstMatch.tap()
+        sleep(1)
+        XCTAssert(app.staticTexts["Library"].isHittable)
+        keep("carousel-next")
+        app.staticTexts["Library"].swipeLeft()
+        sleep(1)
+        XCTAssert(app.staticTexts["Notes"].isHittable)
+    }
+
+    func testCombobox() throws {
+        let app = try check("combobox") { $0.textFields["City"] }
+        let city = app.textFields["City"]
+        city.tap()
+        city.typeText("Li")
+        XCTAssert(app.buttons["Lisbon"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Paris"].exists)
+        sleep(1)
+        keep("combobox-open")
+        app.buttons["Lisbon"].tap()
+        XCTAssert(app.buttons["Berlin"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(city.value as? String, "Lisbon")
+    }
+
+    func testNumber() throws {
+        let app = try check("number") { $0.textFields["Guests"] }
+        let guests = app.textFields["Guests"]
+        XCTAssertEqual(guests.value as? String, "2")
+        let more = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Guests'")).element(boundBy: 1)
+        for _ in 0..<8 where more.isEnabled { more.tap() }
+        XCTAssertEqual(guests.value as? String, "8")
+        sleep(1)
+        keep("number-most")
+    }
+
+    func testRating() throws {
+        let app = try check("rating") { any($0, "Your stay") }
+        let stay = any(app, "Your stay")
+        XCTAssertEqual(stay.value as? String, "3 out of 5")
+        stay.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(stay.value as? String, "5 out of 5")
+        XCTAssertEqual(any(app, "Everyone's score").value as? String, "4.3 out of 5")
+        sleep(1)
+        keep("rating-five")
+    }
+
+    func testSteps() throws {
+        let app = try check("steps") { $0.textFields["Your name"] }
+        XCTAssertFalse(app.buttons["Next"].isEnabled)
+        app.textFields["Your name"].tap()
+        app.textFields["Your name"].typeText("Ada\n")
+        app.buttons["Next"].tap()
+        XCTAssert(app.staticTexts["The free plan is enough to start."].waitForExistence(timeout: 5))
+        app.buttons["Next"].tap()
+        XCTAssert(app.staticTexts["All set, Ada."].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("steps-last")
+        app.buttons["Finish"].tap()
+        XCTAssert(app.staticTexts["Your account is ready."].waitForExistence(timeout: 5))
+    }
+
+    func testTags() throws {
+        let app = try check("tags") { $0.textFields["Skills"] }
+        let skills = app.textFields["Skills"]
+        skills.tap()
+        skills.typeText("Design,")
+        XCTAssert(app.buttons["Remove Design"].waitForExistence(timeout: 5))
+        skills.typeText("Me")
+        XCTAssert(app.buttons["Metal"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("tags-typing")
+        app.buttons["Metal"].tap()
+        XCTAssert(app.buttons["Remove Metal"].waitForExistence(timeout: 5))
+        app.buttons["Remove Motion"].tap()
+        XCTAssert(app.buttons["Remove Motion"].waitForNonExistence(timeout: 5))
+    }
+
+    func testZoom() throws {
+        let app = try check("zoom") { any($0, "A sun over hills") }
+        any(app, "A sun over hills").tap()
+        XCTAssert(app.buttons["Close"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("zoom-open")
+        try audit(app, "zoom")
+        app.buttons["Close"].tap()
+        XCTAssert(app.buttons["Close"].waitForNonExistence(timeout: 5))
+        sleep(1)
+        keep("zoom-closed")
+    }
+
+    // MARK: The chat set
+
+    func testConversation() throws {
+        let app = open("conversation")
+        let field = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Message' AND (elementType == 49 OR elementType == 52)")).firstMatch
+        XCTAssert(field.waitForExistence(timeout: 20))
+        sleep(1)
+        keep("conversation")
+        try audit(app, "conversation")
+        field.tap()
+        field.typeText("And why is that fast?")
+        app.buttons["Send"].tap()
+        XCTAssert(app.buttons["Stop"].waitForExistence(timeout: 5))
+        sleep(2)
+        keep("conversation-writing")
+        XCTAssert(app.buttons["Send"].waitForExistence(timeout: 15))
+        field.typeText("Again")
+        app.buttons["Send"].tap()
+        sleep(2)
+        app.buttons["Stop"].tap()
+        XCTAssert(app.staticTexts["Stopped"].waitForExistence(timeout: 5))
+        XCTAssert(app.buttons["Try again"].exists)
+        sleep(1)
+        keep("conversation-stopped")
+    }
+
+    func testMessage() throws { try check("message") { $0.buttons["Try again"] } }
+
+    func testPrompt() throws {
+        let app = try check("prompt") { $0.buttons["Attach files"] }
+        XCTAssertFalse(app.buttons["Send"].firstMatch.isEnabled)
+        let field = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Message' AND (elementType == 49 OR elementType == 52)")).firstMatch
+        field.tap()
+        field.typeText("One\nTwo\nThree")
+        sleep(1)
+        keep("prompt-typing")
+        app.buttons["Send"].firstMatch.tap()
+        XCTAssert(app.buttons["Stop"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("prompt-busy")
+        app.buttons["Stop"].tap()
+        XCTAssert(app.buttons["Stop"].waitForNonExistence(timeout: 5))
+    }
+
+    func testAttachment() throws {
+        let app = try check("attachment") { $0.buttons["Remove Notes.txt"] }
+        app.buttons["Finish sending"].tap()
+        app.buttons["Remove Notes.txt"].tap()
+        XCTAssert(app.buttons["Remove Notes.txt"].waitForNonExistence(timeout: 5))
+        sleep(1)
+        keep("attachment-sent")
+    }
+
+    func testShimmer() throws { try check("shimmer") { $0.staticTexts["Drafting a reply…"].firstMatch } }
+
+    func testTrace() throws {
+        let app = try check("trace") { $0.buttons["Next step"] }
+        app.buttons["Next step"].tap()
+        sleep(1)
+        keep("trace-next")
+        app.buttons["Next step"].tap()
+        app.buttons["Next step"].tap()
+        // Done, it folds by itself.
+        let title = app.buttons["Looked in 3 places"]
+        XCTAssert(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.value as? String, "Collapsed")
+        title.tap()
+        XCTAssertEqual(title.value as? String, "Expanded")
+        sleep(1)
+        keep("trace-done")
+    }
+
+    // MARK: The rest
+
+    func testCopy() throws {
+        let app = try check("copy") { $0.buttons["Copy the command"] }
+        app.buttons["Copy the command"].tap()
+        XCTAssert(app.buttons["Copied"].waitForExistence(timeout: 2))
+        keep("copy-copied")
+        XCTAssert(app.buttons["Copy the command"].waitForExistence(timeout: 5))
+    }
+
+    func testTimeline() throws { try check("timeline") { any($0, "Project") } }
+
+    func testReveal() throws {
+        let app = open("reveal")
+        XCTAssert(app.buttons["Play again"].waitForExistence(timeout: 20))
+        sleep(4)
+        keep("reveal")
+        try audit(app, "reveal")
+        app.buttons["Play again"].tap()
+        usleep(500_000)
+        keep("reveal-playing")
+    }
+
+    func testQuestionnaire() throws {
+        let app = try check("questionnaire") { $0.buttons["A portfolio"] }
+        // A tap answers, and it moves on by itself.
+        app.buttons["A portfolio"].tap()
+        XCTAssert(app.buttons["Motion"].waitForExistence(timeout: 5))
+        app.buttons["Motion"].tap()
+        app.buttons["Forms"].tap()
+        sleep(1)
+        keep("questionnaire-several")
+        app.buttons["Next"].tap()
+        XCTAssert(app.buttons["Skip"].waitForExistence(timeout: 5))
+        app.buttons["This month"].tap()
+        sleep(1)
+        // Nothing is sent by a tap.
+        app.buttons["Send"].tap()
+        XCTAssert(app.buttons["Send"].waitForNonExistence(timeout: 5))
+        sleep(1)
+        keep("questionnaire-sent")
+    }
+
+    func testCropper() throws {
+        let app = try check("cropper") { $0.buttons["Turn"] }
+        app.buttons["Turn"].tap()
+        app.buttons["Flip"].tap()
+        let box = any(app, "Crop").coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        box.press(forDuration: 0.1, thenDragTo: box.withOffset(CGVector(dx: 40, dy: 40)))
+        app.buttons["Save photo"].tap()
+        sleep(1)
+        keep("cropper-saved")
+        XCTAssert(any(app, "The saved photo").exists)
+    }
+
+    private func scenes(_ pages: [String]) throws {
+        for page in pages {
+            let app = open(page)
+            sleep(6)
+            keep(page)
+            try audit(app, page)
+        }
+    }
+
+    func testScenes() throws { try scenes(["door", "fold", "blackHole", "signal"]) }
+    func testMoreScenes() throws { try scenes(["gallery", "beams", "wall", "city"]) }
+
+    func testMoreTint() {
+        for page in ["avatar", "calendar", "steps", "message", "questionnaire", "door", "city"] {
+            _ = open(page, ["-tint", "YES"])
+            sleep(4)
+            keep("tint-\(page)")
+        }
+    }
+
+    private func large(_ pages: [String]) {
+        for page in pages {
+            _ = open(page, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            sleep(3)
+            keep("large-\(page)")
+        }
+    }
+
+    func testPickersLargeText() { large(["avatar", "badge", "alert", "calendar", "date", "carousel", "combobox", "number", "rating", "steps", "tags"]) }
+    func testChatLargeText() { large(["conversation", "message", "prompt", "attachment", "trace", "copy", "timeline", "reveal", "questionnaire", "cropper"]) }
+}

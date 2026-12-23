@@ -24,9 +24,31 @@ enum Page: String, CaseIterable, Identifiable {
     case hero, button, input, toggle, dialog
     case checkbox, `switch`, slider, select, tabs, toast
     case textarea, radio, otp, search, accordion, progress
+    case avatar, badge, alert, skeleton, calendar, date, carousel
+    case combobox, number, rating, steps, tags, zoom
+    case conversation, message, prompt, attachment, shimmer, trace
+    case copy, timeline, reveal, questionnaire, cropper
+    case door, fold, blackHole, signal, gallery, beams, wall, city
 
     var id: Self { self }
-    var title: String { self == .otp ? "OTP" : rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .hero: "Event horizon"
+        case .otp: "OTP input"
+        case .radio: "Radio group"
+        case .search: "Search bar"
+        case .date: "Date field"
+        case .number: "Number input"
+        case .tags: "Tag input"
+        case .zoom: "Image zoom"
+        case .prompt: "Prompt input"
+        case .copy: "Copy button"
+        case .reveal: "Text reveal"
+        case .cropper: "Image cropper"
+        case .blackHole: "Black hole"
+        default: rawValue.capitalized
+        }
+    }
 }
 
 struct Playground: View {
@@ -70,6 +92,9 @@ struct PageView: View {
         case .search: sheet { SearchPage() }
         case .accordion: sheet { AccordionPage() }
         case .progress: sheet { ProgressPage() }
+        case .conversation: ConversationPage().foregroundStyle(theme.foreground).background(theme.background)
+        case .door, .fold, .blackHole, .signal, .gallery, .beams, .wall, .city: ScenePage(page: page)
+        default: sheet { MorePage(page: page) }
         }
     }
 
@@ -168,6 +193,7 @@ struct InputPage: View {
     @State private var name = ""
     @State private var email = "ily@"
     @State private var city = ""
+    @State private var password = "correct horse"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -178,6 +204,8 @@ struct InputPage: View {
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
             Input("City", text: $city).disabled(true)
+            PasswordInput("Password", text: $password, description: "Eight characters at least.")
+                .textContentType(.password)
         }
     }
 }
