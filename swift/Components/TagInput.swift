@@ -57,12 +57,13 @@ struct TagInput: View {
             VStack(spacing: 0) {
                 box
                 SuggestionList(
-                    label: label, options: matches, query: text,
-                    isOpen: focused && tags.count < max && (!matches.isEmpty || (onlySuggestions && !typed.isEmpty)), empty: "Nothing matches."
-                ) { pick in
-                    text = ""
-                    add([pick])
-                }
+                    label: label, options: matches.map { SuggestionList.Option(id: $0, label: $0) }, query: text,
+                    isOpen: focused && tags.count < max && (!matches.isEmpty || (onlySuggestions && !typed.isEmpty)), empty: "Nothing matches.",
+                    pick: { pick in
+                        text = ""
+                        add([pick])
+                    }
+                )
             }
             FieldMessages(description: description, error: error ?? problem)
             if let notice { Text(verbatim: notice).ily2aFont(12).foregroundStyle(theme.mutedForeground) }

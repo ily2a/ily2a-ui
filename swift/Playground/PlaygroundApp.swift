@@ -153,6 +153,7 @@ struct ButtonPage: View {
             }
             .buttonStyle(.ily2a)
             .ily2aLoading(loading)
+            TaskButton("Save changes") { try? await Task.sleep(for: .seconds(3)) }.buttonStyle(.ily2a(.glass))
         }
     }
 
@@ -190,6 +191,7 @@ struct TogglePage: View {
     @State private var small = true
     @State private var large = true
     @State private var alignment: String? = "left"
+    @State private var off: Set = ["Saturday"]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -208,6 +210,9 @@ struct TogglePage: View {
                 Text("Left").tag("left")
                 Text("Center").tag("center")
                 Text("Right").tag("right")
+            }
+            ToggleGroup("Days off", selection: $off) {
+                ForEach(["Friday", "Saturday", "Sunday"], id: \.self) { Text($0).tag($0) }
             }
         }
     }
@@ -329,6 +334,7 @@ struct TabsPage: View {
     @Environment(\.ily2aTheme) private var theme
     @State private var step = "design"
     @State private var month = "March"
+    @State private var setting = "profile"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 40) {
@@ -344,6 +350,15 @@ struct TabsPage: View {
             // Wider than a phone, so it scrolls.
             Tabs("Month", selection: $month) {
                 ForEach(["January", "February", "March", "April", "May", "June"], id: \.self) { Text($0).tag($0) }
+            }
+            Tabs("Settings", selection: $setting, axis: .vertical) {
+                Text("Profile").tag("profile")
+                Text("Notifications").tag("notifications")
+                Text("Billing").tag("billing")
+            } panel: { setting in
+                Text(setting == "profile" ? "Your name and your picture." : setting == "billing" ? "Your plan and your card." : "What we tell you about.")
+                    .ily2aFont(16)
+                    .foregroundStyle(theme.mutedForeground)
             }
         }
     }
@@ -467,6 +482,7 @@ struct AccordionPage: View {
 }
 
 struct ProgressPage: View {
+    @Environment(\.ily2aTheme) private var theme
     @State private var done = 0.35
 
     var body: some View {
@@ -478,6 +494,11 @@ struct ProgressPage: View {
                 Button("Reset") { done = 0 }
             }
             .buttonStyle(.ily2a(.surface))
+            HStack(spacing: 24) {
+                Spinner(size: 32, label: "Loading")
+                Spinner(size: 32, progress: done, done: done == 1, label: "Exporting")
+            }
+            .foregroundStyle(theme.primary)
             ProgressView("Looking for updates")
             ProgressView("Uploading photos", value: 0.6).ily2aError("The connection dropped. Try again.")
         }

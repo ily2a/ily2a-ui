@@ -20,6 +20,8 @@ struct Ily2aCalendar: View {
     @State private var forward = true
     /// The first end of a range, until the second is picked.
     @State private var pending: Date?
+    /// The wheels are open.
+    @State private var choosing = false
 
     fileprivate enum Pick {
         case one(Binding<Date?>)
@@ -29,28 +31,31 @@ struct Ily2aCalendar: View {
 
     private let pick: Pick
     private let bounds: ClosedRange<Date>?
+    private let monthPicker: Bool
     private let isUnavailable: (Date) -> Bool
 
     /// - Parameters:
     ///   - bounds: The first and last day that can be picked.
+    ///   - monthPicker: The month's name opens wheels for the month and the year, for days far away like a birthday.
     ///   - isUnavailable: Days that can't be picked, like the weekends. They're crossed out.
-    init(selection: Binding<Date?>, in bounds: ClosedRange<Date>? = nil, isUnavailable: @escaping (Date) -> Bool = { _ in false }) {
-        self.init(pick: .one(selection), bounds: bounds, isUnavailable: isUnavailable)
+    init(selection: Binding<Date?>, in bounds: ClosedRange<Date>? = nil, monthPicker: Bool = false, isUnavailable: @escaping (Date) -> Bool = { _ in false }) {
+        self.init(pick: .one(selection), bounds: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable)
     }
 
     /// Several days. Each is the start of its day.
-    init(selection: Binding<Set<Date>>, in bounds: ClosedRange<Date>? = nil, isUnavailable: @escaping (Date) -> Bool = { _ in false }) {
-        self.init(pick: .several(selection), bounds: bounds, isUnavailable: isUnavailable)
+    init(selection: Binding<Set<Date>>, in bounds: ClosedRange<Date>? = nil, monthPicker: Bool = false, isUnavailable: @escaping (Date) -> Bool = { _ in false }) {
+        self.init(pick: .several(selection), bounds: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable)
     }
 
     /// From one day to another: the first tap starts it, the second ends it.
-    init(range: Binding<ClosedRange<Date>?>, in bounds: ClosedRange<Date>? = nil, isUnavailable: @escaping (Date) -> Bool = { _ in false }) {
-        self.init(pick: .range(range), bounds: bounds, isUnavailable: isUnavailable)
+    init(range: Binding<ClosedRange<Date>?>, in bounds: ClosedRange<Date>? = nil, monthPicker: Bool = false, isUnavailable: @escaping (Date) -> Bool = { _ in false }) {
+        self.init(pick: .range(range), bounds: bounds, monthPicker: monthPicker, isUnavailable: isUnavailable)
     }
 
-    private init(pick: Pick, bounds: ClosedRange<Date>?, isUnavailable: @escaping (Date) -> Bool) {
+    private init(pick: Pick, bounds: ClosedRange<Date>?, monthPicker: Bool, isUnavailable: @escaping (Date) -> Bool) {
         self.pick = pick
         self.bounds = bounds
+        self.monthPicker = monthPicker
         self.isUnavailable = isUnavailable
     }
 
@@ -58,12 +63,7 @@ struct Ily2aCalendar: View {
         VStack(spacing: 8) {
             HStack {
                 arrow(-1)
-                Text(month, format: .dateTime.month(.wide).year())
-                    .ily2aFont(14, weight: .medium)
-                    .foregroundStyle(theme.foreground)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityAddTraits(.isHeader)
+                title
                 arrow(1)
             }
             VStack(spacing: 2) {
@@ -73,6 +73,11 @@ struct Ily2aCalendar: View {
                     .modifier(TurnIn(from: reduceMotion ? 0 : forward ? 16 : -16))
                     .id(month)
             }
+            // The wheels take the days' place, and the calendar keeps its height.
+            .opacity(choosing ? 0 : 1)
+            .allowsHitTesting(!choosing)
+            .accessibilityHidden(choosing)
+            .overlay { if choosing { wheels.transition(.opacity) } }
         }
         .padding(8)
         .background { if !inPanel { box.fill(theme.card) } }
@@ -98,6 +103,65 @@ struct Ily2aCalendar: View {
     }
 
     private func startOfMonth(_ day: Date) -> Date { calendar.dateInterval(of: .month, for: day)?.start ?? day }
+
+    // MARK: The month and the year
+
+    @ViewBuilder private var title: some View {
+        let name = Text(month, format: .dateTime.month(.wide).year())
+            .ily2aFont(14, weight: .medium)
+            .foregroundStyle(theme.foreground)
+            .multilineTextAlignment(.center)
+        if monthPicker {
+            Button { withAnimation(Ily2aMotion.ease) { choosing.toggle() } } label: {
+                HStack(spacing: 4) {
+                    name
+                    Glyph.down.icon(16)
+                        .foregroundStyle(theme.mutedForeground)
+                        .rotationEffect(.degrees(choosing ? 180 : 0))
+                        .animation(reduceMotion ? nil : Ily2aMotion.ease, value: choosing)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(choosing ? Text("Goes back to the days") : Text("Opens the months and years"))
+        } else {
+            name.frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    private var wheels: some View {
+        let months = calendar.standaloneMonthSymbols
+        return HStack(spacing: 0) {
+            Picker(selection: part(.month)) {
+                ForEach(months.indices, id: \.self) { Text(verbatim: months[$0]).tag($0 + 1) }
+            } label: { Text("Month") }
+            Picker(selection: part(.year)) {
+                ForEach(Array(years), id: \.self) { Text(verbatim: $0.formatted(.number.grouping(.never).locale(locale))).tag($0) }
+            } label: { Text("Year") }
+        }
+        .pickerStyle(.wheel)
+        .labelsHidden()
+    }
+
+    private func part(_ part: Calendar.Component) -> Binding<Int> {
+        Binding { calendar.component(part, from: month) } set: { value in
+            var parts = calendar.dateComponents([.era, .year, .month], from: month)
+            parts.setValue(value, for: part)
+            guard var next = calendar.date(from: parts) else { return }
+            if let bounds { next = min(max(next, startOfMonth(bounds.lowerBound)), startOfMonth(bounds.upperBound)) }
+            forward = next > month
+            turnedTo = next
+        }
+    }
+
+    /// The bounds' years, or from 120 years ago to 20 from now.
+    private var years: ClosedRange<Int> {
+        let shown = calendar.component(.year, from: month), now = calendar.component(.year, from: .now)
+        let first = bounds.map { max(calendar.component(.year, from: $0.lowerBound), now - 200) } ?? now - 120
+        let last = bounds.map { min(calendar.component(.year, from: $0.upperBound), now + 200) } ?? now + 20
+        return min(first, shown)...max(last, shown)
+    }
 
     // MARK: Turning
 
@@ -132,7 +196,7 @@ struct Ily2aCalendar: View {
     private var swipe: some Gesture {
         DragGesture(minimumDistance: 24).onEnded { value in
             let across = value.predictedEndTranslation.width
-            guard abs(across) > 80, abs(across) > abs(value.translation.height) * 2 else { return }
+            guard !choosing, abs(across) > 80, abs(across) > abs(value.translation.height) * 2 else { return }
             turn((across < 0) == (direction == .leftToRight) ? 1 : -1)
         }
     }

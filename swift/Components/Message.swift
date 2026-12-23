@@ -13,7 +13,7 @@ nonisolated enum MessageStatus: Equatable, Sendable {
 
 /// One message in a chat. Yours goes in a bubble at the end. The assistant's is plain text, the full width, and its
 /// words come in evenly, behind a small light. VoiceOver hears the whole answer once, when it ends.
-struct Message<Above: View, Actions: View>: View {
+struct Message<Above: View, Actions: View, Face: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// How many of its words are on show. Answers arrive in bursts: this hands them out evenly, a moment behind.
@@ -27,15 +27,18 @@ struct Message<Above: View, Actions: View>: View {
     private let onRetry: (() -> Void)?
     private let above: Above
     private let actions: Actions
+    private let avatar: Face
 
     /// - Parameters:
     ///   - markdown: Reads bold, links, and `code` in it.
     ///   - above: What sits over the words: a Trace, or the files you sent.
     ///   - actions: Buttons under the answer, like a Copy button, once it has ended.
+    ///   - avatar: Somebody's Avatar, beside the words.
     ///   - onRetry: Offers another try after an error or a stop. (Last, or a Trace in braces would land in it.)
     init(
         _ text: String, from sender: MessageSender, markdown: Bool = false, status: MessageStatus = .done,
-        @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() }, onRetry: (() -> Void)? = nil
+        @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() },
+        @ViewBuilder avatar: () -> Face = { EmptyView() }, onRetry: (() -> Void)? = nil
     ) {
         self.text = text
         self.sender = sender
@@ -44,6 +47,7 @@ struct Message<Above: View, Actions: View>: View {
         self.onRetry = onRetry
         self.above = above()
         self.actions = actions()
+        self.avatar = avatar()
         // What's there at first is shown at once: it didn't just arrive.
         _count = State(initialValue: Self.words(text).count)
     }
@@ -72,6 +76,28 @@ struct Message<Above: View, Actions: View>: View {
     private var hasEnded: Bool { !isLive && !isThinking }
 
     var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            // The message says who it's from already.
+            if sender == .assistant { avatar.accessibilityHidden(true) }
+            column
+            if sender == .user { avatar.accessibilityHidden(true) }
+        }
+        .anchorPreference(key: LastQuestionKey.self, value: .topLeading) { sender == .user ? $0 : nil }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(sender == .user ? Text("You") : Text("Assistant"))
+        .task(id: Pace(live: isLive, words: ends.count)) { await handOut() }
+        .onChange(of: status) { _, status in
+            // Stopped or failed: show what there is.
+            if status != .writing, status != .done { count = ends.count }
+            if status == .thinking { AccessibilityNotification.Announcement(String(localized: "Thinking…")).post() }
+        }
+        .onChange(of: hasEnded) { _, ended in
+            guard ended, sender == .assistant else { return }
+            AccessibilityNotification.Announcement([text, note ?? ""].filter { !$0.isEmpty }.joined(separator: " ")).post()
+        }
+    }
+
+    private var column: some View {
         VStack(alignment: sender == .user ? .trailing : .leading, spacing: 12) {
             above
             if !shown.isEmpty { words }
@@ -98,18 +124,6 @@ struct Message<Above: View, Actions: View>: View {
             if hasEnded { HStack(spacing: 4) { actions }.padding(.leading, sender == .assistant ? -8 : 0).transition(.opacity) }
         }
         .frame(maxWidth: .infinity, alignment: sender == .user ? .trailing : .leading)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(sender == .user ? Text("You") : Text("Assistant"))
-        .task(id: Pace(live: isLive, words: ends.count)) { await handOut() }
-        .onChange(of: status) { _, status in
-            // Stopped or failed: show what there is.
-            if status != .writing, status != .done { count = ends.count }
-            if status == .thinking { AccessibilityNotification.Announcement(String(localized: "Thinking…")).post() }
-        }
-        .onChange(of: hasEnded) { _, ended in
-            guard ended, sender == .assistant else { return }
-            AccessibilityNotification.Announcement([text, note ?? ""].filter { !$0.isEmpty }.joined(separator: " ")).post()
-        }
     }
 
     private struct Pace: Equatable {

@@ -18,6 +18,7 @@ struct Attachment: View {
 
     private let name: String
     private let size: Int?
+    private let description: String?
     private let image: Image?
     private let progress: Progress?
     private let onRetry: (() -> Void)?
@@ -25,12 +26,14 @@ struct Attachment: View {
 
     /// - Parameters:
     ///   - size: In bytes.
+    ///   - description: The line under the name, in place of the size.
     ///   - image: A picture of it, in place of the file glyph.
     ///   - onRemove: Shows a button that takes it away. It comes first, so it's what braces without a name mean.
     ///   - onRetry: Shows a button beside the error that tries again.
-    init(_ name: String, size: Int? = nil, image: Image? = nil, progress: Progress? = nil, onRemove: (() -> Void)? = nil, onRetry: (() -> Void)? = nil) {
+    init(_ name: String, size: Int? = nil, description: String? = nil, image: Image? = nil, progress: Progress? = nil, onRemove: (() -> Void)? = nil, onRetry: (() -> Void)? = nil) {
         self.name = name
         self.size = size
+        self.description = description
         self.image = image
         self.progress = progress
         self.onRetry = onRetry
@@ -94,7 +97,7 @@ struct Attachment: View {
     private var line: String? {
         if let failure { return failure }
         if case .sending(let part?) = progress { return part.formatted(.percent.precision(.fractionLength(0))) }
-        return size.map { Int64($0).formatted(.byteCount(style: .file)) }
+        return description ?? size.map { Int64($0).formatted(.byteCount(style: .file)) }
     }
 
     private var tile: some View {

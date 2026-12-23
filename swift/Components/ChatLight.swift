@@ -20,3 +20,12 @@ struct ChatLight: View {
         .accessibilityHidden(true)
     }
 }
+
+/// Where your last message starts. Each of yours says so, and the Conversation keeps it at the top.
+nonisolated struct LastQuestionKey: PreferenceKey {
+    static var defaultValue: Anchor<CGPoint>? { nil }
+
+    static func reduce(value: inout Anchor<CGPoint>?, nextValue: () -> Anchor<CGPoint>?) {
+        value = nextValue() ?? value
+    }
+}

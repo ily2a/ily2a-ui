@@ -74,6 +74,7 @@ private struct PressedContent: View {
 
 /// Toggles that share a value, one at a time, with a thumb that slides to the pick. Tag each one:
 /// `ToggleGroup("View", selection: $view) { Text("Grid").tag(View.grid) }`. Pressing the pick lets it go.
+/// Give it a Set, and several can be on at once.
 struct ToggleGroup<Value: Hashable, Content: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -83,13 +84,27 @@ struct ToggleGroup<Value: Hashable, Content: View>: View {
 
     private let label: LocalizedStringKey
     private let size: Ily2aToggleStyle.Size
-    @Binding private var selection: Value?
+    private let picked: Set<Value>
+    private let several: Bool
+    private let press: (Value) -> Void
     private let content: Content
 
     init(_ label: LocalizedStringKey, selection: Binding<Value?>, size: Ily2aToggleStyle.Size = .default, @ViewBuilder content: () -> Content) {
         self.label = label
         self.size = size
-        self._selection = selection
+        self.picked = selection.wrappedValue.map { [$0] } ?? []
+        self.several = false
+        self.press = { selection.wrappedValue = selection.wrappedValue == $0 ? nil : $0 }
+        self.content = content()
+    }
+
+    /// Several at once, like bold and italic.
+    init(_ label: LocalizedStringKey, selection: Binding<Set<Value>>, size: Ily2aToggleStyle.Size = .default, @ViewBuilder content: () -> Content) {
+        self.label = label
+        self.size = size
+        self.picked = selection.wrappedValue
+        self.several = true
+        self.press = { selection.wrappedValue.formSymmetricDifference([$0]) }
         self.content = content()
     }
 
@@ -108,13 +123,13 @@ struct ToggleGroup<Value: Hashable, Content: View>: View {
         HStack(spacing: 2) {
             ForEach(subviews: content) { item in
                 let value = item.containerValues.tag(for: Value.self)
-                let isOn = value != nil && value == selection
+                let isOn = value.map { picked.contains($0) } ?? false
                 Button {
-                    withAnimation(reduceMotion ? nil : Ily2aMotion.ease) { selection = isOn ? nil : value }
+                    if let value { withAnimation(reduceMotion ? nil : Ily2aMotion.ease) { press(value) } }
                 } label: {
                     item
                 }
-                .buttonStyle(GroupedFace(isOn: isOn, size: size, thumb: thumb))
+                .buttonStyle(GroupedFace(isOn: isOn, size: size, thumb: several ? nil : thumb))
                 .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
@@ -132,7 +147,8 @@ private struct GroupedFace: ButtonStyle {
 
     let isOn: Bool
     let size: Ily2aToggleStyle.Size
-    let thumb: Namespace.ID
+    /// Where one thumb slides. With several on at once, each has its own.
+    let thumb: Namespace.ID?
 
     func makeBody(configuration: Configuration) -> some View {
         PressedContent(configuration: configuration)
@@ -142,10 +158,10 @@ private struct GroupedFace: ButtonStyle {
             .foregroundStyle(isOn ? theme.foreground : theme.mutedForeground)
             .background {
                 if isOn {
-                    RoundedRectangle(cornerRadius: theme.radius - 2)
+                    let fill = RoundedRectangle(cornerRadius: theme.radius - 2)
                         .fill(theme.switchThumb)
                         .shadow(color: theme.shadow, radius: 1, y: 1)
-                        .matchedGeometryEffect(id: "thumb", in: thumb)
+                    if let thumb { fill.matchedGeometryEffect(id: "thumb", in: thumb) } else { fill }
                 }
             }
             // Up to the group's own edge, or 44pt in a small one.

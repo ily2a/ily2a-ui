@@ -13,7 +13,7 @@ extension PlaygroundTests {
         return app
     }
 
-    private func any(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+    func any(_ app: XCUIApplication, _ label: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
     }
 

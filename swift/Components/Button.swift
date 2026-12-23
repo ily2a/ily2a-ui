@@ -40,6 +40,42 @@ extension View {
     }
 }
 
+/// A button that waits for its own work: `TaskButton("Save") { await save() }`. While it runs, presses do nothing, and
+/// the ily2a styles show their spinner. For work that starts somewhere else, use `.ily2aLoading(_:)`.
+struct TaskButton<Label: View>: View {
+    @State private var busy = false
+
+    private let role: ButtonRole?
+    private let action: @MainActor () async -> Void
+    private let label: Label
+
+    init(role: ButtonRole? = nil, action: @escaping @MainActor () async -> Void, @ViewBuilder label: () -> Label) {
+        self.role = role
+        self.action = action
+        self.label = label()
+    }
+
+    var body: some View {
+        Button(role: role) {
+            guard !busy else { return }
+            busy = true
+            Task {
+                await action()
+                busy = false
+            }
+        } label: {
+            label
+        }
+        .ily2aLoading(busy)
+    }
+}
+
+extension TaskButton where Label == Text {
+    init(_ title: LocalizedStringKey, role: ButtonRole? = nil, action: @escaping @MainActor () async -> Void) {
+        self.init(role: role, action: action) { Text(title) }
+    }
+}
+
 private extension Ily2aButtonStyle.Size {
     var height: CGFloat {
         switch self {
@@ -62,15 +98,23 @@ private extension Ily2aButtonStyle.Size {
     }
 }
 
-/// Gives the label a point more than it asked for, inside the same button. Between two pixels, a word given exactly
-/// its own width can lose its last letters to "…".
+/// Lets a label that fits take its own width, both when it's measured and when it's placed. Between two pixels, a word
+/// offered a hair less than it needs loses its last letters to "…".
 private nonisolated struct Roomy: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        subviews.first?.sizeThatFits(proposal) ?? .zero
+        guard let label = subviews.first else { return .zero }
+        return label.sizeThatFits(roomy(proposal, for: label))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(width: bounds.width + 1, height: bounds.height))
+        guard let label = subviews.first else { return }
+        label.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: roomy(ProposedViewSize(bounds.size), for: label))
+    }
+
+    /// The offer, without its width when that's within a point of the label's own.
+    private func roomy(_ proposal: ProposedViewSize, for label: LayoutSubview) -> ProposedViewSize {
+        guard let width = proposal.width, abs(width - label.sizeThatFits(.unspecified).width) <= 1 else { return proposal }
+        return ProposedViewSize(width: nil, height: proposal.height)
     }
 }
 

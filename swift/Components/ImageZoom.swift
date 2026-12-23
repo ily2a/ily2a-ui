@@ -7,18 +7,23 @@ struct ImageZoom: View {
     @State private var frame = CGRect.zero
     @State private var isOpen = false
     @State private var covered = false
+    /// The bigger file, once it's here.
+    @State private var sharp: UIImage?
 
     private let image: UIImage
+    private let zoomURL: URL?
     private let label: String
     private let caption: LocalizedStringKey?
     private let radius: CGFloat?
 
     /// - Parameters:
     ///   - label: What's in the picture, for VoiceOver.
+    ///   - zoomURL: A bigger file to show full screen. It loads when the picture opens, and fades in over the small one.
     ///   - caption: A line under the picture, full screen.
     ///   - radius: The small picture's corners. The theme's, unless you give one.
-    init(_ image: UIImage, label: String, caption: LocalizedStringKey? = nil, radius: CGFloat? = nil) {
+    init(_ image: UIImage, label: String, zoomURL: URL? = nil, caption: LocalizedStringKey? = nil, radius: CGFloat? = nil) {
         self.image = image
+        self.zoomURL = zoomURL
         self.label = label
         self.caption = caption
         self.radius = radius
@@ -44,8 +49,9 @@ struct ImageZoom: View {
         .accessibilityLabel(Text(verbatim: label))
         .accessibilityHint(Text("Opens it full screen"))
         .accessibilityAddTraits([.isImage, .isButton])
+        .onChange(of: zoomURL) { sharp = nil }
         .fullScreenCover(isPresented: $covered) {
-            ZoomedImage(image: image, label: label, caption: caption, from: frame, corner: corner, isOpen: $isOpen) { cover(false) }
+            ZoomedImage(image: image, zoomURL: zoomURL, sharp: $sharp, label: label, caption: caption, from: frame, corner: corner, isOpen: $isOpen) { cover(false) }
                 .presentationBackground(.clear)
         }
     }
@@ -68,6 +74,8 @@ private struct ZoomedImage: View {
     @GestureState private var pinch: CGFloat = 1
 
     let image: UIImage
+    let zoomURL: URL?
+    @Binding var sharp: UIImage?
     let label: String
     let caption: LocalizedStringKey?
     /// Where the small picture is on the screen.
@@ -98,6 +106,7 @@ private struct ZoomedImage: View {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
+                .overlay { if let sharp { Image(uiImage: sharp).resizable().scaledToFill().transition(.opacity) } }
                 .frame(width: size.width, height: size.height)
                 .clipShape(RoundedRectangle(cornerRadius: still ? 0 : corner))
                 .scaleEffect(scale * pinch * (1 - away * 0.15))
@@ -140,6 +149,7 @@ private struct ZoomedImage: View {
                 .opacity(shown ? 1 : 0)
         }
         .accessibilityAction(.escape) { isOpen = false }
+        .task { await load() }
         .onAppear { withAnimation(.timingCurve(0.23, 1, 0.32, 1, duration: 0.3)) { shown = true } }
         .onChange(of: isOpen) { _, open in
             // It flies back from where it was let go, and quicker than it came.
@@ -150,6 +160,13 @@ private struct ZoomedImage: View {
                 if !isOpen { left() }
             }
         }
+    }
+
+    /// Closed before it's here, it's left for the next time.
+    private func load() async {
+        guard sharp == nil, let zoomURL, let (data, _) = try? await URLSession.shared.data(from: zoomURL) else { return }
+        guard let bigger = await UIImage(data: data)?.byPreparingForDisplay(), !Task.isCancelled else { return }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { sharp = bigger }
     }
 
     /// As big as the screen allows, in the picture's own shape.

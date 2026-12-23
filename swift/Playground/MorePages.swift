@@ -65,6 +65,14 @@ struct MorePage: View {
     }
 }()
 
+/// The same picture as a small copy and as a file, for what loads the big one later.
+@MainActor let smallPhoto = photo.preparingThumbnail(of: CGSize(width: 120, height: 80)) ?? photo
+@MainActor let photoFile: URL = {
+    let file = FileManager.default.temporaryDirectory.appending(path: "hills.png")
+    try? photo.pngData()?.write(to: file)
+    return file
+}()
+
 struct AvatarPage: View {
     @State private var following = 1.0
 
@@ -164,12 +172,14 @@ struct DatePage: View {
     @State private var birthday: Date?
     @State private var stay: ClosedRange<Date>? = Days.on(9)...Days.on(16)
     @State private var due: Date?
+    @State private var born: Date?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             DateField("Delivery day", selection: $birthday, presets: [DatePreset("June 1", value: Days.on(1)), DatePreset("June 15", value: Days.on(15))], prompt: "Pick a day")
             DateField("Your stay", range: $stay, description: "Two nights at least.")
             DateField("Due date", selection: $due, error: due == nil ? "Pick a date." : nil)
+            DateField("Birthday", selection: $born, in: Days.on(1, 1).addingTimeInterval(-100 * 365 * 86400)...Date.now, monthPicker: true)
             DateField("Closed", selection: .constant(nil)).disabled(true)
         }
     }
@@ -185,6 +195,9 @@ struct CarouselPage: View {
             }
             Carousel("Photos, on their own", autoplay: .seconds(3)) {
                 ForEach(["Morning", "Noon", "Night"], id: \.self) { slide($0) }
+            }
+            Carousel("Round and round", loop: true) {
+                ForEach(["North", "East", "South", "West"], id: \.self) { slide($0) }
             }
         }
     }
@@ -202,11 +215,17 @@ struct ComboboxPage: View {
     private let cities = ["Amsterdam", "Berlin", "Casablanca", "Lisbon", "London", "Marrakesh", "Paris", "Tunis", "Vienna"]
     @State private var city: String?
     @State private var home: String? = "Tunis"
+    @State private var country: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             Combobox("City", selection: $city, options: cities, prompt: "Type to search", description: "Where you'd like to work.")
             Combobox("Home", selection: $home, options: cities)
+            Combobox("Country", selection: $country, groups: [
+                ComboboxGroup("Europe", options: [ComboboxOption("Netherlands", value: "nl", keywords: ["Holland"]), ComboboxOption("Portugal", value: "pt")]),
+                ComboboxGroup("Africa", options: [ComboboxOption("Morocco", value: "ma"), ComboboxOption("Tunisia", value: "tn"), ComboboxOption("Egypt", value: "eg", disabled: true)]),
+            ])
+            Text("Code: \(country ?? "none")").ily2aFont(14)
             Combobox("Closed", selection: .constant(nil), options: cities).disabled(true)
         }
     }
@@ -221,7 +240,7 @@ struct NumberPage: View {
         VStack(alignment: .leading, spacing: 24) {
             NumberInput("Guests", value: $guests, in: 1...8, description: "Eight at most.")
             NumberInput("Price", value: $price, in: 0...1000, step: 0.5, fraction: 2)
-            NumberInput("Seats", value: $seats, error: seats == nil ? "Say how many." : nil)
+            NumberInput("Seats", value: $seats, prompt: "Two, or more", error: seats == nil ? "Say how many." : nil)
             NumberInput("Closed", value: .constant(3)).disabled(true)
         }
     }
@@ -282,6 +301,7 @@ struct ZoomPage: View {
         VStack(alignment: .leading, spacing: 24) {
             ImageZoom(photo, label: "A sun over hills", caption: "Drawn for this page.").frame(height: 220)
             ImageZoom(photo, label: "The same hills, small").frame(width: 96, height: 96)
+            ImageZoom(smallPhoto, label: "Hills that sharpen", zoomURL: photoFile).frame(height: 220)
         }
     }
 }
@@ -297,7 +317,7 @@ struct ConversationPage: View {
     @State private var work: Task<Void, Never>?
 
     var body: some View {
-        Conversation(sent: asked.count) {
+        Conversation(sent: asked.count, pinQuestion: UserDefaults.standard.bool(forKey: "pin")) {
             Message("What's a view in SwiftUI?", from: .user)
             Message(answer, from: .assistant, markdown: true) {
                 Trace("Looked in 2 places") {
@@ -359,15 +379,25 @@ struct MessagePage: View {
 struct PromptPage: View {
     @State private var sent = ""
     @State private var busy = false
+    @State private var web = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            PromptInput("Ask about your project", busy: busy, accept: [.image], onStop: { busy = false }) { text, _ in
-                sent = text
+            PromptInput("Ask about your project", busy: busy, accept: [.image, .pdf], maxFiles: 2, onStop: { busy = false }, onUpload: upload) {
+                Toggle("Web", isOn: $web).toggleStyle(.ily2a(size: .sm))
+            } onSend: { text, files in
+                sent = files.isEmpty ? text : "\(text) (\(files.count) attached)"
                 busy = true
             }
             if !sent.isEmpty { Text("You asked: \(sent)").ily2aFont(14) }
             PromptInput { _, _ in }.disabled(true)
+        }
+    }
+
+    private func upload(_ file: URL, _ report: @escaping @MainActor @Sendable (Double) -> Void) async throws {
+        for part in 1...10 {
+            try await Task.sleep(for: .milliseconds(150 * pace))
+            report(Double(part) / 10)
         }
     }
 }
@@ -527,6 +557,7 @@ struct CodePage: View {
 struct MentionPage: View {
     @Environment(\.ily2aTheme) private var theme
     @State private var text = AttributedString()
+    @State private var closed = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -538,13 +569,32 @@ struct MentionPage: View {
                         MentionOption("Grace Hopper", description: "Navy"),
                         MentionOption("Kofi Mensah", description: "Design"),
                     ]),
-                    MentionTrigger("/", options: [MentionOption("assign"), MentionOption("close")]),
+                    MentionTrigger("/", options: [MentionOption("assign"), MentionOption("close")]) { command in
+                        // This one runs at once, and leaves nothing in the text.
+                        guard command.id == "close" else { return true }
+                        closed = true
+                        return false
+                    },
+                    MentionTrigger("#") { try await search($0) },
                 ],
-                prompt: "Type @ for people", description: "And / for commands."
-            )
+                prompt: "Type @ for people", empty: "Nobody by that name.", description: "And / for commands, or # for channels."
+            ) { option in
+                if option.description != nil { Avatar(option.label, size: .sm) }
+            }
+            if closed { Text("Closed.").ily2aFont(14) }
             Text(text.mentions.isEmpty ? "Nobody named yet." : "Named: \(text.mentions.map(\.label).joined(separator: ", "))")
                 .ily2aFont(14).foregroundStyle(theme.mutedForeground)
         }
+    }
+
+    /// What a server would do.
+    private func search(_ query: String) async throws -> [MentionOption] {
+        try await Task.sleep(for: .seconds(0.8 * pace))
+        let channels = [
+            MentionOption("design", group: "Yours"), MentionOption("library", group: "Yours"), MentionOption("random", group: "Everyone's"),
+            MentionOption("releases", group: "Everyone's"),
+        ]
+        return query.isEmpty ? channels : channels.filter { $0.label.localizedStandardContains(query) }
     }
 }
 

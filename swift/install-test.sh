@@ -82,6 +82,9 @@ struct StockApp: App {
                     TagInput("Tags", tags: $tags)
                     PasswordInput("Password", text: $name)
                     ImageZoom(UIImage(), label: "Nothing")
+                    TaskButton("Save") { try? await Task.sleep(for: .seconds(1)) }.buttonStyle(.ily2a)
+                    Combobox("Country", selection: $role, groups: [ComboboxGroup("Africa", options: ["Tunisia", ComboboxOption("Egypt", value: "eg", disabled: true)])])
+                    MentionInput("Channel", text: .constant(AttributedString()), triggers: [MentionTrigger("#") { [MentionOption($0)] }]) { Avatar($0.label, size: .sm) }
                     Attachment("File.pdf", size: 1200)
                     Text("Writing…").shimmer()
                     Trace("Looked it up") { TraceStep("Read the docs") }
@@ -99,6 +102,7 @@ struct StockApp: App {
                 VStack {
                     Conversation { Message("Hello", from: .user) }
                     PromptInput { _, _ in }
+                    PromptInput(accept: [.image], onUpload: { _, report in report(1) }) { Text("Tool") } onSend: { _, _ in }
                 }
             }
             .alertDialog("Sure?", isPresented: .constant(false), confirm: "Yes") {}

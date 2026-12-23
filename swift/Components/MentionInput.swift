@@ -15,26 +15,52 @@ nonisolated struct Mention: Hashable, Codable, Sendable {
 
 nonisolated struct MentionOption: Identifiable, Hashable, Sendable {
     let id: String
-    /// Different for each option of a trigger.
     let label: String
     /// A second line, like a role.
     let description: String?
+    /// The name it's listed under. Keep the ones of a group together.
+    let group: String?
+    /// Other words that find it.
+    let keywords: [String]
+    let disabled: Bool
 
-    init(_ label: String, id: String? = nil, description: String? = nil) {
+    /// - Parameter id: Different for each option of a trigger. The label, unless you give one.
+    init(_ label: String, id: String? = nil, description: String? = nil, group: String? = nil, keywords: [String] = [], disabled: Bool = false) {
         self.id = id ?? label
         self.label = label
         self.description = description
+        self.group = group
+        self.keywords = keywords
+        self.disabled = disabled
     }
 }
 
 /// A character that brings up suggestions, like @ for people, / for commands, and # for channels.
 nonisolated struct MentionTrigger: Sendable {
+    typealias Pick = @MainActor @Sendable (MentionOption) -> Bool
+    typealias Load = @MainActor @Sendable (String) async throws -> [MentionOption]
+
     let character: Character
     let options: [MentionOption]
+    fileprivate let onPick: Pick?
+    fileprivate let load: Load?
 
-    init(_ character: Character, options: [MentionOption]) {
+    /// - Parameter onPick: Runs on a pick. Return false and nothing lands in the text, like a command that runs at once.
+    init(_ character: Character, options: [MentionOption], onPick: Pick? = nil) {
         self.character = character
         self.options = options
+        self.onPick = onPick
+        self.load = nil
+    }
+
+    /// Suggestions from your server.
+    /// - Parameter load: Gets what's typed after the character, and gives what matches, already filtered. It's
+    ///   cancelled when more is typed, so only the last answer shows.
+    init(_ character: Character, onPick: Pick? = nil, load: @escaping Load) {
+        self.character = character
+        self.options = []
+        self.onPick = onPick
+        self.load = load
     }
 }
 
@@ -45,33 +71,44 @@ extension AttributedString {
 
 /// A text box where @, / or any character you choose brings up suggestions. A pick lands in one piece: it's
 /// deleted whole, too. Read who was named with `text.mentions`.
-struct MentionInput: View {
+struct MentionInput<Icon: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
     @FocusState private var focused: Bool
     @State private var selection = AttributedTextSelection()
+    /// What the server gave, and what it was asked.
+    @State private var loaded: [MentionOption] = []
+    @State private var answered: Search?
+    @State private var spinning = false
 
     private let label: LocalizedStringKey
     @Binding private var text: AttributedString
     private let triggers: [MentionTrigger]
     private let prompt: LocalizedStringKey?
+    private let empty: LocalizedStringKey?
     private let description: LocalizedStringKey?
     private let error: String?
+    private let icon: (MentionOption) -> Icon
 
     /// - Parameters:
     ///   - prompt: An example, shown on focus while the box is empty.
+    ///   - empty: Shown when nothing matches. Without it, the list closes until something does.
     ///   - description: A line under the box.
     ///   - error: What's wrong. The box shows as invalid while it's set, and VoiceOver reads it out.
+    ///   - icon: What goes before a suggestion, like its Avatar.
     init(
         _ label: LocalizedStringKey, text: Binding<AttributedString>, triggers: [MentionTrigger],
-        prompt: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, error: String? = nil
+        prompt: LocalizedStringKey? = nil, empty: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, error: String? = nil,
+        @ViewBuilder icon: @escaping (MentionOption) -> Icon
     ) {
         self.label = label
         self._text = text
         self.triggers = triggers
         self.prompt = prompt
+        self.empty = empty
         self.description = description
         self.error = error
+        self.icon = icon
     }
 
     private var isEmpty: Bool { text.characters.isEmpty }
@@ -79,15 +116,21 @@ struct MentionInput: View {
     var body: some View {
         let typing = focused ? self.typing : nil
         let matches = typing.map { self.matches($0) } ?? []
+        let search = typing.flatMap { $0.trigger.load == nil ? nil : Search(trigger: $0.trigger.character, query: $0.query) }
+        let searching = search != nil && search != answered
+        // A space after a word nobody has is only the next word.
+        let missed = empty != nil && !searching && typing.map { !$0.query.contains(where: \.isWhitespace) } == true
         VStack(alignment: .leading, spacing: 8) {
             VStack(spacing: 0) {
                 box
                 SuggestionList(
-                    label: label, options: matches.map(\.label), query: typing?.query ?? "", isOpen: !matches.isEmpty, empty: "Nothing matches.",
-                    details: Dictionary(matches.compactMap { match in match.description.map { (match.label, $0) } }, uniquingKeysWith: { first, _ in first })
-                ) { picked in
-                    if let typing, let option = matches.first(where: { $0.label == picked }) { insert(option, typing) }
-                }
+                    label: label, options: listed(matches), query: typing?.query ?? "", isOpen: typing != nil && (!matches.isEmpty || spinning || missed),
+                    empty: empty ?? "Nothing matches.", busy: searching || (spinning && matches.isEmpty),
+                    icon: Icon.self == EmptyView.self ? nil : { id in AnyView(matches.first { $0.id == id }.map(icon)) },
+                    pick: { picked in
+                        if let typing, let option = matches.first(where: { $0.id == picked }) { insert(option, typing) }
+                    }
+                )
             }
             FieldMessages(description: description, error: error)
         }
@@ -96,7 +139,14 @@ struct MentionInput: View {
         .onChange(of: matches.count) { before, now in
             if before == 0, now > 0 { AccessibilityNotification.Announcement(String(localized: "Suggestions: \(now)")).post() }
         }
-        .onChange(of: text) { before, now in mend(shorter: now.characters.count < before.characters.count) }
+        .showsSpinner(while: searching && matches.isEmpty, $spinning)
+        .task(id: search) { await ask(search) }
+        .onChange(of: text) { before, now in
+            let shorter = now.characters.count < before.characters.count
+            // Once the key is done: Apple's text view is still at work on it here, and it closes the app when its text
+            // changes under it.
+            Task { mend(shorter: shorter) }
+        }
     }
 
     private var box: some View {
@@ -154,10 +204,45 @@ struct MentionInput: View {
     }
 
     private func matches(_ typing: Typing) -> [MentionOption] {
-        typing.query.isEmpty ? typing.trigger.options : typing.trigger.options.filter { $0.label.localizedStandardContains(typing.query) }
+        // The last answer stays until the next one is here.
+        if typing.trigger.load != nil { return answered?.trigger == typing.trigger.character ? loaded : [] }
+        guard !typing.query.isEmpty else { return typing.trigger.options }
+        return typing.trigger.options.filter { option in ([option.label] + option.keywords).contains { $0.localizedStandardContains(typing.query) } }
+    }
+
+    private func listed(_ matches: [MentionOption]) -> [SuggestionList.Option] {
+        var section = 0
+        return matches.enumerated().map { index, match in
+            if index > 0, matches[index - 1].group != match.group { section += 1 }
+            return SuggestionList.Option(id: match.id, label: match.label, detail: match.description, group: match.group, section: section, disabled: match.disabled)
+        }
+    }
+
+    private struct Search: Equatable {
+        let trigger: Character
+        let query: String
+    }
+
+    private func ask(_ search: Search?) async {
+        guard let search, let load = triggers.first(where: { $0.character == search.trigger })?.load else {
+            (loaded, answered) = ([], nil)
+            return
+        }
+        guard search != answered else { return }
+        if let answered, answered.trigger == search.trigger {
+            // Nobody has that name, and the words go on: there's nothing more to ask.
+            if loaded.isEmpty, search.query.hasPrefix(answered.query), search.query.contains(where: \.isWhitespace) { return self.answered = search }
+            // Not for every letter of a word typed fast.
+            try? await Task.sleep(for: .milliseconds(150))
+        }
+        guard !Task.isCancelled else { return }
+        let found = (try? await load(search.query)) ?? []
+        guard !Task.isCancelled else { return }
+        (loaded, answered) = (found, search)
     }
 
     private func insert(_ option: MentionOption, _ typing: Typing) {
+        if let onPick = typing.trigger.onPick, !onPick(option) { return replace(typing.start..<typing.end, with: AttributedString()) }
         let mention = Mention(id: option.id, label: option.label, trigger: String(typing.trigger.character))
         var chip = AttributedString(mention.text)
         chip[MentionKey.self] = mention
@@ -193,6 +278,15 @@ struct MentionInput: View {
             next[broken.range][MentionKey.self] = nil
             text = next
         }
+    }
+}
+
+extension MentionInput where Icon == EmptyView {
+    init(
+        _ label: LocalizedStringKey, text: Binding<AttributedString>, triggers: [MentionTrigger],
+        prompt: LocalizedStringKey? = nil, empty: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, error: String? = nil
+    ) {
+        self.init(label, text: text, triggers: triggers, prompt: prompt, empty: empty, description: description, error: error) { _ in EmptyView() }
     }
 }
 
