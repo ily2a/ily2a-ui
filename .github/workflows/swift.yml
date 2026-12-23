@@ -16,19 +16,18 @@ concurrency:
   group: swift-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-
+# The pages run on GitHub's regular Macs, on iOS 26: the ones with Xcode 27 are few, and the queue for them
+# is long. The install job alone goes there, to build with the SDK the components are for.
 jobs:
   playground:
     name: ${{ matrix.name }}
-    runs-on: xcode-27
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     timeout-minutes: 30
     # A Mac each, at once: a simulator is slow to start and slow to use.
     strategy:
       fail-fast: false
-      # GitHub cancels a job that waits 15 minutes for a Mac, and it has few of these.
-      max-parallel: 2
       matrix:
         include:
           - { name: controls, tests: testButton testInput }
@@ -45,14 +44,14 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build-for-testing -project Playground.xcodeproj -scheme Playground \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build 2>&1 | grep -E 'error|warning|\*\*' | sort -u
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build IPHONEOS_DEPLOYMENT_TARGET=26.0 2>&1 | grep -E 'error|warning|\*\*' | sort -u
       - name: Boot an iPhone
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c "
           import json, sys
           for runtime, devices in json.load(sys.stdin)['devices'].items():
-              if runtime.endswith('iOS-27-2'):
-                  print(next(d['udid'] for d in devices if d['name'] == 'iPhone 18 Pro'))")
+              if runtime.endswith('iOS-26-5'):
+                  print(next(d['udid'] for d in devices if d['name'] == 'iPhone 17 Pro'))")
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$id" -b
       - name: Use the pages
@@ -119,6 +118,8 @@ jobs:
   install:
     runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
       - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain

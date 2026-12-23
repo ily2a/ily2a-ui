@@ -84,7 +84,7 @@ Don't wait to be asked. Before you say a task is finished, check it yourself and
 
 ## SwiftUI (`swift/`)
 
-A trial of the library for iOS, as source people copy: `swift/Components`, listed in `swift/registry.json` (not published yet). `swift/Playground` shows them to us, and nobody installs it. Minimum iOS 27. There's no Mac here: `.github/workflows/swift.yml` builds on GitHub's, uses every page in a simulator, runs Apple's accessibility audit, and keeps screenshots and a video as the run's artifacts. `swift/install-test.sh` installs every item into an empty Xcode app with stock shadcn.
+A trial of the library for iOS, as source people copy: `swift/Components`, listed in `swift/registry.json` (not published yet). `swift/Playground` shows them to us, and nobody installs it. Minimum iOS 27. There's no Mac here: `.github/workflows/swift.yml` builds on GitHub's (the pages on iOS 26, whose Macs have no queue; the install on Xcode 27), uses every page in a simulator, runs Apple's accessibility audit, and keeps screenshots and a video as the run's artifacts. `swift/install-test.sh` installs every item into an empty Xcode app with stock shadcn.
 
 - **Never name a type after one of SwiftUI's** (`Button`, `Toggle`): in the app that copies it, ours would replace Apple's everywhere. Those are styles: `.buttonStyle(.ily2a(.glass))`, `.toggleStyle(.ily2a)`.
 - **Colours come from `Ily2aTheme`,** under shadcn's names. ily2a's own primary gets its exact shades; any other gets shades made from it.
