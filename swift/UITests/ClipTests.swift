@@ -125,15 +125,6 @@ final class ClipTests: XCTestCase {
         tap(phone, text, email, pause: 0.8)
         rest(1)
 
-        open("select")
-        let role = at(app.buttons["Role"])
-        role.tap()
-        let engineer = at(app.buttons["Engineer"]), both = at(app.buttons["Design engineer"])
-        let designer = engineer.withOffset(CGVector(dx: 0, dy: engineer.screenPoint.y - both.screenPoint.y))
-        rest(0.5)
-        tap(engineer, role, designer, pause: 0.9)
-        rest(1)
-
         open("rating")
         let third = point(150, 131)
         drag(third, 111, 0, speed: 160)
@@ -146,6 +137,20 @@ final class ClipTests: XCTestCase {
         let less = at(steps.element(boundBy: 0)), more = at(steps.element(boundBy: 1))
         tap(more, more, more, less, less, less, pause: 0.4)
         rest(1)
+    }
+
+    /// Twice through: finding the options stops the picture for a moment, so that's done on the first, which isn't kept.
+    func testSelect() {
+        open("select")
+        let role = at(app.buttons["Role"])
+        role.tap()
+        rest(1)
+        let engineer = at(app.buttons["Engineer"]), both = at(app.buttons["Design engineer"])
+        let designer = engineer.withOffset(CGVector(dx: 0, dy: engineer.screenPoint.y - both.screenPoint.y))
+        designer.tap()
+        rest(3)
+        tap(role, engineer, role, designer, pause: 1.6)
+        rest(2)
     }
 
     func test3Fields() {
