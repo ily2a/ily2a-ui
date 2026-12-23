@@ -17,11 +17,8 @@ for take in 1 2 3; do
   wait $video || true
 done
 ls -la "$takes"
-# A branch of its own, with nothing but the takes.
-remote=$(git remote get-url origin)
-cd "$takes"
-git init -q -b clip-takes
-git add ./*.mov
-git -c user.name=ily2a -c user.email=clip@users.noreply.github.com commit -qm "Temporary: the clip's takes"
-git push -f "$remote" clip-takes
+# A branch of its own, with nothing but the takes. Written straight into this copy's git, so its files and its branch stay as they are.
+tree=$(for file in "$takes"/*.mov; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$file")" "$(basename "$file")"; done | git mktree)
+commit=$(git -c user.name=clip -c user.email=clip@localhost commit-tree "$tree" -m "Temporary: the clip's takes")
+git push -f origin "$commit:refs/heads/clip-takes"
 echo "DONE: the takes are on the branch clip-takes."
