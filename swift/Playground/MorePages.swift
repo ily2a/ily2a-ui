@@ -556,8 +556,8 @@ struct SortablePage: View {
 
     @Environment(\.ily2aTheme) private var theme
     @State private var tracks = [
-        Track(id: "Slow Signal", length: "3:42"), Track(id: "Glass Hours", length: "4:05"), Track(id: "Violet Static", length: "2:58"),
-        Track(id: "Paper Moons", length: "3:16"), Track(id: "Low Tide", length: "5:01"),
+        Track(id: "Blinding Lights", length: "3:20"), Track(id: "Starboy", length: "3:50"), Track(id: "The Hills", length: "4:02"),
+        Track(id: "Save Your Tears", length: "3:35"), Track(id: "After Hours", length: "6:01"),
     ]
     @State private var all = (1...30).map { Track(id: "Track \($0)", length: "3:\(9 + $0)") }
     @State private var locked = [Track(id: "Side A", length: "18:20"), Track(id: "Side B", length: "17:04")]
