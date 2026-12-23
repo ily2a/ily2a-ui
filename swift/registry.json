@@ -1,0 +1,119 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ily2a",
+  "homepage": "https://ui.ily2a.net",
+  "items": [
+    {
+      "name": "swift-theme",
+      "type": "registry:item",
+      "title": "Theme",
+      "description": "The colours, type sizes, and timings every SwiftUI component reads.",
+      "files": [
+        {
+          "path": "Components/Theme.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Theme.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-spinner",
+      "type": "registry:item",
+      "title": "Spinner",
+      "description": "A ring that spins, shown only once work has taken 300ms.",
+      "files": [
+        {
+          "path": "Components/Spinner.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Spinner.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-button",
+      "type": "registry:item",
+      "title": "Button",
+      "description": "A style for SwiftUI's Button: seven variants, three heights, and a loading state.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-spinner.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Button.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Button.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-input",
+      "type": "registry:item",
+      "title": "Input",
+      "description": "A text field whose label floats into its outline.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Input.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Input.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-toggle",
+      "type": "registry:item",
+      "title": "Toggle",
+      "description": "A style for SwiftUI's Toggle, and groups with a thumb that slides to the pick.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Toggle.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Toggle.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-dialog",
+      "type": "registry:item",
+      "title": "Dialog",
+      "description": "A glass sheet as tall as what's in it, that you drag down to close.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Dialog.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Dialog.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-event-horizon-background",
+      "type": "registry:item",
+      "title": "Event horizon",
+      "description": "A black hole's ring of light, drawn in Metal behind your words.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/EventHorizonBackground.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/EventHorizonBackground.swift"
+        },
+        {
+          "path": "Components/EventHorizon.metal",
+          "type": "registry:file",
+          "target": "~/Ily2a/EventHorizon.metal"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+name: Swift
+
+# Builds the SwiftUI components on a Mac, uses them in a simulator, and keeps
+# screenshots and a video of it as the run's artifact.
+on:
+  push:
+    branches: [main, swift-trial]
+    paths: [swift/**, .github/workflows/swift.yml]
+  pull_request:
+    paths: [swift/**, .github/workflows/swift.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
+jobs:
+  playground:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: swift
+    steps:
+      - uses: actions/checkout@v7
+      - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Playground.xcodeproj -scheme Playground \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build 2>&1 | grep -E 'error|warning|\*\*' | sort -u
+      - name: Boot an iPhone
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          for runtime, devices in json.load(sys.stdin)['devices'].items():
+              if runtime.endswith('iOS-27-2'):
+                  print(next(d['udid'] for d in devices if d['name'] == 'iPhone 18 Pro'))")
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b
+      - name: Use every page
+        run: |
+          mkdir -p out
+          xcrun simctl io "$PHONE" recordVideo --codec h264 --force out/playground.mp4 & video=$!
+          status=0
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+            -destination "id=$PHONE" -parallel-testing-enabled NO -skip-testing:UITests/PlaygroundTests/testReduceMotion \
+            -resultBundlePath out/pages.xcresult > out/pages.log 2>&1 || status=$?
+          kill -INT $video; wait $video || true
+          grep -E 'AUDIT|error:|Test Case.*(passed|failed)|\*\*' out/pages.log || tail -50 out/pages.log
+          exit $status
+      - name: Reduce Motion
+        if: ${{ !cancelled() && env.PHONE }}
+        run: |
+          xcrun simctl spawn "$PHONE" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+          status=0
+          xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath build \
+            -destination "id=$PHONE" -parallel-testing-enabled NO -only-testing:UITests/PlaygroundTests/testReduceMotion \
+            -resultBundlePath out/still.xcresult > out/still.log 2>&1 || status=$?
+          grep -E 'error:|Test Case.*(passed|failed)|\*\*' out/still.log || tail -50 out/still.log
+          exit $status
+      - name: Screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          for run in pages still; do
+            [ -d out/$run.xcresult ] && xcrun xcresulttool export attachments --path out/$run.xcresult --output-path out/$run
+          done
+          python3 - <<'PY'
+          import json, pathlib, re, shutil
+          shots = pathlib.Path("out/screenshots"); shots.mkdir(parents=True, exist_ok=True)
+          for manifest in pathlib.Path("out").glob("*/manifest.json"):
+              for test in json.loads(manifest.read_text()):
+                  for a in test["attachments"]:
+                      name = re.sub(r"_\d+_[0-9A-F-]{36}(?=\.)", "", a["suggestedHumanReadableName"])
+                      if name.endswith(".png"): shutil.copy(manifest.parent / a["exportedFileName"], shots / name)
+          PY
+          ls out/screenshots
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playground
+          path: |
+            swift/out/screenshots
+            swift/out/*.mp4
+            swift/out/*.log
+
+  install:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      - run: bash install-test.sh
+        working-directory: swift
