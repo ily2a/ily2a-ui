@@ -141,7 +141,12 @@ struct MentionInput<Icon: View>: View {
         }
         .showsSpinner(while: searching && matches.isEmpty, $spinning)
         .task(id: search) { await ask(search) }
-        .onChange(of: text) { before, now in mend(shorter: now.characters.count < before.characters.count) }
+        .onChange(of: text) { before, now in
+            let shorter = now.characters.count < before.characters.count
+            // Once the key is done: Apple's text view is still at work on it here, and it closes the app when its text
+            // changes under it.
+            Task { mend(shorter: shorter) }
+        }
     }
 
     private var box: some View {
