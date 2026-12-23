@@ -25,6 +25,7 @@ struct StockApp: App {
     @State private var volume = 40.0
     @State private var role: String?
     @State private var tab = 1
+    @State private var fields = false
 
     var body: some Scene {
         WindowGroup {
@@ -44,6 +45,16 @@ struct StockApp: App {
             .toaster()
             .heroText()
             .eventHorizonBackground()
+            .sheet(isPresented: $fields) {
+                VStack {
+                    Textarea("Message", text: $name)
+                    RadioGroup("Reply by", selection: $role) { Radio("Email", value: "email") }
+                    OTPInput("Code", code: $name) { $0 == "123456" }
+                    SearchBar("Search", text: $name)
+                    Accordion { AccordionItem("Question") { Text("Answer") } }
+                    ProgressView("Exporting", value: 0.4).progressViewStyle(.ily2a)
+                }
+            }
             .dialog("Title", isPresented: $open) { Text("Body") } footer: { Button("Done") { open = false } }
         }
     }
@@ -51,7 +62,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog checkbox switch slider select tabs toast event-horizon-background; do
+for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress event-horizon-background; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort

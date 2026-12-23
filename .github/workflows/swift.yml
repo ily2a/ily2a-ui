@@ -33,6 +33,7 @@ jobs:
           - { name: controls, tests: testButton testInput testToggle testDialog }
           - { name: scene, tests: testHero testTint testLargeText, still: true, video: true }
           - { name: choices, tests: testCheckbox testSwitch testSlider testFormsTint }
+          - { name: fields, tests: testTextarea testRadio testOTP testSearch testAccordion testProgress testFieldsLargeText }
           - { name: lists, tests: testSelect testTabs testToast testFormsLargeText }
     defaults:
       run:

@@ -281,6 +281,121 @@ final class PlaygroundTests: XCTestCase {
         }
     }
 
+    func testTextarea() throws {
+        let app = open("textarea")
+        // A text field that grows reads as a text view.
+        let message = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Your message' AND (elementType == 49 OR elementType == 52)")).firstMatch
+        XCTAssert(message.waitForExistence(timeout: 20))
+        keep("textarea")
+        try audit(app, "textarea")
+        message.tap()
+        sleep(1)
+        let before = message.frame.height
+        message.typeText("One\nTwo\nThree\nFour\nFive\nSix")
+        sleep(1)
+        keep("textarea-filled")
+        print("GRID textarea \(before) to \(message.frame.height)")
+        XCTAssertGreaterThan(message.frame.height, before)
+    }
+
+    func testRadio() throws {
+        let app = open("radio")
+        let phone = app.buttons["Phone"]
+        XCTAssert(phone.waitForExistence(timeout: 20))
+        keep("radio")
+        try audit(app, "radio")
+        XCTAssert(app.buttons["Email"].isSelected)
+        phone.tap()
+        XCTAssert(phone.isSelected)
+        XCTAssertFalse(app.buttons["Email"].isSelected)
+        app.buttons["Small"].tap()
+        XCTAssert(app.buttons["Small"].isSelected)
+        sleep(1)
+        keep("radio-pressed")
+    }
+
+    func testOTP() throws {
+        let app = open("otp")
+        let code = app.textFields["Login code"]
+        XCTAssert(code.waitForExistence(timeout: 20))
+        keep("otp")
+        try audit(app, "otp")
+        code.tap()
+        sleep(1)
+        code.typeText("12")
+        keep("otp-typing")
+        // Wrong: it says so, and empties itself, ready for another try.
+        code.typeText("3999")
+        XCTAssert(app.staticTexts["That's not the code. Try again."].waitForExistence(timeout: 5) || code.value as? String != "123999")
+        sleep(3)
+        keep("otp-wrong")
+        XCTAssertNotEqual(code.value as? String, "123999")
+        code.typeText("123456")
+        XCTAssert(app.staticTexts["Welcome back."].waitForExistence(timeout: 8))
+        XCTAssertEqual(code.value as? String, "123456")
+        keep("otp-right")
+    }
+
+    func testSearch() throws {
+        let app = open("search")
+        let search = app.searchFields["Search components"].exists ? app.searchFields["Search components"] : app.textFields["Search components"]
+        XCTAssert(search.waitForExistence(timeout: 20))
+        keep("search")
+        try audit(app, "search")
+        search.tap()
+        search.typeText("button")
+        XCTAssert(app.staticTexts["Looking for button."].exists)
+        sleep(1)
+        keep("search-typing")
+        app.buttons["Clear search"].firstMatch.tap()
+        XCTAssert(app.staticTexts["Type to search."].waitForExistence(timeout: 5))
+        // The keyboard stays up.
+        search.typeText("a")
+        XCTAssert(app.staticTexts["Looking for a."].waitForExistence(timeout: 5))
+    }
+
+    func testAccordion() throws {
+        let app = open("accordion")
+        let match = app.buttons["Will it match my app?"]
+        XCTAssert(match.waitForExistence(timeout: 20))
+        keep("accordion")
+        try audit(app, "accordion")
+        let first = app.staticTexts["Yes. It's copied into your app, and it's yours to change."]
+        XCTAssert(first.exists)
+        match.tap()
+        XCTAssertEqual(match.value as? String, "Expanded")
+        // One at a time.
+        XCTAssert(first.waitForNonExistence(timeout: 5))
+        app.buttons["How long does it take?"].tap()
+        app.buttons["How much is it?"].tap()
+        XCTAssert(app.staticTexts["It depends."].waitForExistence(timeout: 5))
+        XCTAssert(app.staticTexts["Two weeks."].exists)
+        sleep(1)
+        keep("accordion-open")
+    }
+
+    func testProgress() throws {
+        let app = open("progress")
+        XCTAssert(app.buttons["Finish"].waitForExistence(timeout: 20))
+        keep("progress")
+        try audit(app, "progress")
+        app.buttons["Add 25%"].tap()
+        sleep(1)
+        keep("progress-further")
+        app.buttons["Finish"].tap()
+        sleep(1)
+        keep("progress-done")
+        XCTAssertEqual(app.progressIndicators["Exporting video"].value as? String, "100%")
+    }
+
+    func testFieldsLargeText() {
+        for page in ["textarea", "radio", "otp", "search", "accordion", "progress"] {
+            _ = open(page, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            sleep(3)
+            keep("large-\(page)")
+        }
+    }
+
     func testTint() {
         for page in ["hero", "button", "toggle"] {
             _ = open(page, ["-tint", "YES"])

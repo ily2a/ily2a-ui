@@ -23,9 +23,10 @@ struct PlaygroundApp: App {
 enum Page: String, CaseIterable, Identifiable {
     case hero, button, input, toggle, dialog
     case checkbox, `switch`, slider, select, tabs, toast
+    case textarea, radio, otp, search, accordion, progress
 
     var id: Self { self }
-    var title: String { rawValue.capitalized }
+    var title: String { self == .otp ? "OTP" : rawValue.capitalized }
 }
 
 struct Playground: View {
@@ -63,6 +64,12 @@ struct PageView: View {
         case .select: sheet { SelectPage() }
         case .tabs: sheet { TabsPage() }
         case .toast: sheet { ToastPage() }
+        case .textarea: sheet { TextareaPage() }
+        case .radio: sheet { RadioPage() }
+        case .otp: sheet { OTPPage() }
+        case .search: sheet { SearchPage() }
+        case .accordion: sheet { AccordionPage() }
+        case .progress: sheet { ProgressPage() }
         }
     }
 
@@ -70,6 +77,7 @@ struct PageView: View {
         ScrollView {
             content().padding(20).frame(maxWidth: .infinity, alignment: .leading)
         }
+        .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(theme.foreground)
         .background(theme.background)
     }
@@ -358,5 +366,110 @@ struct ToastPage: View {
             }
         }
         .buttonStyle(.ily2a(.surface))
+    }
+}
+
+struct TextareaPage: View {
+    @State private var message = ""
+    @State private var bio = "I draw things, then I build them."
+    @State private var reason = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Textarea("Your message", text: $message, prompt: "What are you working on?", description: "Return starts a new line. Scroll to put the keyboard away.")
+            Textarea("Short bio", text: $bio, error: bio.count > 40 ? "Keep it under 40 characters." : nil)
+            Textarea("Reason", text: $reason, lines: 2...4).disabled(true)
+        }
+    }
+}
+
+struct RadioPage: View {
+    @State private var reply: String? = "email"
+    @State private var size: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            RadioGroup("Reply by", selection: $reply) {
+                Radio("Email", value: "email", description: "Within a day.")
+                Radio("Phone", value: "phone", description: "On weekdays, from 9 to 5.")
+                Radio("Pigeon", value: "pigeon").disabled(true)
+            }
+            RadioGroup("Size", selection: $size, error: size == nil ? "Pick a size." : nil) {
+                Radio("Small", value: "small")
+                Radio("Large", value: "large")
+            }
+        }
+    }
+}
+
+struct OTPPage: View {
+    @Environment(\.ily2aTheme) private var theme
+    @State private var code = ""
+    @State private var backup = ""
+    @State private var welcome = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 32) {
+            OTPInput("Login code", code: $code, description: "Here, 123456 is right and anything else is wrong.", onVerified: { welcome = true }) { code in
+                try await Task.sleep(for: .seconds(1))
+                return code == "123456"
+            }
+            if welcome { Text("Welcome back.").ily2aFont(16).foregroundStyle(theme.foreground) }
+            OTPInput("Backup code", code: $backup, length: 4, digitsOnly: false)
+            OTPInput("Locked", code: .constant("12"), length: 4).disabled(true)
+        }
+    }
+}
+
+struct SearchPage: View {
+    @Environment(\.ily2aTheme) private var theme
+    @State private var query = ""
+    @State private var small = "Glass"
+    @State private var large = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SearchBar("Search components", text: $query)
+            Text(query.isEmpty ? "Type to search." : "Looking for \(query).").ily2aFont(14).foregroundStyle(theme.mutedForeground)
+            SearchBar("Small search", text: $small, size: .sm)
+            SearchBar("Large search", text: $large, prompt: "Search the docs", size: .lg)
+            SearchBar("Search is off", text: .constant("")).disabled(true)
+        }
+    }
+}
+
+struct AccordionPage: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 32) {
+            Accordion(open: "yours") {
+                AccordionItem("Is the code mine?", id: "yours") { Text("Yes. It's copied into your app, and it's yours to change.") }
+                AccordionItem("Will it match my app?") { Text("Yes. It follows your theme's colours and corners, and the reader's text size.") }
+                AccordionItem("What about updates?") { Text("Add it again, and it asks before it writes over your changes.") }
+            }
+            Accordion(multiple: true) {
+                AccordionItem("How long does it take?") { Text("Two weeks.") }
+                AccordionItem("How much is it?") { Text("It depends.") }
+                AccordionItem("Can I see it first?") { Text("Not yet.") }.disabled(true)
+            }
+        }
+    }
+}
+
+struct ProgressPage: View {
+    @State private var done = 0.35
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 32) {
+            ProgressView("Exporting video", value: done)
+            Row {
+                Button("Add 25%") { done = min(1, done + 0.25) }
+                Button("Finish") { done = 1 }
+                Button("Reset") { done = 0 }
+            }
+            .buttonStyle(.ily2a(.surface))
+            ProgressView("Looking for updates")
+            ProgressView("Uploading photos", value: 0.6).ily2aError("The connection dropped. Try again.")
+        }
+        .progressViewStyle(.ily2a)
     }
 }

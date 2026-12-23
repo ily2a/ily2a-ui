@@ -193,6 +193,104 @@
       ]
     },
     {
+      "name": "swift-textarea",
+      "type": "registry:item",
+      "title": "Textarea",
+      "description": "The Input's floating label and outline, on a box that grows with what's typed.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-input.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Textarea.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Textarea.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-radio-group",
+      "type": "registry:item",
+      "title": "Radio group",
+      "description": "One choice out of a few, with a dot that pops into the one you pick.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/RadioGroup.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/RadioGroup.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-otp-input",
+      "type": "registry:item",
+      "title": "OTP input",
+      "description": "The boxes for a login code. They shake when it's wrong, and show a tick when it's right.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-spinner.json"
+      ],
+      "files": [
+        {
+          "path": "Components/OTPInput.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/OTPInput.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-search-bar",
+      "type": "registry:item",
+      "title": "Search bar",
+      "description": "A search to type in, whose glass leans in while you do. Three heights.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/SearchBar.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/SearchBar.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-accordion",
+      "type": "registry:item",
+      "title": "Accordion",
+      "description": "Rows that open and close smoothly to the height of what's in them.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Accordion.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Accordion.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-progress",
+      "type": "registry:item",
+      "title": "Progress",
+      "description": "A style for SwiftUI's ProgressView: a bar whose number turns into a tick at the end.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Progress.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Progress.swift"
+        }
+      ]
+    },
+    {
       "name": "swift-event-horizon-background",
       "type": "registry:item",
       "title": "Event horizon",

@@ -58,7 +58,7 @@ struct Input: View {
 struct FloatingField: ViewModifier {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var labelWidth: CGFloat = 0
+    @State private var labelSize = CGSize.zero
     @State private var height: CGFloat = 48
 
     let label: LocalizedStringKey
@@ -67,9 +67,12 @@ struct FloatingField: ViewModifier {
     /// Focused, or open.
     let active: Bool
     let invalid: Bool
+    /// On the first line of a tall box, instead of in its middle.
+    var restsOnTop = false
 
     private static var labelScale: CGFloat { 0.8 }
     private static var inset: CGFloat { 14 }
+    private static var above: CGFloat { 12 }
 
     private var motion: Animation? { reduceMotion ? nil : Ily2aMotion.ease }
     private var edge: Color { invalid ? theme.destructive : active ? theme.primary : theme.fieldBorder }
@@ -77,26 +80,27 @@ struct FloatingField: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, Self.inset)
-            .padding(.vertical, 12)
+            .padding(.vertical, Self.above)
             .frame(minHeight: 48)
             .background(theme.field, in: RoundedRectangle(cornerRadius: theme.radius))
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
             .overlay {
-                NotchedOutline(radius: theme.radius, start: Self.inset - 4, gap: floated ? labelWidth * Self.labelScale + 8 : 0)
+                NotchedOutline(radius: theme.radius, start: Self.inset - 4, gap: floated ? labelSize.width * Self.labelScale + 8 : 0)
                     .stroke(edge, style: StrokeStyle(lineWidth: 1, lineCap: .round))
                     .animation(motion, value: edge)
             }
-            .overlay(alignment: .leading) { floatingLabel }
+            .overlay(alignment: restsOnTop ? .topLeading : .leading) { floatingLabel }
     }
 
     private var floatingLabel: some View {
         Text(label)
             .ily2aFont(16)
             .lineLimit(1)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { labelWidth = $0 }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { labelSize = $0 }
             .foregroundStyle(invalid ? theme.destructive : active ? theme.primary : theme.mutedForeground)
             .scaleEffect(floated ? Self.labelScale : 1, anchor: .leading)
-            .offset(y: floated ? -height / 2 : 0)
+            .offset(y: floated ? (restsOnTop ? -Self.above - labelSize.height / 2 : -height / 2) : 0)
+            .padding(.top, restsOnTop ? Self.above : 0)
             .padding(.horizontal, Self.inset)
             .animation(motion, value: floated)
             .animation(motion, value: active)
