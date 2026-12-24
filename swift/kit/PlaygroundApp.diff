@@ -1,0 +1,19 @@
+diff --git a/swift/Playground/PlaygroundApp.swift b/swift/Playground/PlaygroundApp.swift
+index 8ccae41..31890bf 100644
+--- a/swift/Playground/PlaygroundApp.swift
++++ b/swift/Playground/PlaygroundApp.swift
+@@ -11,7 +11,13 @@ struct PlaygroundApp: App {
+ 
+     var body: some Scene {
+         WindowGroup {
+-            Playground(page: Page(rawValue: UserDefaults.standard.string(forKey: "page") ?? ""))
++            Group {
++                if let clip = UserDefaults.standard.string(forKey: "clip") {
++                    ThreeClipStage(clip: clip)
++                } else {
++                    Playground(page: Page(rawValue: UserDefaults.standard.string(forKey: "page") ?? ""))
++                }
++            }
+                 .toaster()
+                 .ily2aTheme(theme)
+                 .tint(theme.primary)
