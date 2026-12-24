@@ -35,6 +35,9 @@ struct StockApp: App {
     @State private var tags = ["One"]
     @State private var crop = ImageCrop()
     @State private var order = [Song(id: "One"), Song(id: "Two")]
+    @State private var time: ClockTime?
+    @State private var paint = Color.purple
+    @State private var pages = false
 
     var body: some Scene {
         WindowGroup {
@@ -105,6 +108,27 @@ struct StockApp: App {
                     PromptInput(accept: [.image], onUpload: { _, report in report(1) }) { Text("Tool") } onSend: { _, _ in }
                 }
             }
+            .sheet(isPresented: $pages) {
+                FloatingTabBar("Main", selection: $tab, items: [TabBarItem("One", icon: .plus, value: 1), TabBarItem("Two", icon: .inbox, value: 2, badge: 1)]) { page in
+                    ScrollView {
+                        TimeField("Time", selection: $time)
+                        ColorField("Paint", selection: $paint)
+                        Ily2aColorPicker("Paint", selection: $paint, presets: [ColorPreset("Purple", .purple)])
+                        DropdownMenu("More") { DropdownItem("One") {} } trigger: { Glyph.more.icon(20) }
+                        HoldButton("Hold") {}
+                        ItemGroup("Songs") { ItemRow("One").onPress {}.swipeable(trailing: [ItemAction("Add", icon: .plus) {}]).dropdownMenu { DropdownItem("Two") {} } }
+                        EmptyState("Nothing")
+                        VoiceInput(text: $name)
+                        Compare("Two") { Text("One") } after: { Text("Two") }
+                        CardStack("Songs", items: order) { Text($0.id) }
+                        Meter("Storage", value: 0.4)
+                        ChatMarker("Today")
+                        ActivityGrid("Days", days: [ActivityDay(.now, count: 2)])
+                        Text("\(page)")
+                    }
+                    .pullToRefresh {}
+                }
+            }
             .alertDialog("Sure?", isPresented: .constant(false), confirm: "Yes") {}
             .dialog("Title", isPresented: $open) { Text("Body") } footer: { Button("Done") { open = false } }
         }
@@ -113,7 +137,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input sortable-list; do
+for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input sortable-list tab-bar dropdown-menu hold-button pull-to-refresh time-field item empty voice-input compare card-stack meter marker color-field activity-grid; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort
@@ -121,5 +145,5 @@ find . -type f | sort
 
 cd ..
 xcodebuild build -quiet -project Playground.xcodeproj -target Playground -sdk iphonesimulator -configuration Debug \
-  SWIFT_VERSION=5.0 SWIFT_DEFAULT_ACTOR_ISOLATION=MainActor SWIFT_APPROACHABLE_CONCURRENCY=YES
+  SWIFT_VERSION=5.0 SWIFT_DEFAULT_ACTOR_ISOLATION=MainActor SWIFT_APPROACHABLE_CONCURRENCY=YES SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY=YES
 echo "Every item installs and builds."

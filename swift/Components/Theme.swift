@@ -30,6 +30,10 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var borderHover: Color { foreground.opacity(0.25).underIncreasedContrast(foreground.opacity(0.8)) }
     var imageOutline: Color { foreground.opacity(0.1) }
     var ctaEdge: Color { .white.opacity(0.3) }
+    /// A line or a ring drawn over any picture or colour, and the thin dark edge that keeps it visible on a light one.
+    var onPicture: Color { .white }
+    var onPictureEdge: Color { .black.opacity(0.4) }
+    var onPictureText: Color { .black }
     /// Behind initials, a file's glyph, or something that's loading.
     var quietFill: Color { foreground.opacity(0.08) }
     /// The line that joins steps, and the current slide's dot.

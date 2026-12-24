@@ -1,8 +1,8 @@
-[![ily2a/ui: buttons, dialogs, menus and moving backgrounds for your React app](src/app/opengraph-image.jpg)](https://ui.ily2a.net)
+[![ily2a/ui: animated components for React and SwiftUI](src/app/opengraph-image.jpg)](https://ui.ily2a.net)
 
 # ily2a/ui
 
-Animated React components, made by [Ily Ameur](https://ily2a.net), design engineer. They started in my portfolio. The shadcn CLI copies each one into your project as source, so it's yours to change, and it takes your theme.
+Animated components for React and SwiftUI, made by [Ily Ameur](https://ily2a.net), design engineer. They started in my portfolio. The shadcn CLI copies each one into your project as source, so it's yours to change, and it takes your theme.
 
 **[See them all live at ui.ily2a.net](https://ui.ily2a.net)**
 
@@ -29,6 +29,16 @@ npx shadcn add @ily2a/button
 Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net/r/button.json`.
 
 To update a component, add it again. The [Changelog](https://ui.ily2a.net/docs/changelog) says what changed, and what to edit when a change breaks something.
+
+### SwiftUI
+
+45 of the components also come for iPhone and iPad, in SwiftUI, for iOS 27 and up. In the folder that holds your app's Swift files:
+
+```bash
+npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json
+```
+
+There's nothing to set up first, and no Swift package. On the [docs](https://ui.ily2a.net/docs), pick SwiftUI at the top of the menu to see only those, each with a recording of it.
 
 ### With a coding agent
 
@@ -190,7 +200,7 @@ They respect reduced motion and Windows High Contrast. Vitest covers how they be
 ```bash
 npm install
 npm run dev             # http://localhost:3100
-npm run registry:build  # writes public/r/<name>.json from registry.json
+npm run registry:build  # writes public/r/<name>.json from registry.json and swift/registry.json
 ```
 
 | Script | What it does |

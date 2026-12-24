@@ -59,6 +59,7 @@ const nextConfig: NextConfig = {
       { source: '/docs.md', destination: '/md/docs' },
       { source: '/docs/:page.md', destination: '/md/docs/:page' },
       { source: '/docs/components/:page.md', destination: '/md/docs/components/:page' },
+      { source: '/docs/components/:page/swiftui.md', destination: '/md/docs/components/:page/swiftui' },
     ]
   },
 

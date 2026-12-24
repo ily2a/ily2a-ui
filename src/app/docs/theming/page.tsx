@@ -15,6 +15,7 @@ const SECTIONS: TocItem[] = [
   { id: "dark-mode", title: "Dark mode" },
   { id: "high-contrast", title: "High Contrast" },
   { id: "radius-and-fonts", title: "Radius and fonts" },
+  { id: "swiftui", title: "SwiftUI" },
 ]
 
 // Read from registry.json, so the table always matches what installs.
@@ -35,6 +36,17 @@ const CODE = {
   --border: …;
   --ring: …;
   --radius: …;
+}`,
+  swift: `import SwiftUI
+
+@main
+struct MyApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .ily2aTheme(Ily2aTheme(primary: .orange, primaryForeground: .black, radius: 12))
+        }
+    }
 }`,
   override: `:root {
   --cta-1: var(--accent);
@@ -119,6 +131,19 @@ export default function ThemingPage() {
           <li>Corners use <Code>rounded-lg</Code> and its steps, which follow your <Code>--radius</Code>.</li>
           <li>Text uses your <Code>font-sans</Code>. No font ships with a component.</li>
           <li>Sizes come from Tailwind&apos;s default scale, so nothing depends on custom type steps.</li>
+        </Bullets>
+      </Section>
+
+      <Section id="swiftui" title="SwiftUI">
+        <Lead>
+          An iPhone app has no CSS, so the colours are in <Code>Theme.swift</Code>, under shadcn&apos;s names. Set the
+          ones you want once, on your app&apos;s first view, and every component follows.
+        </Lead>
+        <CodeBlock code={CODE.swift} lang="swift" label="MyApp.swift" />
+        <Bullets>
+          <li>The colours it starts with are for a dark screen. For a light one, set your own.</li>
+          <li>With Increase Contrast on, its edges and lines get stronger by themselves.</li>
+          <li>Text uses the phone&apos;s own font, and grows with the reader&apos;s text size.</li>
         </Bullets>
       </Section>
     </DocPage>

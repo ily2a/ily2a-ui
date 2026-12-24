@@ -428,7 +428,8 @@
         "https://ui.ily2a.net/r/swift-button.json",
         "https://ui.ily2a.net/r/swift-input.json",
         "https://ui.ily2a.net/r/swift-glyph.json",
-        "https://ui.ily2a.net/r/swift-calendar.json"
+        "https://ui.ily2a.net/r/swift-calendar.json",
+        "https://ui.ily2a.net/r/swift-anchored-panel.json"
       ],
       "files": [
         {
@@ -832,6 +833,280 @@
           "path": "Components/SortableList.swift",
           "type": "registry:file",
           "target": "~/Ily2a/SortableList.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-anchored-panel",
+      "type": "registry:item",
+      "title": "Anchored panel",
+      "description": "The panel a field or a menu opens, against it.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/AnchoredPanel.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/AnchoredPanel.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-sideways-drag",
+      "type": "registry:item",
+      "title": "Sideways drag",
+      "description": "A drag that goes across, and leaves up and down to the page.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "Components/SidewaysDrag.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/SidewaysDrag.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-tab-bar",
+      "type": "registry:item",
+      "title": "Tab bar",
+      "description": "Your app's pages under a glass bar that floats over them, and makes way for the keyboard.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json"
+      ],
+      "files": [
+        {
+          "path": "Components/FloatingTabBar.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/FloatingTabBar.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-dropdown-menu",
+      "type": "registry:item",
+      "title": "Dropdown menu",
+      "description": "Actions behind a button, or behind holding something: with ticks, choices, and items that unfold.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-anchored-panel.json"
+      ],
+      "files": [
+        {
+          "path": "Components/DropdownMenu.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/DropdownMenu.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-hold-button",
+      "type": "registry:item",
+      "title": "Hold to confirm",
+      "description": "A button for what can't be undone: it fills while you hold it, and acts once it's full.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json"
+      ],
+      "files": [
+        {
+          "path": "Components/HoldButton.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/HoldButton.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-pull-to-refresh",
+      "type": "registry:item",
+      "title": "Pull to refresh",
+      "description": "A small light that stretches as you pull a page down, lets go, and breathes until it's loaded.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-button.json"
+      ],
+      "files": [
+        {
+          "path": "Components/PullToRefresh.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/PullToRefresh.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-time-field",
+      "type": "registry:item",
+      "title": "Time input",
+      "description": "The Input's box, holding a time, with wheels that open under it.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-input.json",
+        "https://ui.ily2a.net/r/swift-button.json",
+        "https://ui.ily2a.net/r/swift-anchored-panel.json"
+      ],
+      "files": [
+        {
+          "path": "Components/TimeField.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/TimeField.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-item",
+      "type": "registry:item",
+      "title": "Item",
+      "description": "A row with a picture, a title, a line of text, and actions behind a swipe.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
+      ],
+      "files": [
+        {
+          "path": "Components/ItemRow.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/ItemRow.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-empty",
+      "type": "registry:item",
+      "title": "Empty",
+      "description": "What a list shows when there's nothing in it yet, and the way to start.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json"
+      ],
+      "files": [
+        {
+          "path": "Components/EmptyState.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/EmptyState.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-voice-input",
+      "type": "registry:item",
+      "title": "Voice input",
+      "description": "Speak, and it's written down: the bars follow your voice, and the words come in over them.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-button.json"
+      ],
+      "files": [
+        {
+          "path": "Components/VoiceInput.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/VoiceInput.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-compare",
+      "type": "registry:item",
+      "title": "Compare",
+      "description": "Two pictures of the same thing, and a line you drag between them.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Compare.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Compare.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-card-stack",
+      "type": "registry:item",
+      "title": "Card stack",
+      "description": "Cards in a pile: swipe the top one away and the next comes up.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
+      ],
+      "files": [
+        {
+          "path": "Components/CardStack.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/CardStack.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-meter",
+      "type": "registry:item",
+      "title": "Meter",
+      "description": "A reading within a known range, like storage used or a quota.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Meter.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Meter.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-marker",
+      "type": "registry:item",
+      "title": "Marker",
+      "description": "A date or a short note between messages.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/ChatMarker.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/ChatMarker.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-color-field",
+      "type": "registry:item",
+      "title": "Color picker",
+      "description": "An area to drag in, its hue, and a field that reads a hex code, on the page or behind a swatch.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-input.json",
+        "https://ui.ily2a.net/r/swift-flow.json",
+        "https://ui.ily2a.net/r/swift-anchored-panel.json"
+      ],
+      "files": [
+        {
+          "path": "Components/ColorField.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/ColorField.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-activity-grid",
+      "type": "registry:item",
+      "title": "Activity grid",
+      "description": "Days as squares, a column a week, brighter the more was done.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
+      "files": [
+        {
+          "path": "Components/ActivityGrid.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/ActivityGrid.swift"
         }
       ]
     }

@@ -3,6 +3,8 @@
 import { useInView } from "motion/react"
 import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
+import { usePlatform } from "@/components/docs/use-platform"
+import { platformHref, SWIFT_PAGES } from "@/constants/swift"
 import { cn } from "@/lib/utils"
 
 const TOUCH = "not ((any-hover: hover) and (any-pointer: fine))"
@@ -468,11 +470,15 @@ export function Blueprint({ box, parts = NO_PARTS, figure, still = false, reveal
 interface BlueprintCardProps extends Omit<BlueprintProps, "footer"> {
   title: string
   note: string
+  /** The note with SwiftUI on, where the web's isn't true of it. */
+  swiftNote?: string
   href: string
 }
 
 /** A component's card in the docs: the whole of it links to its page. */
-export function BlueprintCard({ title, note, href, className, ...rest }: BlueprintCardProps) {
+export function BlueprintCard({ title, note, swiftNote = note, href, className, ...rest }: BlueprintCardProps) {
+  const [platform] = usePlatform()
+  if (platform === "swift" && !SWIFT_PAGES.includes(href)) return null
   return (
     <Blueprint
       {...rest}
@@ -480,10 +486,10 @@ export function BlueprintCard({ title, note, href, className, ...rest }: Bluepri
       footer={
         <div className="flex flex-col gap-2 p-6 pt-0">
           {/* Its ::after covers the card, under the live component. */}
-          <Link href={href} className="heading-article w-fit outline-none after:absolute after:inset-0 after:rounded-card focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring">
+          <Link href={platformHref(href, platform)} className="heading-article w-fit outline-none after:absolute after:inset-0 after:rounded-card focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {title}
           </Link>
-          <p className="text-meta font-normal leading-150 text-muted-foreground">{note}</p>
+          <p className="text-meta font-normal leading-150 text-muted-foreground">{platform === "swift" ? swiftNote : note}</p>
         </div>
       }
     />

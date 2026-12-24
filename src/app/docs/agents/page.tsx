@@ -37,6 +37,10 @@ export default function AgentsPage() {
           command, an example, a link to the props, and the CSS line to move for popups. See it on the{" "}
           <TextLink variant="content" render={<Link href="/docs/components/dialog" />}>Dialog</TextLink>.
         </Lead>
+        <Lead>
+          The SwiftUI pages have one too. It tells your agent to check your app&apos;s iOS version first, like on the{" "}
+          <TextLink variant="content" render={<Link href="/docs/components/dialog/swiftui" />}>Dialog for SwiftUI</TextLink>.
+        </Lead>
       </Section>
 
       <Section id="mcp-server" title="MCP server">
@@ -69,6 +73,7 @@ export default function AgentsPage() {
         <Bullets>
           <li>The setup, step by step.</li>
           <li>Every component: its install name, what it does, and where its docs are.</li>
+          <li>The same for SwiftUI, in its own part.</li>
           <li>House rules, like asking before they overwrite a component you changed.</li>
         </Bullets>
       </Section>

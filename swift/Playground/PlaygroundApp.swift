@@ -35,6 +35,7 @@ enum Page: String, CaseIterable, Identifiable {
     case conversation, message, prompt, attachment, shimmer, trace
     case copy, timeline, reveal, questionnaire, cropper
     case confirm, code, mention, sortable
+    case tabbar, menu, hold, pull, time, item, empty, voice, compare, stack, meter, marker, color, activity
 
     var id: Self { self }
     var title: String {
@@ -54,6 +55,15 @@ enum Page: String, CaseIterable, Identifiable {
         case .code: "Code block"
         case .mention: "Mention input"
         case .sortable: "Sortable list"
+        case .tabbar: "Tab bar"
+        case .menu: "Dropdown menu"
+        case .hold: "Hold to confirm"
+        case .pull: "Pull to refresh"
+        case .time: "Time input"
+        case .voice: "Voice input"
+        case .stack: "Card stack"
+        case .color: "Color picker"
+        case .activity: "Activity grid"
         default: rawValue.capitalized
         }
     }
@@ -100,6 +110,8 @@ struct PageView: View {
         case .accordion: sheet { AccordionPage() }
         case .progress: sheet { ProgressPage() }
         case .conversation: ConversationPage().foregroundStyle(theme.foreground).background(theme.background)
+        case .tabbar: TabBarPage().foregroundStyle(theme.foreground).background(theme.background)
+        case .pull: PullPage().foregroundStyle(theme.foreground).background(theme.background)
         default: sheet { MorePage(page: page) }
         }
     }

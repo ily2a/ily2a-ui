@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { DOCS_NAV } from "@/constants/docs"
+import { usePlatform } from "@/components/docs/use-platform"
+import { docsNav, webHref, type Platform } from "@/constants/swift"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/button/button"
 import { Tooltip } from "@/registry/tooltip/tooltip"
@@ -18,7 +19,8 @@ interface Neighbour {
 type Direction = "previous" | "next"
 
 // In the side nav's order, so a new page slots in by itself.
-const PAGES = DOCS_NAV.flatMap((group) => group.items.map(({ title, href }) => ({ title, href, group: group.title })))
+const pagesFor = (platform: Platform) => docsNav(platform).flatMap((group) => group.items.map(({ title, href }) => ({ title, href, group: group.title })))
+const PAGES = { web: pagesFor("web"), swift: pagesFor("swift") }
 
 const WORD: Record<Direction, string> = { previous: "Previous", next: "Next" }
 
@@ -35,12 +37,16 @@ const ARROW: Record<Direction, string[]> = {
 }
 
 function useNeighbours(): Partial<Record<Direction, Neighbour>> {
-  const pathname = usePathname()
-  const at = PAGES.findIndex((page) => page.href === pathname)
-  const here = PAGES[at]
+  const pathname = webHref(usePathname())
+  const [platform] = usePlatform()
+  const isHere = (page: { href: string }) => webHref(page.href) === pathname
+  // A component the SwiftUI list doesn't have keeps its place in the web's.
+  const pages = PAGES[platform].some(isHere) ? PAGES[platform] : PAGES.web
+  const at = pages.findIndex(isHere)
+  const here = pages[at]
   if (!here) return {}
-  const near = (page: (typeof PAGES)[number] | undefined) => page && { ...page, crosses: page.group !== here.group }
-  return { previous: near(PAGES[at - 1]), next: near(PAGES[at + 1]) }
+  const near = (page: (typeof PAGES.web)[number] | undefined) => page && { ...page, crosses: page.group !== here.group }
+  return { previous: near(pages[at - 1]), next: near(pages[at + 1]) }
 }
 
 /** The page before and after this one, as two arrows. The tooltip is each one's name. */
