@@ -51,7 +51,7 @@ import { HeroLead } from "@/components/home/hero-lead"
 import { SwiftLink } from "@/components/docs/swift-link"
 import { SocialLinks } from "@/components/home/social-links"
 import { GITHUB_URL } from "@/constants/docs"
-import { SWIFT_PAGES } from "@/constants/swift"
+import { SWIFT_HASH, SWIFT_PAGES } from "@/constants/swift"
 import { AGENT_PROMPT } from "@/lib/agents"
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/constants/site"
 
@@ -552,11 +552,12 @@ export default async function Home() {
 
         <section aria-labelledby="built-on" className={`${GUTTER} flex flex-col gap-8 pb-24`}>
           <h2 id="built-on" className="scroll-mt-24 heading-section text-foreground">Built on</h2>
-          <ul role="list" className="grid grid-cols-1 gap-4 tab:grid-cols-3">
+          <ul role="list" className="grid grid-cols-1 gap-4 tab:grid-cols-2">
             {[
-              { title: "UI SDK", body: "Keyboard, focus, dismissal and ARIA, tested against the WAI-ARIA patterns.", href: "https://ui-sdk.dev", link: "ui-sdk.dev" },
-              { title: "Motion", body: "The presses, lifts and glides, with reduced motion respected.", href: "https://motion.dev", link: "motion.dev" },
-              { title: "Your shadcn theme", body: "Every colour is one of your variables, light and dark.", href: "/docs/theming", link: "Theming" },
+              { title: "UI SDK", body: "On the web: keyboard, focus, dismissal and ARIA, tested against the WAI-ARIA patterns.", href: "https://ui-sdk.dev", link: "ui-sdk.dev" },
+              { title: "Motion", body: "On the web: the presses, lifts and glides, with reduced motion respected.", href: "https://motion.dev", link: "motion.dev" },
+              { title: "SwiftUI", body: "On iOS: Apple's own frameworks and nothing else, with VoiceOver and Reduce Motion respected.", href: `/docs#${SWIFT_HASH}`, link: "SwiftUI components" },
+              { title: "Your theme", body: "Your shadcn variables on the web, one Ily2aTheme on iOS. Light and dark.", href: "/docs/theming", link: "Theming" },
             ].map((item) => (
               <li key={item.title} className="flex flex-col gap-2 rounded-card border border-glass-border bg-glass-bg p-6">
                 <h3 className="heading-sub text-foreground">{item.title}</h3>

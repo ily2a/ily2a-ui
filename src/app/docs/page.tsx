@@ -39,7 +39,7 @@ export default function IntroductionPage() {
         <Bullets>
           <li>The components ily2a.net is built from, with their motion: presses, lifts, spotlights.</li>
           <li>Keyboard, focus and screen reader support from UI SDK, tested against the WAI-ARIA patterns.</li>
-          <li>Your colours, not ours. Every component reads your shadcn theme, light and dark.</li>
+          <li>Your colours, not ours. Every component reads your shadcn theme, or your Ily2aTheme in SwiftUI, light and dark.</li>
           <li>SwiftUI versions of many of them, and a few made only for iPhone and iPad. Pick SwiftUI at the top of the menu.</li>
           <li>Source you own. Nothing to update behind your back, no package to lock you in.</li>
         </Bullets>
@@ -62,9 +62,10 @@ export default function IntroductionPage() {
 
       <Section id="built-on" title="Built on">
         <Bullets>
-          <li><span className="text-foreground">UI SDK</span> for behaviour: keyboard, focus, dismissal, ARIA.</li>
-          <li><span className="text-foreground">Motion</span> for animation.</li>
-          <li><span className="text-foreground">Tailwind CSS 4</span> for styling, through your theme&apos;s variables.</li>
+          <li><span className="text-foreground">UI SDK</span> for behaviour on the web: keyboard, focus, dismissal, ARIA.</li>
+          <li><span className="text-foreground">Motion</span> for animation on the web.</li>
+          <li><span className="text-foreground">Tailwind CSS 4</span> for styling on the web, through your theme&apos;s variables.</li>
+          <li><span className="text-foreground">SwiftUI</span> for all of it on iOS, with Apple&apos;s own frameworks and nothing else.</li>
           <li><span className="text-foreground">The shadcn CLI</span> to install. No CLI of our own, no npm package.</li>
         </Bullets>
       </Section>
