@@ -36,7 +36,7 @@ struct ContentView: View {
           file: "Stay.swift",
           code: `@State private var stay: ClosedRange<Date>?
 
-DateField("Your stay", range: $stay, in: .now....distantFuture, presets: [
+DateField("Your stay", range: $stay, in: Date.now...Date.distantFuture, presets: [
     DatePreset("This weekend", value: friday...sunday),
 ])`,
         },
@@ -46,7 +46,7 @@ DateField("Your stay", range: $stay, in: .now....distantFuture, presets: [
           file: "Birthday.swift",
           code: `@State private var birthday: Date?
 
-DateField("Birthday", selection: $birthday, in: .distantPast....now, monthPicker: true)`,
+DateField("Birthday", selection: $birthday, in: Date.distantPast...Date.now, monthPicker: true)`,
         },
       ]}
       props={[

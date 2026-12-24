@@ -53,7 +53,7 @@ Ily2aCalendar(selection: $shifts)`,
           code: `@State private var birthday: Date?
 
 Ily2aCalendar(
-    selection: $birthday, in: .distantPast....now, monthPicker: true,
+    selection: $birthday, in: Date.distantPast...Date.now, monthPicker: true,
     isUnavailable: { Calendar.current.isDateInWeekend($0) }
 )`,
         },
