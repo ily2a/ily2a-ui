@@ -5,6 +5,7 @@ import { Bullets, Code, DocPage, Lead, Section, Step, Steps } from "@/components
 import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
 import { TextLink } from "@/registry/text-link/text-link"
 import { REGISTRY_URL } from "@/constants/site"
+import { SWIFT_COMPONENTS, swiftInstall } from "@/lib/swift"
 
 const DESCRIPTION = "Point the shadcn CLI at the @ily2a registry once, then add components by name."
 
@@ -14,6 +15,7 @@ const SECTIONS: TocItem[] = [
   { id: "requirements", title: "Requirements" },
   { id: "setup", title: "Setup" },
   { id: "without-the-namespace", title: "Without the namespace" },
+  { id: "swiftui", title: "SwiftUI" },
   { id: "updating", title: "Updating" },
 ]
 
@@ -29,6 +31,14 @@ const CODE = {
 
 export default function Page() {
   return <Button>Get started</Button>
+}`,
+  swift: `import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Button("Get started") { print("Hello") }
+            .buttonStyle(.ily2a)
+    }
 }`,
   url: `npx shadcn add ${REGISTRY_URL}/button.json`,
 }
@@ -88,6 +98,21 @@ export default function InstallationPage() {
           Components built on the Button (back to top, booking, contact and copy buttons) bring it along through the
           @ily2a namespace, so add step 2 for those.
         </Lead>
+      </Section>
+
+      <Section id="swiftui" title="SwiftUI">
+        <Lead>
+          {SWIFT_COMPONENTS.length} components also come for iPhone and iPad, in SwiftUI. Pick SwiftUI at the top of the
+          menu to see only those. They need iOS 27, and Node on your Mac to run the command. There&apos;s no
+          components.json to set up, and no Swift package.
+        </Lead>
+        <Lead>In Terminal, go to the folder that holds your app&apos;s Swift files, and add one by its address.</Lead>
+        <CodeBlock code={swiftInstall("swift-button")} lang="bash" label="Terminal" />
+        <Lead>
+          The files land in <Code>Ily2a</Code>, in that folder. A project made with Xcode 16 or later picks them up by
+          itself. In an older one, add them to your target.
+        </Lead>
+        <CodeBlock code={CODE.swift} lang="swift" label="ContentView.swift" />
       </Section>
 
       <Section id="updating" title="Updating">

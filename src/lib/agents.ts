@@ -1,5 +1,6 @@
 import { COMPONENT_GROUPS, DOCS_PARTS, GITHUB_URL } from "@/constants/docs"
 import { REGISTRY_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants/site"
+import { swiftInstall, swiftList } from "@/lib/swift"
 import registry from "../../registry.json"
 
 type Item = (typeof registry.items)[number]
@@ -68,6 +69,8 @@ export function llmsText() {
 
 The shadcn CLI copies each component into the app as source, under \`components/ily2a\`. There is no npm package. The components read the app's own shadcn theme, so they need no colours from you.
 
+This page is about React first. For an iPhone or iPad app in SwiftUI, go to [SwiftUI](#swiftui): the steps below aren't for it.
+
 ## Set it up
 
 Run these from the app's root.
@@ -116,5 +119,22 @@ Every docs page comes as Markdown too: add \`.md\` to its address, as the links 
 ## Components
 
 ${componentList()}
+
+## SwiftUI
+
+Some components also come as SwiftUI source, for iOS 27 and up. It needs no \`components.json\`, no shadcn setup, and no Swift package.
+
+1. Check the app's minimum iOS version. If it's lower than 27, stop and tell the user: don't raise it on your own.
+2. In the folder that holds the app's Swift files, add only what the user asked for, by its whole address:
+
+   \`\`\`bash
+   ${swiftInstall("swift-button")} --yes
+   \`\`\`
+
+3. The files land in \`Ily2a/\`, in that folder. If the Xcode project doesn't pick up new files from its folders by itself, add them to the app's target.
+4. To change the colours or the corners, set \`.ily2aTheme(Ily2aTheme(primary: …, primaryForeground: …))\` on the app's first view, not in the component.
+5. Read a component's page below before you use it. Its options aren't always the web's.
+
+${swiftList()}
 `
 }

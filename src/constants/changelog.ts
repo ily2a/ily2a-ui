@@ -20,6 +20,12 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-24",
+    added: [
+      "SwiftUI: 45 of the components for iPhone and iPad, for iOS 27 and up. They install with the same shadcn CLI, by address, like `npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json`. Pick SwiftUI at the top of the docs' menu to see them. Nothing changes in the React ones.",
+    ],
+  },
+  {
     date: "2026-12-23",
     added: [
       "Sortable list: a list you put in order, by dragging an item or with the keyboard. The others glide out of its way, and screen readers hear each step.",

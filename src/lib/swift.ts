@@ -1,5 +1,6 @@
 import { GITHUB_URL } from "@/constants/docs"
 import { REGISTRY_URL, SITE_NAME, SITE_URL } from "@/constants/site"
+import { swiftHref } from "@/constants/swift"
 import registry from "../../swift/registry.json"
 
 type Item = (typeof registry.items)[number] & { registryDependencies?: string[] }
@@ -29,6 +30,25 @@ export function swiftFiles(name: string) {
 
 /** No components.json in an Xcode project, so the whole address. */
 export const swiftInstall = (name: string) => `npx shadcn@latest add ${REGISTRY_URL}/${name}.json`
+
+/** Parts people don't add by name: the components bring them. */
+const PARTS = ["swift-theme", "swift-glyph", "swift-flow", "swift-chat-light"]
+
+export const SWIFT_COMPONENTS = ITEMS.filter(({ name }) => !PARTS.includes(name))
+
+/** Where an item is documented: on its own page, or on the one it shares. */
+const SHARED: Record<string, string> = {
+  "swift-copy-button": "/docs/components/button",
+  "swift-date-field": "/docs/components/date-picker",
+  "swift-skeleton": "/docs/components/loading",
+  "swift-spinner": "/docs/components/loading",
+}
+
+export const swiftPage = (name: string) => SHARED[name] ?? `/docs/components/${name.replace("swift-", "")}`
+
+/** The SwiftUI components, for /llms.txt. */
+export const swiftList = () =>
+  SWIFT_COMPONENTS.map(({ name, title, description }) => `- [${title}](${SITE_URL}${swiftHref(swiftPage(name))}.md): \`${name}\`. ${description}`).join("\n")
 
 /** What a SwiftUI page's Agents tab shows. */
 export function swiftPrompt(name: string, usage: string, page: string) {

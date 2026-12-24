@@ -8,14 +8,14 @@
   },
   "scripts": {
     "dev": "next dev -p 3100",
-    "build": "shadcn build && next build",
+    "build": "npm run registry:build && next build",
     "start": "next start -p 3100",
     "lint": "eslint",
     "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "drift": "vitest run src/constants/__tests__/drift.test.ts",
-    "registry:build": "shadcn build",
+    "registry:build": "shadcn build registry.json --cwd swift --output ../public/r && shadcn build",
     "a11y": "playwright test",
     "test:install": "node scripts/install-test.mjs"
   },

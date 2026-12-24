@@ -30,6 +30,16 @@ Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net
 
 To update a component, add it again. The [Changelog](https://ui.ily2a.net/docs/changelog) says what changed, and what to edit when a change breaks something.
 
+### SwiftUI
+
+45 of the components also come for iPhone and iPad, in SwiftUI, for iOS 27 and up. In the folder that holds your app's Swift files:
+
+```bash
+npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json
+```
+
+There's nothing to set up first, and no Swift package. On the [docs](https://ui.ily2a.net/docs), pick SwiftUI at the top of the menu to see only those, each with a recording of it.
+
 ### With a coding agent
 
 Paste this to Claude Code, Grok Build, Codex, or any agent that can open a web page and run commands:
@@ -190,7 +200,7 @@ They respect reduced motion and Windows High Contrast. Vitest covers how they be
 ```bash
 npm install
 npm run dev             # http://localhost:3100
-npm run registry:build  # writes public/r/<name>.json from registry.json
+npm run registry:build  # writes public/r/<name>.json from registry.json and swift/registry.json
 ```
 
 | Script | What it does |
