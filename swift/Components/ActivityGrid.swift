@@ -26,7 +26,7 @@ struct ActivityGrid: View {
     /// - Parameters:
     ///   - label: Names it, over the grid.
     ///   - days: One for each day, in any order. A day that isn't there counts as none.
-    ///   - count: Says a number in words: `{ "\($0) workouts" }`.
+    ///   - count: Says a number in words: `{ $0 == 1 ? "1 workout" : "\($0) workouts" }`.
     init(_ label: LocalizedStringKey, days: [ActivityDay], count: @escaping (Int) -> String = { $0.formatted() }) {
         self.label = label
         self.days = days

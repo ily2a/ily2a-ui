@@ -256,6 +256,8 @@ struct QuoteCard: View {
         }
         .padding(24)
         .frame(minHeight: 180)
+        // No taller than that, whatever room there is.
+        .fixedSize(horizontal: false, vertical: true)
         .background(theme.card, in: RoundedRectangle(cornerRadius: theme.radius * 1.5))
         .overlay { RoundedRectangle(cornerRadius: theme.radius * 1.5).strokeBorder(theme.border) }
     }
@@ -332,7 +334,7 @@ struct ActivityPage: View {
     }()
 
     var body: some View {
-        ActivityGrid("Contributions", days: Self.days) { "\($0) contributions" }
+        ActivityGrid("Contributions", days: Self.days) { $0 == 1 ? "1 contribution" : "\($0) contributions" }
             .padding(20)
             .background(theme.card, in: RoundedRectangle(cornerRadius: theme.radius * 1.5))
     }

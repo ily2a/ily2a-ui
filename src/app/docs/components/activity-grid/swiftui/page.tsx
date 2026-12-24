@@ -16,14 +16,14 @@ export default function ActivityGridSwiftPage() {
       clip={{ name: "activity-grid", label: "Three squares are tapped in turn. A ring marks each one, and the line above says its day and its count. A last tap takes the ring off, and the total is back.", width: 1206, height: 880 }}
       clipCode={`let days = (0..<100).map { ActivityDay(.now.addingTimeInterval(Double(-$0) * 86_400), count: $0 % 5) }
 
-ActivityGrid("Contributions", days: days) { "\\($0) contributions" }`}
+ActivityGrid("Contributions", days: days) { $0 == 1 ? "1 contribution" : "\\($0) contributions" }`}
       usage={`import SwiftUI
 
 struct ContentView: View {
     let days = [ActivityDay(.now, count: 3)]
 
     var body: some View {
-        ActivityGrid("Workouts", days: days) { "\\($0) workouts" }
+        ActivityGrid("Workouts", days: days) { $0 == 1 ? "1 workout" : "\\($0) workouts" }
     }
 }`}
       propsLead="It scrolls sideways when the weeks don't fit, and opens on the latest one. A day you leave out counts as none."

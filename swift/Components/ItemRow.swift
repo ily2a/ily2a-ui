@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Something to do with a row, behind a swipe.
 struct ItemAction {
-    enum Tone { case quiet, primary, destructive }
+    nonisolated enum Tone: Sendable { case quiet, primary, destructive }
 
     fileprivate let title: LocalizedStringKey
     fileprivate let icon: Glyph

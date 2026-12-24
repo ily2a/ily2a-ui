@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Which way a card went.
-enum CardSide { case left, right }
+nonisolated enum CardSide: Sendable { case left, right }
 
 /// Cards in a pile. Swipe the top one away and the next comes up; round and round, or until there are none.
 ///

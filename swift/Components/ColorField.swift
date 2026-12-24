@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A colour to pick in one press, with a name for VoiceOver.
-struct ColorPreset {
+nonisolated struct ColorPreset {
     fileprivate let name: LocalizedStringKey
     fileprivate let color: Color
 

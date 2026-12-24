@@ -2,7 +2,7 @@ import Combine
 import SwiftUI
 
 /// One page of a FloatingTabBar.
-struct TabBarItem<Value: Hashable> {
+nonisolated struct TabBarItem<Value: Hashable> {
     fileprivate let title: LocalizedStringKey
     fileprivate let icon: Glyph
     fileprivate let value: Value
