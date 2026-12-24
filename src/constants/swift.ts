@@ -1,7 +1,51 @@
 import { DOCS_NAV } from "@/constants/docs"
 
 /** The components with a SwiftUI version: the web page's address, and that page's own with /swiftui after it. */
-export const SWIFT_PAGES = ["/docs/components/button"]
+export const SWIFT_PAGES = [
+  "/docs/components/accordion",
+  "/docs/components/alert",
+  "/docs/components/alert-dialog",
+  "/docs/components/attachment",
+  "/docs/components/avatar",
+  "/docs/components/badge",
+  "/docs/components/button",
+  "/docs/components/calendar",
+  "/docs/components/carousel",
+  "/docs/components/checkbox",
+  "/docs/components/code-block",
+  "/docs/components/combobox",
+  "/docs/components/conversation",
+  "/docs/components/date-picker",
+  "/docs/components/dialog",
+  "/docs/components/image-cropper",
+  "/docs/components/image-zoom",
+  "/docs/components/input",
+  "/docs/components/loading",
+  "/docs/components/mention-input",
+  "/docs/components/message",
+  "/docs/components/number-input",
+  "/docs/components/otp-input",
+  "/docs/components/progress",
+  "/docs/components/prompt-input",
+  "/docs/components/questionnaire",
+  "/docs/components/radio-group",
+  "/docs/components/rating",
+  "/docs/components/search-bar",
+  "/docs/components/select",
+  "/docs/components/shimmer",
+  "/docs/components/slider",
+  "/docs/components/sortable-list",
+  "/docs/components/steps",
+  "/docs/components/switch",
+  "/docs/components/tabs",
+  "/docs/components/tag-input",
+  "/docs/components/text-reveal",
+  "/docs/components/textarea",
+  "/docs/components/timeline",
+  "/docs/components/toast",
+  "/docs/components/toggle",
+  "/docs/components/trace",
+]
 
 export type Platform = "web" | "swift"
 

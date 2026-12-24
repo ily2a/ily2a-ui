@@ -150,6 +150,7 @@ const CARDS: Record<string, Card> = {
   },
   "Search bar": {
     note: "Type in it, or open a command menu with it. Three heights.",
+    swiftNote: "A search whose glass leans in while you type. Three heights.",
     preview: <SearchBar label="Search" className="max-w-90" />,
     box: "div",
     wide: true,
@@ -176,6 +177,7 @@ const CARDS: Record<string, Card> = {
   },
   "Mention input": {
     note: "Type @ for people or / for a command, and your pick lands as a chip in the text.",
+    swiftNote: "Type @ for people or / for a command, and your pick lands in the text in one piece.",
     preview: <MentionInputDemo />,
     box: "[data-slot=token-input-editor]",
   },
@@ -191,11 +193,13 @@ const CARDS: Record<string, Card> = {
   },
   "Image cropper": {
     note: "Drag the part to keep. Turn the photo, and the crop turns with it.",
+    swiftNote: "A frame that holds still, and a photo you move, pinch, turn, and flip under it.",
     preview: <CropperDemo />,
     box: "[data-slot=image-cropper-viewport]",
   },
   "Date picker": {
     note: "A field you type a date in, with a calendar to pick it from. One date, or a start and an end.",
+    swiftNote: "A field with a calendar that opens under it. One date, or a start and an end.",
     preview: <DatePickerDemo />,
     box: "input",
   },
@@ -284,6 +288,7 @@ const CARDS: Record<string, Card> = {
   },
   Rating: {
     note: "Stars that draw as you point, and fill when you pick.",
+    swiftNote: "Stars that draw as your finger passes, and fill when you let go.",
     preview: <Rating label="How was it?" defaultValue={3} />,
     parts: { star: "[data-slot=rating-item]" },
   },
@@ -332,6 +337,7 @@ const CARDS: Record<string, Card> = {
   },
   Steps: {
     note: "Numbered steps joined by a line, which fills as each one is done. Down or across, and in a Stepper, buttons you move between.",
+    swiftNote: "Numbered steps joined by a line, which fills as each one is done. And a task split into steps, with Back and Next.",
     preview: (
       <Steps aria-label="Setting up" className="w-full max-w-60">
         <Step title="Create your workspace" status="complete" />
@@ -343,6 +349,7 @@ const CARDS: Record<string, Card> = {
   },
   Timeline: {
     note: "What happened and when, down or across: a changelog, a CV, a project's milestones.",
+    swiftNote: "What happened and when: a changelog, a CV, a project's milestones.",
     preview: (
       <Timeline aria-label="Launch" className="w-full max-w-60">
         <TimelineItem value="brief" status="complete">
@@ -447,6 +454,7 @@ const CARDS: Record<string, Card> = {
   },
   Avatar: {
     note: "A picture or initials, and a row that steps aside for the one you point at.",
+    swiftNote: "A picture or initials, alone or in a row that overlaps.",
     preview: <TeamDemo />,
     parts: { face: "[data-slot=avatar]" },
   },
@@ -519,6 +527,7 @@ const CARDS: Record<string, Card> = {
   },
   "Sortable list": {
     note: "A list you put in order: drag an item, or move it with the keys. The others glide out of its way.",
+    swiftNote: "A list you put in order: drag a row by its grip, or hold it. The others glide out of its way.",
     preview: <SortableListDemo />,
     box: "[data-slot=sortable-list-item]",
   },
@@ -676,6 +685,7 @@ const CARDS: Record<string, Card> = {
   },
   "Text reveal": {
     note: "A heading that comes in word by word, behind a small light.",
+    swiftNote: "A heading that comes in letter by letter, behind a small light.",
     preview: <RevealDemo />,
   },
   "Smooth cursor": {

@@ -1,13 +1,33 @@
 import type { ReactNode } from "react"
-import { Clip } from "@/components/docs/clip"
+import { Clip, type ClipProps } from "@/components/docs/clip"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Tags } from "@/components/docs/component-page"
-import { Bullets, Code, DocPage, Lead, Section } from "@/components/docs/doc-page"
+import { Bullets, Code, DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { PropsTable, type PropRow } from "@/components/docs/props-table"
 import { swiftHref } from "@/constants/swift"
 import { swiftFiles, swiftInstall, swiftPrompt } from "@/lib/swift"
 import { TextLink } from "@/registry/text-link/text-link"
+
+interface Example {
+  title: string
+  lead?: ReactNode
+  code: string
+  file: string
+}
+
+/** Another component on the same page, like the Copy button on Button's: its own item, and a section with all of it. */
+interface Part {
+  id: string
+  title: string
+  item: string
+  lead: ReactNode
+  clip: ClipProps
+  code: string
+  examples?: Example[]
+  props: PropRow[]
+  propsLead?: ReactNode
+}
 
 interface SwiftPageProps {
   /** The item in swift/registry.json. */
@@ -17,20 +37,40 @@ interface SwiftPageProps {
   title: string
   description: string
   /** The recording, what it shows, and the code that makes what's in it. */
-  clip: { name: string; label: string; width: number; height: number }
+  clip: ClipProps
   clipCode: string
   usage: string
-  /** Subsections. */
-  examples?: ReactNode
+  examples?: Example[]
   props: PropRow[]
   propsLead?: ReactNode
   /** What isn't as on the web, as <li>. */
   differences: ReactNode
   a11y: ReactNode
+  more?: Part[]
+}
+
+const Examples = ({ list }: { list: Example[] }) =>
+  list.map(({ title, lead, code, file }) => (
+    <Subsection key={title} title={title} lead={lead}>
+      <CodeBlock code={code} lang="swift" label={file} />
+    </Subsection>
+  ))
+
+function Recording({ title, clip, code, prompt }: { title: string; clip: ClipProps; code: string; prompt: string }) {
+  return (
+    <Preview
+      label={`${title} preview`}
+      className="bg-background px-4 pt-8 pb-2"
+      code={<CodeBlock code={code} lang="swift" label="Example.swift" />}
+      agents={<CodeBlock code={prompt} lang="text" label="Prompt" copyLabel="Copy for agents" />}
+    >
+      <Clip {...clip} />
+    </Preview>
+  )
 }
 
 /** A component's SwiftUI page: the same parts for each, so only what's its own is written there. */
-export function SwiftPage({ item, web, title, description, clip, clipCode, usage, examples, props, propsLead, differences, a11y }: SwiftPageProps) {
+export function SwiftPage({ item, web, title, description, clip, clipCode, usage, examples, props, propsLead, differences, a11y, more = [] }: SwiftPageProps) {
   const files = swiftFiles(item)
   return (
     <DocPage
@@ -43,19 +83,13 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
         { id: "usage", title: "Usage" },
         ...(examples ? [{ id: "examples", title: "Examples" }] : []),
         { id: "api-reference", title: "API reference" },
+        ...more.map(({ id, title }) => ({ id, title })),
         { id: "differences", title: "Different from the web" },
         { id: "accessibility", title: "Accessibility" },
       ]}
       intro={<Tags tags={["SwiftUI", "iOS 27", "shadcn registry"]} />}
     >
-      <Preview
-        label={`${title} preview`}
-        className="bg-background px-4 pt-8 pb-2"
-        code={<CodeBlock code={clipCode} lang="swift" label="Example.swift" />}
-        agents={<CodeBlock code={swiftPrompt(item, usage, swiftHref(web))} lang="text" label="Prompt" copyLabel="Copy for agents" />}
-      >
-        <Clip {...clip} />
-      </Preview>
+      <Recording title={title} clip={clip} code={clipCode} prompt={swiftPrompt(item, usage, swiftHref(web))} />
 
       <Section id="installation" title="Installation">
         <Lead>
@@ -81,7 +115,7 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
         <CodeBlock code={usage} lang="swift" label="ContentView.swift" />
       </Section>
 
-      {examples && <Section id="examples" title="Examples">{examples}</Section>}
+      {examples && <Section id="examples" title="Examples"><Examples list={examples} /></Section>}
 
       <Section id="api-reference" title="API reference">
         {propsLead && <Lead>{propsLead}</Lead>}
@@ -93,6 +127,17 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
           </Lead>
         )}
       </Section>
+
+      {more.map((part) => (
+        <Section key={part.id} id={part.id} title={part.title}>
+          <Lead>{part.lead}</Lead>
+          <Recording title={part.title} clip={part.clip} code={part.code} prompt={swiftPrompt(part.item, part.code, swiftHref(web))} />
+          <CodeBlock code={swiftInstall(part.item)} lang="bash" label="Terminal" />
+          {part.examples && <Examples list={part.examples} />}
+          {part.propsLead && <Lead>{part.propsLead}</Lead>}
+          <PropsTable rows={part.props} />
+        </Section>
+      ))}
 
       <Section id="differences" title="Different from the web">
         <Bullets>{differences}</Bullets>

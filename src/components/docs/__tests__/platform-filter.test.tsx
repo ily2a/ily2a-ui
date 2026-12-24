@@ -31,7 +31,7 @@ describe("the docs' platform filter", () => {
     expect(listed()).toEqual(all("web"))
     fireEvent.click(option("SwiftUI"))
     expect(option("SwiftUI").getAttribute("aria-pressed")).toBe("true")
-    expect(listed().filter((href) => href?.startsWith("/docs/components/"))).toEqual(SWIFT_PAGES.map(swiftHref))
+    expect(listed().filter((href) => href?.startsWith("/docs/components/")).toSorted()).toEqual(SWIFT_PAGES.map(swiftHref).toSorted())
     expect(listed()).toContain("/docs/installation")
     expect(at.push).not.toHaveBeenCalled()
   })
