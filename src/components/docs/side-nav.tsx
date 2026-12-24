@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { DOCS_NAV } from "@/constants/docs"
 import { webHref } from "@/constants/swift"
-import { cn } from "@/lib/utils"
 
 export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   // A SwiftUI page is its component's, in the menu.
@@ -33,11 +32,8 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
                   href={href}
                   onClick={onNavigate}
                   aria-current={pathname === href ? "page" : undefined}
-                  className={cn(
-                    "block border-l py-1.25 pl-3 text-toc",
-                    "border-glass-border text-muted-foreground transition-colors mouse:hover:text-foreground",
-                    "aria-[current=page]:border-border-hover aria-[current=page]:text-foreground forced-colors:aria-[current=page]:border-[Highlight]",
-                  )}
+                  // No cn: it takes text-toc for a colour, and drops it.
+                  className="block border-l border-glass-border py-1.25 pl-3 text-toc text-muted-foreground transition-colors mouse:hover:text-foreground aria-[current=page]:border-border-hover aria-[current=page]:text-foreground forced-colors:aria-[current=page]:border-[Highlight]"
                 >
                   {title}
                 </Link>

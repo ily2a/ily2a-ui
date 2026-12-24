@@ -139,7 +139,7 @@ private struct ButtonFace: View {
             .multilineTextAlignment(.center)
             .opacity(spinning ? 0 : 1)
             .overlay {
-                if spinning { Spinner(size: size.isSmall ? 16 : 20) }
+                if spinning { Spinner(size: size.isSmall ? 16 : 20, hasTrack: false) }
             }
             .ily2aFont(size.isSmall ? 14 : 16, weight: .bold)
             .tracking(-0.16)

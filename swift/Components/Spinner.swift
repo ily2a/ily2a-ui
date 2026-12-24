@@ -3,6 +3,7 @@ import SwiftUI
 /// A ring that spins, fills with your progress, and ends as a tick, in the colour of the text around it.
 /// It keeps turning under Reduce Motion, so it never looks stuck.
 struct Spinner: View {
+    @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var size: CGFloat = 20
@@ -12,31 +13,32 @@ struct Spinner: View {
     var done = false
     /// What VoiceOver says, like "Uploading". Leave it out when the text beside it already says so.
     var label: LocalizedStringKey?
+    /// The quiet ring under it. A button leaves it out: its grey wouldn't show on every fill.
+    var hasTrack = true
 
-    private var part: Double { done ? 1 : min(1, max(0, progress ?? 0)) }
-    private var line: StrokeStyle { StrokeStyle(lineWidth: size * 2.5 / 24, lineCap: .round) }
+    private var spins: Bool { progress == nil && !done }
+    /// How much of the ring is drawn. With no progress to show, its head.
+    private var part: Double { done ? 1 : progress.map { min(1, max(0, $0)) } ?? 0.25 }
 
     var body: some View {
         ZStack {
-            if progress == nil, !done {
-                TimelineView(.animation) { context in
-                    ring(0.25)
-                        .rotationEffect(.degrees(context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1) * 360))
-                }
-            } else {
+            TimelineView(.animation(paused: !spins)) { context in
                 ZStack {
-                    ring(1).opacity(0.2)
-                    // A round cap draws a dot even at zero.
-                    ring(part).rotationEffect(.degrees(-90)).opacity(part > 0 ? 1 : 0)
+                    if hasTrack { ring(1).foregroundStyle(theme.spinnerTrack) }
+                    ring(part)
+                        .animation(reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.3), value: part)
+                        // A round cap draws a dot even at zero.
+                        .opacity(part > 0 ? 1 : 0)
+                        .rotationEffect(.degrees((spins ? context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1) * 360 : 0) - 90))
                 }
-                .animation(reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.3), value: part)
-                .opacity(done ? 0 : 1)
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.15).delay(done ? 0.1 : 0), value: done)
             }
+            // The ring closes, then the tick draws as it fades.
+            .opacity(done ? 0 : 1)
+            .animation(reduceMotion ? nil : done ? .easeOut(duration: 0.2).delay(0.25) : .easeOut(duration: 0.15), value: done)
             SpinnerTick()
                 .trim(from: 0, to: done ? 1 : 0)
                 .stroke(style: StrokeStyle(lineWidth: size * 2.25 / 24, lineCap: .round, lineJoin: .round))
-                .animation(reduceMotion || !done ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.32).delay(0.1), value: done)
+                .animation(reduceMotion || !done ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.32).delay(0.35), value: done)
                 .opacity(done ? 1 : 0)
         }
         .frame(width: size, height: size)
@@ -48,7 +50,7 @@ struct Spinner: View {
     }
 
     private func ring(_ part: Double) -> some View {
-        Circle().trim(from: 0, to: part).stroke(style: line).padding(size * 1.25 / 24)
+        Circle().trim(from: 0, to: part).stroke(style: StrokeStyle(lineWidth: size * 2.5 / 24, lineCap: .round)).padding(size * 1.25 / 24)
     }
 }
 

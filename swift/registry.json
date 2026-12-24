@@ -21,6 +21,9 @@
       "type": "registry:item",
       "title": "Spinner",
       "description": "A ring that spins, fills with your progress, and ends as a tick.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json"
+      ],
       "files": [
         {
           "path": "Components/Spinner.swift",
