@@ -718,7 +718,7 @@ const CARDS: Record<string, Card> = {
   },
   "Voice input": {
     note: "Speak, and the words come in over bars that follow your voice.",
-    preview: <Recorded name="voice-input" height={640} />,
+    preview: <Recorded name="voice-input" height={486} />,
     box: "img",
   },
   "Tab bar": {
@@ -733,7 +733,7 @@ const CARDS: Record<string, Card> = {
   },
   Compare: {
     note: "Two pictures, and a line you drag between them.",
-    preview: <Recorded name="compare" height={860} />,
+    preview: <Recorded name="compare" height={846} />,
     box: "img",
   },
   "Card stack": {

@@ -13,7 +13,7 @@ export default function VoiceInputSwiftPage() {
       web="/docs/components/voice-input"
       title="Voice input"
       description={DESCRIPTION}
-      clip={{ name: "voice-input", label: "A tap on the microphone starts it. The bars run by and the words come in over them, a scripted voice here. The tick ends it, and what was said shows under it.", width: 1206, height: 640 }}
+      clip={{ name: "voice-input", label: "A tap on the microphone starts it. The bars run by and the words come in over them, a scripted voice here. The tick ends it, and what was said shows under it.", width: 1206, height: 486 }}
       clipCode={`@State private var note = ""
 
 VoiceInput(text: $note)

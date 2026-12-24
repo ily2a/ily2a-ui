@@ -13,7 +13,7 @@ export default function CompareSwiftPage() {
       web="/docs/components/compare"
       title="Compare"
       description={DESCRIPTION}
-      clip={{ name: "compare", label: "The line between a grey picture and the same one in colour is dragged left, then right, then back to the middle.", width: 1206, height: 860 }}
+      clip={{ name: "compare", label: "The line between a grey picture and the same one in colour is dragged left, then right, then back to the middle.", width: 1206, height: 846 }}
       clipCode={`Compare("The hills, in grey and in colour") {
     Photo().saturation(0)
 } after: {

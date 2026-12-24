@@ -14,7 +14,7 @@ export default function TimeInputSwiftPage() {
       web="/docs/components/time-input"
       title="Time input"
       description={DESCRIPTION}
-      clip={{ name: "time-input", label: "Starts at opens its wheels. They turn to 10:30, and Done closes them. Then Morning, from the shortcuts, puts 9:00 back.", width: 1206, height: 1184 }}
+      clip={{ name: "time-input", label: "Starts at opens its wheels. They turn to 10:30, and Done closes them. Then Morning, from the shortcuts, puts 9:00 back.", width: 1206, height: 1108 }}
       clipCode={`@State private var start: ClockTime? = ClockTime(9)
 
 TimeField("Starts at", selection: $start, step: 15, presets: [

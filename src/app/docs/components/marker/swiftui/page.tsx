@@ -13,7 +13,7 @@ export default function MarkerSwiftPage() {
       web="/docs/components/marker"
       title="Marker"
       description={DESCRIPTION}
-      clip={{ name: "marker", label: "Today, between two thin lines, over a question and its answer. Under them, a longer note about who joined.", width: 1206, height: 860, still: true }}
+      clip={{ name: "marker", label: "Today, between two thin lines, over a question and its answer. Under them, a longer note about who joined.", width: 1206, height: 730, still: true }}
       clipCode={`ChatMarker("Today")
 Message("Does it follow my theme?", from: .user)
 Message("Yes. It reads your colours.", from: .assistant)

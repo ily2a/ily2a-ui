@@ -14,7 +14,7 @@ export default function ColorPickerSwiftPage() {
       web="/docs/components/color-picker"
       title="Color picker"
       description={DESCRIPTION}
-      clip={{ name: "color-picker", label: "The thumb is dragged across the area and swells into a drop of its colour. The hue is dragged next, with its number in the thumb. Then three presets are tapped, back to the first.", width: 1206, height: 1200 }}
+      clip={{ name: "color-picker", label: "The thumb is dragged across the area and swells into a drop of its colour. The hue is dragged next, with its number in the thumb. Then three presets are tapped, back to the first.", width: 1206, height: 1170 }}
       clipCode={`@State private var brand = Color(red: 0.7, green: 0.68, blue: 0.78)
 
 Ily2aColorPicker("Brand color", selection: $brand, presets: [

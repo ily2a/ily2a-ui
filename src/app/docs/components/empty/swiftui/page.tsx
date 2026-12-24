@@ -14,7 +14,7 @@ export default function EmptySwiftPage() {
       web="/docs/components/empty"
       title="Empty"
       description={DESCRIPTION}
-      clip={{ name: "empty", label: "An inbox icon over No messages yet, a line that says where they'll land, and a button to write one.", width: 1206, height: 800, still: true }}
+      clip={{ name: "empty", label: "An inbox icon over No messages yet, a line that says where they'll land, and a button to write one.", width: 1206, height: 666, still: true }}
       clipCode={`EmptyState("No messages yet", icon: .inbox) {
     Text("When someone writes to you, it lands here.")
 } action: {

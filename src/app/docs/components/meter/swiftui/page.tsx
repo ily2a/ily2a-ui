@@ -13,7 +13,7 @@ export default function MeterSwiftPage() {
       web="/docs/components/meter"
       title="Meter"
       description={DESCRIPTION}
-      clip={{ name: "meter", label: "Two taps on Add a film take Storage from 62% to 77%, then to 92%, where the bar and the number turn red. Empty the bin brings it back.", width: 1206, height: 420 }}
+      clip={{ name: "meter", label: "Two taps on Add a film take Storage from 62% to 77%, then to 92%, where the bar and the number turn red. Empty the bin brings it back.", width: 1206, height: 432 }}
       clipCode={`@State private var used = 0.62
 
 Meter("Storage", value: used, high: 0.9)
