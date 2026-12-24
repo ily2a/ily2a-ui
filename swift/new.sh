@@ -17,7 +17,7 @@ if ! xcodebuild build-for-testing -project Playground.xcodeproj -scheme Playgrou
   exit 1
 fi
 grep -E 'warning:' "$out/build.log" | grep -E 'Components/|NewPages' | sort -u | head -40
-if [ $# -eq 0 ]; then
+if [ $# -eq 0 ] || [ -n "$INSTALL" ]; then
   echo "== install"
   bash install-test.sh 2>&1 | grep -E 'error|warning:.*Ily2a|Every item' | sort -u | tail -40
 fi
