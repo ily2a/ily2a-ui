@@ -12,7 +12,6 @@ struct Attachment: View {
     }
 
     @Environment(\.ily2aTheme) private var theme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var spinning = false
 
@@ -101,40 +100,26 @@ struct Attachment: View {
     }
 
     private var tile: some View {
-        ZStack {
+        let sent = progress == .sent
+        let part: Double? = if case .sending(let part) = progress { part } else { nil }
+        let showsRing = failure == nil && (spinning || sent)
+        return ZStack {
             if failure != nil {
                 Glyph.warning.icon(20).foregroundStyle(theme.destructive)
-            } else if spinning || progress == .sent {
-                ring
+            } else if showsRing {
+                // The ring takes its place.
             } else if let image {
                 image.resizable().scaledToFill()
             } else {
                 Self.file.icon(20).foregroundStyle(theme.mutedForeground)
             }
+            // Always there while it's sent, unseen at first, so it closes into the tick instead of arriving with it.
+            if isSending || showsRing { Spinner(size: 20, progress: part, done: sent).foregroundStyle(theme.primary).opacity(showsRing ? 1 : 0) }
         }
         .frame(width: 36, height: 36)
         .background(theme.quietFill)
         .clipShape(RoundedRectangle(cornerRadius: theme.radius - 2))
         .accessibilityHidden(true)
-    }
-
-    @ViewBuilder private var ring: some View {
-        let sent = progress == .sent
-        if case .sending(nil) = progress {
-            Spinner(size: 20).foregroundStyle(theme.primary)
-        } else {
-            let part: Double = if case .sending(let part?) = progress { part } else { 1 }
-            ZStack {
-                Circle().stroke(theme.line, lineWidth: 2).opacity(sent ? 0 : 1)
-                Circle().trim(from: 0, to: part).stroke(theme.primary, style: StrokeStyle(lineWidth: 2, lineCap: .round)).rotationEffect(.degrees(-90)).opacity(sent ? 0 : 1)
-                Glyph.tick
-                    .trim(from: 0, to: sent ? 1 : 0)
-                    .stroke(theme.primary, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
-                    .opacity(sent ? 1 : 0)
-            }
-            .frame(width: 18, height: 18)
-            .animation(reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.32), value: progress)
-        }
     }
 
     /// Hugeicons' file-01.
