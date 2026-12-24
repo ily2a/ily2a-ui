@@ -80,9 +80,35 @@ extension PlaygroundTests {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
         XCTAssert(releases.waitForNonExistence(timeout: 20))
         let settings = app.buttons["Settings"].firstMatch
-        XCTAssertGreaterThan(inside.minY, settings.frame.maxY, "It wasn't under its button")
+        under(settings.frame, inside)
         settings.tap()
         XCTAssert(releases.waitForExistence(timeout: 20), "Its button doesn't open it again")
+    }
+
+    /// The phone is turned while it's open, and it stays under its button.
+    func testPopoverTurns() {
+        let app = open("popover")
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssert(settings.waitForExistence(timeout: 20))
+        settings.tap()
+        let releases = control(app, "Releases")
+        XCTAssert(releases.waitForExistence(timeout: 20))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        sleep(3)
+        keep("popover-turned")
+        XCTAssertGreaterThan(app.frame.width, app.frame.height, "The phone didn't turn")
+        let inside = releases.frame
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)).tap()
+        XCTAssert(releases.waitForNonExistence(timeout: 20))
+        under(settings.frame, inside)
+    }
+
+    /// A row of the settings panel, against its button: under it, and 16 inside its right edge.
+    private func under(_ button: CGRect, _ row: CGRect) {
+        XCTAssertGreaterThan(row.minY, button.maxY, "It wasn't under its button")
+        XCTAssertLessThan(row.minY, button.maxY + 100, "It was far under its button")
+        XCTAssertEqual(row.maxX, button.maxX - 16, accuracy: 2, "It wasn't on its button's side")
     }
 
     func testUpload() throws {

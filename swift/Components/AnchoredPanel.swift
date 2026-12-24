@@ -36,7 +36,7 @@ private struct Anchored<Panel: View>: ViewModifier {
                 cover(true)
             }
             .fullScreenCover(isPresented: $covered, onDismiss: onClosed) {
-                PanelStage(anchor: anchor, width: width, scrolls: scrolls, isOpen: $isOpen, left: { cover(false) }) { panel() }
+                PanelStage(anchor: $anchor, width: width, scrolls: scrolls, isOpen: $isOpen, left: { cover(false) }) { panel() }
                     .presentationBackground(.clear)
             }
     }
@@ -57,8 +57,8 @@ private struct PanelStage<Content: View>: View {
     @State private var settled = false
     @State private var height: CGFloat = 0
 
-    /// Where the view it opened from is on the screen.
-    let anchor: CGRect
+    /// Where the view it opened from is on the screen. A binding, as the panel can be here before that's known, and the phone can be turned.
+    @Binding var anchor: CGRect
     let width: CGFloat?
     let scrolls: Bool
     @Binding var isOpen: Bool

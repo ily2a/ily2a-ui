@@ -42,7 +42,7 @@ jobs:
           - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testMentionLoads testChatLargeText }
           - { name: rows, tests: testTabBar testMenu testHeldMenu testHold testPull testPullLooks testItem testEmpty testMeter testMarker testNewLargeText testLightPhone testVoiceCall }
           - { name: gestures, tests: testTime testVoice testVoiceEar testCompare testStack testStackKeeps testColor testActivity testNewTint testScrollKeeps testTrackTaps }
-          - { name: latest, tests: testPopover testPopoverSettings testPopoverOpensItself testUpload testUploadFails testUploadCovered testUploadPhotos testChart testChartRound testChartDrawsIn testLatestRightToLeft testLatestLargeText }
+          - { name: latest, tests: testPopover testPopoverSettings testPopoverOpensItself testPopoverTurns testUpload testUploadFails testUploadCovered testUploadPhotos testChart testChartRound testChartDrawsIn testLatestRightToLeft testLatestLargeText }
     defaults:
       run:
         working-directory: swift
