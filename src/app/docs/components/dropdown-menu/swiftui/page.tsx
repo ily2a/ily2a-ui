@@ -94,7 +94,7 @@ DropdownMenu("Sort") {
         <>
           <li>The button and the menu are named by the label, and VoiceOver stays in the menu while it&apos;s open.</li>
           <li>What opens by holding is in VoiceOver&apos;s actions, by its label.</li>
-          <li>A tick is read as on or off, a choice as selected, and a submenu as expanded or collapsed.</li>
+          <li>A tick or a choice that&apos;s on is read as selected, and a submenu as expanded or collapsed.</li>
           <li>The two-finger scrub closes it.</li>
           <li>Too tall for the screen, as with very large text, it scrolls.</li>
           <li>With Reduce Motion on, it fades without growing, and ticks appear at once.</li>
