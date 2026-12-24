@@ -167,6 +167,8 @@ struct DropdownToggle: View {
                     .trim(from: 0, to: isOn || reduceMotion ? 1 : 0)
                     .stroke(theme.primary, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
                     .frame(width: 14, height: 14)
+                    // As wide as an icon, so the words line up.
+                    .frame(width: 18)
                     .animation(reduceMotion ? nil : isOn ? .timingCurve(0.23, 1, 0.32, 1, duration: 0.32) : .timingCurve(0.55, 0, 1, 0.45, duration: 0.18), value: isOn)
                     // Gone once erased, so a round cap leaves no dot.
                     .opacity(isOn ? 1 : 0)
@@ -204,7 +206,7 @@ struct DropdownChoice<Value: Hashable>: View {
                     .frame(width: 6, height: 6)
                     .scaleEffect(isOn ? 1 : 0)
                     .animation(reduceMotion ? nil : .spring(duration: 0.28, bounce: 0.4), value: isOn)
-                    .frame(width: 14, height: 14)
+                    .frame(width: 18, height: 18)
                     .accessibilityHidden(true)
                 MenuWords(title: title)
             }

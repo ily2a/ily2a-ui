@@ -44,7 +44,7 @@ extension PlaygroundTests {
         XCTAssert(last.isHittable, "Home didn't stay where it was")
         // The keyboard has the bottom to itself.
         app.buttons["Search"].firstMatch.tap()
-        let field = app.textFields.firstMatch
+        let field = app.searchFields["Search notes"].exists ? app.searchFields["Search notes"] : app.textFields["Search notes"]
         XCTAssert(field.waitForExistence(timeout: 20))
         field.tap()
         if app.keyboards.firstMatch.waitForExistence(timeout: 5) {
@@ -142,7 +142,13 @@ extension PlaygroundTests {
         sleep(1)
         keep("time-open")
         app.pickerWheels.element(boundBy: 0).adjust(toPickerWheelValue: "10")
-        app.pickerWheels.element(boundBy: 1).adjust(toPickerWheelValue: "45")
+        sleep(1)
+        // From 0 to 45, a row at a time: a tap on the next one turns to it.
+        for _ in 0..<3 {
+            app.pickerWheels.element(boundBy: 1).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).withOffset(CGVector(dx: 0, dy: 30)).tap()
+            sleep(1)
+        }
+        keep("time-turned")
         app.buttons["Done"].tap()
         XCTAssert(app.buttons["Noon"].waitForNonExistence(timeout: 20))
         XCTAssertEqual((starts.value as? String ?? "").filter { !$0.isWhitespace }, "10:45AM")
@@ -157,6 +163,7 @@ extension PlaygroundTests {
         XCTAssert(app.buttons["Done"].waitForExistence(timeout: 20))
         sleep(1)
         app.pickerWheels.element(boundBy: 0).adjust(toPickerWheelValue: "11")
+        sleep(1)
         app.buttons["Done"].tap()
         XCTAssert(app.buttons["Done"].waitForNonExistence(timeout: 20))
         XCTAssertEqual((ends.value as? String ?? "").filter { !$0.isWhitespace }, "8:00PM")
@@ -227,7 +234,7 @@ extension PlaygroundTests {
         speak.tap()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for _ in 0..<2 {
-            let allow = springboard.buttons["Allow"]
+            let allow = springboard.buttons["Allow"].firstMatch
             if allow.waitForExistence(timeout: 8) { allow.tap() }
         }
         sleep(4)

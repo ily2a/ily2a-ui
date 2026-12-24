@@ -36,7 +36,7 @@ struct TabBarPage: View {
                 SearchBar("Search notes", text: $query).padding(20).frame(maxHeight: .infinity, alignment: .top)
             case .inbox:
                 NavigationStack {
-                    List(1..<21) { Text("Letter \($0)") }.navigationTitle("Inbox")
+                    List(1..<21) { Text("Letter \($0)") }.navigationTitle("Inbox").aboveTabBar()
                 }
             case .you:
                 EmptyState("Nothing here yet", icon: youIcon) { Text("Your page fills up as you write.") }

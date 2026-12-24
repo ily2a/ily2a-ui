@@ -16,6 +16,7 @@ sleep 2
 cp -R Playground.xcodeproj "$work/app/"
 cat > "$work/app/Playground/App.swift" <<'SWIFT'
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct Song: Identifiable { let id: String }
 

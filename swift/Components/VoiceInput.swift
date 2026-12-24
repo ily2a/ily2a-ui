@@ -308,7 +308,7 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
         let format = input.outputFormat(forBus: 0)
         // With no microphone there's no format, and asking for the sound would stop the app.
         guard format.sampleRate > 0, format.channelCount > 0 else { throw VoiceProblem.unavailable }
-        input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] sound, _ in self?.take(sound) }
+        try input.installAudioTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] sound, _ in self?.take(AVAudioPCMBuffer(copying: sound)) }
         engine.prepare()
         try engine.start()
         task = recogniser.recognitionTask(with: request) { [weak self] result, error in self?.hear(result, error) }

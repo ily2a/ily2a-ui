@@ -28,6 +28,10 @@ struct TabBarItem<Value: Hashable> {
 ///
 /// A page stays as you left it, and is made the first time it's opened. The bar leaves room under each page, and makes
 /// way for the keyboard.
+///
+/// A NavigationStack doesn't pass that room on to what's in it. Put `.aboveTabBar()` on each of its pages:
+///
+///     NavigationStack { List { … }.aboveTabBar() }
 struct FloatingTabBar<Value: Hashable, Page: View, End: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -37,6 +41,8 @@ struct FloatingTabBar<Value: Hashable, Page: View, End: View>: View {
     @State private var typing = false
     /// The pages opened so far.
     @State private var opened: Set<Value> = []
+    /// What the bar takes, with the space around it.
+    @State private var room: CGFloat = 0
 
     private let label: LocalizedStringKey
     @Binding private var selection: Value
@@ -76,11 +82,13 @@ struct FloatingTabBar<Value: Hashable, Page: View, End: View>: View {
                 }
             }
         }
+        .environment(\.ily2aTabBarRoom, typing ? 0 : room)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !typing {
                 bar
                     .padding(.horizontal, 20)
                     .padding(.vertical, 8)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -158,6 +166,21 @@ extension FloatingTabBar where End == EmptyView {
     ) {
         self.init(label, selection: selection, items: items, page: page, end: { EmptyView() }, onReselect: onReselect)
     }
+}
+
+extension EnvironmentValues {
+    @Entry fileprivate var ily2aTabBarRoom: CGFloat = 0
+}
+
+extension View {
+    /// On a page inside a NavigationStack: keeps its end clear of the FloatingTabBar. Without a bar, it does nothing.
+    func aboveTabBar() -> some View { modifier(AboveTabBar()) }
+}
+
+private struct AboveTabBar: ViewModifier {
+    @Environment(\.ily2aTabBarRoom) private var room
+
+    func body(content: Content) -> some View { content.safeAreaPadding(.bottom, room) }
 }
 
 private struct TabBarFace: ButtonStyle {

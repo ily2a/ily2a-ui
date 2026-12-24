@@ -54,6 +54,7 @@ struct ItemRow<Media: View, End: View>: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var direction
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.ily2aOpenRow) private var openRow
     @State private var id = UUID()
     /// How far it's pulled: towards its end shows the leading actions, towards its start (below zero) the trailing ones.
@@ -131,7 +132,10 @@ struct ItemRow<Media: View, End: View>: View {
     }
 
     private var face: some View {
-        HStack(spacing: 16) {
+        // With very large text, the end goes under the words.
+        let stacks = textSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 16))
+        return layout {
             if let press {
                 Button { pull == 0 ? press() : close() } label: { words }
                     .buttonStyle(RowTouch())
@@ -141,9 +145,9 @@ struct ItemRow<Media: View, End: View>: View {
                     .accessibilityElement(children: .combine)
                     .modifier(RowActions(actions: isEnabled ? leading + trailing : []))
             }
-            end.ily2aFont(14).foregroundStyle(theme.mutedForeground)
+            end.ily2aFont(14).foregroundStyle(theme.mutedForeground).padding(stacks ? [.leading, .bottom] : [], 12)
         }
-        .padding(.trailing, End.self == EmptyView.self ? 0 : 12)
+        .padding(.trailing, stacks || End.self == EmptyView.self ? 0 : 12)
         .background {
             switch variant {
             case .plain, .outline: Color.clear
@@ -163,7 +167,7 @@ struct ItemRow<Media: View, End: View>: View {
             media.accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).ily2aFont(14, weight: .medium).foregroundStyle(theme.foreground)
-                if let description { Text(description).ily2aFont(14).foregroundStyle(theme.mutedForeground).lineLimit(2) }
+                if let description { Text(description).ily2aFont(14).foregroundStyle(theme.mutedForeground).lineLimit(textSize.isAccessibilitySize ? nil : 2) }
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)

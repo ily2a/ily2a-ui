@@ -262,12 +262,18 @@ private struct ShadeRail<Fill: View>: View {
         let x = Self.end + value * max(0, width - Self.end * 2)
         ZStack(alignment: .leading) {
             fill.frame(height: 12).clipShape(Capsule())
-            Text(verbatim: reading(value))
-                .ily2aFont(12, weight: .bold)
-                .monospacedDigit()
-                .lineLimit(1)
-                .foregroundStyle(theme.onPictureText)
-                .opacity(open ? 1 : 0)
+            ZStack {
+                Color.clear
+                if open {
+                    Text(verbatim: reading(value))
+                        .ily2aFont(12, weight: .bold)
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .fixedSize()
+                        .foregroundStyle(theme.onPictureText)
+                        .transition(.opacity)
+                }
+            }
                 .frame(width: wide, height: open ? 28 : 20)
                 .background { Capsule().fill(theme.onPicture).opacity(open ? 1 : 0) }
                 .modifier(PictureRing(shape: Capsule()))
@@ -304,7 +310,8 @@ private struct PictureRing<Edge: InsettableShape>: ViewModifier {
         content
             .overlay { shape.strokeBorder(theme.onPicture, lineWidth: 3) }
             .overlay { shape.inset(by: 3).strokeBorder(theme.onPictureEdge) }
-            .background { shape.inset(by: -1).fill(theme.onPictureEdge) }
+            // A line, not a fill: a rail shows through its ring.
+            .overlay { shape.inset(by: -1).strokeBorder(theme.onPictureEdge) }
     }
 }
 
