@@ -13,7 +13,7 @@ export default function PopoverSwiftPage() {
       web="/docs/components/popover"
       title="Popover"
       description={DESCRIPTION}
-      clip={{ name: "popover", label: "Invite opens a panel under it. An email is typed, and Send it closes the panel. The button on the right has a panel of its own, which stays closed.", width: 1206, height: 856 }}
+      clip={{ name: "popover", label: "Invite opens a panel under it. An email is typed, and Send it closes the panel. Then the button on the right opens a few settings, a switch is turned on and off, and a tap outside closes them.", width: 1206, height: 856 }}
       clipCode={`@State private var email = ""
 @State private var replies = true
 @State private var releases = false
