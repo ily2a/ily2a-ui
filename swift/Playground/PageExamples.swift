@@ -182,10 +182,6 @@ private struct CheckboxExample2: View {
         let id: String
         var isOn = false
     }
-    struct Topic: Identifiable {
-        let id: String
-        var isOn = false
-    }
     @State private var topics = [Topic(id: "Replies"), Topic(id: "Releases"), Topic(id: "Tips")]
 
     var body: some View {
@@ -1414,7 +1410,7 @@ private struct CalendarExample3: View {
     var body: some View {
         VStack {
             Ily2aCalendar(
-                selection: $birthday, in: .distantPast....now, monthPicker: true,
+                selection: $birthday, in: Date.distantPast...Date.now, monthPicker: true,
                 isUnavailable: { Calendar.current.isDateInWeekend($0) }
             )
         }
@@ -1455,7 +1451,7 @@ private struct DatePickerExample1: View {
 
     var body: some View {
         VStack {
-            DateField("Your stay", range: $stay, in: .now....distantFuture, presets: [
+            DateField("Your stay", range: $stay, in: Date.now...Date.distantFuture, presets: [
                 DatePreset("This weekend", value: friday...sunday),
             ])
         }
@@ -1469,7 +1465,7 @@ private struct DatePickerExample2: View {
 
     var body: some View {
         VStack {
-            DateField("Birthday", selection: $birthday, in: .distantPast....now, monthPicker: true)
+            DateField("Birthday", selection: $birthday, in: Date.distantPast...Date.now, monthPicker: true)
         }
     }
 }
