@@ -46,3 +46,14 @@ private struct ButtonDocExamples: View {
             .ily2aTheme(Ily2aTheme(primary: .orange, primaryForeground: .black))
     }
 }
+
+/// The Copy button's part of the Button page, and the theme's on Theming.
+private struct MoreDocExamples: View {
+    var body: some View {
+        VStack {
+            CopyButton("Copy the link", text: "https://ui.ily2a.net")
+            CopyButton("Copy the address", text: "https://ui.ily2a.net", iconOnly: true)
+        }
+        .ily2aTheme(Ily2aTheme(primary: .orange, primaryForeground: .black, radius: 12))
+    }
+}
