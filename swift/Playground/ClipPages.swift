@@ -8,6 +8,8 @@ enum Clip: String, CaseIterable {
     case calendar, date, carousel, combobox, number, rating, steps, tags, zoom, conversation
     case message, prompt, attachment, shimmer, trace, copy, timeline, reveal, questionnaire, cropper
     case confirm, code, mention, spinner
+    case tabbar, menu, hold, pull, time, item, empty
+    case voice, compare, stack, meter, marker, color, activity
 
     /// Where it sits: what opens over the screen starts from the middle.
     var place: Alignment {
@@ -36,6 +38,9 @@ struct ClipStage: View {
                 }
             if clip == .conversation {
                 ConversationClip()
+            } else if clip == .tabbar || clip == .pull {
+                // Pages of their own, edge to edge, in a shorter phone.
+                ClipContent(clip: clip).frame(height: 480, alignment: .top).clipped()
             } else {
                 ClipContent(clip: clip)
                     .id(round)
@@ -139,6 +144,20 @@ private struct ClipContent: View {
         case .code: CodeClip()
         case .mention: MentionClip()
         case .spinner: SpinnerClip()
+        case .tabbar: TabBarClip()
+        case .menu: MenuClip()
+        case .hold: HoldClip()
+        case .pull: PullClip()
+        case .time: TimeClip()
+        case .item: ItemClip()
+        case .empty: EmptyClip()
+        case .voice: VoiceClip()
+        case .compare: CompareClip()
+        case .stack: CardStack("What people say", items: Array(quotes.prefix(3))) { QuoteCard(quote: $0) }
+        case .meter: MeterClip()
+        case .marker: MarkerPage()
+        case .color: ColorClip()
+        case .activity: ActivityPage()
         case .conversation: EmptyView()
         }
     }
@@ -756,5 +775,193 @@ private struct SpinnerClip: View {
                 done = false
             }
         }
+    }
+}
+
+private struct TabBarClip: View {
+    @State private var place = Place.home
+    @State private var query = ""
+
+    var body: some View {
+        FloatingTabBar("Main", selection: $place, items: [
+            TabBarItem("Home", icon: homeIcon, value: .home),
+            TabBarItem("Search", icon: searchIcon, value: .search),
+            TabBarItem("Inbox", icon: .inbox, value: .inbox, badge: 3),
+            TabBarItem("You", icon: youIcon, value: .you),
+        ]) { place in
+            switch place {
+            case .home: rows(1..<9) { ("Note \($0)", "Written on a train.") }
+            case .search: SearchBar("Search notes", text: $query).padding(20).frame(maxHeight: .infinity, alignment: .top)
+            case .inbox: rows(1..<9) { ("Letter \($0)", "From a while ago.") }
+            case .you: EmptyState("Nothing here yet", icon: youIcon) { Text("Your page fills up as you write.") }
+            }
+        }
+    }
+
+    private func rows(_ numbers: Range<Int>, _ words: @escaping (Int) -> (String, String)) -> some View {
+        ScrollView {
+            VStack(spacing: 4) {
+                ForEach(numbers, id: \.self) { number in
+                    ItemRow(LocalizedStringKey(words(number).0), description: LocalizedStringKey(words(number).1))
+                }
+            }
+            .padding(.horizontal, 8)
+        }
+    }
+}
+
+private struct MenuClip: View {
+    @State private var hidden = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            HStack {
+                Text("Kiss Land.txt").ily2aFont(16)
+                Spacer()
+                DropdownMenu("File options") {
+                    DropdownSubmenu("Move to", icon: archiveIcon) {
+                        DropdownItem("Archive") {}
+                        DropdownItem("Drafts") {}
+                    }
+                    DropdownItem("Pin", icon: pinIcon) {}
+                    DropdownDivider()
+                    DropdownToggle("Show hidden files", isOn: $hidden)
+                    DropdownItem("Delete", icon: deleteIcon, role: .destructive) {}
+                } trigger: {
+                    Glyph.more.icon(20)
+                }
+                .buttonStyle(.ily2a(.glass, size: .icon))
+            }
+            ItemRow("Hold this row", description: "It opens its own menu.", variant: .glass)
+                .dropdownMenu("Row options") {
+                    DropdownItem("Pin", icon: pinIcon) {}
+                    DropdownItem("Move", icon: archiveIcon) {}
+                }
+        }
+    }
+}
+
+private struct HoldClip: View {
+    var body: some View {
+        Flow(spacing: 12) {
+            HoldButton("Hold to delete") {}
+            HoldButton("Hold to pay", tone: .primary) {}
+        }
+    }
+}
+
+private struct PullClip: View {
+    @State private var letters = Array(1..<9)
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 4) {
+                ForEach(letters, id: \.self) { letter in
+                    ItemRow(letter == 0 ? "A new letter" : "Letter \(letter)", description: letter == 0 ? "From just now." : "From a while ago.")
+                        .transition(.opacity)
+                }
+            }
+            .padding(.horizontal, 8)
+        }
+        .pullToRefresh {
+            await hold(1.8)
+            withAnimation(Ily2aMotion.ease) { letters.insert(0, at: 0) }
+            Task {
+                await hold(3)
+                withAnimation(Ily2aMotion.ease) { letters.removeAll { $0 == 0 } }
+            }
+        }
+    }
+}
+
+private struct TimeClip: View {
+    @State private var time: ClockTime? = ClockTime(9)
+
+    var body: some View {
+        TimeField("Starts at", selection: $time, step: 15, presets: [("Morning", ClockTime(9)), ("Noon", ClockTime(12))])
+    }
+}
+
+private struct ItemClip: View {
+    @State private var pinned = false
+
+    var body: some View {
+        ItemGroup("Inbox") {
+            row("Ada Lovelace", "The notes are ready.") { EmptyView() }
+            row("Grace Hopper", "Found the bug.") { if pinned { Badge("Pinned") } }
+            row("Alan Turing", "Can we talk?") { EmptyView() }
+        }
+    }
+
+    private func row(_ name: LocalizedStringKey, _ text: LocalizedStringKey, @ViewBuilder end: () -> some View) -> some View {
+        ItemRow(name, description: text) { Avatar(name == "Ada Lovelace" ? "Ada Lovelace" : name == "Grace Hopper" ? "Grace Hopper" : "Alan Turing") } end: { end() }
+            .onPress {}
+            .swipeable(
+                leading: [ItemAction("Pin", icon: pinIcon, tone: .primary) { withAnimation(Ily2aMotion.ease) { pinned.toggle() } }],
+                trailing: [ItemAction("Delete", icon: deleteIcon, tone: .destructive) {}, ItemAction("Archive", icon: archiveIcon) {}]
+            )
+    }
+}
+
+private struct EmptyClip: View {
+    var body: some View {
+        EmptyState("No messages yet", icon: .inbox) {
+            Text("When someone writes to you, it lands here.")
+        } action: {
+            Button("Write one") {}.buttonStyle(.ily2a)
+        }
+    }
+}
+
+private struct VoiceClip: View {
+    @State private var note = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            VoiceInput(text: $note, source: scriptedVoice)
+            Text(verbatim: note.isEmpty ? " " : note).ily2aFont(16).opacity(note.isEmpty ? 0 : 1)
+        }
+        .animation(Ily2aMotion.ease, value: note)
+        .task(id: note) {
+            guard !note.isEmpty else { return }
+            await hold(2.5)
+            note = ""
+        }
+    }
+}
+
+private struct CompareClip: View {
+    var body: some View {
+        Compare("A sun over hills, in grey and in colour") {
+            Image(uiImage: photo).resizable().scaledToFit().saturation(0).contrast(0.8)
+        } after: {
+            Image(uiImage: photo).resizable().scaledToFit()
+        }
+    }
+}
+
+private struct MeterClip: View {
+    @State private var used = 0.62
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Meter("Storage", value: used, high: 0.9)
+            Flow(spacing: 12) {
+                Button("Add a film") { used = min(1, used + 0.15) }
+                Button("Empty the bin") { used = 0.62 }
+            }
+            .buttonStyle(.ily2a(.glass))
+        }
+    }
+}
+
+private struct ColorClip: View {
+    @State private var brand = Color(red: 0.698, green: 0.678, blue: 0.780)
+
+    var body: some View {
+        Ily2aColorPicker("Brand color", selection: $brand, presets: [
+            ColorPreset("Amethyst", Color(red: 0.698, green: 0.678, blue: 0.780)), ColorPreset("Rose", Color(red: 1, green: 0.133, blue: 0.267)),
+            ColorPreset("Moss", Color(red: 77 / 255, green: 128 / 255, blue: 77 / 255)), ColorPreset("Sky", Color(red: 0.4, green: 0.7, blue: 0.9)),
+        ])
     }
 }

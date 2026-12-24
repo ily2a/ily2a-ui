@@ -357,6 +357,123 @@ final class ClipTests: XCTestCase {
         rest(5)
     }
 
+    // MARK: The fourteen of 2026-12-24
+
+    func testNew1Rows() {
+        open("tabbar")
+        let home = at(app.buttons["Home"].firstMatch), search = at(app.buttons["Search"].firstMatch)
+        let inbox = at(app.buttons["Inbox"].firstMatch), you = at(app.buttons["You"].firstMatch)
+        tap(search, inbox, you, home, pause: 1)
+        rest(1)
+
+        open("menu")
+        let options = at(app.buttons["File options"]), row = at(any("Hold this row, It opens its own menu."), 0.3)
+        options.tap()
+        rest(1)
+        at(app.buttons["Show hidden files"]).tap()
+        rest(0.9)
+        at(app.buttons["Show hidden files"]).tap()
+        rest(0.7)
+        at(app.buttons["Move to"]).tap()
+        rest(1)
+        at(app.buttons["Drafts"]).tap()
+        rest(1.2)
+        row.press(forDuration: 0.7)
+        rest(1.2)
+        at(app.buttons["Pin"].firstMatch).tap()
+        rest(2)
+
+        open("hold")
+        let delete = at(app.buttons["Hold to delete"]), pay = at(app.buttons["Hold to pay"])
+        delete.tap()
+        rest(2.2)
+        delete.press(forDuration: 1.6)
+        rest(2)
+        pay.press(forDuration: 1.6)
+        rest(2.5)
+
+        open("pull")
+        drag(point(200, 200), 0, 300, speed: 400)
+        rest(7)
+
+        open("item")
+        let grace = at(starts("Grace Hopper")), ada = at(starts("Ada Lovelace"))
+        drag(ada.withOffset(CGVector(dx: 120, dy: 0)), -170, 0, speed: 400)
+        rest(0.8)
+        ada.withOffset(CGVector(dx: -100, dy: 0)).tap()
+        rest(0.8)
+        for _ in 1...2 {
+            drag(grace.withOffset(CGVector(dx: -150, dy: 0)), 310, 0, speed: 500)
+            rest(1)
+        }
+        rest(1)
+    }
+
+    func testNew2Fields() {
+        open("time")
+        let field = at(app.buttons["Starts at"])
+        field.tap()
+        rest(1)
+        let hours = at(app.pickerWheels.element(boundBy: 0)), minutes = at(app.pickerWheels.element(boundBy: 1)), done = at(app.buttons["Done"])
+        let morning = at(app.buttons["Morning"])
+        let below = CGVector(dx: 0, dy: 30)
+        tap(hours.withOffset(below), minutes.withOffset(below), minutes.withOffset(below), pause: 0.8)
+        done.tap()
+        rest(1.2)
+        field.tap()
+        rest(0.8)
+        morning.tap()
+        rest(2)
+
+        open("voice")
+        at(app.buttons["Speak"].firstMatch).tap()
+        rest(4)
+        at(app.buttons["Done"]).tap()
+        rest(5)
+
+        open("meter")
+        let add = at(app.buttons["Add a film"]), bin = at(app.buttons["Empty the bin"])
+        tap(add, add, bin, pause: 1.2)
+        rest(1)
+
+        open("color")
+        let rose = at(app.buttons["Rose"]), moss = at(app.buttons["Moss"]), amethyst = at(app.buttons["Amethyst"])
+        // Its thumb, then the hue's.
+        drag(point(67, 121), 190, 30, speed: 260)
+        drag(point(269, 292), -150, 0, speed: 220)
+        tap(rose, moss, amethyst, pause: 0.9)
+        rest(1)
+    }
+
+    func testNew3Pictures() {
+        open("compare")
+        let middle = at(any("A sun over hills, in grey and in colour"))
+        drag(middle, -120, 0)
+        drag(middle.withOffset(CGVector(dx: -120, dy: 0)), 240, 0)
+        drag(middle.withOffset(CGVector(dx: 120, dy: 0)), -120, 0)
+        rest(1)
+
+        open("stack")
+        let card = point(200, 180)
+        for side in [-190.0, 190, -190] {
+            card.press(forDuration: 0.05, thenDragTo: card.withOffset(CGVector(dx: side, dy: 0)), withVelocity: 600, thenHoldForDuration: 0)
+            rest(1.2)
+        }
+        rest(1)
+
+        open("activity")
+        let grid = any("Contributions")
+        let last = at(grid, 1, 0)
+        let day = last.withOffset(CGVector(dx: -8, dy: 137))
+        tap(day.withOffset(CGVector(dx: -90, dy: -36)), day.withOffset(CGVector(dx: -36, dy: 18)), day, day, pause: 1)
+        rest(1)
+
+        for still in ["empty", "marker"] {
+            open(still)
+            rest(2)
+        }
+    }
+
     /// What shows the spinner's ring.
     func testSpinners() {
         for (clip, seconds) in [("spinner", 12.0), ("attachment", 13)] {

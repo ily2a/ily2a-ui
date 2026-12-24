@@ -3,7 +3,7 @@
 # For some groups only: bash clip.sh test3Fields test5Panels
 set -eo pipefail
 groups=("$@")
-[ $# -gt 0 ] || groups=(test1Controls test2Choices test3Fields test4Typing test5Panels test6Dates test7Pictures test8Alone test9Chat testSelect)
+[ $# -gt 0 ] || groups=(test1Controls test2Choices test3Fields test4Typing test5Panels test6Dates test7Pictures test8Alone test9Chat testSelect testNew1Rows testNew2Fields testNew3Pictures)
 phone=$(xcrun simctl list devices available -j | python3 -c "
 import json, sys
 found = [(d['state'] == 'Booted', d['udid']) for r, ds in json.load(sys.stdin)['devices'].items() if 'iOS-27' in r for d in ds if d['name'] == 'iPhone 18 Pro']
