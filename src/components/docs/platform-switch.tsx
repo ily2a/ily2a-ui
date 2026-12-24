@@ -2,37 +2,47 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 import { usePlatform } from "@/components/docs/use-platform"
 import { isSwiftOnly, platformHref, PLATFORMS, SWIFT_PAGES, webHref, type Platform } from "@/constants/swift"
+import { Tabs, TabsList, TabsTab } from "@/registry/tabs/tabs"
 
-// The look of the portfolio's Web / Mobile switch.
-const TRACK = "grid grid-cols-2 rounded-control border border-glass-border bg-glass-bg p-0.5"
-// No cn on these: it takes text-caption for a colour, and drops it.
-const OPTION =
-  "inline-flex min-w-16 cursor-pointer items-center justify-center rounded-thumb px-3 py-1.5 text-caption text-muted-foreground transition-colors mouse:hover:text-foreground data-[active]:bg-switch-thumb data-[active]:text-foreground data-[active]:shadow-thumb forced-colors:data-[active]:bg-[Highlight] forced-colors:data-[active]:text-[HighlightText]! forced-colors:data-[active]:forced-color-adjust-none"
+/** Where the last switch on screen stood, and on which component. */
+let last: { web: string; platform: Platform } | null = null
+
+/** The side to show. Each side is a page with a switch of its own, so a new one starts where the old one stood, and slides across. */
+function useSide(web: string, platform: Platform) {
+  const [side, setSide] = useState(() => (last?.web === web ? last.platform : platform))
+  useEffect(() => {
+    last = { web, platform }
+    const frame = requestAnimationFrame(() => setSide(platform))
+    return () => cancelAnimationFrame(frame)
+  }, [web, platform])
+  return side
+}
 
 /** The same component for the web or for iOS: two pages. Nothing where there's only one of them. */
 export function PlatformSwitch() {
   const pathname = usePathname()
   const web = webHref(pathname)
+  const side = useSide(web, pathname === web ? "web" : "swift")
   if (!SWIFT_PAGES.includes(web) || isSwiftOnly(web)) return null
   return (
-    <nav aria-label="Platform" className={`${TRACK} w-fit`}>
-      {PLATFORMS.map(({ value, title }) => {
-        const href = platformHref(web, value)
-        const active = pathname === href
-        return (
-          <Link key={value} href={href} aria-current={active ? "page" : undefined} data-active={active ? "" : undefined} className={OPTION}>
+    // Each opens a page, so the arrow keys only move the focus: Enter picks.
+    <Tabs value={side} activation="manual">
+      <TabsList aria-label="Platform">
+        {PLATFORMS.map(({ value, title }) => (
+          <TabsTab key={value} value={value} render={<Link href={platformHref(web, value)} />}>
             {title}
-          </Link>
-        )
-      })}
-    </nav>
+          </TabsTab>
+        ))}
+      </TabsList>
+    </Tabs>
   )
 }
 
 /** Which components the docs list: the web's, or only the ones made for SwiftUI. On a component that has both, it opens the other one too. */
-export function PlatformFilter({ className = "" }: { className?: string }) {
+export function PlatformFilter({ className }: { className?: string }) {
   const [platform, pick] = usePlatform()
   const web = webHref(usePathname())
   const router = useRouter()
@@ -44,19 +54,14 @@ export function PlatformFilter({ className = "" }: { className?: string }) {
     else if (SWIFT_PAGES.includes(web)) router.push(platformHref(web, next))
   }
   return (
-    <div role="group" aria-label="Show components for" className={`${TRACK} ${className}`}>
-      {PLATFORMS.map(({ value, title }) => (
-        <button
-          key={value}
-          type="button"
-          aria-pressed={platform === value}
-          data-active={platform === value ? "" : undefined}
-          onClick={() => choose(value)}
-          className={OPTION}
-        >
-          {title}
-        </button>
-      ))}
-    </div>
+    <Tabs value={platform} onValueChange={(next) => choose(next as Platform)} activation="manual" className={className}>
+      <TabsList aria-label="Show components for" className="w-full">
+        {PLATFORMS.map(({ value, title }) => (
+          <TabsTab key={value} value={value} className="flex-1">
+            {title}
+          </TabsTab>
+        ))}
+      </TabsList>
+    </Tabs>
   )
 }

@@ -15,7 +15,7 @@ const visit = (pathname: string) => {
   at.pathname = pathname
   render(<Docs />)
 }
-const option = (name: string) => screen.getByRole("button", { name })
+const option = (name: string) => screen.getByRole("tab", { name })
 const listed = () => within(screen.getByRole("navigation", { name: "Docs" })).getAllByRole("link").map((link) => link.getAttribute("href"))
 const all = (platform: "web" | "swift") => docsNav(platform).flatMap((group) => group.items.map((item) => item.href))
 
@@ -30,7 +30,7 @@ describe("the docs' platform filter", () => {
     visit("/docs")
     expect(listed()).toEqual(all("web"))
     fireEvent.click(option("SwiftUI"))
-    expect(option("SwiftUI").getAttribute("aria-pressed")).toBe("true")
+    expect(option("SwiftUI").getAttribute("aria-selected")).toBe("true")
     expect(listed().filter((href) => href?.startsWith("/docs/components/")).toSorted()).toEqual(SWIFT_PAGES.map(swiftHref).toSorted())
     expect(listed()).toContain("/docs/installation")
     expect(at.push).not.toHaveBeenCalled()

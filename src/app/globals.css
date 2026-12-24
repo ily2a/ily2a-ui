@@ -88,7 +88,6 @@
 
   /* ─── Radius primitives, named by px ──────────────────────── */
   --radius-4:  4px;
-  --radius-6:  6px;
   --radius-8:  8px;
   --radius-12: 12px;
 
@@ -212,7 +211,7 @@
   --tag-border:    var(--color-ink-600); /* outlined tags */
   --spinner-track: var(--color-ink-600); /* spinner; its head is primary */
   --browser-dot:   var(--color-ink-600); /* browser frame's three dots */
-  --switch-thumb:  var(--color-ink-500); /* Web / Mobile switch */
+  --switch-thumb:  var(--color-ink-500); /* the picked side of Tabs and Toggle group */
   --item-highlight: var(--color-white-8); /* the row under the pointer, in a select or a menu */
   --slider-track:  var(--color-ink-600); /* a slider's rail, under its primary fill */
   --checkerboard:  var(--color-white-12); /* the Color picker's checks, behind a see-through colour */
@@ -389,14 +388,10 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --radius-control:       var(--radius-8);  /* buttons, the Web / Mobile switch, the skip link */
-  --radius-thumb:         var(--radius-6);  /* the switch thumb, 2px inside its track */
+  --radius-control:       var(--radius-8);  /* buttons, the skip link */
   --radius-chip:          var(--radius-8);  /* tags, inline code, the browser URL bar, the cursor label */
   --radius-card:          var(--radius-12); /* cards, panels, windows, the navbar */
   --radius-focus:         var(--radius-4);  /* focus ring on elements with no radius */
-
-  /* ─── Shadows (shadow-<role>) ─────────────────────────────── */
-  --shadow-thumb: 0 1px 2px var(--color-shadow); /* small lift under the Web / SwiftUI switch thumb */
 
   /* ─── Blur: roles (backdrop-blur-*) ───────────────────────── */
   --blur-bar:        var(--blur-20); /* the navbar and the cursor label */
