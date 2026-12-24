@@ -47,7 +47,7 @@ import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { PlatformFilter } from "@/components/docs/platform-switch"
 import { COMPONENT_GROUPS } from "@/constants/docs"
-import { SWIFT_ONLY } from "@/constants/swift"
+import { SWIFT_HASH, SWIFT_ONLY } from "@/constants/swift"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Alert } from "@/registry/alert/alert"
 import { Attachment } from "@/registry/attachment/attachment"
@@ -752,8 +752,8 @@ const CARDS: Record<string, Card> = {
 export function ComponentCards() {
   const items = COMPONENT_GROUPS.flatMap((group) => [...group.items, ...(SWIFT_ONLY[group.title] ?? [])])
   return (
-    <div className="flex flex-col gap-6">
-    <PlatformFilter className="w-fit" />
+    <div id={SWIFT_HASH} className="flex scroll-mt-24 flex-col gap-6">
+      <PlatformFilter className="w-fit" />
       <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
         {items.map(({ title, href }) => {
           const card = CARDS[title]

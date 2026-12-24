@@ -48,8 +48,10 @@ import { CopyButton as IconCopyButton } from "@/components/docs/copy-button"
 import { DocsBar } from "@/components/docs/docs-bar"
 import * as Cards from "@/components/home/cards"
 import { HeroLead } from "@/components/home/hero-lead"
+import { SwiftLink } from "@/components/docs/swift-link"
 import { SocialLinks } from "@/components/home/social-links"
 import { GITHUB_URL } from "@/constants/docs"
+import { SWIFT_PAGES } from "@/constants/swift"
 import { AGENT_PROMPT } from "@/lib/agents"
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/constants/site"
 
@@ -74,23 +76,23 @@ interface ShowcaseProps {
   className?: string
 }
 
-/** A blueprint that turns into the live component, over a strip that links to its docs. */
+/** A blueprint that turns into the live component, over a strip that links to its docs, and to the SwiftUI ones where there are any. */
 function Showcase({ name, note, href, ...rest }: ShowcaseProps) {
   return (
     <Blueprint
       {...rest}
       reveal
       footer={
-        <Link
-          href={href}
-          className="group flex items-end justify-between gap-4 rounded-b-card border-t border-glass-border px-6 py-5 -outline-offset-2 transition-colors mouse:hover:bg-glass-bg"
-        >
-          <div className="flex flex-col gap-1">
-            <h3 className="heading-sub text-foreground">{name}</h3>
-            <p className="text-body-card text-muted-foreground">{note}</p>
-          </div>
-          <span className="link-label shrink-0 text-foreground transition-colors mouse:group-hover:text-primary">Docs</span>
-        </Link>
+        <div className="flex items-end rounded-b-card border-t border-glass-border transition-colors mouse:hover:bg-glass-bg">
+          <Link href={href} className="group flex flex-1 items-end justify-between gap-4 rounded-b-card px-6 py-5 -outline-offset-2 has-[+a]:pr-2.5">
+            <div className="flex flex-col gap-1">
+              <h3 className="heading-sub text-foreground">{name}</h3>
+              <p className="text-body-card text-muted-foreground">{note}</p>
+            </div>
+            <span className="link-label shrink-0 text-foreground transition-colors mouse:group-hover:text-primary">Docs</span>
+          </Link>
+          {SWIFT_PAGES.includes(href) && <SwiftLink web={href} title={name} className="mr-4.5 mb-3" />}
+        </div>
       }
     />
   )

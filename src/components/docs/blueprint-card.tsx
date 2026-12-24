@@ -4,6 +4,7 @@ import { useInView } from "motion/react"
 import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
 import { usePlatform } from "@/components/docs/use-platform"
+import { SwiftLink } from "@/components/docs/swift-link"
 import { isSwiftOnly, platformHref, SWIFT_PAGES } from "@/constants/swift"
 import { cn } from "@/lib/utils"
 
@@ -486,9 +487,12 @@ export function BlueprintCard({ title, note, swiftNote = note, href, className, 
       footer={
         <div className="flex flex-col gap-2 p-6 pt-0">
           {/* Its ::after covers the card, under the live component. */}
-          <Link href={platformHref(href, platform)} className="heading-article w-fit outline-none after:absolute after:inset-0 after:rounded-card focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring">
-            {title}
-          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <Link href={platformHref(href, platform)} className="heading-article w-fit outline-none after:absolute after:inset-0 after:rounded-card focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring">
+              {title}
+            </Link>
+            {platform === "web" && SWIFT_PAGES.includes(href) && <SwiftLink web={href} title={title} className="relative z-2 -my-2 -mr-1.5" />}
+          </div>
           <p className="text-meta font-normal leading-150 text-muted-foreground">{platform === "swift" ? swiftNote : note}</p>
         </div>
       }

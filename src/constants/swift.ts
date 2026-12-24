@@ -92,6 +92,9 @@ export const PLATFORMS: { value: Platform; title: string }[] = [
 const SUFFIX = "/swiftui"
 const COMPONENTS = "/docs/components/"
 
+/** The introduction's cards, with SwiftUI on: /docs#swiftui. */
+export const SWIFT_HASH = "swiftui"
+
 export const swiftHref = (href: string) => `${href}${SUFFIX}`
 
 /** The web page a SwiftUI page belongs to. Any other address comes back as it is. */
