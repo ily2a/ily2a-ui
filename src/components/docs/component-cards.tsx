@@ -752,7 +752,7 @@ const CARDS: Record<string, Card> = {
 export function ComponentCards() {
   const items = COMPONENT_GROUPS.flatMap((group) => [...group.items, ...(SWIFT_ONLY[group.title] ?? [])])
   return (
-    <div id={SWIFT_HASH} className="flex scroll-mt-24 flex-col gap-6">
+    <div id={SWIFT_HASH} className="flex scroll-mt-41 flex-col gap-6">
       <PlatformFilter className="w-fit" />
       <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
         {items.map(({ title, href }) => {
