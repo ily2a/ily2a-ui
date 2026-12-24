@@ -9,6 +9,7 @@ import { PropsTable, type PropRow } from "@/components/docs/props-table"
 import { JsonLd } from "@/components/json-ld"
 import { COMPONENT_GROUPS, DOCS_NAV } from "@/constants/docs"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants/site"
+import { swiftHref, SWIFT_PAGES, webHref } from "@/constants/swift"
 import { DOCS_PAGES } from "@/lib/docs-pages"
 
 // Every docs page as Markdown, for coding agents: the page's own words, code and
@@ -46,6 +47,13 @@ function href(props: Props) {
   return undefined
 }
 
+/** The switch at the top of a page that has both, as a line. */
+function platforms(path: string) {
+  const web = webHref(path)
+  if (!SWIFT_PAGES.includes(web)) return ""
+  return block(path === web ? `For the web. The SwiftUI version: ${SITE_URL}${swiftHref(web)}.md` : `For iOS, in SwiftUI. The web version: ${SITE_URL}${web}.md`)
+}
+
 /** The words alone, for code. */
 function text(node: ReactNode): string {
   if (node == null || typeof node === "boolean") return ""
@@ -65,7 +73,7 @@ async function md(node: ReactNode, context: Context): Promise<string> {
   const children = () => md(props.children, context)
 
   if (type === Fragment) return children()
-  if (type === DocPage) return `# ${props.title}\n\n${props.description}\n\n${await md(props.intro as ReactNode, context)}${await children()}`
+  if (type === DocPage) return `# ${props.title}\n\n${props.description}\n\n${platforms(context.path)}${await md(props.intro as ReactNode, context)}${await children()}`
   if (type === CodeBlock) return fence(context, props.code as string, props.lang as string, props.label as string)
   // The Code tab, not the live demo.
   if (type === Preview) return md(props.code as ReactNode, context)
@@ -190,7 +198,8 @@ export async function pageMarkdown(path: string): Promise<string | undefined> {
 
 /** Every docs page in one file, in the order of the docs' menu. */
 export async function llmsFullText() {
-  const paths = [...new Set(DOCS_NAV.flatMap((group) => group.items.map((item) => item.href.split("#")[0]!)))]
+  const web = [...new Set(DOCS_NAV.flatMap((group) => group.items.map((item) => item.href.split("#")[0]!)))]
+  const paths = web.flatMap((path) => (SWIFT_PAGES.includes(path) ? [path, swiftHref(path)] : [path]))
   const pages = await Promise.all(paths.map(async (path) => `Source: ${SITE_URL}${path}\n\n${await pageMarkdown(path)}`))
   return `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n\n${pages.join("\n---\n\n")}`
 }

@@ -4,10 +4,12 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { DOCS_NAV } from "@/constants/docs"
+import { webHref } from "@/constants/swift"
 import { cn } from "@/lib/utils"
 
 export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname()
+  // A SwiftUI page is its component's, in the menu.
+  const pathname = webHref(usePathname())
   const nav = useRef<HTMLElement>(null)
 
   // The list can be taller than its column: bring the current page into view.

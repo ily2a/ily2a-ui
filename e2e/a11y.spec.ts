@@ -1,11 +1,12 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 import { DOCS_NAV } from "@/constants/docs"
+import { swiftHref, SWIFT_PAGES } from "@/constants/swift"
 
 // WCAG 2.2 A and AA, as far as axe can check them, on the home page and every docs page.
 // The site is dark only, so there is one theme. The colour tokens' own contrast is in
 // src/constants/__tests__/contrast.test.ts, and High Contrast in the registry test.
-const PAGES = ["/", ...new Set(DOCS_NAV.flatMap((group) => group.items.map((item) => item.href.split("#")[0]!)))]
+const PAGES = ["/", ...new Set(DOCS_NAV.flatMap((group) => group.items.map((item) => item.href.split("#")[0]!))), ...SWIFT_PAGES.map(swiftHref)]
 
 // UI SDK names a tree item by its own row, through aria-labelledby, and an open folder holds its
 // files' rows: axe reads their words as the folder's visible text too. Each row has its own name,

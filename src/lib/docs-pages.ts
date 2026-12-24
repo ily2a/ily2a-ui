@@ -17,6 +17,7 @@ export const DOCS_PAGES: Record<string, () => Promise<PageModule>> = {
   "/docs/components/badge": () => import("@/app/docs/components/badge/page"),
   "/docs/components/breadcrumb": () => import("@/app/docs/components/breadcrumb/page"),
   "/docs/components/button": () => import("@/app/docs/components/button/page"),
+  "/docs/components/button/swiftui": () => import("@/app/docs/components/button/swiftui/page"),
   "/docs/components/button-group": () => import("@/app/docs/components/button-group/page"),
   "/docs/components/calendar": () => import("@/app/docs/components/calendar/page"),
   "/docs/components/card": () => import("@/app/docs/components/card/page"),

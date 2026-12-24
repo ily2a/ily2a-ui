@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { DOCS_NAV } from "@/constants/docs"
+import { webHref } from "@/constants/swift"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/button/button"
 import { Tooltip } from "@/registry/tooltip/tooltip"
@@ -35,7 +36,7 @@ const ARROW: Record<Direction, string[]> = {
 }
 
 function useNeighbours(): Partial<Record<Direction, Neighbour>> {
-  const pathname = usePathname()
+  const pathname = webHref(usePathname())
   const at = PAGES.findIndex((page) => page.href === pathname)
   const here = PAGES[at]
   if (!here) return {}

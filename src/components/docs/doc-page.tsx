@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { CopyPage } from "@/components/docs/copy-page"
 import { PagerArrows, PagerCards } from "@/components/docs/docs-pager"
+import { PlatformSwitch } from "@/components/docs/platform-switch"
 import { JsonLd } from "@/components/json-ld"
 import { docJsonLd } from "@/lib/json-ld"
 import { Step as LibraryStep, Steps as LibrarySteps } from "@/registry/steps/steps"
@@ -14,11 +15,13 @@ interface DocPageProps {
   /** Under the description: tags, a preview… */
   intro?: ReactNode
   sections: TocItem[]
+  /** Its address, when the menu has no page of this title: a SwiftUI page. */
+  href?: string
   children: ReactNode
 }
 
 // Every docs page: header, its sections, the pages either side, and "On this page" from xl.
-export function DocPage({ group, title, description, intro, sections, children }: DocPageProps) {
+export function DocPage({ group, title, description, intro, sections, href, children }: DocPageProps) {
   return (
     <>
       <main id="content" className="flex min-w-0 flex-1 flex-col gap-14">
@@ -32,6 +35,7 @@ export function DocPage({ group, title, description, intro, sections, children }
             <h1 className="heading-page">{title}</h1>
             <CopyPage />
           </div>
+          <PlatformSwitch />
           <Lead>{description}</Lead>
           {intro}
         </header>
@@ -41,7 +45,7 @@ export function DocPage({ group, title, description, intro, sections, children }
       <aside className="sticky top-28 hidden w-50 shrink-0 self-start xl:block">
         <TableOfContents items={sections} offset={120} />
       </aside>
-      <JsonLd data={docJsonLd({ title, description })} />
+      <JsonLd data={docJsonLd({ title, description, href })} />
     </>
   )
 }

@@ -31,8 +31,8 @@ export function homeJsonLd() {
 }
 
 /** A docs page: an article, and the trail from the home page to it. */
-export function docJsonLd({ title, description }: { title: string; description: string }) {
-  const href = DOCS_NAV.flatMap((group) => group.items).find((item) => item.title === title)?.href
+export function docJsonLd({ title, description, href: own }: { title: string; description: string; href?: string }) {
+  const href = own ?? DOCS_NAV.flatMap((group) => group.items).find((item) => item.title === title)?.href
   const url = href ? `${SITE_URL}${href}` : undefined
   const trail = [
     { name: SITE_NAME, item: SITE_URL },

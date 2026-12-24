@@ -7,7 +7,7 @@ const theme = createCssVariablesTheme({ name: "ily2a", variablePrefix: "--shiki-
 
 interface CodeBlockProps {
   code: string
-  lang: "tsx" | "css" | "json" | "bash" | "text"
+  lang: "tsx" | "css" | "json" | "bash" | "swift" | "text"
   /** The file name or "Terminal", shown above the code. */
   label: string
   /** A button with these words, in place of the copy icon. */
