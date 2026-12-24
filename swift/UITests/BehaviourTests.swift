@@ -183,6 +183,22 @@ extension PlaygroundTests {
         XCTAssertEqual(question.frame.minY, top, accuracy: 2, "It moved")
     }
 
+    /// Taps the first few in Apple's picker, then Add. By their place: iOS 26 says that none of them can be tapped.
+    func pickPhotos(_ count: Int, _ app: XCUIApplication) {
+        let pictures = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
+        XCTAssert(pictures.element(boundBy: count - 1).waitForExistence(timeout: 60))
+        // They're there before the picker has finished opening: once they've stopped moving, it has.
+        var place = CGRect.null
+        for _ in 0..<30 {
+            let now = pictures.firstMatch.frame
+            if now == place { break }
+            place = now
+            sleep(1)
+        }
+        for index in 0..<count { pictures.element(boundBy: index).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+        app.buttons["Add"].tap()
+    }
+
     /// Two from Photos: Send waits for them.
     func testPromptPhotos() {
         let app = open("prompt", ["-pace", "3"])
@@ -193,15 +209,7 @@ extension PlaygroundTests {
         sleep(1)
         keep("prompt-menu")
         app.buttons["Photos"].tap()
-        let pictures = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
-        XCTAssert(pictures.firstMatch.waitForExistence(timeout: 60))
-        // The pictures are there before Apple's picker has finished opening.
-        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: pictures.element(boundBy: 0))
-        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: pictures.element(boundBy: 1))
-        waitForExpectations(timeout: 60)
-        pictures.element(boundBy: 0).tap()
-        pictures.element(boundBy: 1).tap()
-        app.buttons["Add"].tap()
+        pickPhotos(2, app)
         let remove = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Remove '"))
         XCTAssert(remove.element(boundBy: 1).waitForExistence(timeout: 60))
         let send = app.buttons["Send"].firstMatch

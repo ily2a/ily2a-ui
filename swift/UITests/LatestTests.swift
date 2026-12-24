@@ -123,12 +123,7 @@ extension PlaygroundTests {
         sleep(1)
         keep("upload-menu")
         app.buttons["Photos"].tap()
-        let pictures = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
-        XCTAssert(pictures.firstMatch.waitForExistence(timeout: 60))
-        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: pictures.element(boundBy: 0))
-        waitForExpectations(timeout: 60)
-        pictures.element(boundBy: 0).tap()
-        app.buttons["Add"].tap()
+        pickPhotos(1, app)
         // A photo of a few megabytes is too big for this one: taken or refused, it came through.
         let taken = app.staticTexts["In it: 1"], refused = words(app, "is too big.")
         for _ in 0..<60 where !taken.exists && !refused.exists { sleep(1) }
