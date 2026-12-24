@@ -430,9 +430,11 @@ struct OTPPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 32) {
-            OTPInput("Login code", code: $code, description: "Here, 123456 is right and anything else is wrong.", onVerified: { welcome = true }) { code in
+            OTPInput("Login code", code: $code, description: "Here, 123456 is right and anything else is wrong.") { code in
                 try await Task.sleep(for: .seconds(1))
                 return code == "123456"
+            } onVerified: {
+                welcome = true
             }
             if welcome { Text("Welcome back.").ily2aFont(16).foregroundStyle(theme.foreground) }
             OTPInput("Backup code", code: $backup, length: 4, digitsOnly: false)

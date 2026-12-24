@@ -32,15 +32,15 @@ struct OTPInput: View {
     ///   - length: How many characters the code has.
     ///   - digitsOnly: With false, it takes letters too.
     ///   - error: Your own error. The boxes show as invalid while it's set.
-    ///   - onVerified: Runs once the tick has played. Move on here.
     ///   - onVerify: Checks the full code on your server: true draws the tick, false shakes and empties the boxes.
     ///     Throwing shows `failedMessage` and keeps the code.
+    ///   - onVerified: Runs once the tick has played. Move on here.
     init(
         _ label: LocalizedStringKey, code: Binding<String>, length: Int = 6, digitsOnly: Bool = true,
         description: LocalizedStringKey? = nil, error: String? = nil,
         wrongMessage: String = String(localized: "That's not the code. Try again."),
         failedMessage: String = String(localized: "That didn't go through. Try again."),
-        onVerified: @escaping () -> Void = {}, onVerify: (@MainActor (String) async throws -> Bool)? = nil
+        onVerify: (@MainActor (String) async throws -> Bool)? = nil, onVerified: @escaping () -> Void = {}
     ) {
         self.label = label
         self._code = code
