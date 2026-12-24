@@ -13,7 +13,7 @@ export default function ItemSwiftPage() {
       web="/docs/components/item"
       title="Item"
       description={DESCRIPTION}
-      clip={{ name: "item", label: "Ada's row is swiped aside, which shows Archive and Delete, and a tap closes it. Grace's is swiped all the way the other way, which pins it, then again to unpin it.", width: 1206, height: 860 }}
+      clip={{ name: "item", label: "Ada's row is swiped aside, which shows Archive and Delete, and a tap closes it. Grace's is swiped all the way the other way, which pins it, then again to unpin it.", width: 1206, height: 720 }}
       clipCode={`let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
 
 ItemGroup("Inbox") {

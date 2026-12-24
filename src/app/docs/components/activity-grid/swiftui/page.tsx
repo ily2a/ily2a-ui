@@ -13,7 +13,7 @@ export default function ActivityGridSwiftPage() {
       web="/docs/components/activity-grid"
       title="Activity grid"
       description={DESCRIPTION}
-      clip={{ name: "activity-grid", label: "Three squares are tapped in turn. A ring marks each one, and the line above says its day and its count. A last tap takes the ring off, and the total is back.", width: 1206, height: 880 }}
+      clip={{ name: "activity-grid", label: "Three squares are tapped in turn. A ring marks each one, and the line above says its day and its count. A last tap takes the ring off, and the total is back.", width: 1206, height: 900 }}
       clipCode={`let days = (0..<100).map { ActivityDay(.now.addingTimeInterval(Double(-$0) * 86_400), count: $0 % 5) }
 
 ActivityGrid("Contributions", days: days) { $0 == 1 ? "1 contribution" : "\\($0) contributions" }`}

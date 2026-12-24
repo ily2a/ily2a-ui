@@ -713,7 +713,7 @@ const CARDS: Record<string, Card> = {
   // Made for iOS only.
   "Hold to confirm": {
     note: "A button that fills while you hold it, for what can't be undone.",
-    preview: <Recorded name="hold-button" height={312} />,
+    preview: <Recorded name="hold-button" height={252} />,
     box: "img",
   },
   "Voice input": {
@@ -738,12 +738,12 @@ const CARDS: Record<string, Card> = {
   },
   "Card stack": {
     note: "A pile of cards. Swipe the top one away and the next comes up.",
-    preview: <Recorded name="card-stack" height={740} />,
+    preview: <Recorded name="card-stack" height={820} />,
     box: "img",
   },
   "Activity grid": {
     note: "Days as squares, brighter the more was done. Tap one to read it.",
-    preview: <Recorded name="activity-grid" height={880} />,
+    preview: <Recorded name="activity-grid" height={900} />,
     box: "img",
   },
 }

@@ -13,7 +13,7 @@ export default function HoldButtonSwiftPage() {
       web="/docs/components/hold-button"
       title="Hold to confirm"
       description={DESCRIPTION}
-      clip={{ name: "hold-button", label: "A quick tap on Hold to delete only shows Keep holding. Held, it fills with red and ends on a tick. Hold to pay does the same in the theme's colour.", width: 1206, height: 312 }}
+      clip={{ name: "hold-button", label: "A quick tap on Hold to delete only shows Keep holding. Held, it fills with red and ends on a tick. Hold to pay does the same in the theme's colour.", width: 1206, height: 252 }}
       clipCode={`HoldButton("Hold to delete") { }
 HoldButton("Hold to pay", tone: .primary) { }`}
       usage={`import SwiftUI

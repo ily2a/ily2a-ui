@@ -13,7 +13,7 @@ export default function CardStackSwiftPage() {
       web="/docs/components/card-stack"
       title="Card stack"
       description={DESCRIPTION}
-      clip={{ name: "card-stack", label: "The top card is swiped left, then the next right, then the last left. Each time, the one under it comes up, and the first is on top again.", width: 1206, height: 740 }}
+      clip={{ name: "card-stack", label: "The top card is swiped left, then the next right, then the last left. Each time, the one under it comes up, and the first is on top again.", width: 1206, height: 820 }}
       clipCode={`struct Quote: Identifiable {
     let id = UUID()
     let words: String

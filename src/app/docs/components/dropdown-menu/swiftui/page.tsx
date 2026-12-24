@@ -14,7 +14,7 @@ export default function DropdownMenuSwiftPage() {
       web="/docs/components/dropdown-menu"
       title="Dropdown menu"
       description={DESCRIPTION}
-      clip={{ name: "dropdown-menu", label: "The menu opens under its button. Show hidden files is ticked and unticked, Move to unfolds, and Drafts closes it. Then a row is held, and opens a menu of its own.", width: 1206, height: 1200 }}
+      clip={{ name: "dropdown-menu", label: "The menu opens under its button. Show hidden files is ticked and unticked, Move to unfolds, and Drafts closes it. Then a row is held, and opens a menu of its own.", width: 1206, height: 1108 }}
       clipCode={`@State private var hidden = false
 let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
 
