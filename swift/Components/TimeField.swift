@@ -141,6 +141,7 @@ struct TimeField: View {
             }
             .pickerStyle(.wheel)
             .labelsHidden()
+            .followsIly2aTheme()
             .padding(.horizontal, 8)
             theme.border.frame(height: 1)
             HStack(spacing: 8) {

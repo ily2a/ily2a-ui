@@ -3,7 +3,7 @@ import { Code } from "@/components/docs/doc-page"
 import { SwiftPage } from "@/components/docs/swift-page"
 
 const DESCRIPTION =
-  "For one value or a range. The thumb opens round its number while you hold it, and the track gives a little when you pull past an end."
+  "For one value or a range. The thumb opens round its number while you drag it, and the track gives a little when you pull past an end."
 
 export const metadata: Metadata = { title: "Slider for SwiftUI", description: DESCRIPTION }
 
@@ -76,6 +76,7 @@ VStack(spacing: 24) {
         <>
           <li>It&apos;s called Ily2aSlider: a type named Slider would replace Apple&apos;s everywhere in your app.</li>
           <li>A range has two thumbs. On the web there can be more.</li>
+          <li>A swipe up or down that starts on it scrolls the page.</li>
           <li>There&apos;s no <Code>onValueCommit</Code>: the binding follows the finger.</li>
           <li>In a language that reads from right to left, its start stays on the left.</li>
         </>

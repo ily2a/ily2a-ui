@@ -121,7 +121,7 @@ private struct AlertDialogPanel: View {
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
-            if reduceTransparency { shape.fill(theme.card) } else { Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape) }
+            if reduceTransparency { shape.fill(theme.card) } else { Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape).followsIly2aTheme() }
         }
         .overlay { shape.strokeBorder(theme.primary) }
         .foregroundStyle(theme.foreground)

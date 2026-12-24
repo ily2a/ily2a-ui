@@ -62,6 +62,7 @@ VoiceInput(text: $note, source: service)`,
         <>
           <li>The button is named Speak. While it listens, there&apos;s Cancel and Done.</li>
           <li>What was written down is read out at the end.</li>
+          <li>When a call comes in, it stops and keeps what you said. When headphones come or go, it carries on.</li>
           <li>When the microphone is off for your app, it says so, with a button to Settings.</li>
           <li>With Reduce Motion on, a still light replaces the bars.</li>
           <li>With Reduce Transparency on, the glass is a solid card.</li>

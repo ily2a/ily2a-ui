@@ -134,9 +134,10 @@
       "name": "swift-slider",
       "type": "registry:item",
       "title": "Slider",
-      "description": "For one value or a range. The thumb opens round its number while you hold it.",
+      "description": "For one value or a range. The thumb opens round its number while you drag it.",
       "registryDependencies": [
-        "https://ui.ily2a.net/r/swift-theme.json"
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
       ],
       "files": [
         {
@@ -501,7 +502,8 @@
       "registryDependencies": [
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-input.json",
-        "https://ui.ily2a.net/r/swift-glyph.json"
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
       ],
       "files": [
         {
@@ -1084,7 +1086,8 @@
         "https://ui.ily2a.net/r/swift-theme.json",
         "https://ui.ily2a.net/r/swift-input.json",
         "https://ui.ily2a.net/r/swift-flow.json",
-        "https://ui.ily2a.net/r/swift-anchored-panel.json"
+        "https://ui.ily2a.net/r/swift-anchored-panel.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
       ],
       "files": [
         {

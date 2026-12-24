@@ -58,6 +58,7 @@ Rating(
         <>
           <li>No score is 0, not <Code>null</Code>.</li>
           <li>People pick whole stars. Half ones are only for a score you show.</li>
+          <li>A swipe up or down that starts on the stars scrolls the page, and picks nothing.</li>
           <li>Tapping the score you gave always takes it back, as <Code>deselectable</Code> does on the web.</li>
           <li>A score to read is <Code>score</Code>, in place of <Code>readOnly</Code>.</li>
         </>

@@ -51,6 +51,7 @@ Ily2aColorPicker("Shade", selection: $shade, opacity: true)`,
       ]}
       differences={
         <>
+          <li>The page doesn&apos;t scroll from the area, where up and down is a colour. It does from the hue.</li>
           <li>The picker is called Ily2aColorPicker: a type named ColorPicker would replace Apple&apos;s in your app.</li>
           <li>The field reads hex codes only.</li>
           <li>There&apos;s no eyedropper.</li>

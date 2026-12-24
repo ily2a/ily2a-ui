@@ -96,7 +96,7 @@ private struct ZoomedImage: View {
             // Dragged away, the page shows through more and more.
             let away = min(1, abs(drag.height) / 400)
             Group {
-                if reduceTransparency { theme.background } else { Rectangle().fill(.ultraThinMaterial).overlay(theme.surfaceBlur) }
+                if reduceTransparency { theme.background } else { Rectangle().fill(.ultraThinMaterial).overlay(theme.surfaceBlur).followsIly2aTheme() }
             }
             .ignoresSafeArea()
             .opacity(shown ? 1 - away * 0.6 : 0)

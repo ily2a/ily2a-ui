@@ -21,6 +21,18 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-24",
+    breaking: [
+      {
+        change:
+          "SwiftUI: glass and the wheels of the Calendar and Time input follow your theme's background, not the phone's light or dark setting. A dark theme's words were hard to read on a phone in light mode. Button, Dialog, Alert dialog, Tab bar, Image zoom, Prompt input, Voice input, Calendar, and Time input use a new part of `Theme.swift` for it.",
+        edit: "Nothing breaks until you add or update one of those. Then add `swift-theme` again too, with `--overwrite`. If you changed your Theme, copy `followsIly2aTheme` and `ThemeScheme` over from the new one instead.",
+      },
+      {
+        change:
+          "SwiftUI: a swipe that starts on a Slider, a Rating, or the Color picker's hue scrolls the page, where it could change the value. They use a new part of `SidewaysDrag.swift`.",
+        edit: "If you have `SidewaysDrag.swift` from Compare, Card stack, or Item, add `swift-sideways-drag` again with `--overwrite` when you update any of those three.",
+      },
+    ],
     added: [
       "SwiftUI: 45 of the components for iPhone and iPad, for iOS 27 and up. They install with the same shadcn CLI, by address, like `npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json`. Pick SwiftUI at the top of the docs' menu to see them. Nothing changes in the React ones.",
       "SwiftUI, 14 more: Tab bar, Dropdown menu, Hold to confirm, Pull to refresh, Time input, Item, Empty, Voice input, Compare, Card stack, Meter, Marker, Color picker, and Activity grid. Seven have no web version.",
@@ -28,6 +40,10 @@ export const CHANGELOG: Release[] = [
     changed: [
       "SwiftUI: the Date picker's panel moved to a file of its own, `AnchoredPanel.swift`, which the Dropdown menu, Time input, and Color picker share. An older copy keeps working. Add it again and the file comes with it.",
       "SwiftUI: `Theme.swift` has three new colours, `onPicture`, `onPictureEdge`, and `onPictureText`, which Compare and the Color picker use. If you added your Theme before today's 14, add `swift-theme` again with `--overwrite`, or copy the three over if you changed yours.",
+    ],
+    fixed: [
+      "SwiftUI: Voice input stops and keeps your words when a call comes in, and carries on when headphones come or go. It could stay on “Listening…”.",
+      "SwiftUI: in the Dropdown menu, items that unfold under one with an icon line up with its words.",
     ],
   },
   {

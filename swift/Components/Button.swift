@@ -183,7 +183,7 @@ private struct ButtonFace: View {
         case .dark: shape.fill(theme.darkFill)
         case .surface: shape.fill(theme.card)
         case .destructive: shape.fill(theme.destructive)
-        case .glass: Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape)
+        case .glass: Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape).followsIly2aTheme()
         case .ghost:
             shape.fill(theme.card.shadow(.inner(color: theme.iconShade, radius: 4)))
                 .opacity(pressed ? 1 : 0)

@@ -151,7 +151,7 @@ struct PromptInput<Tools: View>: View {
             .padding([.horizontal, .bottom], 8)
         }
         .background {
-            if reduceTransparency { shape.fill(theme.card) } else { shape.fill(.ultraThinMaterial).overlay(shape.fill(theme.surfaceBlur)) }
+            if reduceTransparency { shape.fill(theme.card) } else { shape.fill(.ultraThinMaterial).overlay(shape.fill(theme.surfaceBlur)).followsIly2aTheme() }
         }
         // The whole box is the field, so it shows the field's focus.
         .overlay { shape.strokeBorder(focused ? theme.primary : theme.border, lineWidth: focused ? 2 : 1) }

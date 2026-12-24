@@ -246,8 +246,9 @@ struct DropdownSubmenu<Items: View>: View {
             .accessibilityValue(isOpen ? Text("Expanded") : Text("Collapsed"))
             if isOpen {
                 VStack(alignment: .leading, spacing: 0) { items }
-                    .padding(.leading, 12)
-                    .overlay(alignment: .leading) { theme.border.frame(width: 1).padding(.vertical, 4).padding(.leading, 10) }
+                    // Under an icon, they start where the words over them do, and the line runs down from its middle.
+                    .padding(.leading, icon == nil ? 12 : 28)
+                    .overlay(alignment: .leading) { theme.border.frame(width: 1).padding(.vertical, 4).padding(.leading, icon == nil ? 10 : 18.5) }
                     .transition(.opacity)
             }
         }

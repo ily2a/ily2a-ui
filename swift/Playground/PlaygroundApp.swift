@@ -2,7 +2,7 @@ import SwiftUI
 
 // Shows the components to us; nobody installs it.
 // Launch arguments: `-page button` opens one page, `-tint YES` tries another app's primary,
-// and `-stack YES` keeps every row stacked.
+// `-light YES` is a phone in light mode, and `-stack YES` keeps every row stacked.
 @main
 struct PlaygroundApp: App {
     private let theme = UserDefaults.standard.bool(forKey: "tint")
@@ -15,7 +15,7 @@ struct PlaygroundApp: App {
                 .toaster()
                 .ily2aTheme(theme)
                 .tint(theme.primary)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(UserDefaults.standard.bool(forKey: "light") ? .light : .dark)
         }
     }
 }
@@ -113,6 +113,8 @@ struct PageView: View {
     private func sheet(@ViewBuilder _ content: () -> some View) -> some View {
         ScrollView {
             content().padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                // Room to scroll on a page that fits: `-long YES`.
+                .padding(.bottom, UserDefaults.standard.bool(forKey: "long") ? 900 : 0)
         }
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(theme.foreground)

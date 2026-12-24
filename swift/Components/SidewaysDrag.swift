@@ -12,6 +12,8 @@ struct SidewaysDrag: UIGestureRecognizerRepresentable {
 
     var isEnabled = true
     let act: (Step) -> Void
+    /// Runs before the first step, with where the finger went down: points from this view's left edge.
+    var began: (CGFloat) -> Void = { _ in }
 
     func makeCoordinator(converter: CoordinateSpaceConverter) -> SidewaysJudge { SidewaysJudge() }
 
@@ -31,7 +33,10 @@ struct SidewaysDrag: UIGestureRecognizerRepresentable {
         // In the window: what's dragged moves.
         let distance = recognizer.translation(in: nil).x
         switch recognizer.state {
-        case .began, .changed: act(.moved(distance))
+        case .began:
+            began(context.converter.localLocation.x - distance)
+            act(.moved(distance))
+        case .changed: act(.moved(distance))
         case .ended: act(.ended(distance, speed: recognizer.velocity(in: nil).x))
         case .cancelled, .failed: act(.cancelled)
         default: break

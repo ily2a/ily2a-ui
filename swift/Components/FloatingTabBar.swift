@@ -112,7 +112,7 @@ struct FloatingTabBar<Value: Hashable, Page: View, End: View>: View {
         .padding(6)
         .frame(maxWidth: 440)
         .background {
-            if reduceTransparency { shape.fill(theme.card) } else { Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape) }
+            if reduceTransparency { shape.fill(theme.card) } else { Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape).followsIly2aTheme() }
         }
         .overlay { shape.strokeBorder(contrast == .increased ? theme.foreground.opacity(0.6) : theme.border).allowsHitTesting(false) }
         .shadow(color: theme.shadow, radius: 16, y: 8)

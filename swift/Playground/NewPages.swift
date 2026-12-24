@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 // The fourteen that came on 2026-12-24.
@@ -208,6 +209,16 @@ struct VoicePage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             Text(verbatim: note.isEmpty ? "No note yet" : note).ily2aFont(16)
+            // What iOS sends when a call comes in: `-call YES`.
+            if UserDefaults.standard.bool(forKey: "call") {
+                Button("Call me") {
+                    NotificationCenter.default.post(
+                        name: AVAudioSession.interruptionNotification, object: nil,
+                        userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue]
+                    )
+                }
+                .buttonStyle(.ily2a(.surface))
+            }
             VoiceInput(text: $note, source: UserDefaults.standard.bool(forKey: "ear") ? .speech() : scriptedVoice)
             VoiceInput(text: $note, prompt: "This one can't hear", source: VoiceSource { AsyncThrowingStream { $0.finish(throwing: VoiceProblem.notAllowed) } })
         }

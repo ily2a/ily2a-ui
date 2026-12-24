@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// The fourteen that came on 2026-12-24.
@@ -359,5 +360,106 @@ extension PlaygroundTests {
             sleep(3)
             keep("tint-\(page)")
         }
+    }
+
+    /// A swipe up that starts on a control is the page's: it scrolls, and nothing changes.
+    func testScrollKeeps() {
+        for (page, label) in [("slider", "Volume"), ("rating", "Your stay"), ("color", "Hue")] {
+            let app = open(page, ["-long", "YES"])
+            let control = thumb(app, label)
+            XCTAssert(control.waitForExistence(timeout: 20), page)
+            sleep(1)
+            let value = control.value as? String, top = control.frame.minY
+            // Beside the thumb, where a touch would move it.
+            let x = page == "slider" ? app.frame.width * 0.8 : page == "rating" ? control.frame.minX + 20 : app.frame.width * 0.2
+            let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: control.frame.midY))
+            from.press(forDuration: 0.02, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -180)), withVelocity: 500, thenHoldForDuration: 0.1)
+            sleep(1)
+            print("GRID \(page) went \(control.frame.minY - top), \(value ?? "") to \(control.value ?? "")")
+            XCTAssertLessThan(control.frame.minY, top - 40, "\(page) didn't scroll")
+            XCTAssertEqual(control.value as? String, value, "\(page) changed")
+            keep("scrolled-\(page)")
+        }
+        // The area is for colours: it changes, and the page stays.
+        let app = open("color", ["-long", "YES"])
+        let light = any(app, "Brightness")
+        XCTAssert(light.waitForExistence(timeout: 20))
+        sleep(1)
+        let value = light.value as? String, top = light.frame.minY
+        let from = light.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
+        from.press(forDuration: 0.02, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -120)), withVelocity: 500, thenHoldForDuration: 0.1)
+        sleep(1)
+        XCTAssertEqual(light.frame.minY, top, accuracy: 1, "The page scrolled")
+        XCTAssertNotEqual(light.value as? String, value)
+    }
+
+    /// A tap on a track still goes there.
+    func testTrackTaps() {
+        var app = open("slider")
+        let volume = thumb(app, "Volume")
+        XCTAssert(volume.waitForExistence(timeout: 20))
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width * 0.8, dy: volume.frame.midY)).tap()
+        sleep(1)
+        XCTAssertGreaterThan(Double(volume.value as? String ?? "") ?? 0, 70)
+        app = open("color")
+        let hue = thumb(app, "Hue")
+        XCTAssert(hue.waitForExistence(timeout: 20))
+        let before = hue.value as? String
+        hue.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap()
+        sleep(1)
+        XCTAssertNotEqual(hue.value as? String, before)
+    }
+
+    /// The same page on a phone in light mode and in dark: the theme is dark, so its glass is too.
+    func testLightPhone() {
+        let pages: [(String, String?)] = [
+            ("button", nil), ("prompt", nil), ("voice", nil), ("tabbar", nil),
+            ("dialog", "Rename project"), ("confirm", "Delete project"), ("time", "Starts at"),
+        ]
+        for (page, opens) in pages {
+            let shades = ["NO", "YES"].map { light in
+                let app = open(page, ["-light", light])
+                XCTAssert(app.buttons.firstMatch.waitForExistence(timeout: 20), page)
+                if let opens { app.buttons[opens].firstMatch.tap() }
+                sleep(3)
+                if light == "YES" { keep("light-\(page)") }
+                return brightness(app)
+            }
+            print("GRID \(page) dark phone \(shades[0]), light phone \(shades[1])")
+            XCTAssertEqual(shades[0], shades[1], accuracy: 0.02, "\(page) turned light")
+        }
+        // Where the picture's own screen is over the page.
+        let app = open("zoom", ["-light", "YES"])
+        XCTAssert(any(app, "A sun over hills").waitForExistence(timeout: 20))
+        any(app, "A sun over hills").tap()
+        sleep(2)
+        keep("light-zoom")
+    }
+
+    /// The screen's middle shade, from 0 to 1, without the clock and the battery.
+    private func brightness(_ app: XCUIApplication) -> Double {
+        guard let image = app.screenshot().image.cgImage,
+              let page = image.cropping(to: CGRect(x: 0, y: image.height / 12, width: image.width, height: image.height * 10 / 12)) else { return -1 }
+        var shades = [UInt8](repeating: 0, count: 64 * 64)
+        shades.withUnsafeMutableBytes { bytes in
+            let small = CGContext(data: bytes.baseAddress, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 64, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+            small?.interpolationQuality = .high
+            small?.draw(page, in: CGRect(x: 0, y: 0, width: 64, height: 64))
+        }
+        return Double(shades.reduce(0) { $0 + Int($1) }) / Double(shades.count) / 255
+    }
+
+    /// A call takes the microphone: it stops, and what was said is kept.
+    func testVoiceCall() {
+        let app = open("voice", ["-call", "YES"])
+        let speak = app.buttons["Speak"].firstMatch
+        XCTAssert(speak.waitForExistence(timeout: 20))
+        speak.tap()
+        let words = app.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH 'second verse'")).firstMatch
+        XCTAssert(words.waitForExistence(timeout: 30))
+        app.buttons["Call me"].tap()
+        XCTAssert(app.buttons["Done"].waitForNonExistence(timeout: 20), "Still listening")
+        XCTAssert(app.staticTexts["Remind me to call the studio about the second verse"].waitForExistence(timeout: 20))
+        keep("voice-call")
     }
 }

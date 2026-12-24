@@ -1,4 +1,5 @@
 import AVFoundation
+import Combine
 import Speech
 import SwiftUI
 
@@ -55,7 +56,7 @@ struct VoiceInput: View {
             }
             .padding(8)
             .background {
-                if reduceTransparency { shape.fill(theme.card) } else { shape.fill(.ultraThinMaterial).overlay(shape.fill(theme.surfaceBlur)) }
+                if reduceTransparency { shape.fill(theme.card) } else { shape.fill(.ultraThinMaterial).overlay(shape.fill(theme.surfaceBlur)).followsIly2aTheme() }
             }
             .overlay { shape.strokeBorder(listening ? theme.primary : theme.border, lineWidth: listening ? 2 : 1) }
             if let problem { trouble(problem) }
@@ -66,6 +67,11 @@ struct VoiceInput: View {
         // It stops with the view, whatever takes it away.
         .task(id: starts) { if listening { await listen() } }
         .onDisappear { listening = false }
+        // A call, an alarm, or another app takes the microphone: it ends as if you'd pressed Done.
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: RunLoop.main)) { note in
+            let kind = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            if kind == AVAudioSession.InterruptionType.began.rawValue { stop(keep: true) }
+        }
     }
 
     // MARK: Faces
@@ -273,13 +279,20 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
     private let locale: Locale
     private let out: AsyncThrowingStream<VoiceEvent, any Error>.Continuation
     private let engine = AVAudioEngine()
-    private let request = SFSpeechAudioBufferRecognitionRequest()
+    /// One for each microphone: a new one can sound at another rate.
+    private var request = SFSpeechAudioBufferRecognitionRequest()
+    private var recogniser: SFSpeechRecognizer?
+    /// Which request is on, so the end of an old one ends nothing.
+    private var turn = 0
+    private var changes: (any NSObjectProtocol)?
     /// Guards what follows: it's started from one place and stopped from another. Ending the stream stops it from inside, so it can be taken twice.
     private let lock = NSRecursiveLock()
     private var task: SFSpeechRecognitionTask?
     private var stopped = false
     /// The sentences that are finished. On the phone, the recogniser starts again after a pause.
     private var settled = ""
+    /// Everything said so far.
+    private var latest = ""
 
     init(locale: Locale, out: AsyncThrowingStream<VoiceEvent, any Error>.Continuation) {
         self.locale = locale
@@ -290,10 +303,6 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
         guard await AVAudioApplication.requestRecordPermission(), await Self.mayRecognise() else { throw VoiceProblem.notAllowed }
         guard !Task.isCancelled else { return }
         guard let recogniser = SFSpeechRecognizer(locale: locale) ?? SFSpeechRecognizer(), recogniser.isAvailable else { throw VoiceProblem.unavailable }
-        request.shouldReportPartialResults = true
-        request.addsPunctuation = true
-        // The words stay on the phone wherever they can.
-        request.requiresOnDeviceRecognition = recogniser.supportsOnDeviceRecognition
         try begin(recogniser)
     }
 
@@ -301,18 +310,49 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         guard !stopped else { return }
+        self.recogniser = recogniser
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.record, mode: .measurement, options: .duckOthers)
         try session.setActive(true, options: .notifyOthersOnDeactivation)
         // Asking the engine for a microphone that isn't there would stop the app.
         guard session.isInputAvailable else { throw VoiceProblem.unavailable }
+        try connect(recogniser)
+        // Headphones that come or go stop the engine.
+        changes = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: nil) { @Sendable [weak self] _ in
+            guard let self else { return }
+            // Not on the thread that says so: the engine waits for it.
+            DispatchQueue.global(qos: .userInitiated).async { self.reconnect() }
+        }
+    }
+
+    /// Listens on the microphone there is now.
+    private func connect(_ recogniser: SFSpeechRecognizer) throws {
         let input = engine.inputNode
         let format = input.outputFormat(forBus: 0)
         guard format.sampleRate > 0, format.channelCount > 0 else { throw VoiceProblem.unavailable }
+        request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.addsPunctuation = true
+        // The words stay on the phone wherever they can.
+        request.requiresOnDeviceRecognition = recogniser.supportsOnDeviceRecognition
+        turn += 1
         try input.installAudioTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable [weak self] sound, _ in self?.take(AVAudioPCMBuffer(copying: sound)) }
         engine.prepare()
         try engine.start()
-        task = recogniser.recognitionTask(with: request) { @Sendable [weak self] result, error in self?.hear(result, error) }
+        task = recogniser.recognitionTask(with: request) { @Sendable [weak self, turn = self.turn] result, error in self?.hear(result, error, turn) }
+    }
+
+    /// Goes on with the microphone there is now, after what was said. Without one, it ends there and the words are kept.
+    private func reconnect() {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !stopped, !engine.isRunning, let recogniser else { return }
+        settled = latest
+        // Before the old one is cancelled, so that its end is no longer this one's.
+        turn += 1
+        task?.cancel()
+        engine.inputNode.removeTap(onBus: 0)
+        do { try connect(recogniser) } catch { out.finish() }
     }
 
     private func take(_ sound: AVAudioPCMBuffer) {
@@ -320,14 +360,15 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
         out.yield(.level(Self.level(of: sound)))
     }
 
-    private func hear(_ result: SFSpeechRecognitionResult?, _ error: (any Error)?) {
+    private func hear(_ result: SFSpeechRecognitionResult?, _ error: (any Error)?, _ from: Int) {
         lock.lock()
         defer { lock.unlock() }
-        guard !stopped else { return }
+        guard !stopped, from == turn else { return }
         if let result {
             let words = result.bestTranscription.formattedString
             // Some give everything each time, others only what came after the pause.
             let all = settled.isEmpty || words.hasPrefix(settled) ? words : words.isEmpty ? settled : settled + " " + words
+            latest = all
             out.yield(.words(all))
             if result.speechRecognitionMetadata != nil { settled = all }
             if result.isFinal { out.finish() }
@@ -340,6 +381,7 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
         defer { lock.unlock() }
         guard !stopped else { return }
         stopped = true
+        if let changes { NotificationCenter.default.removeObserver(changes) }
         let started = task != nil
         task?.cancel()
         task = nil

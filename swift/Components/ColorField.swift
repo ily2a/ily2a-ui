@@ -190,7 +190,8 @@ private struct ShadeControls: View {
 private struct ShadeArea: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @GestureState private var held = false
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var held = false
     @State private var size = CGSize.zero
     @Binding var shade: Shade
 
@@ -213,15 +214,13 @@ private struct ShadeArea: View {
         .overlay { shape.strokeBorder(theme.border).allowsHitTesting(false) }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
         .contentShape(shape)
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .updating($held) { _, held, _ in held = true }
-                .onChanged { move in
-                    guard size.width > 0, size.height > 0 else { return }
-                    shade.strength = min(1, max(0, move.location.x / size.width))
-                    shade.light = 1 - min(1, max(0, move.location.y / size.height))
-                }
-        )
+        // Up and down is a colour here too, so the page waits: a touch on it never scrolls.
+        .gesture(Touch(isEnabled: isEnabled) { place in
+            held = place != nil
+            guard let place, size.width > 0, size.height > 0 else { return }
+            shade.strength = min(1, max(0, place.x / size.width))
+            shade.light = 1 - min(1, max(0, place.y / size.height))
+        })
         .accessibilityHidden(true)
         // Two values, so VoiceOver gets one for each half.
         .overlay {
@@ -246,7 +245,9 @@ private struct ShadeArea: View {
 private struct ShadeRail<Fill: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @GestureState private var held = false
+    @Environment(\.isEnabled) private var isEnabled
+    /// Where the finger went down on the rail, while it drags.
+    @State private var from: CGFloat?
     @State private var width: CGFloat = 0
     let label: LocalizedStringKey
     @Binding var value: Double
@@ -257,7 +258,7 @@ private struct ShadeRail<Fill: View>: View {
     private static var end: CGFloat { 10 }
 
     var body: some View {
-        let open = held
+        let open = from != nil
         let wide: CGFloat = open ? 52 : 20
         let x = Self.end + value * max(0, width - Self.end * 2)
         ZStack(alignment: .leading) {
@@ -284,11 +285,16 @@ private struct ShadeRail<Fill: View>: View {
         .frame(maxWidth: .infinity, minHeight: 44)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .contentShape(Rectangle())
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .updating($held) { _, held, _ in held = true }
-                .onChanged { move in value = min(1, max(0, (move.location.x - Self.end) / max(1, width - Self.end * 2))) }
-        )
+        .onTapGesture { place in
+            if isEnabled { withAnimation(reduceMotion ? nil : Ily2aMotion.ease) { move(to: place.x) } }
+        }
+        // A swipe up or down that starts here is the page's.
+        .gesture(SidewaysDrag(isEnabled: isEnabled) { step in
+            switch step {
+            case .moved(let distance): move(to: (from ?? 0) + distance)
+            case .ended, .cancelled: from = nil
+            }
+        } began: { from = $0 })
         .accessibilityHidden(true)
         .overlay {
             Color.clear
@@ -297,6 +303,34 @@ private struct ShadeRail<Fill: View>: View {
                 .accessibilityLabel(Text(label))
                 .accessibilityValue(Text(verbatim: reading(value)))
                 .accessibilityAdjustableAction { value = min(1, max(0, value + ($0 == .increment ? 0.05 : -0.05))) }
+        }
+    }
+
+    private func move(to x: CGFloat) { value = min(1, max(0, (x - Self.end) / max(1, width - Self.end * 2))) }
+}
+
+/// A finger, from the moment it's down. It's UIKit's press with no wait, which the page's scroll gives way to.
+private struct Touch: UIGestureRecognizerRepresentable {
+    let isEnabled: Bool
+    /// Where it is in this view, or nothing once it has left.
+    let act: (CGPoint?) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let recognizer = UILongPressGestureRecognizer()
+        recognizer.minimumPressDuration = 0
+        recognizer.isEnabled = isEnabled
+        return recognizer
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        if recognizer.isEnabled != isEnabled { recognizer.isEnabled = isEnabled }
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        switch recognizer.state {
+        case .began, .changed: act(context.converter.localLocation)
+        case .ended, .cancelled, .failed: act(nil)
+        default: break
         }
     }
 }

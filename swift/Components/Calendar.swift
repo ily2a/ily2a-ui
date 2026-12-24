@@ -142,6 +142,7 @@ struct Ily2aCalendar: View {
         }
         .pickerStyle(.wheel)
         .labelsHidden()
+        .followsIly2aTheme()
     }
 
     private func part(_ part: Calendar.Component) -> Binding<Int> {

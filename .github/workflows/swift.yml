@@ -40,8 +40,8 @@ jobs:
           - { name: entries, tests: testCombobox testComboboxGroups testNumber testRating testSteps testTags testZoom testZoomSharpens testPickersLargeText }
           - { name: chat, tests: testConversation testConversationPins testMessage testPrompt testPromptPhotos testAttachment testShimmer testTrace testCopy }
           - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testMentionLoads testChatLargeText }
-          - { name: rows, tests: testTabBar testMenu testHeldMenu testHold testPull testPullLooks testItem testEmpty testMeter testMarker testNewLargeText }
-          - { name: gestures, tests: testTime testVoice testVoiceEar testCompare testStack testStackKeeps testColor testActivity testNewTint }
+          - { name: rows, tests: testTabBar testMenu testHeldMenu testHold testPull testPullLooks testItem testEmpty testMeter testMarker testNewLargeText testLightPhone testVoiceCall }
+          - { name: gestures, tests: testTime testVoice testVoiceEar testCompare testStack testStackKeeps testColor testActivity testNewTint testScrollKeeps testTrackTaps }
     defaults:
       run:
         working-directory: swift

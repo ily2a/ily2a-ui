@@ -88,6 +88,10 @@ extension View {
         environment(\.ily2aError, error).announces(error)
     }
 
+    /// Glass, blur, and Apple's own wheels, as dark or as light as the theme's background. By themselves they follow
+    /// the phone's setting, and a dark theme's words would be lost on light glass.
+    func followsIly2aTheme() -> some View { modifier(ThemeScheme()) }
+
     /// VoiceOver reads an error out the moment it's set.
     func announces(_ error: String?) -> some View {
         onChange(of: error) { _, error in
@@ -105,6 +109,21 @@ extension View {
         default: (.largeTitle, 34)
         }
         return font((size == points ? style : style.scaled(by: size / points)).weight(weight))
+    }
+}
+
+private struct ThemeScheme: ViewModifier {
+    @Environment(\.ily2aTheme) private var theme
+    @Environment(\.colorScheme) private var phone
+
+    func body(content: Content) -> some View { content.environment(\.colorScheme, isDark ? .dark : .light) }
+
+    /// Darker than a middle grey. A background with a light and a dark side of its own is read as the phone shows it.
+    private var isDark: Bool {
+        var values = EnvironmentValues()
+        values.colorScheme = phone
+        let back = theme.background.resolve(in: values)
+        return 0.2126 * back.linearRed + 0.7152 * back.linearGreen + 0.0722 * back.linearBlue < 0.18
     }
 }
 

@@ -126,7 +126,7 @@ private struct DialogPanel<Content: View, Footer: View>: View {
             if reduceTransparency {
                 shape.fill(theme.card)
             } else {
-                Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape)
+                Color.clear.glassEffect(.regular.tint(theme.surfaceBlur), in: shape).followsIly2aTheme()
             }
         }
         .overlay { shape.strokeBorder(theme.primary) }

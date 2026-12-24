@@ -1,12 +1,13 @@
 import SwiftUI
 
-/// A track with a thumb, or a range with two. Hold a thumb and it opens round its number;
+/// A track with a thumb, or a range with two. Drag a thumb and it opens round its number;
 /// pull past an end and the track gives a little. (Not called Slider: that would replace Apple's in your app.)
 struct Ily2aSlider: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @GestureState private var touching = false
+    /// Where the finger went down on the track, while it drags.
+    @State private var from: CGFloat?
     /// The thumb under the finger. In a range where both sit on one value, it waits to see which way it goes.
     @State private var held: Int?
     /// How far the track is pulled past an end: before the start is negative.
@@ -131,11 +132,17 @@ struct Ily2aSlider: View {
         .frame(maxWidth: .infinity, minHeight: 44)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .contentShape(Rectangle())
-        .gesture(drag)
-        .onChange(of: touching) { _, touching in
-            // Let go, or taken over by a scroll.
-            if !touching { release() }
+        .onTapGesture { place in
+            guard isEnabled, let near = nearest(to: place.x, way: 0) else { return }
+            withAnimation(motion) { set(near, value(at: place.x)) }
         }
+        // A swipe up or down that starts here is the page's.
+        .gesture(SidewaysDrag(isEnabled: isEnabled) { step in
+            switch step {
+            case .moved(let distance): drag(by: distance)
+            case .ended, .cancelled: release()
+            }
+        } began: { from = $0 })
         .accessibilityHidden(true)
         // Over the drag, not under it: a lone thumb's box would grow to the whole track.
         .overlay(alignment: .leading) {
@@ -220,23 +227,21 @@ struct Ily2aSlider: View {
         return min(bounds.upperBound, bounds.lowerBound + ((raw - bounds.lowerBound) / step).rounded() * step)
     }
 
-    private var drag: some Gesture {
-        DragGesture(minimumDistance: 0)
-            .updating($touching) { _, touching, _ in touching = true }
-            .onChanged { move in
-                if held == nil { held = nearest(to: move) }
-                guard let held else { return }
-                set(held, value(at: move.location.x))
-                pull(move.location.x, by: held)
-            }
+    private func drag(by distance: CGFloat) {
+        guard let from else { return }
+        if held == nil { held = nearest(to: from, way: distance) }
+        guard let held else { return }
+        set(held, value(at: from + distance))
+        pull(from + distance, by: held)
     }
 
-    private func nearest(to move: DragGesture.Value) -> Int? {
+    /// The thumb a touch there takes. `way` is how far the finger has gone since.
+    private func nearest(to x: CGFloat, way distance: CGFloat) -> Int? {
         guard values.count > 1 else { return 0 }
-        let low = centre(0), high = centre(1), x = move.startLocation.x
+        let low = centre(0), high = centre(1)
         guard low == high else { return abs(x - low) <= abs(x - high) ? 0 : 1 }
         // Both on one value: the way it goes, or the side it was pressed on, says which.
-        let way = abs(x - low) > Self.dot / 2 ? x - low : move.translation.width
+        let way = abs(x - low) > Self.dot / 2 ? x - low : distance
         return way == 0 ? nil : way < 0 ? 0 : 1
     }
 
@@ -254,6 +259,7 @@ struct Ily2aSlider: View {
     }
 
     private func release() {
+        from = nil
         held = nil
         guard stretch != 0 else { return }
         withAnimation(.interpolatingSpring(stiffness: 260, damping: 26)) { stretch = 0 }

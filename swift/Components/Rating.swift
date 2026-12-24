@@ -15,7 +15,8 @@ struct Rating: View {
     @Environment(\.layoutDirection) private var direction
     /// The star under the finger.
     @State private var over: Int?
-    @GestureState private var touching = false
+    /// Where the finger went down, while it slides.
+    @State private var from: CGFloat?
 
     private let label: LocalizedStringKey
     @Binding private var value: Int
@@ -73,11 +74,19 @@ struct Rating: View {
         }
         .frame(minHeight: score == nil ? 44 : nil)
         .contentShape(Rectangle())
-        .gesture(pass, isEnabled: score == nil)
-        .onChange(of: touching) { _, touching in
-            // Taken over by a scroll, nothing was picked.
-            if !touching { over = nil }
+        .onTapGesture { place in
+            if score == nil, isEnabled { pick(star(at: place.x)) }
         }
+        // A swipe up or down that starts here is the page's.
+        .gesture(SidewaysDrag(isEnabled: isEnabled && score == nil) { step in
+            switch step {
+            case .moved(let distance): over = star(at: (from ?? 0) + distance)
+            case .ended(let distance, _):
+                pick(star(at: (from ?? 0) + distance))
+                over = nil
+            case .cancelled: over = nil
+            }
+        } began: { from = $0 })
         // The first star in line with the label.
         .padding(.leading, score == nil ? -(size.side - size.star) / 2 : 0)
         .accessibilityHidden(true)
@@ -111,16 +120,7 @@ struct Rating: View {
         return index <= over ?? value ? 1 : 0
     }
 
-    private var pass: some Gesture {
-        DragGesture(minimumDistance: 0)
-            .updating($touching) { _, touching, _ in touching = true }
-            .onChanged { move in over = star(at: move.location.x) }
-            .onEnded { move in
-                let picked = star(at: move.location.x)
-                value = picked == value ? 0 : picked
-                over = nil
-            }
-    }
+    private func pick(_ star: Int) { value = star == value ? 0 : star }
 
     private func star(at x: CGFloat) -> Int {
         let along = direction == .rightToLeft ? size.side * CGFloat(count) - x : x
