@@ -30,6 +30,7 @@ DropdownMenu("File options") {
     Glyph.more.icon(20)
 }
 .buttonStyle(.ily2a(.glass, size: .icon))`}
+      also="swift-button"
       usage={`import SwiftUI
 
 struct ContentView: View {

@@ -45,6 +45,9 @@ struct MorePage: View {
         case .marker: MarkerPage()
         case .color: ColorPage()
         case .activity: ActivityPage()
+        case .popover: PopoverPage()
+        case .upload: UploadPage()
+        case .chart: ChartPage()
         default: EmptyView()
         }
     }

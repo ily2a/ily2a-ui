@@ -125,6 +125,9 @@ struct StockApp: App {
                         Meter("Storage", value: 0.4)
                         ChatMarker("Today")
                         ActivityGrid("Days", days: [ActivityDay(.now, count: 2)])
+                        Popover("Invite") { PopoverClose("Done") } trigger: { Text("Open") }
+                        FileUpload("Files", onUpload: { _, report in report(1) })
+                        Ily2aChart("Visits", labels: ["Mon"], series: [ChartSeries("Web", values: [1])])
                         Text("\(page)")
                     }
                     .pullToRefresh {}
@@ -138,7 +141,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input sortable-list tab-bar dropdown-menu hold-button pull-to-refresh time-field item empty voice-input compare card-stack meter marker color-field activity-grid; do
+for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input sortable-list tab-bar dropdown-menu hold-button pull-to-refresh time-field item empty voice-input compare card-stack meter marker color-field activity-grid popover file-upload chart; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort

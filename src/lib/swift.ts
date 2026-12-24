@@ -52,12 +52,16 @@ export const swiftPage = (name: string) => SHARED[name] ?? `/docs/components/${n
 export const swiftList = () =>
   SWIFT_COMPONENTS.map(({ name, title, description }) => `- [${title}](${SITE_URL}${swiftHref(swiftPage(name))}.md): \`${name}\`. ${description}`).join("\n")
 
-/** What a SwiftUI page's Agents tab shows. */
-export function swiftPrompt(name: string, usage: string, page: string) {
+/** An item's name for people, like "Dropdown menu". */
+export const swiftTitle = (name: string) => find(name).title
+
+/** What a SwiftUI page's Agents tab shows. `also` is an item the example uses and the install doesn't bring. */
+export function swiftPrompt(name: string, usage: string, page: string, also?: string) {
   return [
     `Add the ${SITE_NAME} ${find(name).title} to this iOS app. It's SwiftUI, for iOS 27 and up: check the app's minimum first, and tell the user if it's lower.`,
     `Run this in the folder that holds the app's Swift files. It adds ${swiftFiles(name).map((file) => file.name).join(", ")}:\n\n\`\`\`bash\n${swiftInstall(name)} --yes\n\`\`\``,
     "If the Xcode project doesn't pick up new files from its folders by itself, add them to the app's target.",
+    ...(also ? [`The example uses the ${find(also).title} too. If the app doesn't have it:\n\n\`\`\`bash\n${swiftInstall(also)} --yes\n\`\`\``] : []),
     `Example:\n\n\`\`\`swift\n${usage}\n\`\`\``,
     `Every option and more examples: ${SITE_URL}${page}.md`,
   ].join("\n\n")

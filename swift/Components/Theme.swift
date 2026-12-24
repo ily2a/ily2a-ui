@@ -20,6 +20,8 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var field = Color(hex: 0x121619)
     /// The corner of a button or a field. Smaller and larger corners follow it.
     var radius: CGFloat = 8
+    /// A chart's series, or a pie's slices, in order. Without them, five shades made from the primary.
+    var chartColors: [Color]?
 
     // Roles shadcn has no name for, built from the ones above.
     var surfaceBlur: Color { card.opacity(0.5) }
@@ -50,6 +52,12 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var darkFill: Color { isAmethyst ? Color(hex: 0x6C6284) : primary.mix(with: .black, by: 0.4) }
     var onDarkFill: Color { isAmethyst ? Color(hex: 0xEEECF3) : primary.mix(with: .white, by: 0.85) }
     var pressedIcon: Color { isAmethyst ? Color(hex: 0xF6F6F9) : primary.mix(with: .white, by: 0.9) }
+    /// With ily2a's own primary, the violet first, then amethyst and ink.
+    var chart: [Color] {
+        chartColors ?? (isAmethyst
+            ? [Color(hex: 0x7B59D7), primary, Color(hex: 0x606F7B), Color(hex: 0xDEDEE8), Color(hex: 0x8479A0)]
+            : [primary, primary.mix(with: .white, by: 0.5), foreground.opacity(0.4), primary.mix(with: .white, by: 0.8), primary.mix(with: .black, by: 0.4)])
+    }
     var iconShade: Color { isAmethyst ? Color(hex: 0x2E2937) : primary.mix(with: .black, by: 0.75) }
 
     /// With ily2a's own primary, its exact shades; with yours, shades made from it.

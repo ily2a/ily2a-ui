@@ -23,6 +23,7 @@ ItemGroup("Inbox") {
     ItemRow("Grace Hopper", description: "Found the bug.") { Avatar("Grace Hopper") } end: { Badge("New") }
         .onPress { }
 }`}
+      also="swift-avatar"
       usage={`import SwiftUI
 
 struct ContentView: View {

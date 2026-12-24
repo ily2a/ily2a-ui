@@ -6,7 +6,7 @@ import { Bullets, Code, DocPage, Lead, Section, Subsection } from "@/components/
 import { Preview } from "@/components/docs/preview"
 import { PropsTable, type PropRow } from "@/components/docs/props-table"
 import { swiftHref } from "@/constants/swift"
-import { swiftFiles, swiftInstall, swiftPrompt } from "@/lib/swift"
+import { swiftFiles, swiftInstall, swiftPrompt, swiftTitle } from "@/lib/swift"
 import { TextLink } from "@/registry/text-link/text-link"
 
 interface Example {
@@ -40,6 +40,8 @@ interface SwiftPageProps {
   clip: ClipProps
   clipCode: string
   usage: string
+  /** An item the usage has in it and the install doesn't bring, like swift-button. */
+  also?: string
   examples?: Example[]
   props: PropRow[]
   propsLead?: ReactNode
@@ -70,7 +72,7 @@ function Recording({ title, clip, code, prompt }: { title: string; clip: ClipPro
 }
 
 /** A component's SwiftUI page: the same parts for each, so only what's its own is written there. */
-export function SwiftPage({ item, web, title, description, clip, clipCode, usage, examples, props, propsLead, differences, a11y, more = [] }: SwiftPageProps) {
+export function SwiftPage({ item, web, title, description, clip, clipCode, usage, also, examples, props, propsLead, differences, a11y, more = [] }: SwiftPageProps) {
   const files = swiftFiles(item)
   return (
     <DocPage
@@ -89,7 +91,7 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
       ]}
       intro={<Tags tags={["SwiftUI", "iOS 27", "shadcn registry"]} />}
     >
-      <Recording title={title} clip={clip} code={clipCode} prompt={swiftPrompt(item, usage, swiftHref(web))} />
+      <Recording title={title} clip={clip} code={clipCode} prompt={swiftPrompt(item, usage, swiftHref(web), also)} />
 
       <Section id="installation" title="Installation">
         <Lead>
@@ -113,6 +115,12 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
 
       <Section id="usage" title="Usage">
         <CodeBlock code={usage} lang="swift" label="ContentView.swift" />
+        {also && (
+          <>
+            <Lead>It uses the {swiftTitle(also)} too, which isn&apos;t one of the files above. Add it the same way:</Lead>
+            <CodeBlock code={swiftInstall(also)} lang="bash" label="Terminal" />
+          </>
+        )}
       </Section>
 
       {examples && <Section id="examples" title="Examples"><Examples list={examples} /></Section>}

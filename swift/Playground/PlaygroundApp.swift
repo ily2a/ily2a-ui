@@ -30,6 +30,7 @@ enum Page: String, CaseIterable, Identifiable {
     case copy, timeline, reveal, questionnaire, cropper
     case confirm, code, mention, sortable
     case tabbar, menu, hold, pull, time, item, empty, voice, compare, stack, meter, marker, color, activity
+    case popover, upload, chart
 
     var id: Self { self }
     var title: String {
@@ -58,6 +59,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .stack: "Card stack"
         case .color: "Color picker"
         case .activity: "Activity grid"
+        case .upload: "File upload"
         default: rawValue.capitalized
         }
     }

@@ -1,0 +1,218 @@
+import XCTest
+
+/// Popover, File upload, and Chart.
+extension PlaygroundTests {
+    @discardableResult
+    private func check(_ page: String, _ arguments: [String] = [], named name: String? = nil, _ first: (XCUIApplication) -> XCUIElement) throws -> XCUIApplication {
+        let app = open(page, arguments)
+        XCTAssert(first(app).waitForExistence(timeout: 20), "\(page) didn't open")
+        sleep(1)
+        keep(name ?? page)
+        try audit(app, page)
+        return app
+    }
+
+    private func words(_ app: XCUIApplication, _ text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    func testPopover() throws {
+        let app = try check("popover") { $0.buttons["Invite"] }
+        let invite = app.buttons["Invite"].frame
+        app.buttons["Invite"].tap()
+        let send = app.buttons["Send it"]
+        XCTAssert(send.waitForExistence(timeout: 20))
+        sleep(1)
+        keep("popover-open")
+        XCTAssert(app.staticTexts["Invite somebody"].exists)
+        // Under its button, from the same edge, 16 inside it.
+        XCTAssertGreaterThan(app.staticTexts["Invite somebody"].frame.minY, invite.maxY)
+        XCTAssertEqual(app.staticTexts["Invite somebody"].frame.minX, invite.minX + 16, accuracy: 1)
+        try audit(app, "popover")
+        app.textFields["Email"].tap()
+        app.typeText("ada@example.com")
+        sleep(1)
+        keep("popover-typing")
+        XCTAssert(send.isHittable, "The keyboard covers its button")
+        send.tap()
+        XCTAssert(app.staticTexts["Last: Sent to ada@example.com"].waitForExistence(timeout: 20))
+        XCTAssert(send.waitForNonExistence(timeout: 20))
+        // A tap outside closes it, and runs nothing.
+        app.buttons["Invite"].tap()
+        XCTAssert(send.waitForExistence(timeout: 20))
+        sleep(1)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
+        XCTAssert(send.waitForNonExistence(timeout: 20))
+        XCTAssert(app.staticTexts["Last: Sent to ada@example.com"].exists)
+    }
+
+    func testPopoverSettings() {
+        let app = open("popover")
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssert(settings.waitForExistence(timeout: 20))
+        settings.tap()
+        let releases = control(app, "Releases")
+        XCTAssert(releases.waitForExistence(timeout: 20))
+        sleep(1)
+        keep("popover-settings")
+        XCTAssertFalse(app.staticTexts["Notify me about"].exists, "Its title shows")
+        // On the right, it lines up with that side and stays on the screen.
+        XCTAssertLessThanOrEqual(releases.frame.maxX, app.frame.maxX - 8)
+        releases.tap()
+        XCTAssertEqual(state(releases), "on")
+        app.buttons["Reset"].tap()
+        XCTAssertEqual(state(releases), "off")
+        // What it opens has room to open.
+        app.buttons["Delete them all"].tap()
+        XCTAssert(app.staticTexts["Delete them all?"].waitForExistence(timeout: 20))
+        app.buttons["Delete"].tap()
+        XCTAssert(app.staticTexts["Last: Deleted"].waitForExistence(timeout: 20))
+    }
+
+    func testUpload() throws {
+        let app = try check("upload", ["-pace", "3"]) { $0.buttons["Contract"].firstMatch }
+        app.buttons["Add a contract"].tap()
+        let contract = any(app, "Contract with a very long name for one row.pdf")
+        XCTAssert(contract.waitForExistence(timeout: 20))
+        sleep(2)
+        keep("upload-sending")
+        XCTAssert((contract.value as? String ?? "").hasSuffix("%"), "It says \(contract.value ?? "nothing")")
+        expectation(for: NSPredicate(format: "value == 'Uploaded'"), evaluatedWith: contract)
+        waitForExpectations(timeout: 60)
+        sleep(1)
+        app.buttons["Add a picture"].tap()
+        XCTAssert(app.staticTexts["In it: 2"].waitForExistence(timeout: 20))
+        // Too big, and the wrong kind: said, and left out of the list.
+        app.buttons["Add a big one"].tap()
+        XCTAssert(words(app, "Backup.pdf is too big.").waitForExistence(timeout: 20))
+        XCTAssert(app.staticTexts["In it: 2"].waitForExistence(timeout: 20))
+        keep("upload-refused")
+        app.buttons["Add a song"].tap()
+        XCTAssert(words(app, "Song.mp3 isn't a kind of file we take.").waitForExistence(timeout: 20))
+        XCTAssertFalse(words(app, "Backup.pdf is too big.").exists)
+        app.buttons["Remove Hills.png"].tap()
+        XCTAssert(app.staticTexts["In it: 1"].waitForExistence(timeout: 20))
+        // The other one waits for its form.
+        app.buttons["Add the PDF"].tap()
+        XCTAssert(words(app, "Add one first.").waitForNonExistence(timeout: 20))
+        sleep(1)
+        keep("upload-waiting")
+    }
+
+    func testUploadFails() {
+        let app = open("upload", ["-fail", "YES"])
+        app.buttons["Add a contract"].tap()
+        let name = "Contract with a very long name for one row.pdf"
+        let again = app.buttons["Try again: \(name)"]
+        XCTAssert(again.waitForExistence(timeout: 30))
+        sleep(1)
+        keep("upload-failed")
+        XCTAssertEqual(any(app, name).value as? String, "Didn't upload")
+        again.tap()
+        expectation(for: NSPredicate(format: "value == 'Uploaded'"), evaluatedWith: any(app, name))
+        waitForExpectations(timeout: 60)
+        XCTAssertFalse(again.exists)
+    }
+
+    func testUploadPhotos() {
+        let app = open("upload")
+        let place = app.buttons["Contract"].firstMatch
+        XCTAssert(place.waitForExistence(timeout: 20))
+        place.tap()
+        XCTAssert(app.buttons["Files"].waitForExistence(timeout: 20))
+        sleep(1)
+        keep("upload-menu")
+        app.buttons["Photos"].tap()
+        let pictures = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
+        XCTAssert(pictures.firstMatch.waitForExistence(timeout: 60))
+        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: pictures.element(boundBy: 0))
+        waitForExpectations(timeout: 60)
+        pictures.element(boundBy: 0).tap()
+        app.buttons["Add"].tap()
+        // A photo of a few megabytes is too big for this one: taken or refused, it came through.
+        let taken = app.staticTexts["In it: 1"], refused = words(app, "is too big.")
+        for _ in 0..<60 where !taken.exists && !refused.exists { sleep(1) }
+        XCTAssert(taken.exists || refused.exists, "The photo didn't come")
+        sleep(1)
+        keep("upload-photo")
+    }
+
+    private func chart(_ app: XCUIApplication, _ name: String) -> XCUIElement { any(app, name) }
+
+    func testChart() throws {
+        for kind in ["line", "area", "bar"] {
+            let app = try check("chart", ["-kind", kind], named: "chart-\(kind)") { any($0, "Visits by month") }
+            let visits = chart(app, "Visits by month")
+            // What VoiceOver reads: a point for each month, with its number.
+            let july = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Jul' AND value CONTAINS '1,240'"))
+            XCTAssert(july.firstMatch.exists, "No point says July's number: \(visits.debugDescription.prefix(3000))")
+            // A tap near its left, in the first months.
+            let first = visits.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+            first.tap()
+            expectation(for: NSPredicate(format: "value BEGINSWITH 'Jul: '"), evaluatedWith: visits)
+            waitForExpectations(timeout: 20)
+            XCTAssertEqual((visits.value as? String ?? "").filter { $0.isNumber }, "1240860")
+            sleep(1)
+            keep("chart-\(kind)-read")
+            // The same again puts it away.
+            first.tap()
+            expectation(for: NSPredicate(format: "value == ''"), evaluatedWith: visits)
+            waitForExpectations(timeout: 20)
+        }
+    }
+
+    func testChartRound() throws {
+        for kind in ["pie", "donut"] {
+            let app = try check("chart", ["-kind", kind], named: "chart-\(kind)") { any($0, "Visits by source") }
+            let visits = chart(app, "Visits by source")
+            let search = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Search' AND value CONTAINS '4,820'"))
+            XCTAssert(search.firstMatch.exists, "No slice says its number: \(visits.debugDescription.prefix(3000))")
+            // Right of the middle, inside the ring: the biggest slice.
+            visits.coordinate(withNormalizedOffset: CGVector(dx: 0.78, dy: 0.55)).tap()
+            expectation(for: NSPredicate(format: "value BEGINSWITH 'Search: '"), evaluatedWith: visits)
+            waitForExpectations(timeout: 20)
+            sleep(1)
+            keep("chart-\(kind)-read")
+        }
+    }
+
+    /// Down the page it's empty until it's scrolled to. A slide reads it, and a swipe up still scrolls.
+    func testChartDrawsIn() {
+        let app = open("chart", ["-below", "YES", "-long", "YES"])
+        let visits = chart(app, "Visits by month")
+        XCTAssert(visits.waitForExistence(timeout: 20))
+        app.swipeUp(velocity: .fast)
+        keep("chart-arriving")
+        sleep(2)
+        if visits.frame.minY > app.frame.height * 0.5 { app.swipeUp() }
+        sleep(1)
+        keep("chart-arrived")
+        let before = visits.frame.minY
+        let start = visits.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -150)), withVelocity: 300, thenHoldForDuration: 0.1)
+        sleep(1)
+        XCTAssertLessThan(visits.frame.minY, before - 50, "The page doesn't scroll from the chart")
+        XCTAssertEqual(visits.value as? String ?? "", "")
+    }
+
+    func testLatestLargeText() {
+        let large = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        var app = open("popover", large)
+        app.buttons["Invite"].tap()
+        XCTAssert(app.buttons["Send it"].waitForExistence(timeout: 20))
+        sleep(1)
+        keep("large-popover")
+        app = open("upload", large + ["-fail", "YES"])
+        XCTAssert(app.buttons["Contract"].firstMatch.waitForExistence(timeout: 20))
+        keep("large-upload")
+        app = open("chart", large)
+        XCTAssert(chart(app, "Visits by month").waitForExistence(timeout: 20))
+        sleep(1)
+        keep("large-chart")
+        app = open("chart", large + ["-kind", "donut"])
+        XCTAssert(chart(app, "Visits by source").waitForExistence(timeout: 20))
+        sleep(1)
+        XCTAssert(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '11'")).firstMatch.exists, "The total left the donut")
+        keep("large-donut")
+    }
+}

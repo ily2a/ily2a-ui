@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { docsNav, isSwiftOnly, SWIFT_ONLY, SWIFT_REDIRECTS, swiftHref, SWIFT_PAGES, webHref } from "@/constants/swift"
 import { pageMarkdown } from "@/lib/docs-markdown"
@@ -56,6 +57,25 @@ describe("what a SwiftUI item installs", () => {
       expect(SWIFT_PAGES, name).toContain(swiftPage(name))
       expect(await pageMarkdown(swiftHref(swiftPage(name))), name).toContain(swiftInstall(name))
       expect(text).toContain(`\`${name}\``)
+    }
+  })
+
+  it("says what else to add when the usage has something the install doesn't bring", async () => {
+    const styles: [RegExp, string][] = [[/buttonStyle\(\.ily2a/, "swift-button"], [/toggleStyle\(\.ily2aSwitch/, "swift-switch"], [/toggleStyle\(\.ily2a\b/, "swift-toggle"]]
+    const types = SWIFT_COMPONENTS.flatMap(({ name, files }): [RegExp, string][] =>
+      files.flatMap(({ path }) =>
+        [...readFileSync(`swift/${path}`, "utf8").matchAll(/^(?:nonisolated )?struct (\w+)/gm)].map(([, type]): [RegExp, string] => [new RegExp(`\\b${type}\\b`), name]),
+      ),
+    )
+    for (const web of SWIFT_PAGES) {
+      const page = (await pageMarkdown(swiftHref(web)))!
+      const usage = page.split("## Usage")[1]!.split("```swift")[1]!.split("```")[0]!.replace(/"[^"]*"/g, "")
+      const item = page.match(/r\/(swift-[\w-]+)\.json/)![1]!
+      const brought = swiftFiles(item).map((file) => file.name)
+      for (const [pattern, name] of [...styles, ...types]) {
+        if (!pattern.test(usage) || swiftFiles(name).slice(0, 1).every((file) => brought.includes(file.name))) continue
+        expect(page, `${web} uses ${name}`).toContain(swiftInstall(name))
+      }
     }
   })
 

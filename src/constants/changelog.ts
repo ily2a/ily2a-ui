@@ -32,10 +32,15 @@ export const CHANGELOG: Release[] = [
           "SwiftUI: a swipe that starts on a Slider, a Rating, or the Color picker's hue scrolls the page, where it could change the value. They use a new part of `SidewaysDrag.swift`.",
         edit: "If you have `SidewaysDrag.swift` from Compare, Card stack, or Item, add `swift-sideways-drag` again with `--overwrite` when you update any of those three.",
       },
+      {
+        change: "SwiftUI: `Theme.swift` has the colours of a chart, `chartColors` and `chart`, which the new Chart uses.",
+        edit: "Nothing breaks until you add the Chart. Then add `swift-theme` again too, with `--overwrite`, or copy the two over if you changed yours.",
+      },
     ],
     added: [
       "SwiftUI: 45 of the components for iPhone and iPad, for iOS 27 and up. They install with the same shadcn CLI, by address, like `npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json`. Pick SwiftUI at the top of the docs' menu to see them. Nothing changes in the React ones.",
       "SwiftUI, 14 more: Tab bar, Dropdown menu, Hold to confirm, Pull to refresh, Time input, Item, Empty, Voice input, Compare, Card stack, Meter, Marker, Color picker, and Activity grid. Seven have no web version.",
+      "SwiftUI, 3 more: Popover, File upload, and Chart, which is drawn by Apple's Swift Charts.",
     ],
     changed: [
       "SwiftUI: the Date picker's panel moved to a file of its own, `AnchoredPanel.swift`, which the Dropdown menu, Time input, and Color picker share. An older copy keeps working. Add it again and the file comes with it.",

@@ -28,6 +28,7 @@ Conversation(sent: asked.count) {
     }
     .padding()
 }`}
+      also="swift-message"
       usage={`import SwiftUI
 
 struct ContentView: View {

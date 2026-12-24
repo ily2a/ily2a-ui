@@ -81,6 +81,12 @@ final class PlaygroundTests: XCTestCase {
             if [.dynamicType, .textClipped].contains(issue.auditType), page == "meter" { return true }
             // The cards under the top one: only their edges show.
             if issue.auditType == .textClipped, page == "stack", issue.element?.label.hasPrefix("It takes my colours") == false { return true }
+            // The words along a chart's axes: each point says its own, with its numbers. testChart checks that.
+            if page == "chart", issue.auditType == .elementDetection, issue.element == nil { return true }
+            // The total stops growing at the edge of the donut's hole. testLatestLargeText checks that it's still there.
+            if page == "chart", issue.auditType == .dynamicType, ["11,240", "Visits"].contains(issue.element?.label) { return true }
+            // Glass, 14:1 in the screenshots.
+            if issue.auditType == .contrast, page == "popover", issue.element?.label == "Invite" { return true }
             // Words in a dialog you can drag: nothing to tap.
             return issue.auditType == .hitRegion && issue.element?.elementType == .staticText
         } }

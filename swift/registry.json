@@ -1112,6 +1112,59 @@
           "target": "~/Ily2a/ActivityGrid.swift"
         }
       ]
+    },
+    {
+      "name": "swift-popover",
+      "type": "registry:item",
+      "title": "Popover",
+      "description": "A panel that grows out of its button and holds anything: a form, a few settings, a note.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-anchored-panel.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Popover.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Popover.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-file-upload",
+      "type": "registry:item",
+      "title": "File upload",
+      "description": "A place to pick files, from Files or from Photos. Each one's ring fills as it goes up, then closes into a tick.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-spinner.json"
+      ],
+      "files": [
+        {
+          "path": "Components/FileUpload.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/FileUpload.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-chart",
+      "type": "registry:item",
+      "title": "Chart",
+      "description": "Line, area, bar, pie, and donut charts in your theme's chart colours. Slide along one or tap it to read it.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-flow.json",
+        "https://ui.ily2a.net/r/swift-sideways-drag.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Chart.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Chart.swift"
+        }
+      ]
     }
   ]
 }

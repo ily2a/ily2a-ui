@@ -196,6 +196,7 @@ const CARDS: Record<string, Card> = {
   },
   "File upload": {
     note: "A place to drop files, with a ring for how far each one has gone.",
+    swiftNote: "A place to pick files or photos, with a ring for how far each one has gone.",
     preview: <UploadDemo />,
     box: "[data-slot=file-input-dropzone]",
   },
