@@ -50,7 +50,8 @@ jobs:
       # The project is for iOS 27, and Xcode picks a simulator by what the project says, not the command.
       - run: sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 27.0/IPHONEOS_DEPLOYMENT_TARGET = 26.0/' Playground.xcodeproj/project.pbxproj
       # The microphone's call is iOS 27's. This SDK has the one before it.
-      - run: sed -i '' -e 's/try input.installAudioTap/input.installTap/' -e 's/AVAudioPCMBuffer(copying: sound)/sound/' Components/VoiceInput.swift
+      - run: |
+          sed -i '' -e 's/try input.installAudioTap/input.installTap/' -e 's/AVAudioPCMBuffer(copying: sound)/sound/' Components/VoiceInput.swift
       - name: Build
         run: |
           set -o pipefail

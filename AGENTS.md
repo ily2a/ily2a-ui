@@ -18,6 +18,8 @@ Ports: this repo runs on **3100**, the test app on **3101**. 3000 belongs to the
 
 The whole pipeline (registry JSON, `@ily2a` namespace, dependency install, `@/lib/utils` rewrite, Motion + UI SDK in a stock app) was proven with a throwaway item on 2026-12-09.
 
+**This site is built with the library's own components.** Before writing a control's markup in `src/app` or `src/components`, look in `src/registry`: a hand-written lookalike misses the motion and the states (the docs' Web / SwiftUI switch was one, without the sliding thumb, until 2026-12-24). Tabs that are pages take links, UI SDK's Route Tabs.
+
 ## Rules for library components (`src/registry/**`)
 
 - **`motion`, not `m`.** Import `motion` from `motion/react`. The portfolio's `m` only animates inside its LazyMotion provider, which other apps don't have. ESLint blocks `m` here.
