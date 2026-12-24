@@ -122,7 +122,7 @@ ${componentList()}
 
 ## SwiftUI
 
-Some components also come as SwiftUI source, for iOS 27 and up. It needs no \`components.json\`, no shadcn setup, and no Swift package.
+Many components also come as SwiftUI source, for iOS 27 and up, and a few are made only for iOS. It needs no \`components.json\`, no shadcn setup, and no Swift package.
 
 1. Check the app's minimum iOS version. If it's lower than 27, stop and tell the user: don't raise it on your own.
 2. In the folder that holds the app's Swift files, add only what the user asked for, by its whole address:

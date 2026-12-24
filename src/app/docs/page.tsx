@@ -40,7 +40,7 @@ export default function IntroductionPage() {
           <li>The components ily2a.net is built from, with their motion: presses, lifts, spotlights.</li>
           <li>Keyboard, focus and screen reader support from UI SDK, tested against the WAI-ARIA patterns.</li>
           <li>Your colours, not ours. Every component reads your shadcn theme, light and dark.</li>
-          <li>A SwiftUI version of many of them, for iPhone and iPad. Pick SwiftUI at the top of the menu.</li>
+          <li>SwiftUI versions of many of them, and a few made only for iPhone and iPad. Pick SwiftUI at the top of the menu.</li>
           <li>Source you own. Nothing to update behind your back, no package to lock you in.</li>
         </Bullets>
       </Section>
