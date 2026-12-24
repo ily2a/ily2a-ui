@@ -52,7 +52,7 @@ let service = VoiceSource {
 VoiceInput(text: $note, source: service)`,
         },
       ]}
-      propsLead="Your app has to say why it listens, or iOS closes it. In your target's Info tab, add Privacy - Microphone Usage Description and Privacy - Speech Recognition Usage Description, each with a sentence. A simulator is no judge of the recognition: try it on a phone."
+      propsLead="Your app has to say why it listens, or iOS closes it. In your target's Info tab, add Privacy - Microphone Usage Description and Privacy - Speech Recognition Usage Description, each with a sentence. Try it on a phone: a simulator is no judge of the recognition, and on a virtual Mac, where no microphone answers, it closes the app."
       props={[
         { name: "text", type: "Binding<String>", default: "–", description: "What was said is added at its end, when it's done." },
         { name: "prompt", type: "LocalizedStringKey", default: "\"Press to speak\"", description: "Shown while it's waiting." },
