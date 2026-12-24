@@ -8,6 +8,8 @@ phone=$(xcrun simctl list devices available -j | python3 -c "
 import json, sys
 found = [(d['state'] == 'Booted', d['udid']) for r, ds in json.load(sys.stdin)['devices'].items() if 'iOS-27' in r for d in ds if d['name'] == 'iPhone 18 Pro']
 print(sorted(found)[-1][1])")
+# A fresh start: an alert left open by a run before would be in the video.
+xcrun simctl shutdown "$phone" 2>/dev/null || true
 xcrun simctl bootstatus "$phone" -b
 build=$(mktemp -d)
 takes=$(mktemp -d)

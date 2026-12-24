@@ -2197,3 +2197,607 @@ private struct SortableListUsage: View {
         }
     }
 }
+
+private struct TabBarClip: View {
+    @State private var page = "home"
+    let home = Glyph("M4 11L12 4L20 11V20H4Z")
+
+    var body: some View {
+        VStack {
+            FloatingTabBar("Main", selection: $page, items: [
+                TabBarItem("Home", icon: home, value: "home"),
+                TabBarItem("Inbox", icon: .inbox, value: "inbox", badge: 3),
+            ]) { page in
+                switch page {
+                case "home": Text("Home")
+                default: Text("Inbox")
+                }
+            }
+        }
+    }
+}
+
+private struct TabBarUsage: View {
+    @State private var page = "home"
+    let home = Glyph("M4 11L12 4L20 11V20H4Z")
+
+    var body: some View {
+        VStack {
+            FloatingTabBar("Main", selection: $page, items: [
+                TabBarItem("Home", icon: home, value: "home"),
+                TabBarItem("Inbox", icon: .inbox, value: "inbox"),
+            ]) { page in
+                ScrollView { Text(page) }
+            }
+        }
+    }
+}
+
+private struct TabBarExample1: View {
+
+    var body: some View {
+        VStack {
+            NavigationStack {
+                List(1..<21) { Text("Letter \($0)") }
+                    .navigationTitle("Inbox")
+                    .aboveTabBar()
+            }
+        }
+    }
+}
+
+private struct TabBarExample2: View {
+    @State private var page = "home"
+    @State private var place = ScrollPosition()
+    let home = Glyph("M4 11L12 4L20 11V20H4Z")
+
+    var body: some View {
+        VStack {
+            FloatingTabBar("Main", selection: $page, items: [TabBarItem("Home", icon: home, value: "home")]) { _ in
+                ScrollView { Text("A long page") }.scrollPosition($place)
+            } onReselect: { _ in
+                withAnimation { place.scrollTo(edge: .top) }
+            }
+        }
+    }
+}
+
+private struct TabBarExample3: View {
+    @State private var page = "home"
+    let home = Glyph("M4 11L12 4L20 11V20H4Z")
+
+    var body: some View {
+        VStack {
+            FloatingTabBar("Main", selection: $page, items: [TabBarItem("Home", icon: home, value: "home")]) { page in
+                Text(page)
+            } end: {
+                Button { } label: { Glyph.plus.icon(20) }
+                    .buttonStyle(.ily2a(size: .icon))
+                    .accessibilityLabel("Write a note")
+            }
+        }
+    }
+}
+
+private struct DropdownMenuClip: View {
+    @State private var hidden = false
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            DropdownMenu("File options") {
+                DropdownSubmenu("Move to") {
+                    DropdownItem("Archive") { }
+                    DropdownItem("Drafts") { }
+                }
+                DropdownDivider()
+                DropdownToggle("Show hidden files", isOn: $hidden)
+                DropdownItem("Delete", icon: bin, role: .destructive) { }
+            } trigger: {
+                Glyph.more.icon(20)
+            }
+            .buttonStyle(.ily2a(.glass, size: .icon))
+        }
+    }
+}
+
+private struct DropdownMenuUsage: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            DropdownMenu("File options") {
+                DropdownItem("Rename") { }
+                DropdownItem("Delete", role: .destructive) { }
+            } trigger: {
+                Glyph.more.icon(20)
+            }
+            .buttonStyle(.ily2a(.glass, size: .icon))
+        }
+    }
+}
+
+private struct DropdownMenuExample1: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            ItemRow("Ada Lovelace", description: "The notes are ready.")
+                .dropdownMenu("Letter options") {
+                    DropdownItem("Pin") { }
+                    DropdownItem("Archive") { }
+                }
+        }
+    }
+}
+
+private struct DropdownMenuExample2: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+    @State private var sort = "name"
+
+    var body: some View {
+        VStack {
+            DropdownMenu("Sort") {
+                DropdownLabel("Sort by")
+                DropdownChoice("Name", value: "name", selection: $sort)
+                DropdownChoice("Date", value: "date", selection: $sort)
+            } trigger: {
+                Text("Sort")
+            }
+            .buttonStyle(.ily2a(.glass))
+        }
+    }
+}
+
+private struct HoldButtonClip: View {
+
+    var body: some View {
+        VStack {
+            HoldButton("Hold to delete") { }
+            HoldButton("Hold to pay", tone: .primary) { }
+        }
+    }
+}
+
+private struct HoldButtonUsage: View {
+
+    var body: some View {
+        VStack {
+            HoldButton("Hold to delete") {
+                print("Deleted")
+            }
+        }
+    }
+}
+
+private struct HoldButtonExample1: View {
+
+    var body: some View {
+        VStack {
+            HoldButton("Hold to send", hint: "A little longer", tone: .primary, seconds: 0.8) {
+                print("Sent")
+            }
+        }
+    }
+}
+
+private struct HoldButtonExample2: View {
+
+    var body: some View {
+        VStack {
+            HoldButton("Hold to delete the project") { }
+                .environment(\.ily2aFullWidth, true)
+        }
+    }
+}
+
+private struct PullToRefreshClip: View {
+    @State private var letters = ["Letter 1", "Letter 2"]
+
+    var body: some View {
+        VStack {
+            ScrollView {
+                ForEach(letters, id: \.self) { Text($0) }
+            }
+            .pullToRefresh {
+                try? await Task.sleep(for: .seconds(1))
+                letters.insert("A new letter", at: 0)
+            }
+        }
+    }
+}
+
+private struct PullToRefreshUsage: View {
+
+    var body: some View {
+        VStack {
+            ScrollView {
+                Text("Your letters")
+            }
+            .pullToRefresh {
+                // Load them again.
+            }
+        }
+    }
+}
+
+private struct TimeInputClip: View {
+    @State private var start: ClockTime? = ClockTime(9)
+
+    var body: some View {
+        VStack {
+            TimeField("Starts at", selection: $start, step: 15, presets: [
+                ("Morning", ClockTime(9)),
+                ("Noon", ClockTime(12)),
+            ])
+        }
+    }
+}
+
+private struct TimeInputUsage: View {
+    @State private var start: ClockTime?
+
+    var body: some View {
+        VStack {
+            TimeField("Starts at", selection: $start)
+        }
+    }
+}
+
+private struct TimeInputExample1: View {
+    @State private var delivery: ClockTime? = ClockTime(17, 30)
+
+    var body: some View {
+        VStack {
+            TimeField("Delivery", selection: $delivery, in: ClockTime(8)...ClockTime(20), description: "Between eight and eight.")
+        }
+    }
+}
+
+private struct TimeInputExample2: View {
+    @State private var day: Date?
+    @State private var time: ClockTime?
+
+    var body: some View {
+        VStack {
+            DateField("Day", selection: $day)
+            TimeField("Time", selection: $time)
+            Button("Save") {
+                if let day, let start = time?.on(day) { print(start) }
+            }
+        }
+    }
+}
+
+private struct ItemClip: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            ItemGroup("Inbox") {
+                ItemRow("Ada Lovelace", description: "The notes are ready.") { Avatar("Ada Lovelace") }
+                    .onPress { }
+                    .swipeable(trailing: [ItemAction("Delete", icon: bin, tone: .destructive) { }])
+                ItemRow("Grace Hopper", description: "Found the bug.") { Avatar("Grace Hopper") } end: { Badge("New") }
+                    .onPress { }
+            }
+        }
+    }
+}
+
+private struct ItemUsage: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            ItemRow("Ada Lovelace", description: "The notes are ready.") {
+                Avatar("Ada Lovelace")
+            }
+            .onPress { print("Opened") }
+        }
+    }
+}
+
+private struct ItemExample1: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            ItemRow("Alan Turing", description: "Can we talk about the machine?")
+                .swipeable(
+                    leading: [ItemAction("Pin", icon: .plus, tone: .primary) { }],
+                    trailing: [ItemAction("Delete", icon: bin, tone: .destructive) { }],
+                    fullSwipe: false
+                )
+        }
+    }
+}
+
+private struct ItemExample2: View {
+    let bin = Glyph("M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7")
+
+    var body: some View {
+        VStack {
+            ItemRow("Plain")
+            ItemRow("Storage", description: "4 GB left", variant: .outline) { EmptyView() } end: { Badge("Nearly full") }
+            ItemRow("Plan", variant: .glass)
+        }
+    }
+}
+
+private struct EmptyClip: View {
+
+    var body: some View {
+        VStack {
+            EmptyState("No messages yet", icon: .inbox) {
+                Text("When someone writes to you, it lands here.")
+            } action: {
+                Button("Write one") { }.buttonStyle(.ily2a)
+            }
+        }
+    }
+}
+
+private struct EmptyUsage: View {
+
+    var body: some View {
+        VStack {
+            EmptyState("No messages yet", icon: .inbox) {
+                Text("When someone writes to you, it lands here.")
+            }
+        }
+    }
+}
+
+private struct VoiceInputClip: View {
+    @State private var note = ""
+
+    var body: some View {
+        VStack {
+            VoiceInput(text: $note)
+            Text(note)
+        }
+    }
+}
+
+private struct VoiceInputUsage: View {
+    @State private var note = ""
+
+    var body: some View {
+        VStack {
+            VoiceInput(text: $note)
+        }
+    }
+}
+
+private struct VoiceInputExample1: View {
+    @State private var note = ""
+
+    var body: some View {
+        VStack {
+            VoiceInput(text: $note, prompt: "Parlez", source: .speech(in: Locale(identifier: "fr_FR")))
+        }
+    }
+}
+
+private struct VoiceInputExample2: View {
+    @State private var note = ""
+    let service = VoiceSource {
+        AsyncThrowingStream { out in
+            out.yield(.level(0.6))
+            out.yield(.words("What it heard"))
+            out.finish()
+        }
+    }
+
+    var body: some View {
+        VStack {
+            VoiceInput(text: $note, source: service)
+        }
+    }
+}
+
+private struct CompareClip: View {
+    struct Photo: View {
+        var body: some View { Color.purple.frame(height: 240) }
+    }
+
+    var body: some View {
+        VStack {
+            Compare("The hills, in grey and in colour") {
+                Photo().saturation(0)
+            } after: {
+                Photo()
+            }
+        }
+    }
+}
+
+private struct CompareUsage: View {
+    struct Photo: View {
+        var body: some View { Color.purple.frame(height: 240) }
+    }
+
+    var body: some View {
+        VStack {
+            Compare("The kitchen, before and after") {
+                Image("before").resizable().scaledToFit()
+            } after: {
+                Image("after").resizable().scaledToFit()
+            }
+        }
+    }
+}
+
+private struct CompareExample1: View {
+    struct Photo: View {
+        var body: some View { Color.purple.frame(height: 240) }
+    }
+
+    var body: some View {
+        VStack {
+            Compare("Two drafts of the cover", start: 0.3, names: ("Draft", "Final")) {
+                Image("draft").resizable().scaledToFit()
+            } after: {
+                Image("final").resizable().scaledToFit()
+            }
+        }
+    }
+}
+
+private struct CardStackClip: View {
+    struct Quote: Identifiable {
+        let id = UUID()
+        let words: String
+    }
+    let quotes = [Quote(words: "I read the source in one sitting."), Quote(words: "It answers before I ask.")]
+
+    var body: some View {
+        VStack {
+            CardStack("What people say", items: quotes) { quote in
+                Text(quote.words)
+                    .frame(maxWidth: .infinity, minHeight: 180)
+                    .background(.background, in: .rect(cornerRadius: 18))
+            }
+        }
+    }
+}
+
+private struct CardStackUsage: View {
+    struct Quote: Identifiable {
+        let id = UUID()
+        let words: String
+    }
+    let quotes = [Quote(words: "I read the source in one sitting."), Quote(words: "It answers before I ask.")]
+
+    var body: some View {
+        VStack {
+            CardStack("What people say", items: quotes) { quote in
+                Text(quote.words)
+                    .frame(maxWidth: .infinity, minHeight: 180)
+                    .background(.background, in: .rect(cornerRadius: 18))
+            }
+        }
+    }
+}
+
+private struct CardStackExample1: View {
+    struct Quote: Identifiable {
+        let id = UUID()
+        let words: String
+    }
+    let quotes = [Quote(words: "I read the source in one sitting."), Quote(words: "It answers before I ask.")]
+
+    var body: some View {
+        VStack {
+            CardStack("Quotes", items: quotes, loops: false, names: ("Skip", "Keep")) { quote in
+                Text(quote.words).frame(maxWidth: .infinity, minHeight: 180)
+            } onSwipe: { quote, side in
+                if side == .right { print("Kept", quote.words) }
+            }
+        }
+    }
+}
+
+private struct MeterClip: View {
+    @State private var used = 0.62
+
+    var body: some View {
+        VStack {
+            Meter("Storage", value: used, high: 0.9)
+            Button("Add a film") { used = min(1, used + 0.15) }
+        }
+    }
+}
+
+private struct MeterUsage: View {
+
+    var body: some View {
+        VStack {
+            Meter("Storage", value: 0.62, high: 0.9)
+        }
+    }
+}
+
+private struct MeterExample1: View {
+
+    var body: some View {
+        VStack {
+            Meter("Messages this month", value: 820, in: 0...1000) { "\(Int($0)) of 1,000" }
+        }
+    }
+}
+
+private struct MarkerClip: View {
+
+    var body: some View {
+        VStack {
+            ChatMarker("Today")
+            Message("Does it follow my theme?", from: .user)
+            Message("Yes. It reads your colours.", from: .assistant)
+            ChatMarker("Ada joined, and can read everything that was said before this")
+        }
+    }
+}
+
+private struct MarkerUsage: View {
+
+    var body: some View {
+        VStack {
+            ChatMarker("Today")
+        }
+    }
+}
+
+private struct ColorPickerClip: View {
+    @State private var brand = Color(red: 0.7, green: 0.68, blue: 0.78)
+
+    var body: some View {
+        VStack {
+            Ily2aColorPicker("Brand color", selection: $brand, presets: [
+                ColorPreset("Rose", Color(red: 1, green: 0.13, blue: 0.27)),
+                ColorPreset("Moss", Color(red: 0.3, green: 0.5, blue: 0.3)),
+            ])
+        }
+    }
+}
+
+private struct ColorPickerUsage: View {
+    @State private var brand = Color.purple
+
+    var body: some View {
+        VStack {
+            ColorField("Brand color", selection: $brand)
+        }
+    }
+}
+
+private struct ColorPickerExample1: View {
+    @State private var shade = Color.black.opacity(0.4)
+
+    var body: some View {
+        VStack {
+            Ily2aColorPicker("Shade", selection: $shade, opacity: true)
+        }
+    }
+}
+
+private struct ActivityGridClip: View {
+    let days = (0..<100).map { ActivityDay(.now.addingTimeInterval(Double(-$0) * 86_400), count: $0 % 5) }
+
+    var body: some View {
+        VStack {
+            ActivityGrid("Contributions", days: days) { "\($0) contributions" }
+        }
+    }
+}
+
+private struct ActivityGridUsage: View {
+    let days = [ActivityDay(.now, count: 3)]
+
+    var body: some View {
+        VStack {
+            ActivityGrid("Workouts", days: days) { "\($0) workouts" }
+        }
+    }
+}

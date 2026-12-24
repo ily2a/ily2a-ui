@@ -22,10 +22,33 @@ if [ $# -eq 0 ] || [ -n "$INSTALL" ]; then
   bash install-test.sh 2>&1 | grep -E 'error|warning:.*Ily2a|Every item' | sort -u | tail -40
 fi
 echo "== tests"
-xcrun simctl bootstatus "$phone" -b > /dev/null
+# A fresh start: an alert left open by a run before would cover the app.
+xcrun simctl shutdown "$phone" 2>/dev/null; xcrun simctl bootstatus "$phone" -b > /dev/null
+touch "$out/start"
 only=(); for test in "${tests[@]}"; do only+=("-only-testing:UITests/PlaygroundTests/$test"); done
 xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath "$build" -destination "id=$phone" \
   -parallel-testing-enabled NO -resultBundlePath "$out/result.xcresult" "${only[@]}" 2>&1 | grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*|Executed'
+echo "== crashes"
+find ~/Library/Logs/DiagnosticReports -name 'Playground*.ips' -newer "$out/start" > "$out/crashes"
+# None in this run: the last one before it, so its cause is still read.
+[ -s "$out/crashes" ] || { echo "none in this run. The last one before:"; ls -t ~/Library/Logs/DiagnosticReports/Playground*.ips 2>/dev/null | head -1 > "$out/crashes"; }
+while read -r file; do python3 - "$file" <<'PY'
+import json, sys
+lines = open(sys.argv[1]).read().split("\n", 1)
+crash = json.loads(lines[1])
+print(crash.get("captureTime"), crash.get("exception"), crash.get("termination"))
+print("asi:", str(crash.get("asi"))[:900])
+images = crash.get("usedImages", [])
+def show(frames):
+    for f in frames[:22]:
+        print("  ", images[f["imageIndex"]].get("name"), f.get("symbol", hex(f.get("imageOffset", 0))), f.get("sourceFile", ""), f.get("sourceLine", ""))
+if crash.get("lastExceptionBacktrace"):
+    print("exception from:"); show(crash["lastExceptionBacktrace"])
+for thread in crash.get("threads", []):
+    if thread.get("triggered"):
+        print("thread:", thread.get("queue") or thread.get("name")); show(thread["frames"])
+PY
+done < "$out/crashes"
 echo "== pictures"
 mkdir "$out/raw" "$out/shots"
 xcrun xcresulttool export attachments --path "$out/result.xcresult" --output-path "$out/raw" > /dev/null
