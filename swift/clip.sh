@@ -19,6 +19,14 @@ if ! xcodebuild build-for-testing -project Playground.xcodeproj -scheme Playgrou
   exit 1
 fi
 rm "$takes/build.log"
+# The first recording after a start can stand still, so one is thrown away while the app opens.
+xcrun simctl install "$phone" "$build/Build/Products/Debug-iphonesimulator/Playground.app"
+xcrun simctl io "$phone" recordVideo --codec hevc --force "$build/warm.mov" & video=$!
+xcrun simctl launch "$phone" net.ily2a.playground
+sleep 25
+kill -INT $video || true
+wait $video || true
+xcrun simctl terminate "$phone" net.ily2a.playground || true
 for group in "${groups[@]}"; do
   xcrun simctl io "$phone" recordVideo --codec hevc --force "$takes/$group.mov" & video=$!
   sleep 2

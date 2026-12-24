@@ -2787,7 +2787,7 @@ private struct ActivityGridClip: View {
 
     var body: some View {
         VStack {
-            ActivityGrid("Contributions", days: days) { "\($0) contributions" }
+            ActivityGrid("Contributions", days: days) { $0 == 1 ? "1 contribution" : "\($0) contributions" }
         }
     }
 }
@@ -2797,7 +2797,7 @@ private struct ActivityGridUsage: View {
 
     var body: some View {
         VStack {
-            ActivityGrid("Workouts", days: days) { "\($0) workouts" }
+            ActivityGrid("Workouts", days: days) { $0 == 1 ? "1 workout" : "\($0) workouts" }
         }
     }
 }

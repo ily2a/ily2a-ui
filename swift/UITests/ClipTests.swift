@@ -370,9 +370,10 @@ final class ClipTests: XCTestCase {
         let options = at(app.buttons["File options"]), row = at(any("Hold this row, It opens its own menu."), 0.3)
         options.tap()
         rest(1)
-        at(app.buttons["Show hidden files"]).tap()
+        // A switch, to iOS.
+        at(any("Show hidden files")).tap()
         rest(0.9)
-        at(app.buttons["Show hidden files"]).tap()
+        at(any("Show hidden files")).tap()
         rest(0.7)
         at(app.buttons["Move to"]).tap()
         rest(1)

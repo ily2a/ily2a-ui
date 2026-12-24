@@ -27,7 +27,7 @@ xcrun simctl shutdown "$phone" 2>/dev/null; xcrun simctl bootstatus "$phone" -b 
 touch "$out/start"
 only=(); for test in "${tests[@]}"; do only+=("-only-testing:UITests/PlaygroundTests/$test"); done
 xcodebuild test-without-building -project Playground.xcodeproj -scheme Playground -derivedDataPath "$build" -destination "id=$phone" \
-  -parallel-testing-enabled NO -resultBundlePath "$out/result.xcresult" "${only[@]}" 2>&1 | grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed)|\*\*|Executed'
+  -parallel-testing-enabled NO -resultBundlePath "$out/result.xcresult" "${only[@]}" 2>&1 | grep -E 'AUDIT|GRID|error:|Test Case.*(passed|failed|skipped)|\*\*|Executed'
 echo "== crashes"
 find ~/Library/Logs/DiagnosticReports -name 'Playground*.ips' -newer "$out/start" > "$out/crashes"
 # None in this run: the last one before it, so its cause is still read.
