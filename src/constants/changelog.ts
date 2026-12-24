@@ -44,7 +44,7 @@ export const CHANGELOG: Release[] = [
     ],
     changed: [
       "SwiftUI: the Date picker's panel moved to a file of its own, `AnchoredPanel.swift`, which the Dropdown menu, Time input, and Color picker share. An older copy keeps working. Add it again and the file comes with it.",
-      "SwiftUI: a panel from `AnchoredPanel.swift` can be open from the start, as the new Popover is when its `isOpen` begins as true. Take the new file when you add the Popover. The others work as they did.",
+      "SwiftUI: a panel from `AnchoredPanel.swift` can be open from the start, as the new Popover is when its `isOpen` begins as true. Take the new file when you add the Popover. The others work with either one.",
       "SwiftUI: `Theme.swift` has three new colours, `onPicture`, `onPictureEdge`, and `onPictureText`, which Compare and the Color picker use. If you added your Theme before today's 14, add `swift-theme` again with `--overwrite`, or copy the three over if you changed yours.",
     ],
     fixed: [

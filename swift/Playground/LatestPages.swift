@@ -11,6 +11,8 @@ struct PopoverPage: View {
     /// `-open YES`: from the start.
     @State private var open = UserDefaults.standard.bool(forKey: "open")
     @State private var asking = false
+    /// `-blink 1`: opened from code, and closed again a millisecond later.
+    private let blink = UserDefaults.standard.integer(forKey: "blink")
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -38,6 +40,15 @@ struct PopoverPage: View {
             }
         }
         .alertDialog("Delete them all?", isPresented: $asking, confirm: "Delete") { last = "Deleted" }
+        .task {
+            guard blink > 0 else { return }
+            try? await Task.sleep(for: .seconds(1))
+            open = true
+            try? await Task.sleep(for: .milliseconds(blink))
+            open = false
+            try? await Task.sleep(for: .seconds(1))
+            last = "Closed at once"
+        }
     }
 }
 

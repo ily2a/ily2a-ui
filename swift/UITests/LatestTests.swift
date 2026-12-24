@@ -85,6 +85,16 @@ extension PlaygroundTests {
         XCTAssert(releases.waitForExistence(timeout: 20), "Its button doesn't open it again")
     }
 
+    /// Opened from code and closed again before it's on the screen, it still leaves.
+    func testPopoverClosesAtOnce() {
+        let app = open("popover", ["-blink", "1"])
+        XCTAssert(app.staticTexts["Last: Closed at once"].waitForExistence(timeout: 20), "It's still over the page")
+        let releases = control(app, "Releases")
+        XCTAssertFalse(releases.exists, "It stayed open")
+        app.buttons["Settings"].firstMatch.tap()
+        XCTAssert(releases.waitForExistence(timeout: 20), "Its button doesn't open it again")
+    }
+
     /// The phone is turned while it's open, and it stays under its button.
     func testPopoverTurns() {
         let app = open("popover")

@@ -102,12 +102,20 @@ private struct PanelStage<Content: View>: View {
         // It places itself from the left, whatever side the language starts on. What's in it reads as the language does.
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityAction(.escape) { isOpen = false }
-        .onAppear { withAnimation(Ily2aMotion.ease) { shown = true } completion: { settled = true } }
-        .onChange(of: isOpen) { _, open in
-            withAnimation(open ? Ily2aMotion.ease : .timingCurve(0.23, 1, 0.32, 1, duration: 0.15)) {
-                shown = open
-            } completion: {
-                if !isOpen { left() }
+        .onAppear { show(true) }
+        .onChange(of: isOpen) { _, open in show(open) }
+    }
+
+    private func show(_ open: Bool) {
+        withAnimation(open ? Ily2aMotion.ease : .timingCurve(0.23, 1, 0.32, 1, duration: 0.15)) {
+            shown = open
+        } completion: {
+            if open {
+                settled = true
+                // Closed before it was on the screen, when nothing here could hear it.
+                if !isOpen, shown { show(false) }
+            } else if !isOpen {
+                left()
             }
         }
     }
