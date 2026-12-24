@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
+  // Each page names its own address as the main one, so search engines count its other addresses as one page.
+  alternates: { canonical: "./" },
   // Each page's own title and description fill in the rest; the picture is opengraph-image.jpg.
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB" },
   twitter: { card: "summary_large_image" },
