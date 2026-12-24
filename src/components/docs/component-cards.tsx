@@ -47,7 +47,7 @@ import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { PlatformFilter } from "@/components/docs/platform-switch"
 import { COMPONENT_GROUPS } from "@/constants/docs"
-import { SWIFT_HASH, SWIFT_ONLY } from "@/constants/swift"
+import { CARDS_HASH, SWIFT_ONLY } from "@/constants/swift"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Alert } from "@/registry/alert/alert"
 import { Attachment } from "@/registry/attachment/attachment"
@@ -752,20 +752,23 @@ const CARDS: Record<string, Card> = {
 export function ComponentCards() {
   const items = COMPONENT_GROUPS.flatMap((group) => [...group.items, ...(SWIFT_ONLY[group.title] ?? [])])
   return (
-    <div id={SWIFT_HASH} className="flex scroll-mt-41 flex-col gap-6">
-      <PlatformFilter className="w-fit" />
-      <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
-        {items.map(({ title, href }) => {
-          const card = CARDS[title]
-          if (!card) throw new Error(`${title} is in the docs nav but has no card in component-cards.tsx`)
-          const { preview, wide, ...rest } = card
-          return (
-            <BlueprintCard key={title} title={title} href={href} {...rest} className={wide ? "tab:col-span-2" : undefined}>
-              {preview}
-            </BlueprintCard>
-          )
-        })}
-      </ul>
+    // Two links land here, one for each platform.
+    <div id={CARDS_HASH.web} className="scroll-mt-41">
+      <div id={CARDS_HASH.swift} className="flex scroll-mt-41 flex-col gap-6">
+        <PlatformFilter className="w-fit" />
+        <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
+          {items.map(({ title, href }) => {
+            const card = CARDS[title]
+            if (!card) throw new Error(`${title} is in the docs nav but has no card in component-cards.tsx`)
+            const { preview, wide, ...rest } = card
+            return (
+              <BlueprintCard key={title} title={title} href={href} {...rest} className={wide ? "tab:col-span-2" : undefined}>
+                {preview}
+              </BlueprintCard>
+            )
+          })}
+        </ul>
+      </div>
     </div>
   )
 }

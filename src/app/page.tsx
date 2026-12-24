@@ -51,7 +51,7 @@ import { HeroLead } from "@/components/home/hero-lead"
 import { SwiftLink } from "@/components/docs/swift-link"
 import { SocialLinks } from "@/components/home/social-links"
 import { GITHUB_URL } from "@/constants/docs"
-import { SWIFT_HASH, SWIFT_PAGES } from "@/constants/swift"
+import { CARDS_HASH, SWIFT_PAGES } from "@/constants/swift"
 import { AGENT_PROMPT } from "@/lib/agents"
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/constants/site"
 
@@ -556,7 +556,7 @@ export default async function Home() {
             {[
               { title: "UI SDK", body: "On the web: keyboard, focus, dismissal and ARIA, tested against the WAI-ARIA patterns.", href: "https://ui-sdk.dev", link: "ui-sdk.dev" },
               { title: "Motion", body: "On the web: the presses, lifts and glides, with reduced motion respected.", href: "https://motion.dev", link: "motion.dev" },
-              { title: "SwiftUI", body: "On iOS: Apple's own frameworks and nothing else, with VoiceOver and Reduce Motion respected.", href: `/docs#${SWIFT_HASH}`, link: "SwiftUI components" },
+              { title: "SwiftUI", body: "On iOS: Apple's own frameworks and nothing else, with VoiceOver and Reduce Motion respected.", href: `/docs#${CARDS_HASH.swift}`, link: "SwiftUI components" },
               { title: "Your theme", body: "Your shadcn variables on the web, one Ily2aTheme on iOS. Light and dark.", href: "/docs/theming", link: "Theming" },
             ].map((item) => (
               <li key={item.title} className="flex flex-col gap-2 rounded-card border border-glass-border bg-glass-bg p-6">

@@ -92,8 +92,8 @@ export const PLATFORMS: { value: Platform; title: string }[] = [
 const SUFFIX = "/swiftui"
 const COMPONENTS = "/docs/components/"
 
-/** The introduction's cards, with SwiftUI on: /docs#swiftui. */
-export const SWIFT_HASH = "swiftui"
+/** The introduction's cards, with one platform on: /docs#web, /docs#swiftui. */
+export const CARDS_HASH: Record<Platform, string> = { web: "web", swift: "swiftui" }
 
 export const swiftHref = (href: string) => `${href}${SUFFIX}`
 

@@ -43,11 +43,16 @@ describe("the docs' platform filter", () => {
     expect(listed()).toEqual(all("swift"))
   })
 
-  it("opens on SwiftUI from a link to its cards", () => {
+  it("opens on one platform from a link to its cards", () => {
     window.location.hash = "swiftui"
     visit("/docs")
     window.location.hash = ""
     expect(listed()).toEqual(all("swift"))
+    visit("/")
+    window.location.hash = "web"
+    visit("/docs")
+    window.location.hash = ""
+    expect(listed()).toEqual(all("web"))
   })
 
   it("follows a component's page, and marks it in the list", () => {

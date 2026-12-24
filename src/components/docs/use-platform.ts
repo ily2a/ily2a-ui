@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useSyncExternalStore } from "react"
-import { pagePlatform, SWIFT_HASH, type Platform } from "@/constants/swift"
+import { CARDS_HASH, pagePlatform, PLATFORMS, type Platform } from "@/constants/swift"
 
 /** The last platform picked or visited, and the page it was picked on. */
 let choice: { platform: Platform; on: string | null } = { platform: "web", on: null }
@@ -30,9 +30,11 @@ export function usePlatform() {
     () => (choice.on === pathname ? choice.platform : (own ?? choice.platform)),
     () => own ?? "web",
   )
-  // Leaving for a page that's for both, the choice comes along. A link to the SwiftUI cards picks it.
+  // Leaving for a page that's for both, the choice comes along. A link to one platform's cards picks it.
   useEffect(() => {
-    if (choice.on !== pathname) choose(own ?? (location.hash === `#${SWIFT_HASH}` ? "swift" : choice.platform), pathname)
+    if (choice.on === pathname) return
+    const linked = PLATFORMS.find(({ value }) => location.hash === `#${CARDS_HASH[value]}`)?.value
+    choose(own ?? linked ?? choice.platform, pathname)
   }, [own, pathname])
   const pick = useCallback((next: Platform) => choose(next, pathname), [pathname])
   return [platform, pick] as const
