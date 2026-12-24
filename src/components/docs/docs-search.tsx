@@ -4,7 +4,9 @@ import Link from "next/link"
 import { useState } from "react"
 import { IconButton } from "@/components/docs/icon-button"
 import { SearchIcon } from "@/components/docs/icons"
+import { usePlatform } from "@/components/docs/use-platform"
 import { DOCS_NAV, DOCS_PARTS, GITHUB_URL } from "@/constants/docs"
+import { platformHref } from "@/constants/swift"
 import {
   CommandMenu,
   CommandMenuContent,
@@ -17,6 +19,7 @@ import { SearchBarButton } from "@/registry/search-bar/search-bar"
 
 export function DocsSearch() {
   const [open, setOpen] = useState(false)
+  const [platform] = usePlatform()
   return (
     <>
       <CommandMenu open={open} onOpenChange={setOpen}>
@@ -27,11 +30,15 @@ export function DocsSearch() {
         <CommandMenuContent label="Search the docs" placeholder="A component, or a page…" empty="Nothing by that name. Yet.">
           {DOCS_NAV.map((group) => (
             <CommandMenuGroup key={group.title} label={group.title}>
-              {group.items.map((item) => (
-                <CommandMenuItem key={item.href} value={item.href} keywords={item.keywords} render={<Link href={item.href} />}>
-                  {item.title}
-                </CommandMenuItem>
-              ))}
+              {group.items.map((item) => {
+                // It finds every page, whatever the menu shows. With SwiftUI on, a component opens there when it can.
+                const href = platformHref(item.href, platform)
+                return (
+                  <CommandMenuItem key={item.href} value={item.href} keywords={item.keywords} hint={href === item.href ? undefined : "SwiftUI"} render={<Link href={href} />}>
+                    {item.title}
+                  </CommandMenuItem>
+                )
+              })}
             </CommandMenuGroup>
           ))}
           <CommandMenuGroup label="On those pages">

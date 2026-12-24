@@ -3,12 +3,13 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
-import { DOCS_NAV } from "@/constants/docs"
-import { webHref } from "@/constants/swift"
+import { usePlatform } from "@/components/docs/use-platform"
+import { docsNav, webHref } from "@/constants/swift"
 
 export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
-  // A SwiftUI page is its component's, in the menu.
+  // A component's two pages are one line in the menu.
   const pathname = webHref(usePathname())
+  const [platform] = usePlatform()
   const nav = useRef<HTMLElement>(null)
 
   // The list can be taller than its column: bring the current page into view.
@@ -18,11 +19,11 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
     if (!box || !link || box.scrollHeight <= box.clientHeight) return
     const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
     if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - 80) box.scrollTop = top - box.clientHeight / 2
-  }, [pathname])
+  }, [pathname, platform])
 
   return (
     <nav ref={nav} aria-label="Docs" className="flex flex-col gap-8">
-      {DOCS_NAV.map((group) => (
+      {docsNav(platform).map((group) => (
         <div key={group.title} className="flex flex-col gap-3">
           <h2 className="text-eyebrow text-muted-foreground">{group.title}</h2>
           <ul role="list">
@@ -31,7 +32,7 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
                 <Link
                   href={href}
                   onClick={onNavigate}
-                  aria-current={pathname === href ? "page" : undefined}
+                  aria-current={pathname === webHref(href) ? "page" : undefined}
                   // No cn: it takes text-toc for a colour, and drops it.
                   className="block border-l border-glass-border py-1.25 pl-3 text-toc text-muted-foreground transition-colors mouse:hover:text-foreground aria-[current=page]:border-border-hover aria-[current=page]:text-foreground forced-colors:aria-[current=page]:border-[Highlight]"
                 >

@@ -44,6 +44,7 @@ import { AlignDemo } from "@/components/demos/toggle-demo"
 import { TagDemo } from "@/components/demos/tag-demo"
 import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
+import { PlatformFilter } from "@/components/docs/platform-switch"
 import { COMPONENT_GROUPS } from "@/constants/docs"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Alert } from "@/registry/alert/alert"
@@ -86,6 +87,7 @@ const FIELD = "w-full max-w-64"
 
 interface Card {
   note: string
+  swiftNote?: string
   preview: ReactNode
   box?: string
   parts?: Record<string, string>
@@ -99,6 +101,7 @@ interface Card {
 const CARDS: Record<string, Card> = {
   Button: {
     note: "Ten looks, three heights and a press that gives, plus back to top, booking, contact and copy buttons built on it.",
+    swiftNote: "Seven looks for SwiftUI's own Button, three heights, and a spinner while it works.",
     preview: <Button>Get started</Button>,
     box: "button",
     wide: true,
@@ -688,21 +691,24 @@ const CARDS: Record<string, Card> = {
   },
 }
 
-/** Every component as a blueprint that turns real when you point at it. */
+/** Every component as a blueprint that turns real when you point at it, or only the ones with a SwiftUI version. */
 export function ComponentCards() {
   const items = COMPONENT_GROUPS.flatMap((group) => group.items)
   return (
-    <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
-      {items.map(({ title, href }) => {
-        const card = CARDS[title]
-        if (!card) throw new Error(`${title} is in the docs nav but has no card in component-cards.tsx`)
-        const { preview, wide, ...rest } = card
-        return (
-          <BlueprintCard key={title} title={title} href={href} {...rest} className={wide ? "tab:col-span-2" : undefined}>
-            {preview}
-          </BlueprintCard>
-        )
-      })}
-    </ul>
+    <div className="flex flex-col gap-6">
+    <PlatformFilter className="w-fit" />
+      <ul role="list" className="grid grid-flow-dense grid-cols-1 gap-3 tab:grid-cols-2">
+        {items.map(({ title, href }) => {
+          const card = CARDS[title]
+          if (!card) throw new Error(`${title} is in the docs nav but has no card in component-cards.tsx`)
+          const { preview, wide, ...rest } = card
+          return (
+            <BlueprintCard key={title} title={title} href={href} {...rest} className={wide ? "tab:col-span-2" : undefined}>
+              {preview}
+            </BlueprintCard>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
