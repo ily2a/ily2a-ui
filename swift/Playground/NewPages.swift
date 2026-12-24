@@ -212,10 +212,7 @@ struct VoicePage: View {
             // What iOS sends when a call comes in: `-call YES`.
             if UserDefaults.standard.bool(forKey: "call") {
                 Button("Call me") {
-                    NotificationCenter.default.post(
-                        name: AVAudioSession.interruptionNotification, object: nil,
-                        userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue]
-                    )
+                    NotificationCenter.default.post(name: AVAudioSession.didBecomeInactiveNotification, object: nil)
                 }
                 .buttonStyle(.ily2a(.surface))
             }

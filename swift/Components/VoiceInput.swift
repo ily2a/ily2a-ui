@@ -68,9 +68,9 @@ struct VoiceInput: View {
         .task(id: starts) { if listening { await listen() } }
         .onDisappear { listening = false }
         // A call, an alarm, or another app takes the microphone: it ends as if you'd pressed Done.
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: RunLoop.main)) { note in
-            let kind = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
-            if kind == AVAudioSession.InterruptionType.began.rawValue { stop(keep: true) }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.didBecomeInactiveNotification).receive(on: RunLoop.main)) { note in
+            let why = note.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
+            if why?.source != .app { stop(keep: true) }
         }
     }
 

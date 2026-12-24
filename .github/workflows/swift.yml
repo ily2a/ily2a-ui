@@ -49,9 +49,11 @@ jobs:
       - uses: actions/checkout@v7
       # The project is for iOS 27, and Xcode picks a simulator by what the project says, not the command.
       - run: sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 27.0/IPHONEOS_DEPLOYMENT_TARGET = 26.0/' Playground.xcodeproj/project.pbxproj
-      # The microphone's call is iOS 27's. This SDK has the one before it.
+      # The microphone's call and the end of its sound are iOS 27's. This SDK has the ones before them.
       - run: |
-          sed -i '' -e 's/try input.installAudioTap/input.installTap/' -e 's/AVAudioPCMBuffer(copying: sound)/sound/' Components/VoiceInput.swift
+          sed -i '' -e 's/try input.installAudioTap/input.installTap/' -e 's/AVAudioPCMBuffer(copying: sound)/sound/' \
+            -e '/deactivationContextKey/d' -e 's/if why?.source != .app { stop(keep: true) }/stop(keep: true)/' Components/VoiceInput.swift
+          sed -i '' 's/didBecomeInactiveNotification/interruptionNotification/' Components/VoiceInput.swift Playground/NewPages.swift
       - name: Build
         run: |
           set -o pipefail
