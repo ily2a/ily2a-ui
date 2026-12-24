@@ -40,6 +40,8 @@ jobs:
           - { name: entries, tests: testCombobox testComboboxGroups testNumber testRating testSteps testTags testZoom testZoomSharpens testPickersLargeText }
           - { name: chat, tests: testConversation testConversationPins testMessage testPrompt testPromptPhotos testAttachment testShimmer testTrace testCopy }
           - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testMentionLoads testChatLargeText }
+          - { name: rows, tests: testTabBar testMenu testHeldMenu testHold testPull testPullLooks testItem testEmpty testMeter testMarker testNewLargeText }
+          - { name: gestures, tests: testTime testVoice testVoiceEar testCompare testStack testStackKeeps testColor testActivity testNewTint }
     defaults:
       run:
         working-directory: swift
@@ -47,6 +49,8 @@ jobs:
       - uses: actions/checkout@v7
       # The project is for iOS 27, and Xcode picks a simulator by what the project says, not the command.
       - run: sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 27.0/IPHONEOS_DEPLOYMENT_TARGET = 26.0/' Playground.xcodeproj/project.pbxproj
+      # The microphone's call is iOS 27's. This SDK has the one before it.
+      - run: sed -i '' -e 's/try input.installAudioTap/input.installTap/' -e 's/AVAudioPCMBuffer(copying: sound)/sound/' Components/VoiceInput.swift
       - name: Build
         run: |
           set -o pipefail
