@@ -55,7 +55,7 @@ struct FileUpload: View {
     ///     go. They can be outside your app: read each one between `startAccessingSecurityScopedResource()` and
     ///     `stopAccessingSecurityScopedResource()`. In `onUpload`, that's done.
     ///   - onUpload: Sends each file as soon as it's picked. If it throws, the row offers another try. It's cancelled when
-    ///     the file is taken away. Without it, the files wait in `files`.
+    ///     the file is taken away, and goes on if the page is left. Without it, the files wait in `files`.
     ///   - rejectMessage: Says why a file was left out, from its name.
     init(
         _ label: LocalizedStringKey, accept: [UTType] = [.item], prompt: LocalizedStringKey = "Pick a file", description: LocalizedStringKey? = nil,
@@ -118,7 +118,6 @@ struct FileUpload: View {
         .onChange(of: picks.compactMap(\.url)) { _, urls in
             if let bound, bound.wrappedValue != urls { bound.wrappedValue = urls }
         }
-        .onDisappear { for task in running.values { task.cancel() } }
     }
 
     // A row leaves quicker than it came. The ones under it slide, so with Reduce Motion on it's all at once.
@@ -170,8 +169,8 @@ struct FileUpload: View {
     private func sync(_ urls: [URL]) {
         guard bound != nil else { return }
         let gone = picks.filter { pick in pick.url.map { !urls.contains($0) } ?? false }
-        for pick in gone { remove(pick.id) }
         let new = urls.filter { url in !picks.contains { $0.url == url } }
+        withAnimation(new.isEmpty ? leaving : arriving) { for pick in gone { remove(pick.id) } }
         guard !new.isEmpty else { return }
         add(new)
         // One that was refused leaves your list too.
@@ -216,11 +215,18 @@ struct FileUpload: View {
         let name = String(localized: "Photo")
         if let maxFiles, maxFiles > 1, picks.count >= maxFiles { return refuse(name, .tooMany) }
         let row = Pick(name: name, state: .sending(nil))
-        withAnimation(arriving) { picks.append(row) }
+        withAnimation(arriving) {
+            // With room for one, the last one picked wins, even while the one before is on its way.
+            if maxFiles == 1 { for pick in picks where pick.url == nil { remove(pick.id) } }
+            picks.append(row)
+        }
         running[row.id] = Task {
             let picked = try? await photo.loadTransferable(type: PickedMedia.self)
             guard !Task.isCancelled else { return }
-            if let picked { take(picked.url, row: row.id) } else { refuse(name, .unreadable, row: row.id) }
+            // The one it takes the place of leaves, or its own row if it's refused.
+            withAnimation(leaving) {
+                if let picked { take(picked.url, row: row.id) } else { refuse(name, .unreadable, row: row.id) }
+            }
         }
     }
 
@@ -402,7 +408,7 @@ private struct UploadRow: View {
     private var value: Text {
         switch pick.state {
         case .waiting: Text(verbatim: words ?? "")
-        case .sending: part == nil ? Text("Uploading") : Text(verbatim: words ?? "")
+        case .sending: pick.url == nil ? Text("Loading") : part == nil ? Text("Uploading") : Text(verbatim: words ?? "")
         case .sent: Text("Uploaded")
         case .failed: Text("Didn't upload")
         }

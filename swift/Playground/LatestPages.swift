@@ -8,7 +8,8 @@ struct PopoverPage: View {
     @State private var last = "Nothing yet"
     @State private var replies = true
     @State private var releases = false
-    @State private var open = false
+    /// `-open YES`: from the start.
+    @State private var open = UserDefaults.standard.bool(forKey: "open")
     @State private var asking = false
 
     var body: some View {
@@ -62,20 +63,35 @@ struct UploadPage: View {
     @State private var tries = 0
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            FileUpload("Contract", accept: [.image, .pdf], description: "PDF or a picture, up to 2 MB. Three at most.", maxFiles: 3, maxSize: 2_000_000, files: $files, onUpload: upload)
-            Flow {
-                Button("Add a contract") { files.append(Papers.contract) }
-                Button("Add a picture") { files.append(Papers.photo) }
-                Button("Add a big one") { files.append(Papers.huge) }
-                Button("Add a song") { files.append(Papers.song) }
+        // `-cover YES`: with a page to go to, which covers this one.
+        if UserDefaults.standard.bool(forKey: "cover") {
+            NavigationStack {
+                VStack(alignment: .leading, spacing: 24) {
+                    contract
+                    NavigationLink("Next page") { Text(verbatim: "Another page") }
+                }
             }
-            .buttonStyle(.ily2a(.surface, size: .sm))
-            Text(verbatim: "In it: \(files.count)").ily2aFont(14)
-            // One at a time, which waits for the form.
-            FileUpload("Your picture", accept: [.pdf], prompt: "Pick a PDF", error: waiting.isEmpty ? "Add one first." : nil, files: $waiting)
-            Button("Add the PDF") { waiting = [Papers.contract] }.buttonStyle(.ily2a(.surface, size: .sm))
+            .frame(height: 640)
+        } else {
+            VStack(alignment: .leading, spacing: 24) {
+                contract
+                Text(verbatim: "In it: \(files.count)").ily2aFont(14)
+                // One at a time, which waits for the form.
+                FileUpload("Your picture", accept: [.pdf], prompt: "Pick a PDF", error: waiting.isEmpty ? "Add one first." : nil, files: $waiting)
+                Button("Add the PDF") { waiting = [Papers.contract] }.buttonStyle(.ily2a(.surface, size: .sm))
+            }
         }
+    }
+
+    @ViewBuilder private var contract: some View {
+        FileUpload("Contract", accept: [.image, .pdf], description: "PDF or a picture, up to 2 MB. Three at most.", maxFiles: 3, maxSize: 2_000_000, files: $files, onUpload: upload)
+        Flow {
+            Button("Add a contract") { files.append(Papers.contract) }
+            Button("Add a picture") { files.append(Papers.photo) }
+            Button("Add a big one") { files.append(Papers.huge) }
+            Button("Add a song") { files.append(Papers.song) }
+        }
+        .buttonStyle(.ily2a(.surface, size: .sm))
     }
 
     /// `-fail YES`: the first try doesn't make it.

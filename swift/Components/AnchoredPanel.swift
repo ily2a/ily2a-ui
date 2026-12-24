@@ -28,7 +28,8 @@ private struct Anchored<Panel: View>: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
-            .onChange(of: isOpen) { _, open in
+            // It can be open from the start.
+            .onChange(of: isOpen, initial: true) { _, open in
                 guard open, !covered else { return }
                 // A keyboard left up by another field would cover the panel.
                 UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)

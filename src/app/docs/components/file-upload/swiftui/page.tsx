@@ -94,6 +94,7 @@ VStack(alignment: .leading, spacing: 24) {
           <li>Files are picked, not dropped or pasted. Where it takes pictures or videos, a press asks: Photos or Files.</li>
           <li>It takes one file until you raise <Code>maxFiles</Code>, where the web&apos;s has <Code>multiple</Code>.</li>
           <li>There&apos;s no smallest size. For your own check, set <Code>error</Code>.</li>
+          <li>Leaving the page doesn&apos;t stop an upload, where the web&apos;s stops. Taking the file out does.</li>
         </>
       }
       a11y={

@@ -23,6 +23,7 @@ struct Ily2aChart: View {
 
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var direction
     @State private var current: Int?
     /// How much of it is drawn. Nil until it's known whether it's on the screen.
     @State private var drawn: Double?
@@ -67,13 +68,14 @@ struct Ily2aChart: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             legend
+            // A chart runs from left to right in every language.
             Group {
                 if nothing {
                     Text(empty).ily2aFont(14).foregroundStyle(theme.mutedForeground).frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if isRound {
-                    round
+                    round.environment(\.layoutDirection, .leftToRight)
                 } else {
-                    flat
+                    flat.environment(\.layoutDirection, .leftToRight)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -304,6 +306,7 @@ struct Ily2aChart: View {
         .overlay { shape.strokeBorder(theme.border) }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { tipSize = $0 }
         .allowsHitTesting(false)
+        .environment(\.layoutDirection, direction)
     }
 
     private func row(_ color: Color, _ number: String, _ name: String) -> some View {

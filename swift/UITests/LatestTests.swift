@@ -69,6 +69,22 @@ extension PlaygroundTests {
         XCTAssert(app.staticTexts["Last: Deleted"].waitForExistence(timeout: 20))
     }
 
+    /// Told to be open from the start, it opens under its button, which opens it again later.
+    func testPopoverOpensItself() {
+        let app = open("popover", ["-open", "YES"])
+        let releases = control(app, "Releases")
+        XCTAssert(releases.waitForExistence(timeout: 20), "It didn't open")
+        sleep(1)
+        keep("popover-itself")
+        let inside = releases.frame
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
+        XCTAssert(releases.waitForNonExistence(timeout: 20))
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertGreaterThan(inside.minY, settings.frame.maxY, "It wasn't under its button")
+        settings.tap()
+        XCTAssert(releases.waitForExistence(timeout: 20), "Its button doesn't open it again")
+    }
+
     func testUpload() throws {
         let app = try check("upload", ["-pace", "3"]) { $0.buttons["Contract"].firstMatch }
         app.buttons["Add a contract"].tap()
@@ -112,6 +128,24 @@ extension PlaygroundTests {
         expectation(for: NSPredicate(format: "value == 'Uploaded'"), evaluatedWith: any(app, name))
         waitForExpectations(timeout: 60)
         XCTAssertFalse(again.exists)
+    }
+
+    /// Another page goes over it, and what's being sent goes on.
+    func testUploadCovered() {
+        let app = open("upload", ["-cover", "YES", "-pace", "6"])
+        app.buttons["Add a contract"].tap()
+        let contract = any(app, "Contract with a very long name for one row.pdf")
+        XCTAssert(contract.waitForExistence(timeout: 20))
+        app.buttons["Next page"].tap()
+        XCTAssert(app.staticTexts["Another page"].waitForExistence(timeout: 20))
+        sleep(2)
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssert(back.waitForExistence(timeout: 20))
+        back.tap()
+        XCTAssert(contract.waitForExistence(timeout: 20))
+        expectation(for: NSPredicate(format: "value == 'Uploaded'"), evaluatedWith: contract)
+        waitForExpectations(timeout: 60)
+        keep("upload-covered")
     }
 
     func testUploadPhotos() {
@@ -191,6 +225,43 @@ extension PlaygroundTests {
         sleep(1)
         XCTAssertLessThan(visits.frame.minY, before - 50, "The page doesn't scroll from the chart")
         XCTAssertEqual(visits.value as? String ?? "", "")
+    }
+
+    /// In a language that reads from the right, the panels stay on the screen, and a chart still runs from the left.
+    func testLatestRightToLeft() {
+        let right = ["-AppleTextDirection", "YES", "-NSForceRightToLeftWritingDirection", "YES"]
+        var app = open("popover", right)
+        let invite = app.buttons["Invite"]
+        XCTAssert(invite.waitForExistence(timeout: 20))
+        XCTAssertGreaterThan(invite.frame.midX, app.frame.midX, "The page doesn't start on the right")
+        invite.tap()
+        let send = app.buttons["Send it"]
+        XCTAssert(send.waitForExistence(timeout: 20))
+        sleep(1)
+        keep("right-popover")
+        XCTAssertGreaterThanOrEqual(send.frame.minX, 8)
+        XCTAssertLessThanOrEqual(send.frame.maxX, app.frame.maxX - 8)
+        app = open("upload", right + ["-fail", "YES"])
+        app.buttons["Add a contract"].tap()
+        XCTAssert(app.buttons["Try again: Contract with a very long name for one row.pdf"].waitForExistence(timeout: 30))
+        sleep(1)
+        keep("right-upload")
+        app = open("chart", right)
+        let months = chart(app, "Visits by month")
+        XCTAssert(months.waitForExistence(timeout: 20))
+        months.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap()
+        expectation(for: NSPredicate(format: "value BEGINSWITH 'Jul: '"), evaluatedWith: months)
+        waitForExpectations(timeout: 20)
+        sleep(1)
+        keep("right-chart")
+        app = open("chart", right + ["-kind", "donut"])
+        let sources = chart(app, "Visits by source")
+        XCTAssert(sources.waitForExistence(timeout: 20))
+        sources.coordinate(withNormalizedOffset: CGVector(dx: 0.78, dy: 0.55)).tap()
+        expectation(for: NSPredicate(format: "value BEGINSWITH 'Search: '"), evaluatedWith: sources)
+        waitForExpectations(timeout: 20)
+        sleep(1)
+        keep("right-donut")
     }
 
     func testLatestLargeText() {

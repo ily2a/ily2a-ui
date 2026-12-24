@@ -95,6 +95,7 @@ struct ContentView: View {
           <li>Colour is never the only way to tell the series or the slices apart: there&apos;s the legend, and the panel beside the finger.</li>
           <li>With large text the chart gets taller. The words along the axes stop growing before they run into each other. The legend and the panel beside the finger don&apos;t.</li>
           <li>A swipe up or down that starts on it scrolls the page.</li>
+          <li>In a language that reads from right to left, it still runs from left to right.</li>
           <li>It draws in only when you scroll to it. On the screen as the page opens, it&apos;s simply there. With Reduce Motion on, it never draws in.</li>
         </>
       }
