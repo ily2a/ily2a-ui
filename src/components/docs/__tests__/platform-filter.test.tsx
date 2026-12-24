@@ -57,6 +57,13 @@ describe("the docs' platform filter", () => {
     expect(at.push).toHaveBeenCalledWith("/docs/components/button/swiftui")
   })
 
+  it("goes back to the docs' first page from a component made only for iOS", () => {
+    visit("/docs/components/tab-bar/swiftui")
+    expect(within(screen.getByRole("navigation", { name: "Docs" })).getByRole("link", { current: "page" }).textContent).toBe("Tab bar")
+    fireEvent.click(option("Web"))
+    expect(at.push).toHaveBeenCalledWith("/docs")
+  })
+
   it("stays on a component that has no SwiftUI version, and its neighbours stay the web's", () => {
     visit("/docs/components/link")
     fireEvent.click(option("SwiftUI"))

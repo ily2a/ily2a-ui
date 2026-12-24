@@ -23,6 +23,11 @@ export const CHANGELOG: Release[] = [
     date: "2026-12-24",
     added: [
       "SwiftUI: 45 of the components for iPhone and iPad, for iOS 27 and up. They install with the same shadcn CLI, by address, like `npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json`. Pick SwiftUI at the top of the docs' menu to see them. Nothing changes in the React ones.",
+      "SwiftUI, 14 more: Tab bar, Dropdown menu, Hold to confirm, Pull to refresh, Time input, Item, Empty, Voice input, Compare, Card stack, Meter, Marker, Color picker, and Activity grid. Seven have no web version.",
+    ],
+    changed: [
+      "SwiftUI: the Date picker's panel moved to a file of its own, `AnchoredPanel.swift`, which the Dropdown menu, Time input, and Color picker share. An older copy keeps working. Add it again and the file comes with it.",
+      "SwiftUI: `Theme.swift` has three new colours, `onPicture`, `onPictureEdge`, and `onPictureText`, which Compare and the Color picker use. If you added your Theme before today's 14, add `swift-theme` again with `--overwrite`, or copy the three over if you changed yours.",
     ],
   },
   {

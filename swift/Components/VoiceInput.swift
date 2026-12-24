@@ -304,14 +304,15 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.record, mode: .measurement, options: .duckOthers)
         try session.setActive(true, options: .notifyOthersOnDeactivation)
+        // Asking the engine for a microphone that isn't there would stop the app.
+        guard session.isInputAvailable else { throw VoiceProblem.unavailable }
         let input = engine.inputNode
         let format = input.outputFormat(forBus: 0)
-        // With no microphone there's no format, and asking for the sound would stop the app.
         guard format.sampleRate > 0, format.channelCount > 0 else { throw VoiceProblem.unavailable }
-        try input.installAudioTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] sound, _ in self?.take(AVAudioPCMBuffer(copying: sound)) }
+        try input.installAudioTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable [weak self] sound, _ in self?.take(AVAudioPCMBuffer(copying: sound)) }
         engine.prepare()
         try engine.start()
-        task = recogniser.recognitionTask(with: request) { [weak self] result, error in self?.hear(result, error) }
+        task = recogniser.recognitionTask(with: request) { @Sendable [weak self] result, error in self?.hear(result, error) }
     }
 
     private func take(_ sound: AVAudioPCMBuffer) {
@@ -351,7 +352,7 @@ private nonisolated final class SpeechEar: @unchecked Sendable {
 
     private static func mayRecognise() async -> Bool {
         await withCheckedContinuation { answer in
-            SFSpeechRecognizer.requestAuthorization { answer.resume(returning: $0 == .authorized) }
+            SFSpeechRecognizer.requestAuthorization { @Sendable status in answer.resume(returning: status == .authorized) }
         }
     }
 
