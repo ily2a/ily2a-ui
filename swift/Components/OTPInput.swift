@@ -161,15 +161,13 @@ struct OTPInput: View {
             .animation(reduceMotion ? nil : Ily2aMotion.ease, value: active)
     }
 
-    /// The spinner while it checks, then the tick.
-    private var answer: some View {
+    /// The spinner while it checks, then its tick. It's there unseen from the start of a check, so a quick answer ends the same way.
+    @ViewBuilder private var answer: some View {
+        let verified = status == .verified
         ZStack {
-            if spinning, status != .verified { Spinner(size: 20).foregroundStyle(theme.primary) }
-            Tick()
-                .trim(from: 0, to: status == .verified ? 1 : 0)
-                .stroke(theme.primary, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                .opacity(status == .verified ? 1 : 0)
-                .animation(reduceMotion || status != .verified ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.32), value: status)
+            if status == .checking || verified {
+                Spinner(size: 20, done: verified).foregroundStyle(theme.primary).opacity(spinning || verified ? 1 : 0)
+            }
         }
         .frame(width: 20, height: 20)
     }
@@ -230,17 +228,5 @@ private struct Caret: View {
             let on = Int(context.date.timeIntervalSinceReferenceDate / 0.55).isMultiple(of: 2)
             Rectangle().fill(theme.foreground).frame(width: 1, height: 24).opacity(on || reduceMotion ? 1 : 0)
         }
-    }
-}
-
-/// Hugeicons' tick-02, a third bigger about its centre.
-private nonisolated struct Tick: Shape {
-    func path(in rect: CGRect) -> Path {
-        let unit = rect.width / 24
-        var path = Path()
-        path.move(to: CGPoint(x: 2.667 * unit, y: 14.667 * unit))
-        path.addLine(to: CGPoint(x: 7.333 * unit, y: 19.333 * unit))
-        path.addLine(to: CGPoint(x: 21.333 * unit, y: 4.667 * unit))
-        return path
     }
 }

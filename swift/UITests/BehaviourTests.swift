@@ -195,6 +195,10 @@ extension PlaygroundTests {
         app.buttons["Photos"].tap()
         let pictures = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
         XCTAssert(pictures.firstMatch.waitForExistence(timeout: 60))
+        // The pictures are there before Apple's picker has finished opening.
+        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: pictures.element(boundBy: 0))
+        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: pictures.element(boundBy: 1))
+        waitForExpectations(timeout: 60)
         pictures.element(boundBy: 0).tap()
         pictures.element(boundBy: 1).tap()
         app.buttons["Add"].tap()
