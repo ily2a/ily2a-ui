@@ -357,6 +357,22 @@ final class ClipTests: XCTestCase {
         rest(5)
     }
 
+    /// What shows the spinner's ring.
+    func testSpinners() {
+        for (clip, seconds) in [("spinner", 12.0), ("attachment", 13)] {
+            open(clip)
+            rest(seconds)
+        }
+
+        open("otp")
+        at(app.textFields["Login code"]).tap()
+        rest(0.5)
+        enter("123999")
+        rest(3)
+        enter("123456")
+        rest(6)
+    }
+
     /// These move by themselves: long enough for two rounds of each.
     func test8Alone() {
         for (clip, seconds) in [

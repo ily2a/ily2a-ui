@@ -38,6 +38,8 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var message: Color { primary.opacity(0.13) }
     var switchThumb: Color { isAmethyst ? Color(hex: 0x606F7B) : foreground.opacity(0.35) }
     var sliderTrack: Color { isAmethyst ? Color(hex: 0x5A6874) : foreground.opacity(0.32) }
+    /// The quiet ring under a spinner.
+    var spinnerTrack: Color { isAmethyst ? Color(hex: 0x5A6874) : foreground.opacity(0.2) }
     var itemHighlight: Color { foreground.opacity(0.08) }
     var glow: Color { primary.opacity(0.55) }
     var ctaTop: Color { isAmethyst ? Color(hex: 0xEEECF3) : primary.mix(with: .white, by: 0.75) }

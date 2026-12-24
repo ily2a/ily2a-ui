@@ -341,16 +341,16 @@ private struct OTPClip: View {
     @State private var round = 0
 
     var body: some View {
-        OTPInput("Login code", code: $code, onVerified: {
+        OTPInput("Login code", code: $code, onVerify: { code in
+            try await Task.sleep(for: .seconds(1))
+            return code == "123456"
+        }, onVerified: {
             Task {
                 await hold(1.5)
                 code = ""
                 round += 1
             }
-        }) { code in
-            try await Task.sleep(for: .seconds(1))
-            return code == "123456"
-        }
+        })
         .id(round)
     }
 }
@@ -732,13 +732,29 @@ private struct MentionClip: View {
 
 private struct SpinnerClip: View {
     @Environment(\.ily2aTheme) private var theme
+    @State private var progress = 0.0
+    @State private var done = false
 
     var body: some View {
         HStack(spacing: 32) {
             Spinner()
             Spinner(size: 32)
             Spinner(size: 48).foregroundStyle(theme.primary)
+            Spinner(size: 48, progress: progress, done: done).foregroundStyle(theme.primary)
         }
         .frame(maxWidth: .infinity, minHeight: 120)
+        .task {
+            while !Task.isCancelled {
+                await hold(0.8)
+                for part in 1...4 {
+                    progress = Double(part) * 0.22
+                    await hold(0.5)
+                }
+                done = true
+                await hold(2)
+                progress = 0
+                done = false
+            }
+        }
     }
 }
