@@ -18,8 +18,6 @@ struct DateField: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var isOpen = false
-    @State private var covered = false
-    @State private var frame = CGRect.zero
 
     fileprivate enum Pick {
         case one(Binding<Date?>, [DatePreset<Date>])
@@ -77,7 +75,7 @@ struct DateField: View {
             field
                 .accessibilityHidden(true)
                 .onTapGesture { open() }
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+                .anchoredPanel(isOpen: $isOpen) { panel }
                 .overlay {
                     // What VoiceOver gets: one button. In a real one, it would find the floated label as a text of its own.
                     Color.clear
@@ -93,10 +91,6 @@ struct DateField: View {
         }
         .opacity(isEnabled ? 1 : 0.5)
         .announces(error)
-        .fullScreenCover(isPresented: $covered) {
-            FieldPopup(field: frame, isOpen: $isOpen, left: { cover(false) }) { panel }
-                .presentationBackground(.clear)
-        }
     }
 
     private var field: some View {
@@ -180,17 +174,7 @@ struct DateField: View {
     }
 
     private func open() {
-        guard isEnabled else { return }
-        // A keyboard left up by another field would cover the calendar.
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        isOpen = true
-        cover(true)
-    }
-
-    private func cover(_ on: Bool) {
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) { covered = on }
+        if isEnabled { isOpen = true }
     }
 
     /// Hugeicons' calendar-03.
@@ -200,61 +184,5 @@ struct DateField: View {
             "M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z",
             "M3 10H21 M7.5 14H7.6M12 14H12.1M16.5 14H16.6M7.5 18H7.6M12 18H12.1"
         )
-    }
-}
-
-/// A panel over the screen, against a field: under it, or over it where there's more room. It grows out of the field.
-private struct FieldPopup<Content: View>: View {
-    @Environment(\.ily2aTheme) private var theme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var shown = false
-    @State private var size = CGSize.zero
-
-    /// Where the field is on the screen.
-    let field: CGRect
-    @Binding var isOpen: Bool
-    let left: () -> Void
-    @ViewBuilder let content: Content
-
-    private static var gap: CGFloat { 6 }
-    private static var margin: CGFloat { 8 }
-
-    var body: some View {
-        GeometryReader { screen in
-            let origin = screen.frame(in: .global).origin
-            let top = field.minY - origin.y - Self.gap
-            let bottom = field.maxY - origin.y + Self.gap
-            let below = screen.size.height - bottom - Self.margin
-            let above = top - Self.margin
-            let down = below >= size.height || below >= above
-            // Whole on the screen, over the field if it has to be.
-            let y = min(max(Self.margin, down ? bottom : top - size.height), max(Self.margin, screen.size.height - size.height - Self.margin))
-            let width = min(max(field.width, 320), screen.size.width - Self.margin * 2, 400)
-            let x = min(max(Self.margin, field.minX - origin.x), screen.size.width - width - Self.margin)
-            let shape = RoundedRectangle(cornerRadius: theme.radius * 1.5)
-            Color.clear
-                .contentShape(Rectangle())
-                .ignoresSafeArea()
-                .onTapGesture { isOpen = false }
-                .accessibilityHidden(true)
-            content
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(width: width)
-                .background { shape.fill(theme.card).shadow(color: theme.shadow, radius: 16, y: 8) }
-                .overlay { shape.strokeBorder(theme.border) }
-                .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
-                .scaleEffect(shown || reduceMotion ? 1 : 0.97, anchor: down ? .top : .bottom)
-                .opacity(shown ? 1 : 0)
-                .offset(x: x, y: y)
-        }
-        .accessibilityAction(.escape) { isOpen = false }
-        .onAppear { withAnimation(Ily2aMotion.ease) { shown = true } }
-        .onChange(of: isOpen) { _, open in
-            withAnimation(open ? Ily2aMotion.ease : .timingCurve(0.23, 1, 0.32, 1, duration: 0.15)) {
-                shown = open
-            } completion: {
-                if !isOpen { left() }
-            }
-        }
     }
 }

@@ -33,6 +33,18 @@ struct MorePage: View {
         case .code: CodePage()
         case .mention: MentionPage()
         case .sortable: SortablePage()
+        case .menu: MenuPage()
+        case .hold: HoldPage()
+        case .time: TimePage()
+        case .item: ItemPage()
+        case .empty: EmptyPage()
+        case .voice: VoicePage()
+        case .compare: ComparePage()
+        case .stack: StackPage()
+        case .meter: MeterPage()
+        case .marker: MarkerPage()
+        case .color: ColorPage()
+        case .activity: ActivityPage()
         default: EmptyView()
         }
     }
