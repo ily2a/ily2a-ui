@@ -7,6 +7,7 @@ import { Preview } from "@/components/docs/preview"
 import { PropsTable, type PropRow } from "@/components/docs/props-table"
 import { swiftHref } from "@/constants/swift"
 import { swiftFiles, swiftInstall, swiftPrompt } from "@/lib/swift"
+import { TextLink } from "@/registry/text-link/text-link"
 
 interface SwiftPageProps {
   /** The item in swift/registry.json. */
@@ -62,11 +63,15 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
           nothing else: no package is added to your app, and the code is yours to change.
         </Lead>
         <CodeBlock code={swiftInstall(item)} lang="bash" label="Terminal" />
-        <Lead>It adds these files, and Xcode picks them up. Without Node, copy them from GitHub:</Lead>
+        <Lead>
+          It adds these files. A project made with Xcode 16 or later picks them up by itself; in an older one, add them
+          to your target. Without Node, copy them from GitHub:
+        </Lead>
         <Bullets>
           {files.map((file) => (
             <li key={file.name}>
-              <a href={file.href} className="text-primary underline underline-offset-4">{file.name}</a>
+              {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- TextLink fills the link with its children */}
+              <TextLink variant="content" render={<a href={file.href} />}>{file.name}</TextLink>
             </li>
           ))}
         </Bullets>
@@ -81,10 +86,12 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
       <Section id="api-reference" title="API reference">
         {propsLead && <Lead>{propsLead}</Lead>}
         <PropsTable rows={props} />
-        <Lead>
-          The colours, the corners, and the timings are in <Code>Theme.swift</Code>. Set <Code>.ily2aTheme(…)</Code> once,
-          on your app&apos;s first view, and every component follows.
-        </Lead>
+        {files.some((file) => file.name.endsWith("Theme.swift")) && (
+          <Lead>
+            The colours and the corners are in <Code>Theme.swift</Code>. Set <Code>.ily2aTheme(…)</Code> once, on your
+            app&apos;s first view, and every component follows.
+          </Lead>
+        )}
       </Section>
 
       <Section id="differences" title="Different from the web">
