@@ -8,7 +8,7 @@ import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
 import { GITHUB_URL } from "@/constants/docs"
 
 const DESCRIPTION =
-  "React components from ily2a.net, rebuilt to drop into any shadcn app. The CLI copies the source into your project, so the code is yours to read and change."
+  "Components from ily2a.net, for React and SwiftUI. The shadcn CLI copies the source into your project, so the code is yours to read and change."
 
 export const metadata: Metadata = { title: "Introduction", description: DESCRIPTION }
 

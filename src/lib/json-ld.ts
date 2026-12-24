@@ -23,8 +23,8 @@ export function homeJsonLd() {
       url: SITE_URL,
       codeRepository: GITHUB_URL,
       license: "https://opensource.org/licenses/MIT",
-      programmingLanguage: "TypeScript",
-      runtimePlatform: "React",
+      programmingLanguage: ["TypeScript", "Swift"],
+      runtimePlatform: ["React", "iOS"],
       author: AUTHOR,
     },
   ]

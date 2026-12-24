@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { setupDom } from "./setup-dom"
 import { ContactForm, type ContactValues } from "../contact-form/contact-form"
@@ -58,7 +58,8 @@ describe("Contact form", () => {
     // A disabled field would drop it.
     expect(document.activeElement).toBe(field("Email"))
     await resolve()
-    expect(screen.getByRole("status").textContent).toBe("Sent.")
+    // On a slow run the spinner has shown by now, and holdSpinner keeps the result back for its 500ms.
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Sent."))
     expect(document.activeElement).toBe(field("Email"))
   })
 
@@ -80,14 +81,14 @@ describe("Contact form", () => {
     fill()
     await act(async () => send())
     await reject()
-    expect(screen.getByRole("status").textContent).toBe("It didn't send. Try again.")
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("It didn't send. Try again."))
     expect(readOnly()).toEqual([false, false, false])
     expect(button().hasAttribute("aria-disabled")).toBe(false)
     await act(async () => send())
     expect(screen.getByRole("status").textContent).toBe("")
     await resolve()
     expect(onSubmit).toHaveBeenCalledTimes(2)
-    expect(screen.getByRole("status").textContent).toBe("Sent.")
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Sent."))
   })
 
   it("has its status in the page before there's anything to say, so screen readers hear it", async () => {

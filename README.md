@@ -1,8 +1,8 @@
-[![ily2a/ui: buttons, dialogs, menus and moving backgrounds for your React app](src/app/opengraph-image.jpg)](https://ui.ily2a.net)
+[![ily2a/ui: animated components for React and SwiftUI](src/app/opengraph-image.jpg)](https://ui.ily2a.net)
 
 # ily2a/ui
 
-Animated React components, made by [Ily Ameur](https://ily2a.net), design engineer. They started in my portfolio. The shadcn CLI copies each one into your project as source, so it's yours to change, and it takes your theme.
+Animated components for React and SwiftUI, made by [Ily Ameur](https://ily2a.net), design engineer. They started in my portfolio. The shadcn CLI copies each one into your project as source, so it's yours to change, and it takes your theme.
 
 **[See them all live at ui.ily2a.net](https://ui.ily2a.net)**
 
