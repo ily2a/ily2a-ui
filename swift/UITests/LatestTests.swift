@@ -123,11 +123,14 @@ extension PlaygroundTests {
         sleep(1)
         keep("upload-menu")
         app.buttons["Photos"].tap()
-        pickPhotos(1, app)
-        // A photo of a few megabytes is too big for this one: taken or refused, it came through.
-        let taken = app.staticTexts["In it: 1"], refused = words(app, "is too big.")
-        for _ in 0..<60 where !taken.exists && !refused.exists { sleep(1) }
-        XCTAssert(taken.exists || refused.exists, "The photo didn't come")
+        pickPhotos(2, app)
+        // Some of Apple's photos are over 2 MB: each one is taken or refused, and none is left waiting in its row.
+        let waiting = app.buttons["Remove Photo"].firstMatch
+        let taken = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Remove '"))
+        let refused = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'is too big.'"))
+        for _ in 0..<60 where waiting.exists || taken.count + refused.count < 2 { sleep(1) }
+        XCTAssertFalse(waiting.exists, "A photo didn't come")
+        XCTAssertEqual(taken.count + refused.count, 2)
         sleep(1)
         keep("upload-photo")
     }
@@ -200,14 +203,26 @@ extension PlaygroundTests {
         app = open("upload", large + ["-fail", "YES"])
         XCTAssert(app.buttons["Contract"].firstMatch.waitForExistence(timeout: 20))
         keep("large-upload")
+        app.buttons["Add a contract"].tap()
+        XCTAssert(app.buttons["Try again: Contract with a very long name for one row.pdf"].waitForExistence(timeout: 30))
+        sleep(1)
+        keep("large-upload-failed")
         app = open("chart", large)
-        XCTAssert(chart(app, "Visits by month").waitForExistence(timeout: 20))
+        let visits = chart(app, "Visits by month")
+        XCTAssert(visits.waitForExistence(timeout: 20))
         sleep(1)
         keep("large-chart")
+        visits.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).tap()
+        sleep(1)
+        keep("large-chart-read")
         app = open("chart", large + ["-kind", "donut"])
         XCTAssert(chart(app, "Visits by source").waitForExistence(timeout: 20))
         sleep(1)
         XCTAssert(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '11'")).firstMatch.exists, "The total left the donut")
         keep("large-donut")
+        // Its right side, in the biggest slice.
+        chart(app, "Visits by source").coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.68)).tap()
+        sleep(1)
+        keep("large-donut-read")
     }
 }

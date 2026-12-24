@@ -63,7 +63,7 @@ struct UploadPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            FileUpload("Contract", accept: [.image, .pdf], description: "PDF or a picture, up to 1 MB. Three at most.", maxFiles: 3, maxSize: 1_000_000, files: $files, onUpload: upload)
+            FileUpload("Contract", accept: [.image, .pdf], description: "PDF or a picture, up to 2 MB. Three at most.", maxFiles: 3, maxSize: 2_000_000, files: $files, onUpload: upload)
             Flow {
                 Button("Add a contract") { files.append(Papers.contract) }
                 Button("Add a picture") { files.append(Papers.photo) }

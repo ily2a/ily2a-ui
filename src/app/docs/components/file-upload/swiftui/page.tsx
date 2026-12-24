@@ -104,7 +104,7 @@ VStack(alignment: .leading, spacing: 24) {
           <li>A long name is cut in the middle so its extension stays, and it&apos;s still read whole.</li>
           <li>A failed file offers another try in words, not only in red.</li>
           <li>With very large text, the size and Try again go under the name.</li>
-          <li>With Reduce Motion on, rows fade in without sliding, and the arrow stays still.</li>
+          <li>With Reduce Motion on, rows come and go at once, and the arrow stays still.</li>
         </>
       }
     />

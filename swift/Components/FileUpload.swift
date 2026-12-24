@@ -81,8 +81,8 @@ struct FileUpload: View {
             if !picks.isEmpty {
                 VStack(spacing: 8) {
                     ForEach(picks) { pick in
-                        UploadRow(pick: pick, onRetry: { send(pick.id) }, onRemove: { withAnimation(glide) { remove(pick.id) } })
-                            .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: -4)))
+                        UploadRow(pick: pick, onRetry: { send(pick.id) }, onRemove: { withAnimation(leaving) { remove(pick.id) } })
+                            .transition(.opacity.combined(with: .offset(y: -4)))
                     }
                 }
                 .accessibilityElement(children: .contain)
@@ -121,7 +121,9 @@ struct FileUpload: View {
         .onDisappear { for task in running.values { task.cancel() } }
     }
 
-    private var glide: Animation { reduceMotion ? .easeOut(duration: 0.2) : Ily2aMotion.ease }
+    // A row leaves quicker than it came. The ones under it slide, so with Reduce Motion on it's all at once.
+    private var arriving: Animation? { reduceMotion ? nil : Ily2aMotion.ease }
+    private var leaving: Animation? { reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.15) }
 
     // MARK: The place to press
 
@@ -161,7 +163,7 @@ struct FileUpload: View {
 
     private func add(_ urls: [URL]) {
         refused = []
-        withAnimation(glide) { for url in urls { take(url) } }
+        withAnimation(arriving) { for url in urls { take(url) } }
     }
 
     /// Your list changed: what's no longer in it goes, and what's new is taken as if it had been picked.
@@ -177,23 +179,33 @@ struct FileUpload: View {
         if bound?.wrappedValue != kept { bound?.wrappedValue = kept }
     }
 
-    /// Takes a file in, or says why not.
-    private func take(_ url: URL) {
+    /// Takes a file in, or says why not. A photo has its row already, and keeps it, so its ring goes on turning.
+    private func take(_ url: URL, row: UUID? = nil) {
         guard !picks.contains(where: { $0.url == url }) else { return }
         let name = url.lastPathComponent, size = Self.size(of: url), kind = UTType(filenameExtension: url.pathExtension)
-        if let kind, !accept.contains(where: { kind.conforms(to: $0) }) { return refuse(name, .wrongKind) }
-        if let maxSize, let size, size > maxSize { return refuse(name, .tooBig) }
+        if let kind, !accept.contains(where: { kind.conforms(to: $0) }) { return refuse(name, .wrongKind, row: row) }
+        if let maxSize, let size, size > maxSize { return refuse(name, .tooBig, row: row) }
         if maxFiles == 1 {
-            for pick in picks { remove(pick.id) }
-        } else if let maxFiles, picks.count >= maxFiles {
+            for pick in picks where pick.id != row { remove(pick.id) }
+        } else if row == nil, let maxFiles, picks.count >= maxFiles {
             return refuse(name, .tooMany)
         }
-        let pick = Pick(name: name, url: url, size: size)
-        picks.append(pick)
-        send(pick.id)
+        guard let row else {
+            let pick = Pick(name: name, url: url, size: size)
+            picks.append(pick)
+            return send(pick.id)
+        }
+        change(row) { pick in
+            pick.name = name
+            pick.url = url
+            pick.size = size
+            pick.state = .waiting
+        }
+        send(row)
     }
 
-    private func refuse(_ name: String, _ why: Rejection) {
+    private func refuse(_ name: String, _ why: Rejection, row: UUID? = nil) {
+        if let row { remove(row) }
         let message = rejectMessage(name, why)
         if !refused.contains(message) { refused.append(message) }
         AccessibilityNotification.Announcement(message).post()
@@ -204,36 +216,38 @@ struct FileUpload: View {
         let name = String(localized: "Photo")
         if let maxFiles, maxFiles > 1, picks.count >= maxFiles { return refuse(name, .tooMany) }
         let row = Pick(name: name, state: .sending(nil))
-        withAnimation(glide) { picks.append(row) }
+        withAnimation(arriving) { picks.append(row) }
         running[row.id] = Task {
             let picked = try? await photo.loadTransferable(type: PickedMedia.self)
             guard !Task.isCancelled else { return }
-            remove(row.id)
-            if let picked { take(picked.url) } else { refuse(name, .unreadable) }
+            if let picked { take(picked.url, row: row.id) } else { refuse(name, .unreadable, row: row.id) }
         }
     }
 
     private func send(_ id: UUID) {
         guard let onUpload, let pick = picks.first(where: { $0.id == id }), let url = pick.url else { return }
         running[id]?.cancel()
+        // A photo's ring has been turning since it left the library.
+        let since = pick.state == .failed ? ContinuousClock.now : pick.since
         change(id) { $0.state = .sending(nil) }
         running[id] = Task {
             let open = url.startAccessingSecurityScopedResource()
             defer { if open { url.stopAccessingSecurityScopedResource() } }
+            var sent = true
             do {
                 try await onUpload(url) { part in
                     change(id) { pick in
                         if case .sending = pick.state { pick.state = .sending(min(1, max(0, part))) }
                     }
                 }
-                guard !Task.isCancelled else { return }
-                change(id) { $0.state = .sent }
-                AccessibilityNotification.Announcement(String(localized: "\(pick.name) uploaded")).post()
             } catch {
-                guard !Task.isCancelled else { return }
-                change(id) { $0.state = .failed }
-                AccessibilityNotification.Announcement(String(localized: "\(pick.name) didn't upload")).post()
+                sent = false
             }
+            // Once the ring has shown, the tick or the retry waits until it has been seen.
+            if since.duration(to: .now) > .milliseconds(300) { try? await Task.sleep(until: since + .milliseconds(800)) }
+            guard !Task.isCancelled else { return }
+            change(id) { $0.state = sent ? .sent : .failed }
+            AccessibilityNotification.Announcement(sent ? String(localized: "\(pick.name) uploaded") : String(localized: "\(pick.name) didn't upload")).post()
         }
     }
 
@@ -264,11 +278,12 @@ private nonisolated struct Pick: Identifiable {
     }
 
     let id = UUID()
-    let name: String
+    var name: String
     /// Nil while a photo is on its way from the library.
     var url: URL?
     var size: Int?
     var state = State.waiting
+    let since = ContinuousClock.now
 }
 
 /// A photo or a video, copied into the app's own temporary folder.

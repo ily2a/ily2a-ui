@@ -27,6 +27,8 @@ struct Ily2aChart: View {
     /// How much of it is drawn. Nil until it's known whether it's on the screen.
     @State private var drawn: Double?
     @State private var tipSize = CGSize.zero
+    /// Between the axis and the right edge. The bars' width comes from it.
+    @State private var plotWidth: CGFloat = 0
     /// How much larger than usual the reader's text is.
     @ScaledMetric(relativeTo: .callout) private var growth: CGFloat = 1
 
@@ -173,7 +175,9 @@ struct Ily2aChart: View {
         }
         // The lines come in from the left. The mask is a little larger than the plot, for a line's round ends.
         .chartPlotStyle { plot in
-            plot.mask(alignment: .leading) { Rectangle().padding(-8).scaleEffect(x: kind == .bar ? 1 : CGFloat(drawn ?? 0), anchor: .leading) }
+            plot
+                .mask(alignment: .leading) { Rectangle().padding(-8).scaleEffect(x: kind == .bar ? 1 : CGFloat(drawn ?? 0), anchor: .leading) }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { plotWidth = $0 }
         }
         .chartOverlay { chart in
             GeometryReader { geometry in
@@ -207,11 +211,19 @@ struct Ily2aChart: View {
         }
     }
 
+    /// Up to 24 points, so a few bars don't turn into blocks, with 2 between those of one label.
+    private var barWidth: CGFloat {
+        let count = CGFloat(max(series.count, 1)), place = plotWidth / CGFloat(max(labels.count, 1)) * 0.7
+        return max(2, min(24, (place - 2 * (count - 1)) / count))
+    }
+
     private func bars(_ each: ChartSeries, _ color: Color) -> some ChartContent {
-        ForEach(points) { point in
+        // None until the plot's width is known, or they'd show too thin first.
+        let grown = plotWidth > 0 ? (drawn ?? 0) : 0
+        return ForEach(points) { point in
             let amount = value(each, point.index), up = amount >= 0
-            BarMark(x: .value("Label", point.key), y: .value(each.name, amount * (drawn ?? 0)), width: .ratio(0.9))
-                .position(by: .value("Series", each.name), span: .ratio(0.7))
+            BarMark(x: .value("Label", point.key), y: .value(each.name, amount * grown), width: .fixed(barWidth))
+                .position(by: .value("Series", each.name), span: .fixed((barWidth + 2) * CGFloat(series.count)))
                 // Round at its value, square at the baseline.
                 .clipShape(UnevenRoundedRectangle(topLeadingRadius: up ? 4 : 0, bottomLeadingRadius: up ? 0 : 4, bottomTrailingRadius: up ? 0 : 4, topTrailingRadius: up ? 4 : 0))
                 .foregroundStyle(color)
@@ -286,7 +298,8 @@ struct Ily2aChart: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .frame(minWidth: 128, alignment: .leading)
-        .fixedSize()
+        // As wide as its words. With very large text they wrap at the chart's edge.
+        .fixedSize(horizontal: false, vertical: true)
         .background { shape.fill(theme.card).shadow(color: theme.shadow, radius: 16, y: 8) }
         .overlay { shape.strokeBorder(theme.border) }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { tipSize = $0 }
@@ -296,7 +309,7 @@ struct Ily2aChart: View {
     private func row(_ color: Color, _ number: String, _ name: String) -> some View {
         HStack(spacing: 8) {
             Capsule().fill(color).frame(width: 12, height: 2)
-            Text(verbatim: number).ily2aFont(14, weight: .medium).monospacedDigit().foregroundStyle(theme.foreground)
+            Text(verbatim: number).ily2aFont(14, weight: .medium).monospacedDigit().foregroundStyle(theme.foreground).fixedSize()
             Text(verbatim: name).ily2aFont(14).foregroundStyle(theme.mutedForeground)
         }
     }

@@ -87,7 +87,7 @@ Popover("Drafts", description: "What you don't send stays here.", isOpen: $tip) 
       differences={
         <>
           <li>It has no <Code>side</Code> or <Code>align</Code>. It opens under its button, or over it where there&apos;s more room, and lines up with the button&apos;s nearer side.</li>
-          <li>Nothing behind it can be used while it&apos;s open. A tap outside closes it.</li>
+          <li>Nothing behind it can be used while it&apos;s open. There&apos;s no <Code>dismissible</Code>: a tap outside always closes it.</li>
           <li>The title and the description are given to the Popover, not put in it.</li>
         </>
       }

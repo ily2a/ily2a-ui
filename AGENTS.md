@@ -97,6 +97,7 @@ The library for iOS, as source people copy: `swift/Components`, listed in `swift
 - **Type through `ily2aFont`,** which grows with the reader's text size. A row that can run out of room stacks (`ViewThatFits`).
 - **The Dialog isn't Apple's sheet:** iOS floats that 8pt from the screen's edges, shrunk, with its own glass behind ours. The panel stands 20pt from the edges with 24 inside, and everything in it shares the same edges.
 - **Icons are `Glyph("M…")`,** from the SVG path of the web's icon. No SF Symbols in a component. A Glyph is a `Shape`, so `trim` draws it on.
+- **A result waits for its ring here too:** what a component sends or checks itself, once it has taken 300ms, ends no sooner than 800ms after it began (OTP input, File upload), so `showsSpinner` never flashes.
 - **What loops runs on `TimelineView(.animation)`,** never `repeatForever`: the tests wait for the app to come to rest, and that never does.
 - **What VoiceOver hears is a clear element over the control,** when the drawing is made of parts (a slider, a rating): `Color.clear.accessibilityElement()`, with the drawing hidden. It goes over the view that takes the drag, not inside it: a lone element there grows to the whole view. Hidden words inside a Button's label still reach the audit.
 - **`accessibilityElement()` never goes on a `Button`:** VoiceOver finds two, one in the other. A label is enough. Words read through one (`Search the docs, running`) take `.isStaticText`, or they count as something to tap.
