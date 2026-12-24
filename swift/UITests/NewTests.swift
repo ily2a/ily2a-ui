@@ -233,9 +233,12 @@ extension PlaygroundTests {
         XCTAssert(speak.waitForExistence(timeout: 20))
         speak.tap()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        // The microphone, then the speech. One left unanswered would cover the tests after this one.
         for _ in 0..<2 {
             let allow = springboard.buttons["Allow"].firstMatch
-            if allow.waitForExistence(timeout: 8) { allow.tap() }
+            guard allow.waitForExistence(timeout: 25) else { break }
+            allow.tap()
+            sleep(2)
         }
         sleep(4)
         XCTAssertEqual(app.state, .runningForeground, "It crashed")

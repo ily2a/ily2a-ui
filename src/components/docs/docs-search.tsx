@@ -6,7 +6,7 @@ import { IconButton } from "@/components/docs/icon-button"
 import { SearchIcon } from "@/components/docs/icons"
 import { usePlatform } from "@/components/docs/use-platform"
 import { DOCS_NAV, DOCS_PARTS, GITHUB_URL } from "@/constants/docs"
-import { platformHref } from "@/constants/swift"
+import { platformHref, SWIFT_ONLY, swiftHref } from "@/constants/swift"
 import {
   CommandMenu,
   CommandMenuContent,
@@ -39,6 +39,11 @@ export function DocsSearch() {
                   </CommandMenuItem>
                 )
               })}
+              {SWIFT_ONLY[group.title]?.map((item) => (
+                <CommandMenuItem key={item.href} value={item.href} keywords={item.keywords} hint="SwiftUI" render={<Link href={swiftHref(item.href)} />}>
+                  {item.title}
+                </CommandMenuItem>
+              ))}
             </CommandMenuGroup>
           ))}
           <CommandMenuGroup label="On those pages">

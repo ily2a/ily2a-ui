@@ -32,16 +32,18 @@ export function swiftFiles(name: string) {
 export const swiftInstall = (name: string) => `npx shadcn@latest add ${REGISTRY_URL}/${name}.json`
 
 /** Parts people don't add by name: the components bring them. */
-const PARTS = ["swift-theme", "swift-glyph", "swift-flow", "swift-chat-light"]
+const PARTS = ["swift-theme", "swift-glyph", "swift-flow", "swift-chat-light", "swift-anchored-panel", "swift-sideways-drag"]
 
 export const SWIFT_COMPONENTS = ITEMS.filter(({ name }) => !PARTS.includes(name))
 
 /** Where an item is documented: on its own page, or on the one it shares. */
 const SHARED: Record<string, string> = {
+  "swift-color-field": "/docs/components/color-picker",
   "swift-copy-button": "/docs/components/button",
   "swift-date-field": "/docs/components/date-picker",
   "swift-skeleton": "/docs/components/loading",
   "swift-spinner": "/docs/components/loading",
+  "swift-time-field": "/docs/components/time-input",
 }
 
 export const swiftPage = (name: string) => SHARED[name] ?? `/docs/components/${name.replace("swift-", "")}`

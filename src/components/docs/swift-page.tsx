@@ -32,7 +32,7 @@ interface Part {
 interface SwiftPageProps {
   /** The item in swift/registry.json. */
   item: string
-  /** The web page's address. */
+  /** The web page's address, or the one it would have. */
   web: string
   title: string
   description: string
@@ -43,8 +43,8 @@ interface SwiftPageProps {
   examples?: Example[]
   props: PropRow[]
   propsLead?: ReactNode
-  /** What isn't as on the web, as <li>. */
-  differences: ReactNode
+  /** What isn't as on the web, as <li>. Without a web version, none. */
+  differences?: ReactNode
   a11y: ReactNode
   more?: Part[]
 }
@@ -84,7 +84,7 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
         ...(examples ? [{ id: "examples", title: "Examples" }] : []),
         { id: "api-reference", title: "API reference" },
         ...more.map(({ id, title }) => ({ id, title })),
-        { id: "differences", title: "Different from the web" },
+        ...(differences ? [{ id: "differences", title: "Different from the web" }] : []),
         { id: "accessibility", title: "Accessibility" },
       ]}
       intro={<Tags tags={["SwiftUI", "iOS 27", "shadcn registry"]} />}
@@ -139,9 +139,7 @@ export function SwiftPage({ item, web, title, description, clip, clipCode, usage
         </Section>
       ))}
 
-      <Section id="differences" title="Different from the web">
-        <Bullets>{differences}</Bullets>
-      </Section>
+      {differences && <Section id="differences" title="Different from the web"><Bullets>{differences}</Bullets></Section>}
 
       <Section id="accessibility" title="Accessibility">
         <Bullets>{a11y}</Bullets>

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { TeamDemo } from "@/components/demos/avatar-demo"
@@ -46,6 +47,7 @@ import { UploadDemo } from "@/components/demos/upload-demo"
 import { BlueprintCard } from "@/components/docs/blueprint-card"
 import { PlatformFilter } from "@/components/docs/platform-switch"
 import { COMPONENT_GROUPS } from "@/constants/docs"
+import { SWIFT_ONLY } from "@/constants/swift"
 import { Accordion, AccordionItem } from "@/registry/accordion/accordion"
 import { Alert } from "@/registry/alert/alert"
 import { Attachment } from "@/registry/attachment/attachment"
@@ -95,6 +97,11 @@ interface Card {
   still?: boolean
   wide?: boolean
 }
+
+// The first frame of a component's recording: it's made for iOS, so there's nothing live to show here.
+const Recorded = ({ name, height }: { name: string; height: number }) => (
+  <Image src={`/ios/${name}.webp`} alt="" width={1206} height={height} unoptimized className="h-auto max-h-56 w-auto max-w-full rounded-lg" />
+)
 
 // By nav title. Keep the wide ones odd when the cards are odd, even when they're even, so
 // the two columns end level.
@@ -183,6 +190,7 @@ const CARDS: Record<string, Card> = {
   },
   "Color picker": {
     note: "Drag to a colour, or type one. The thumb is a drop of it, and swells while you hold it.",
+    swiftNote: "Drag to a colour, or type its hex code. On the page, or behind a swatch.",
     preview: <ColorPickerDemo />,
     parts: { area: "[data-slot=color-picker-area]" },
   },
@@ -205,6 +213,7 @@ const CARDS: Record<string, Card> = {
   },
   "Time input": {
     note: "A time typed a part at a time, on the clock of the reader's language.",
+    swiftNote: "A field with wheels that open under it, on the clock of the reader's region.",
     preview: <TimeInput label="Meeting time" defaultValue="09:30" className={FIELD} />,
     box: "[data-slot=time-input]",
   },
@@ -375,6 +384,7 @@ const CARDS: Record<string, Card> = {
   },
   "Dropdown menu": {
     note: "A menu of actions under a button: icons, shortcuts, submenus, settings.",
+    swiftNote: "Actions behind a button, or behind holding something, with ticks and items that unfold.",
     preview: <OpenMenu />,
     parts: { row: "p" },
     still: true,
@@ -522,6 +532,7 @@ const CARDS: Record<string, Card> = {
   },
   Item: {
     note: "A row with a picture, a title, a line of text, and actions.",
+    swiftNote: "A row with a picture, a title, a line of text, and actions behind a swipe.",
     preview: <ItemRowDemo />,
     box: "[data-slot=item]",
   },
@@ -699,11 +710,47 @@ const CARDS: Record<string, Card> = {
     preview: <BackgroundDemo className="h-72" />,
     wide: true,
   },
+  // Made for iOS only.
+  "Hold to confirm": {
+    note: "A button that fills while you hold it, for what can't be undone.",
+    preview: <Recorded name="hold-button" height={312} />,
+    box: "img",
+  },
+  "Voice input": {
+    note: "Speak, and the words come in over bars that follow your voice.",
+    preview: <Recorded name="voice-input" height={640} />,
+    box: "img",
+  },
+  "Tab bar": {
+    note: "Your app's pages under a floating glass bar, with a thumb that glides.",
+    preview: <Recorded name="tab-bar" height={1440} />,
+    box: "img",
+  },
+  "Pull to refresh": {
+    note: "A light that stretches as you pull, lets go, and breathes while it loads.",
+    preview: <Recorded name="pull-to-refresh" height={1440} />,
+    box: "img",
+  },
+  Compare: {
+    note: "Two pictures, and a line you drag between them.",
+    preview: <Recorded name="compare" height={860} />,
+    box: "img",
+  },
+  "Card stack": {
+    note: "A pile of cards. Swipe the top one away and the next comes up.",
+    preview: <Recorded name="card-stack" height={740} />,
+    box: "img",
+  },
+  "Activity grid": {
+    note: "Days as squares, brighter the more was done. Tap one to read it.",
+    preview: <Recorded name="activity-grid" height={880} />,
+    box: "img",
+  },
 }
 
-/** Every component as a blueprint that turns real when you point at it, or only the ones with a SwiftUI version. */
+/** Every web component as a blueprint that turns real when you point at it, or the ones for SwiftUI. */
 export function ComponentCards() {
-  const items = COMPONENT_GROUPS.flatMap((group) => group.items)
+  const items = COMPONENT_GROUPS.flatMap((group) => [...group.items, ...(SWIFT_ONLY[group.title] ?? [])])
   return (
     <div className="flex flex-col gap-6">
     <PlatformFilter className="w-fit" />

@@ -67,7 +67,7 @@ Conversation(sent: lines.count(where: { $0.from == .user }), pinQuestion: true) 
       differences={
         <>
           <li>You say how many messages you&apos;ve sent, with <Code>sent</Code>. The web finds it out by itself.</li>
-          <li>There&apos;s no Marker in SwiftUI yet. A line of text between two messages does it.</li>
+          <li>The Marker is called ChatMarker here.</li>
         </>
       }
       a11y={

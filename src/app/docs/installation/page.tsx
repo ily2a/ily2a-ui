@@ -102,7 +102,7 @@ export default function InstallationPage() {
 
       <Section id="swiftui" title="SwiftUI">
         <Lead>
-          {SWIFT_COMPONENTS.length} components also come for iPhone and iPad, in SwiftUI. Pick SwiftUI at the top of the
+          {SWIFT_COMPONENTS.length} components come for iPhone and iPad, in SwiftUI. Pick SwiftUI at the top of the
           menu to see only those. They need iOS 27, and Node on your Mac to run the command. There&apos;s no
           components.json to set up, and no Swift package.
         </Lead>

@@ -4,7 +4,7 @@ import { useInView } from "motion/react"
 import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
 import { usePlatform } from "@/components/docs/use-platform"
-import { platformHref, SWIFT_PAGES } from "@/constants/swift"
+import { isSwiftOnly, platformHref, SWIFT_PAGES } from "@/constants/swift"
 import { cn } from "@/lib/utils"
 
 const TOUCH = "not ((any-hover: hover) and (any-pointer: fine))"
@@ -478,7 +478,7 @@ interface BlueprintCardProps extends Omit<BlueprintProps, "footer"> {
 /** A component's card in the docs: the whole of it links to its page. */
 export function BlueprintCard({ title, note, swiftNote = note, href, className, ...rest }: BlueprintCardProps) {
   const [platform] = usePlatform()
-  if (platform === "swift" && !SWIFT_PAGES.includes(href)) return null
+  if (platform === "swift" ? !SWIFT_PAGES.includes(href) : isSwiftOnly(href)) return null
   return (
     <Blueprint
       {...rest}

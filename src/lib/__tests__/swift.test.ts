@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { swiftHref, SWIFT_PAGES, webHref } from "@/constants/swift"
+import { docsNav, isSwiftOnly, SWIFT_ONLY, SWIFT_REDIRECTS, swiftHref, SWIFT_PAGES, webHref } from "@/constants/swift"
 import { pageMarkdown } from "@/lib/docs-markdown"
+import { DOCS_NAV } from "@/constants/docs"
 import { DOCS_PAGES } from "@/lib/docs-pages"
 import { llmsText } from "@/lib/agents"
 import { SWIFT_COMPONENTS, swiftFiles, swiftInstall, swiftPage, swiftPrompt } from "@/lib/swift"
@@ -9,10 +10,29 @@ describe("SwiftUI pages", () => {
   it("has a page for each component in the switch, and no other", () => {
     const pages = Object.keys(DOCS_PAGES).filter((path) => webHref(path) !== path)
     expect(pages.sort()).toEqual(SWIFT_PAGES.map(swiftHref).sort())
-    expect(SWIFT_PAGES.filter((path) => !DOCS_PAGES[path])).toEqual([])
+    expect(SWIFT_PAGES.filter((path) => !DOCS_PAGES[path] !== isSwiftOnly(path))).toEqual([])
   })
 
-  it.each(SWIFT_PAGES)("%s and its SwiftUI page link each other as Markdown", async (web) => {
+  it("lists the ones with no web version in the SwiftUI menu alone, in groups that exist", () => {
+    const hrefs = (platform: "web" | "swift") => docsNav(platform).flatMap((group) => group.items.map(({ href }) => href))
+    const only = Object.values(SWIFT_ONLY).flat().map(({ href }) => href)
+    expect(Object.keys(SWIFT_ONLY).filter((title) => !DOCS_NAV.some((group) => group.title === title))).toEqual([])
+    for (const href of only) {
+      expect(SWIFT_PAGES).toContain(href)
+      expect(hrefs("swift")).toContain(swiftHref(href))
+      expect(hrefs("web")).not.toContain(href)
+      expect(SWIFT_REDIRECTS).toContainEqual({ source: href, destination: swiftHref(href) })
+    }
+  })
+
+  it.each(SWIFT_PAGES.filter(isSwiftOnly))("%s says it has no web version, and links none", async (web) => {
+    const page = await pageMarkdown(swiftHref(web))
+    expect(page).toContain("There's no web version.")
+    expect(page).not.toContain("Different from the web")
+    expect(page).not.toContain(`ui.ily2a.net${web}.md`)
+  })
+
+  it.each(SWIFT_PAGES.filter((path) => !isSwiftOnly(path)))("%s and its SwiftUI page link each other as Markdown", async (web) => {
     expect(await pageMarkdown(web)).toContain(`${swiftHref(web)}.md`)
     const swift = await pageMarkdown(swiftHref(web))
     expect(swift).toContain(`ui.ily2a.net${web}.md`)

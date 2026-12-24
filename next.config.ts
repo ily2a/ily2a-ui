@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import { DOCS_REDIRECTS } from './src/constants/docs'
+import { SWIFT_REDIRECTS } from './src/constants/swift'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -46,6 +47,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...DOCS_REDIRECTS,
+      ...SWIFT_REDIRECTS,
       // Code input became OTP input on 2026-12-22. Old links, and `shadcn add @ily2a/code-input`, still land.
       { source: '/docs/components/code-input', destination: '/docs/components/otp-input' },
       { source: '/docs/components/code-input.md', destination: '/docs/components/otp-input.md' },
