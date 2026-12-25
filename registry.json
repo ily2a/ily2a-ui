@@ -2419,6 +2419,44 @@
       }
     },
     {
+      "name": "diff",
+      "type": "registry:ui",
+      "title": "Diff",
+      "description": "What changed in a file, from its two versions or a git patch, down to the words. What's new is lit, what's gone is quiet, and the lines that stayed the same fold. Built on the ily2a Code block.",
+      "docs": "Import it from `@/components/ily2a/diff`. Props and examples: https://ui.ily2a.net/docs/components/diff",
+      "registryDependencies": [
+        "@ily2a/code-block"
+      ],
+      "files": [
+        {
+          "path": "src/registry/diff/diff.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/diff.tsx"
+        },
+        {
+          "path": "src/registry/diff/diff-lines.ts",
+          "type": "registry:ui",
+          "target": "components/ily2a/diff-lines.ts"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
+          "diff-added": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "diff-added-mark": "color-mix(in oklab, var(--primary) 20%, transparent)",
+          "diff-removed": "color-mix(in oklab, var(--foreground) 2%, transparent)",
+          "diff-removed-mark": "color-mix(in oklab, var(--foreground) 12%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "diff-added": "color-mix(in oklab, var(--primary) 13%, transparent)",
+          "diff-added-mark": "color-mix(in oklab, var(--primary) 40%, transparent)",
+          "diff-removed": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "diff-removed-mark": "color-mix(in oklab, var(--foreground) 12%, transparent)"
+        }
+      }
+    },
+    {
       "name": "steps",
       "type": "registry:ui",
       "title": "Steps",
@@ -2943,6 +2981,74 @@
           "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
           "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
         }
+      }
+    },
+    {
+      "name": "approval",
+      "type": "registry:ui",
+      "title": "Approval",
+      "description": "An assistant asks before it acts: allow it once, always, or not at all. It waits while the answer is sent, asks again if that fails, and folds into one line. Built on UI SDK's Collapsible and the ily2a Button.",
+      "docs": "Import it from `@/components/ily2a/approval`. Props and examples: https://ui.ily2a.net/docs/components/approval",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/button",
+        "@ily2a/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/approval/approval.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/approval.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 2%, transparent)",
+          "glass-border": "var(--border)",
+          "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        },
+        "dark": {
+          "glass-bg": "color-mix(in oklab, var(--foreground) 4%, transparent)",
+          "glass-border": "var(--border)",
+          "trace-line": "color-mix(in oklab, var(--foreground) 15%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 55%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "Where an answer comes from: numbers in the text that preview their page on hover or keyboard focus, and the whole list folded under it. Built on the ily2a Hover card and UI SDK's Collapsible.",
+      "docs": "Import it from `@/components/ily2a/sources`. Props and examples: https://ui.ily2a.net/docs/components/sources\n\nIn the global CSS file, move `@import \"@ui-sdk/core/layer.css\";` above `@import \"tailwindcss\";`. The CLI adds it below, where the popup loses its padding and borders.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/hover-card"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sources/sources.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/sources.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "message": "color-mix(in oklab, var(--primary) 13%, transparent)"
+        },
+        "dark": {
+          "message": "color-mix(in oklab, var(--primary) 13%, transparent)"
+        }
+      },
+      "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {}
       }
     },
     {

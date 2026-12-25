@@ -21,7 +21,7 @@ const LIBRARY_ONLY = new Set([
   'muted', 'text-subtle', 'accent', 'accent-foreground', 'border', 'input',
   'on-scrim', 'close-button-shade', 'on-sweep-button', 'on-sweep-button-hover', 'on-destructive',
   'item-highlight', 'slider-track', 'checkerboard', 'skeleton', 'skeleton-shine', 'avatar', 'calendar-range', 'carousel-marker',
-  'message', 'attachment', 'trace-line',
+  'message', 'attachment', 'trace-line', 'diff-added', 'diff-added-mark', 'diff-removed', 'diff-removed-mark',
   'hero-bg-1', 'hero-bg-2', 'hero-bg-3', 'hero-bg-4',
   'code-text', 'code-muted', 'code-comment', 'code-keyword', 'code-string', 'code-function', 'code-constant',
   'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5',

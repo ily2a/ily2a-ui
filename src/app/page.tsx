@@ -26,6 +26,7 @@ import { MarkerDemo } from "@/components/demos/marker-demo"
 import { InputGroupDemo } from "@/components/demos/input-group-demo"
 import { TableDemo } from "@/components/demos/table-demo"
 import { CodeBlockDemo } from "@/components/demos/code-block-demo"
+import { DiffDemo } from "@/components/demos/diff-demo"
 import { ImageZoomDemo } from "@/components/demos/image-zoom-demo"
 import { ItemRowDemo } from "@/components/demos/item-demo"
 import { MeterDemo } from "@/components/demos/meter-demo"
@@ -443,6 +444,10 @@ export default async function Home() {
               <CodeBlockDemo />
             </Showcase>
 
+            <Showcase name="Diff" space={520} note="What changed in a file: new lines lit, old ones quiet, the rest folded." href="/docs/components/diff" box="[data-slot=code-block]" className="tab:col-span-2 xl:col-span-3">
+              <DiffDemo />
+            </Showcase>
+
             <Showcase name="Separator" note="A hairline between two groups." href="/docs/components/separator" box="[data-slot=separator]">
               <SeparatorDemo />
             </Showcase>
@@ -514,6 +519,14 @@ export default async function Home() {
 
             <Showcase name="Questionnaire" space={330} note="The assistant asks, you tap, the light moves on." href="/docs/components/questionnaire" box="[data-slot=questionnaire]" className="tab:col-span-2 xl:col-span-3">
               <Cards.QuestionnaireDemo />
+            </Showcase>
+
+            <Showcase name="Approval" space={208} note="The assistant asks before it acts." href="/docs/components/approval" box="[data-slot=approval]" className="tab:col-span-2">
+              <Cards.ApprovalDemo />
+            </Showcase>
+
+            <Showcase name="Sources" space={142} note="Numbers in an answer that preview their page." href="/docs/components/sources" parts={{ number: "[data-slot=cited-text] a" }}>
+              <Cards.SourcesDemo />
             </Showcase>
 
             <Showcase name="Image cropper" space={330} note="Pick the part of a photo to keep. Turn it, and the crop turns too." href="/docs/components/image-cropper" box="[data-slot=image-cropper-viewport]">

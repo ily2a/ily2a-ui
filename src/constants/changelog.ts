@@ -21,6 +21,11 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-25",
+    added: [
+      "Approval: an assistant asks before it acts, and you allow it once, always, or not at all. It never takes the focus, and folds into your answer.",
+      "Diff: what changed in a file, from its two versions or a git patch, down to the words. The lines that stayed the same fold.",
+      "Sources: numbers in an answer that preview their page, and the whole list folded under it. `CitedText` turns the [1] a model writes into a link.",
+    ],
     fixed: [
       "Chart, on the web and in SwiftUI: a donut's tooltip stays off its total. Where there was no room beside it, as on a phone, it covered some of it. Now it goes above or below.",
       "OTP input, on the web and in SwiftUI: a code reads from left to right in every language. In Arabic or Hebrew, its boxes ran from the right.",

@@ -13,6 +13,9 @@ import { CarouselDemo } from "@/components/demos/carousel-demo"
 import { CodeBlockDemo } from "@/components/demos/code-block-demo"
 import { ChatDemo } from "@/components/demos/chat-demo"
 import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
+import { ApprovalDemo } from "@/components/demos/approval-demo"
+import { DiffDemo } from "@/components/demos/diff-demo"
+import { SourcesDemo } from "@/components/demos/sources-demo"
 import { PromptDemo } from "@/components/demos/chat-parts-demo"
 import { OTPDemo } from "@/components/demos/otp-demo"
 import { ColorPickerDemo } from "@/components/demos/color-picker-demo"
@@ -582,6 +585,12 @@ const CARDS: Record<string, Card> = {
     box: "[data-slot=code-block]",
     wide: true,
   },
+  Diff: {
+    note: "What changed in a file. What's new is lit, what's gone is quiet, the rest folds.",
+    preview: <DiffDemo />,
+    box: "[data-slot=code-block]",
+    wide: true,
+  },
   Separator: {
     note: "A hairline between two groups. Upright, it takes the height of the row.",
     preview: <SeparatorDemo />,
@@ -655,6 +664,18 @@ const CARDS: Record<string, Card> = {
     note: "Questions from the assistant, one at a time. You tap, and the light moves on.",
     preview: <QuestionnaireDemo />,
     box: "[data-slot=questionnaire]",
+    wide: true,
+  },
+  Approval: {
+    note: "The assistant asks before it acts. Your answer folds the question away.",
+    preview: <ApprovalDemo />,
+    box: "[data-slot=approval]",
+    wide: true,
+  },
+  Sources: {
+    note: "Numbers in an answer that preview their page, and the list under it.",
+    preview: <SourcesDemo />,
+    parts: { number: "[data-slot=cited-text] a" },
     wide: true,
   },
   "Floating nav": {

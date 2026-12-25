@@ -1,5 +1,6 @@
 import type { Answers, Question } from "@/registry/questionnaire/questionnaire"
 import type { TraceStatus } from "@/registry/trace/trace"
+import { AFTER, BEFORE } from "./diff-sample"
 
 // What the chat demo says. It's all written here: no model, no network.
 
@@ -20,6 +21,8 @@ export interface Script {
   /** Asked once the answer is written, and what it says to what you picked. */
   questions?: Question[]
   reply?: (answers: Answers) => string
+  /** A change it asks to make once the answer is written, and what it says after your yes or no. */
+  change?: { title: string; file: string; before: string; after: string; allowed: string; denied: string }
 }
 
 const PICKS: Record<string, { names: string[]; why: string }> = {
@@ -75,6 +78,18 @@ export const SCRIPTS: Script[] = [
       },
     ],
     reply: choose,
+  },
+  {
+    question: "Can you fix my save button?",
+    answer: "It keeps its own busy state, but the ily2a Button does that by itself. Here's the change. It's a sample, so nothing gets written.",
+    change: {
+      title: "Change this file?",
+      file: "components/save-button.tsx",
+      before: BEFORE,
+      after: AFTER,
+      allowed: "Done, or it would be if I weren't a script. The button now waits for your promise and shows its own spinner.",
+      denied: "Left it as it was. A no costs nothing here.",
+    },
   },
   {
     question: "Will it match my theme?",

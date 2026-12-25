@@ -53,12 +53,13 @@ function isHidden(element: Element, subject: Element) {
 function linesOf(node: Text) {
   const lines: { text: string; box: DOMRect }[] = []
   const range = document.createRange()
-  for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+  // A long-word can break after its hyphen too.
+  for (const { 0: word, index } of node.data.matchAll(/[^\s-]*-+|[^\s-]+/g)) {
     range.setStart(node, index)
     range.setEnd(node, index + word.length)
     const box = range.getBoundingClientRect()
     const line = lines.at(-1)
-    if (line && Math.abs(line.box.top - box.top) < 2) line.text += ` ${word}`
+    if (line && Math.abs(line.box.top - box.top) < 2) line.text += /\s/.test(node.data[index - 1] ?? "") ? ` ${word}` : word
     else lines.push({ text: word, box })
   }
   return lines
@@ -419,11 +420,15 @@ export function Blueprint({ box, parts = NO_PARTS, figure, still = false, reveal
     const observer = new ResizeObserver(draw)
     observer.observe(on)
     observer.observe(what)
+    // What loads late can be shorter than the height kept for it, and then no size changes.
+    const arrival = new MutationObserver(draw)
+    arrival.observe(what, { childList: true })
     // What you did to it may still be settling, like a thumb closing.
     const settled = setTimeout(draw, 250)
     void document.fonts.ready.then(draw)
     return () => {
       observer.disconnect()
+      arrival.disconnect()
       clearTimeout(settled)
     }
     // Again once what's in it loads: it can fill the height kept for it exactly, and then no size changes.

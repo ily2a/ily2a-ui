@@ -221,6 +221,10 @@
   --message:        var(--color-amethyst-400-13); /* your message's bubble, in a chat */
   --attachment:     var(--color-white-8); /* behind a file's glyph */
   --trace-line:     var(--color-white-12); /* the line that joins an assistant's steps */
+  --diff-added:        var(--color-amethyst-400-13); /* a new line in a Diff, and the words that changed in it */
+  --diff-added-mark:   var(--color-amethyst-400-40);
+  --diff-removed:      var(--color-white-4); /* a line that's gone, and the same */
+  --diff-removed-mark: var(--color-white-12);
   --skeleton:       var(--color-white-8); /* a loading shape */
   --skeleton-shine: var(--color-white-8); /* the light that passes over it */
   /* GitHub hover card: contribution squares, none to busiest */
@@ -354,6 +358,10 @@
   --color-message:                     var(--message);
   --color-attachment:                  var(--attachment);
   --color-trace-line:                  var(--trace-line);
+  --color-diff-added:                  var(--diff-added);
+  --color-diff-added-mark:             var(--diff-added-mark);
+  --color-diff-removed:                var(--diff-removed);
+  --color-diff-removed-mark:           var(--diff-removed-mark);
   --color-skeleton:                    var(--skeleton);
   --color-skeleton-shine:              var(--skeleton-shine);
   --color-contribution-0:              var(--contribution-0);

@@ -130,6 +130,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Chart](https://ui.ily2a.net/docs/components/chart): Line, area, bar, pie, and donut charts in your theme's chart colours.
 - [Waterfall](https://ui.ily2a.net/docs/components/waterfall): Steps as bars on one time axis, with the steps each one started under it.
 - [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command, or a tool's result, with a title and a copy button.
+- [Diff](https://ui.ily2a.net/docs/components/diff): What changed in a file, from two versions or a git patch.
 - [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.
 - [Scroll area](https://ui.ily2a.net/docs/components/scroll-area): A region that scrolls, with a thumb in your theme.
 - [Resizable](https://ui.ily2a.net/docs/components/resizable): Panels with a line between them that you drag, or move with the keys.
@@ -154,6 +155,8 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Attachment](https://ui.ily2a.net/docs/components/attachment): A file, with a ring that fills and ends as a tick.
 - [Trace](https://ui.ily2a.net/docs/components/trace): The steps before the answer, folded into one line.
 - [Questionnaire](https://ui.ily2a.net/docs/components/questionnaire): The assistant asks, you tap, the light moves on.
+- [Approval](https://ui.ily2a.net/docs/components/approval): The assistant asks before it acts. Allow it once, always, or not at all.
+- [Sources](https://ui.ily2a.net/docs/components/sources): Numbers in an answer that preview their page, and the list under it.
 
 ### Showpieces
 

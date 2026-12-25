@@ -9,7 +9,7 @@ const DESCRIPTION = "A chat that follows the answer as it's written, and lets go
 
 export const metadata: Metadata = { title: "Conversation", description: DESCRIPTION }
 
-const WHOLE_SET = "npx shadcn add @ily2a/conversation @ily2a/message @ily2a/prompt-input @ily2a/attachment @ily2a/trace @ily2a/questionnaire"
+const WHOLE_SET = "npx shadcn add @ily2a/conversation @ily2a/message @ily2a/prompt-input @ily2a/attachment @ily2a/trace @ily2a/questionnaire @ily2a/approval @ily2a/sources"
 
 const WHOLE_CHAT = `"use client"
 
@@ -62,7 +62,7 @@ export default function ConversationPage() {
       name="conversation"
       title="Conversation"
       description={DESCRIPTION}
-      lead="The whole chat set at work: a Conversation of Messages, with Attachments, a Trace, a Questionnaire and a Prompt input. A Marker is the date or the note between them. This one is scripted, so there's no AI behind it. Try the last question."
+      lead="The whole chat set at work: a Conversation of Messages, with Attachments, a Trace, a Questionnaire, an Approval with a Diff in it, and a Prompt input. A Marker is the date or the note between them. This one is scripted, so there's no AI behind it. Try the last question."
       preview={<ChatDemo />}
       previewClassName="p-4"
       previewCode={`<Conversation className="h-96">
@@ -106,7 +106,7 @@ export function Log({ messages }: { messages: { id: string; text: string; mine: 
         </>
       }
     >
-      <Subsection title="The whole set" lead="Every part works alone. This brings all six.">
+      <Subsection title="The whole set" lead="Every part works alone. This brings all eight. For code in a chat, add the Code block and the Diff too.">
         <CodeBlock code={WHOLE_SET} lang="bash" label="Terminal" />
       </Subsection>
       <Subsection

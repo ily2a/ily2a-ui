@@ -1,10 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { Approval } from "@/registry/approval/approval"
 import { Attachment, AttachmentGroup } from "@/registry/attachment/attachment"
 import { Button } from "@/registry/button/button"
 import { Conversation } from "@/registry/conversation/conversation"
 import { CopyButton } from "@/registry/copy-button/copy-button"
+import { Diff } from "@/registry/diff/diff"
 import { Message, type MessageStatus } from "@/registry/message/message"
 import { PromptInput, type PromptMessage } from "@/registry/prompt-input/prompt-input"
 import { Questionnaire } from "@/registry/questionnaire/questionnaire"
@@ -21,7 +23,7 @@ interface Turn {
   steps?: Step[]
   looking?: boolean
   script?: Script
-  /** It isn't words: it asks this script's questions. */
+  /** It isn't words: it asks this script's questions, or to make its change. */
   asks?: boolean
 }
 
@@ -67,7 +69,7 @@ export function ChatDemo({ className, label = "Demo conversation", pinQuestion }
         }
       }
       change(id, { status: "done" })
-      if (script.questions) {
+      if (script.questions || script.change) {
         await pause(500, signal)
         const asking = nextId.current++
         setTurns((all) => [...all, { id: asking, from: "assistant", text: "", asks: true, script }])
@@ -111,6 +113,15 @@ export function ChatDemo({ className, label = "Demo conversation", pinQuestion }
             onDone={(answers) => script.reply && reply(script.reply(answers))}
             className="max-w-130 shrink-0"
           />
+        ) : asks && script?.change ? (
+          <Approval
+            key={id}
+            title={script.change.title}
+            onAnswer={(given) => script.change && reply(given === "denied" ? script.change.denied : script.change.allowed)}
+            className="shrink-0"
+          >
+            <Diff title={script.change.file} before={script.change.before} after={script.change.after} maxLines={5} />
+          </Approval>
         ) : (
           <Message
             key={id}

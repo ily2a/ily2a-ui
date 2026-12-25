@@ -50,8 +50,8 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // Their separators, a code block's lines and a chart's points (whose labels can repeat) have only an index to go by. Off here, not in a comment: a disable comment would warn in the apps they're copied into.
-    files: ["src/registry/{select,combobox,autocomplete,mention-input,code-block,chart}/*.tsx"],
+    // Their separators, a code block's and a diff's lines, a chart's points (whose labels can repeat), and an answer's sources have only an index to go by. Off here, not in a comment: a disable comment would warn in the apps they're copied into.
+    files: ["src/registry/{select,combobox,autocomplete,mention-input,code-block,chart,diff,sources}/*.tsx"],
     rules: { "react/no-array-index-key": "off" },
   },
   {

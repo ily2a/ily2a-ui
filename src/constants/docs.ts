@@ -106,6 +106,7 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Chart", href: "/docs/components/chart", keywords: ["chart", "graph", "line chart", "bar chart", "area chart", "pie chart", "donut chart", "doughnut chart", "dataviz", "analytics", "dashboard"] },
       { title: "Waterfall", href: "/docs/components/waterfall", keywords: ["trace", "timing", "spans", "gantt", "network", "requests", "performance", "flame", "ai", "agent run"] },
       { title: "Code block", href: "/docs/components/code-block", keywords: ["code", "snippet", "terminal", "syntax highlighting", "shiki", "pre"] },
+      { title: "Diff", href: "/docs/components/diff", keywords: ["code", "changes", "patch", "git", "compare", "before and after", "review", "ai", "coding agent"] },
       { title: "Separator", href: "/docs/components/separator", keywords: ["divider", "rule", "hairline", "hr"] },
       { title: "Scroll area", href: "/docs/components/scroll-area", keywords: ["scrollbar", "overflow", "scroll", "pane"] },
       { title: "Resizable", href: "/docs/components/resizable", keywords: ["split", "splitter", "panes", "panels", "split view", "drag", "resize"] },
@@ -132,6 +133,8 @@ export const COMPONENT_GROUPS: DocsNavGroup[] = [
       { title: "Attachment", href: "/docs/components/attachment", keywords: ["ai", "chat", "file", "upload"] },
       { title: "Trace", href: "/docs/components/trace", keywords: ["ai", "chat", "reasoning", "thinking", "tool calls", "steps"] },
       { title: "Questionnaire", href: "/docs/components/questionnaire", keywords: ["ai", "chat", "questions", "survey", "quiz", "wizard", "steps"] },
+      { title: "Approval", href: "/docs/components/approval", keywords: ["ai", "chat", "permission", "allow", "deny", "confirm", "human in the loop", "tool calls", "coding agent"] },
+      { title: "Sources", href: "/docs/components/sources", keywords: ["ai", "chat", "citation", "citations", "references", "footnotes", "links", "rag"] },
     ],
   },
   {

@@ -67,4 +67,6 @@ export const MessageDemo = dynamic(() => import("@/components/demos/chat-parts-d
 export const PromptDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.PromptDemo), { ssr: false })
 export const AttachmentDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.AttachmentDemo), { ssr: false })
 export const TraceDemo = dynamic(() => import("@/components/demos/chat-parts-demo").then((file) => file.TraceDemo), { ssr: false })
+export const ApprovalDemo = dynamic(() => import("@/components/demos/approval-demo").then((file) => file.ApprovalDemo), { ssr: false })
+export const SourcesDemo = dynamic(() => import("@/components/demos/sources-demo").then((file) => file.SourcesDemo), { ssr: false })
 export const QuestionnaireDemo = dynamic(() => import("@/components/demos/questionnaire-demo").then((file) => file.QuestionnaireDemo), { ssr: false })
