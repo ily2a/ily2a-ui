@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process')
 const [FF, from, to, ...only] = process.argv.slice(2), W = 134, H = 292, N = W * H, S = 9
 const CLIPS = {
+  chart: { file: 'Chart', h: 1782 },
   "file-upload": { file: "Upload", h: 892 },
   popover: { file: 'Popover', look: 172 }, 'dropdown-menu': { file: 'Menu', h: 1108 }, 'date-picker': { file: 'Date', h: 1640 },
   'time-input': { file: 'Time', h: 1108 }, select: { file: 'Select', h: 702 }, dialog: { file: 'Dialog', h: 1406, top: 1216 },
