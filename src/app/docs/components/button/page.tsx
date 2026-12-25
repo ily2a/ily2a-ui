@@ -5,9 +5,9 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { Cell, Preview } from "@/components/docs/preview"
 import { PropsTable, type PropRow } from "@/components/docs/props-table"
 import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
+import { SetupLead } from "@/components/docs/component-page"
 import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { ArrowUpIcon, CloseIcon, MenuIcon } from "@/components/docs/icons"
-import { REGISTRY_URL } from "@/constants/site"
 import { ButtonFamily, FAMILY_SECTIONS } from "./family"
 import { SaveDemo } from "./save-demo"
 import { ButtonStates } from "./states"
@@ -38,7 +38,6 @@ const PROPS: PropRow[] = [
 ]
 
 const CODE = {
-  registry: `"registries": {\n  "@ily2a": "${REGISTRY_URL}/{name}.json"\n}`,
   install: "npx shadcn add @ily2a/button",
   usage: `import { Button } from "@/components/ily2a/button"
 
@@ -119,10 +118,9 @@ export default function ButtonPage() {
         </Preview>
 
         <Section id="installation" title="Installation">
-          <Lead>Add the @ily2a registry to your components.json once. Every component installs the same way after that.</Lead>
-          <CodeBlock code={CODE.registry} lang="json" label="components.json" />
+          <SetupLead>Every component installs the same way.</SetupLead>
           <Lead>
-            Then add the button. It lands in components/ily2a/button.tsx, beside your own components/ui, and installs
+            The button lands in components/ily2a/button.tsx, beside your own components/ui, and installs
             Motion and UI SDK for you.
           </Lead>
           <CodeBlock code={CODE.install} lang="bash" label="Terminal" />

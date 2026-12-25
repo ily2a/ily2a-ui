@@ -24,7 +24,7 @@ export default function AgentsPage() {
       <Section id="paste-a-prompt" title="Paste a prompt">
         <Lead>
           Works in any agent that can open a web page and run commands, like Claude Code, Grok Build, or Codex. It checks
-          your theme, adds the registry, then asks which components you want.
+          your app and its theme, then asks which components you want.
         </Lead>
         <CodeBlock code={AGENT_PROMPT} lang="text" label="Prompt" />
         <Lead>Know what you want already? Say so.</Lead>
@@ -50,7 +50,7 @@ export default function AgentsPage() {
         </Lead>
         <Steps>
           <Step n={1} title="Add the registry">
-            <Lead>Once per app. It needs a <Code>components.json</Code>: run <Code>npx shadcn@latest init</Code> first if there isn&apos;t one.</Lead>
+            <Lead>Once per app. The server only searches the registries your app lists. It needs a <Code>components.json</Code>: run <Code>npx shadcn@latest init</Code> first if there isn&apos;t one.</Lead>
             <CodeBlock code={REGISTRY_ADD} lang="bash" label="Terminal" />
           </Step>
           <Step n={2} title="Add the server">

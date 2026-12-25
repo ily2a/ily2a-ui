@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 import { MiniHero } from "@/components/demos/background-demo"
 import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
-import { A11yList, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
+import { A11yList, SetupLead, Tags } from "@/components/docs/component-page"
 import { Code, DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { PropsTable } from "@/components/docs/props-table"
@@ -85,8 +85,7 @@ export default function BackgroundPage() {
   return (
     <DocPage group="Components" title="Background" description={DESCRIPTION} sections={SECTIONS} intro={<Tags tags={["WebGL 2", "shadcn registry"]} />}>
       <Section id="installation" title="Installation">
-        <Lead>Add the @ily2a registry to your components.json once, if you haven&apos;t yet. Each background then installs on its own, with the Scene it runs on. No package comes with them.</Lead>
-        <CodeBlock code={REGISTRY_CONFIG} lang="json" label="components.json" />
+        <SetupLead>Each background installs on its own, with the Scene it runs on. No package comes with them.</SetupLead>
       </Section>
 
       <Section id="usage" title="Usage">

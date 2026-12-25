@@ -10,23 +10,13 @@ Animated components for React and SwiftUI, made by [Ily Ameur](https://ily2a.net
 
 ## Install
 
-Add the registry to your app's `components.json`, once:
-
-```json
-{
-  "registries": {
-    "@ily2a": "https://ui.ily2a.net/r/{name}.json"
-  }
-}
-```
-
-Then add components by name:
+In an app with [shadcn](https://ui.shadcn.com/docs/installation) set up, add components by name:
 
 ```bash
 npx shadcn add @ily2a/button
 ```
 
-Or skip the setup and use the full address: `npx shadcn add https://ui.ily2a.net/r/button.json`.
+There's no registry to add first: `@ily2a` is in shadcn's directory. The full address works too: `npx shadcn add https://ui.ily2a.net/r/button.json`.
 
 To update a component, add it again. The [Changelog](https://ui.ily2a.net/docs/changelog) says what changed, and what to edit when a change breaks something.
 

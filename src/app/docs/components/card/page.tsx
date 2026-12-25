@@ -4,8 +4,8 @@ import { ProjectCard } from "@/registry/project-card/project-card"
 import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
 import { StripedArt } from "@/components/demos/striped-art"
 import { CodeBlock } from "@/components/docs/code-block"
-import { ItemSection, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
-import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
+import { ItemSection, SetupLead, Tags } from "@/components/docs/component-page"
+import { DocPage, Section, Subsection } from "@/components/docs/doc-page"
 
 const DESCRIPTION =
   "ily2a.net's cards: a frosted one with a glow that follows the mouse, and a project card whose picture melts into its text on hover."
@@ -28,8 +28,7 @@ export default function CardPage() {
       intro={<Tags tags={["Motion 15", "shadcn registry"]} />}
     >
       <Section id="installation" title="Installation">
-        <Lead>Add the @ily2a registry to your components.json once, if you haven&apos;t yet. Each card then installs on its own.</Lead>
-        <CodeBlock code={REGISTRY_CONFIG} lang="json" label="components.json" />
+        <SetupLead>Each card installs on its own.</SetupLead>
       </Section>
 
       <ItemSection

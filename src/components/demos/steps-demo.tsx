@@ -8,8 +8,8 @@ import { createStepperController, Stepper, StepperItem, StepperList, StepperNext
 export function StepsDemo() {
   return (
     <Steps className="w-full max-w-md">
-      <Step title="Add the registry">
-        <p>Name it @ily2a in your components.json, once.</p>
+      <Step title="Set up shadcn">
+        <p>Run npx shadcn init in your app, once.</p>
       </Step>
       <Step title="Add a component">
         <p>The source lands in components/ily2a, and its packages install with it.</p>

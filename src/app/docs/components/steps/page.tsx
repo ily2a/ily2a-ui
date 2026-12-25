@@ -21,8 +21,8 @@ export default function StepsPage() {
       lead="Steps is for things people do in order, like a guide: the Installation page here uses it. The Stepper is for a task split into steps, like a checkout, where people move back and forth between them. For things that happen on dates, use the Timeline."
       preview={<StepsDemo />}
       previewCode={`<Steps>
-  <Step title="Add the registry">
-    <p>Name it @ily2a in your components.json, once.</p>
+  <Step title="Set up shadcn">
+    <p>Run npx shadcn init in your app, once.</p>
   </Step>
   <Step title="Add a component">
     <p>The source lands in components/ily2a, and its packages install with it.</p>

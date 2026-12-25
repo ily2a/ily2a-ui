@@ -1,10 +1,11 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
 import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { PropsTable, type PropRow } from "@/components/docs/props-table"
-import { REGISTRY_URL } from "@/constants/site"
+import { TextLink } from "@/registry/text-link/text-link"
 
 export function Tags({ tags }: { tags: string[] }) {
   return (
@@ -16,7 +17,15 @@ export function Tags({ tags }: { tags: string[] }) {
   )
 }
 
-export const REGISTRY_CONFIG = `"registries": {\n  "@ily2a": "${REGISTRY_URL}/{name}.json"\n}`
+/** What an app needs before any component. The registry isn't part of it: @ily2a is in shadcn's directory. */
+export function SetupLead({ children }: { children?: ReactNode }) {
+  return (
+    <Lead>
+      Your app needs shadcn set up first. If it isn&apos;t yet,{" "}
+      <TextLink variant="content" render={<Link href="/docs/installation" />}>start here</TextLink>. {children}
+    </Lead>
+  )
+}
 
 export const POPUP_CSS = `@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";`
@@ -109,7 +118,7 @@ interface ItemPageProps extends ItemSectionProps {
   tags?: string[]
 }
 
-/** A page for one registry item: the registry setup, then everything about the item. */
+/** A page for one registry item: what the app needs, then everything about the item. */
 export function ItemPage({ description, tags = ["UI SDK", "Motion 15", "shadcn registry"], ...item }: ItemPageProps) {
   return (
     <DocPage
@@ -123,8 +132,7 @@ export function ItemPage({ description, tags = ["UI SDK", "Motion 15", "shadcn r
       intro={<Tags tags={tags} />}
     >
       <Section id="installation" title="Installation">
-        <Lead>Add the @ily2a registry to your components.json once, if you haven&apos;t yet.</Lead>
-        <CodeBlock code={REGISTRY_CONFIG} lang="json" label="components.json" />
+        <SetupLead />
       </Section>
       <ItemSection {...item} />
     </DocPage>

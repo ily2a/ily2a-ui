@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { ProgressDemo, SkeletonDemo } from "@/components/demos/loading-demo"
 import { CodeBlock } from "@/components/docs/code-block"
-import { ItemSection, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
-import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
+import { ItemSection, SetupLead, Tags } from "@/components/docs/component-page"
+import { DocPage, Section, Subsection } from "@/components/docs/doc-page"
 import { Preview } from "@/components/docs/preview"
 import { Skeleton } from "@/registry/skeleton/skeleton"
 import { Spinner } from "@/registry/spinner/spinner"
@@ -28,8 +28,7 @@ export default function LoadingPage() {
       intro={<Tags tags={["Motion 15", "shadcn registry"]} />}
     >
       <Section id="installation" title="Installation">
-        <Lead>Add the @ily2a registry to your components.json once, if you haven&apos;t yet. Each one then installs on its own.</Lead>
-        <CodeBlock code={REGISTRY_CONFIG} lang="json" label="components.json" />
+        <SetupLead>Each one installs on its own.</SetupLead>
       </Section>
 
       <ItemSection

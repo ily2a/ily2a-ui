@@ -7,7 +7,7 @@ import { TextLink } from "@/registry/text-link/text-link"
 import { REGISTRY_URL } from "@/constants/site"
 import { SWIFT_COMPONENTS, swiftInstall } from "@/lib/swift"
 
-const DESCRIPTION = "Point the shadcn CLI at the @ily2a registry once, then add components by name."
+const DESCRIPTION = "Set up shadcn once, then add components by name."
 
 export const metadata: Metadata = { title: "Installation", description: DESCRIPTION }
 
@@ -21,11 +21,6 @@ const SECTIONS: TocItem[] = [
 
 const CODE = {
   init: "npx shadcn@latest init",
-  registry: `{
-  "registries": {
-    "@ily2a": "${REGISTRY_URL}/{name}.json"
-  }
-}`,
   add: "npx shadcn add @ily2a/button",
   use: `import { Button } from "@/components/ily2a/button"
 
@@ -70,18 +65,15 @@ export default function InstallationPage() {
             <Lead>Skip this if your app already has a components.json.</Lead>
             <CodeBlock code={CODE.init} lang="bash" label="Terminal" />
           </Step>
-          <Step n={2} title="Add the registry">
-            <Lead>Add the @ily2a namespace to components.json, next to what&apos;s already there.</Lead>
-            <CodeBlock code={CODE.registry} lang="json" label="components.json" />
-          </Step>
-          <Step n={3} title="Add a component">
+          <Step n={2} title="Add a component">
             <Lead>
               The CLI copies it to <Code>components/ily2a</Code>, beside your own <Code>components/ui</Code>, installs
-              its packages and adds its theme variables to your CSS.
+              its packages and adds its theme variables to your CSS. @ily2a is in shadcn&apos;s directory, so there&apos;s
+              no registry to add first: the CLI writes it in your <Code>components.json</Code>.
             </Lead>
             <CodeBlock code={CODE.add} lang="bash" label="Terminal" />
           </Step>
-          <Step n={4} title="Use it">
+          <Step n={3} title="Use it">
             <CodeBlock code={CODE.use} lang="tsx" label="app/page.tsx" />
           </Step>
         </Steps>
@@ -92,12 +84,8 @@ export default function InstallationPage() {
       </Section>
 
       <Section id="without-the-namespace" title="Without the namespace">
-        <Lead>Skip step 2 and pass the component&apos;s URL instead.</Lead>
+        <Lead>A component&apos;s address works too. What it&apos;s built on comes along the same way.</Lead>
         <CodeBlock code={CODE.url} lang="bash" label="Terminal" />
-        <Lead>
-          Components built on the Button (back to top, booking, contact and copy buttons) bring it along through the
-          @ily2a namespace, so add step 2 for those.
-        </Lead>
       </Section>
 
       <Section id="swiftui" title="SwiftUI">

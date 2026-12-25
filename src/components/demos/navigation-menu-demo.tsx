@@ -17,7 +17,7 @@ const COMPONENTS = [
 ]
 
 const GUIDES = [
-  { title: "Installation", href: "/docs/installation", description: "Add the registry once, then any component." },
+  { title: "Installation", href: "/docs/installation", description: "Set up shadcn once, then add any component." },
   { title: "Theming", href: "/docs/theming", description: "Your colours, through shadcn's variables." },
   { title: "Agents", href: "/docs/agents", description: "One line your coding agent can follow." },
 ]

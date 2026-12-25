@@ -6,7 +6,7 @@ Components are copied from the portfolio (`C:\Users\ily\Desktop\ily2a-net`) and 
 
 **The look is written down in the portfolio's `design.md`**: glass, spacing, motion, component states and sizes, accessibility, voice and copy. It's on GitHub, https://github.com/ily2a/ily2a-net/blob/main/design.md, for anyone with only this repo; on the owner's computer, read `C:\Users\ily\Desktop\ily2a-net\design.md`, which can be ahead of GitHub. Read the part you need before you design or restyle anything here; link to it, don't copy it into this repo. Where the two disagree, this file wins, mostly on code: `motion` here (`m` there), shadcn's colour names, Tailwind's default type sizes in components, no viewport breakpoints in components.
 
-Namespace: `@ily2a` (`"registries": { "@ily2a": "https://ui.ily2a.net/r/{name}.json" }` in an app's components.json → `npx shadcn add @ily2a/<name>`). Submit it to shadcn's registry directory at launch. No custom CLI, no npm package.
+Namespace: `@ily2a`, in shadcn's registry directory since 2026-12-25, so `npx shadcn add @ily2a/<name>` works with no setup and writes the registry in the app's components.json (tested in a stock app that day). shadcn's MCP server still needs it there first: `npx shadcn@latest registry add @ily2a`. The listing is a line in `apps/v4/registry/directory.json` of shadcn-ui/ui. No custom CLI, no npm package.
 
 ## Test an install
 

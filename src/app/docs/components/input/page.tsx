@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Input, InputClear, PasswordInput } from "@/registry/input/input"
 import { AgentPrompt } from "@/components/docs/agent-prompt"
 import { CodeBlock } from "@/components/docs/code-block"
-import { A11yList, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
+import { A11yList, SetupLead, Tags } from "@/components/docs/component-page"
 import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
 import { CloseIcon } from "@/components/docs/icons"
 import { Preview } from "@/components/docs/preview"
@@ -110,10 +110,9 @@ export default function InputPage() {
       </Preview>
 
       <Section id="installation" title="Installation">
-        <Lead>Add the @ily2a registry to your components.json once, if you haven&apos;t yet.</Lead>
-        <CodeBlock code={REGISTRY_CONFIG} lang="json" label="components.json" />
+        <SetupLead />
         <Lead>
-          Then add the input. It lands in components/ily2a/input.tsx, beside your own components/ui, and installs Motion
+          The input lands in components/ily2a/input.tsx, beside your own components/ui, and installs Motion
           and UI SDK for you.
         </Lead>
         <CodeBlock code={CODE.install} lang="bash" label="Terminal" />

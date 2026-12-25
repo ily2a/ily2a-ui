@@ -3,8 +3,8 @@ import { GitHubLink } from "@/registry/github-link/github-link"
 import { fetchGitHubActivity } from "@/registry/github-link/github-activity"
 import { TextLink } from "@/registry/text-link/text-link"
 import { CodeBlock } from "@/components/docs/code-block"
-import { ItemSection, REGISTRY_CONFIG, Tags } from "@/components/docs/component-page"
-import { DocPage, Lead, Section, Subsection } from "@/components/docs/doc-page"
+import { ItemSection, SetupLead, Tags } from "@/components/docs/component-page"
+import { DocPage, Section, Subsection } from "@/components/docs/doc-page"
 import { Cell } from "@/components/docs/preview"
 import type { TocItem } from "@/registry/table-of-contents/table-of-contents"
 
@@ -32,8 +32,7 @@ export default async function LinkPage() {
       intro={<Tags tags={["UI SDK", "Motion 15", "shadcn registry"]} />}
     >
       <Section id="installation" title="Installation">
-        <Lead>Add the @ily2a registry to your components.json once, if you haven&apos;t yet. Each link then installs on its own.</Lead>
-        <CodeBlock code={REGISTRY_CONFIG} lang="json" label="components.json" />
+        <SetupLead>Each link installs on its own.</SetupLead>
       </Section>
 
       <ItemSection

@@ -1,5 +1,5 @@
 import { COMPONENT_GROUPS, DOCS_PARTS, GITHUB_URL } from "@/constants/docs"
-import { REGISTRY_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants/site"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants/site"
 import { swiftInstall, swiftList } from "@/lib/swift"
 import registry from "../../registry.json"
 
@@ -8,7 +8,8 @@ type Item = (typeof registry.items)[number]
 /** The home hero's line. An agent given it reads the steps in /llms.txt. */
 export const AGENT_PROMPT = `Set up ${SITE_NAME} from ${SITE_URL.replace("https://", "")}/llms.txt`
 
-export const REGISTRY_ADD = `npx shadcn@latest registry add "@ily2a=${REGISTRY_URL}/{name}.json"`
+/** Only shadcn's MCP server needs it: `add` finds @ily2a in shadcn's directory, and lists it in the app by itself. */
+export const REGISTRY_ADD = "npx shadcn@latest registry add @ily2a"
 
 const POPUP_STEP =
   'In the global CSS file, move `@import "@ui-sdk/core/layer.css";` above `@import "tailwindcss";`. The CLI adds it below, where the popup loses its padding and borders.'
@@ -53,7 +54,7 @@ export function componentPrompt(name: string, usage: string) {
   if (!item) throw new Error(`No "${name}" in registry.json`)
   return [
     `Add the ${SITE_NAME} ${item.title} to this app.`,
-    `If components.json has no "@ily2a" registry yet, set it up first: ${SITE_URL}/llms.txt`,
+    `If the app has no components.json yet, set it up first: ${SITE_URL}/llms.txt`,
     `Install it:\n\n\`\`\`bash\nnpx shadcn@latest add @ily2a/${name} --yes\n\`\`\``,
     ...(isPopup(item) ? [POPUP_STEP] : []),
     `Example:\n\n\`\`\`tsx\n${usage}\n\`\`\``,
@@ -78,26 +79,20 @@ Run these from the app's root.
 1. Check the app has React 19 and Tailwind CSS 4. If it doesn't, stop and tell the user: don't upgrade them on your own.
 2. If there's no \`components.json\`, run \`npx shadcn@latest init --defaults --yes\`.
 3. Check the global CSS defines shadcn's variables (\`--primary\`, \`--foreground\`, \`--card\`, \`--border\`, \`--ring\`, \`--radius\`…). The components take their look from them. If some are missing, tell the user and offer to add shadcn's defaults.
-4. Add the registry, once:
-
-   \`\`\`bash
-   ${REGISTRY_ADD}
-   \`\`\`
-
-5. Add only the components the user asked for. If they didn't name any, show them the list below and ask which.
+4. Add only the components the user asked for. If they didn't name any, show them the list below and ask which. There's no registry to add first: \`@ily2a\` is in shadcn's directory.
 
    \`\`\`bash
    npx shadcn@latest add @ily2a/button --yes
    \`\`\`
 
-6. For a component marked (popup): ${POPUP_STEP}
+5. For a component marked (popup): ${POPUP_STEP}
 
    \`\`\`css
    @import "@ui-sdk/core/layer.css";
    @import "tailwindcss";
    \`\`\`
 
-7. Run the app's type check or build.
+6. Run the app's type check or build.
 
 ## Use it
 
