@@ -238,6 +238,7 @@ export default function ButtonPage() {
             <li>The focus ring uses your --ring colour, on keyboard focus only.</li>
             <li>While it loads it sets aria-busy, keeps its name and the focus, and says so after a second when onClick returned the promise.</li>
             <li>Icon-only buttons need an aria-label.</li>
+            <li>In Windows High Contrast the fills go, so the filled ones get an edge.</li>
           </ul>
         </Section>
 

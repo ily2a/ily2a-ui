@@ -27,6 +27,7 @@ export const CHANGELOG: Release[] = [
       "Sources: numbers in an answer that preview their page, and the whole list folded under it. `CitedText` turns the [1] a model writes into a link.",
     ],
     fixed: [
+      "Button: in Windows High Contrast, the filled looks have an edge. The system drops their fill, so they looked like plain text. Everything built on it, like the Contact button, gets this with the same file.",
       "Chart, on the web and in SwiftUI: a donut's tooltip stays off its total. Where there was no room beside it, as on a phone, it covered some of it. Now it goes above or below.",
       "OTP input, on the web and in SwiftUI: a code reads from left to right in every language. In Arabic or Hebrew, its boxes ran from the right.",
       "SwiftUI: a Carousel with `loop` opens on its first slide, where it opened on a later one. And every Carousel keeps its slide when the phone turns.",
