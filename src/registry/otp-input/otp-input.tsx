@@ -108,7 +108,8 @@ export function OTPInput({
         <FieldLabel className="text-base leading-normal text-foreground select-none">{label}</FieldLabel>
         {(status === "checking" || verified) && <Spinner done={verified} className={cn(!spinning && !verified && "opacity-0")} />}
       </div>
-      <motion.div animate={{ x: status === "wrong" && !reduced ? SHAKE_X : 0 }} transition={SHAKE}>
+      {/* A code reads from the left in every language. No wider than its boxes, so they stay on the label's side. */}
+      <motion.div dir="ltr" className="w-fit max-w-full" animate={{ x: status === "wrong" && !reduced ? SHAKE_X : 0 }} transition={SHAKE}>
         <SdkOTPInput
           {...rest}
           maxLength={length}

@@ -169,12 +169,12 @@ struct Ily2aCalendar: View {
     private func arrow(_ by: Int) -> some View {
         Button { turn(by) } label: {
             (by < 0 ? Glyph.left : Glyph.right).icon(20)
+                .flipsForRightToLeftLayoutDirection(true)
                 .foregroundStyle(theme.mutedForeground)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(ArrowPress(lean: reduceMotion ? 0 : by < 0 ? -2 : 2))
-        .flipsForRightToLeftLayoutDirection(true)
         .disabled(!canTurn(by))
         .accessibilityLabel(by < 0 ? Text("Previous month") : Text("Next month"))
     }

@@ -78,6 +78,7 @@ OTPInput("Invite code", code: $code, length: 8, digitsOnly: false)`,
           <li>The phone offers the code from the message, and a pasted 123-456 works too.</li>
           <li>Checking, Verified, and an error are all read out, not only shown.</li>
           <li>After a wrong code the keyboard stays up, so you can type straight away.</li>
+          <li>A code reads from left to right in every language.</li>
           <li>With Reduce Motion on, nothing shakes and the caret doesn&apos;t blink.</li>
         </>
       }

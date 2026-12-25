@@ -42,6 +42,8 @@ struct Spinner: View {
                 .opacity(done ? 1 : 0)
         }
         .frame(width: size, height: size)
+        // A ring runs clockwise and a tick leans the same way, whichever side the reading starts.
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement()
         .accessibilityLabel(label.map { Text($0) } ?? Text(verbatim: ""))
         .accessibilityValue(done ? Text("Done") : progress == nil ? Text("In progress") : Text(part, format: .percent.precision(.fractionLength(0))))

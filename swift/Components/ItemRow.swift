@@ -111,12 +111,14 @@ struct ItemRow<Media: View, End: View>: View {
     private static var gap: CGFloat { 6 }
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: theme.radius * 1.5) }
+    /// A finger is the one thing that isn't turned round with the language.
     private var side: CGFloat { direction == .rightToLeft ? -1 : 1 }
     private var glide: Animation? { reduceMotion ? nil : Ily2aMotion.ease }
 
     var body: some View {
         face
-            .offset(x: pull * side)
+            // An offset counts from the side the language starts on, as the pull does.
+            .offset(x: pull)
             .background(alignment: .trailing) { tray(trailing, revealed: -pull) }
             .background(alignment: .leading) { tray(leading, revealed: pull) }
             .clipShape(shape)

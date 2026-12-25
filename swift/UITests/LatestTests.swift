@@ -114,6 +114,31 @@ extension PlaygroundTests {
         under(settings.frame, inside)
     }
 
+    /// A calendar with its days to pick from is taller than a phone on its side: its top is on the screen, and the rest is a scroll away.
+    func testDateTurns() {
+        let app = open("date")
+        XCTAssert(app.buttons["Delivery day"].waitForExistence(timeout: 20))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        sleep(3)
+        XCTAssertGreaterThan(app.frame.width, app.frame.height, "The phone didn't turn")
+        app.buttons["Delivery day"].tap()
+        let back = app.buttons["Previous month"].firstMatch, on = app.buttons["Next month"].firstMatch, june = app.buttons["June 15"]
+        XCTAssert(june.waitForExistence(timeout: 20))
+        sleep(1)
+        keep("date-turned")
+        XCTAssertGreaterThanOrEqual(back.frame.minY, 0, "Its top is over the screen")
+        XCTAssert(back.isHittable)
+        let middle = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: (back.frame.midX + on.frame.midX) / 2, dy: app.frame.height * 0.75))
+        middle.press(forDuration: 0.05, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: -220)), withVelocity: 500, thenHoldForDuration: 0.1)
+        sleep(1)
+        keep("date-turned-end")
+        XCTAssertLessThanOrEqual(june.frame.maxY, app.frame.maxY, "Its end can't be reached")
+        june.tap()
+        XCTAssert(june.waitForNonExistence(timeout: 20))
+        XCTAssert((app.buttons["Delivery day"].value as? String ?? "").contains("15"))
+    }
+
     /// A row of the settings panel, against its button: under it, and 16 inside its right edge.
     private func under(_ button: CGRect, _ row: CGRect) {
         XCTAssertGreaterThan(row.minY, button.maxY, "It wasn't under its button")
@@ -241,6 +266,34 @@ extension PlaygroundTests {
             waitForExpectations(timeout: 20)
             sleep(1)
             keep("chart-\(kind)-read")
+        }
+    }
+
+    /// On a phone there's little room beside a donut, and no slice's panel stands on its total.
+    func testChartTotalShows() {
+        let app = open("chart", ["-kind", "donut"])
+        let visits = chart(app, "Visits by source"), number = app.staticTexts["11,240"], name = app.staticTexts["Visits"]
+        XCTAssert(number.waitForExistence(timeout: 20))
+        sleep(1)
+        let total = number.frame.union(name.frame), center = CGPoint(x: total.midX, y: total.midY), screen = app.frame.width
+        let radius = min(visits.frame.width / 2, visits.frame.maxY - center.y)
+        let before = shades(XCUIScreen.main.screenshot(), total, of: screen, across: 28, down: 12)
+        var turned = 0.0
+        for (slice, visitors) in [("Search", 4820.0), ("Direct", 2960), ("Social", 1740), ("Email", 1080), ("Referral", 640)] {
+            // The middle of the slice, in the middle of the ring.
+            let angle = (turned + visitors / 2) / 11240 * 2 * Double.pi
+            turned += visitors
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: center.x + radius * 0.8 * sin(angle), dy: center.y - radius * 0.8 * cos(angle))).tap()
+            expectation(for: NSPredicate(format: "value BEGINSWITH %@", slice + ": "), evaluatedWith: visits)
+            waitForExpectations(timeout: 20)
+            sleep(1)
+            keep("chart-total-\(slice)")
+            // Where the total is lit, the least that's left of it. The panel's shadow takes 4% when it's near.
+            let after = shades(XCUIScreen.main.screenshot(), total, of: screen, across: 28, down: 12)
+            var left = 1.0
+            for (was, now) in zip(before, after) where was > 0.25 { left = min(left, now / was) }
+            print("GRID total beside \(slice) \(left)")
+            XCTAssertGreaterThan(left, 0.93, "\(slice)'s panel is on the total")
         }
     }
 

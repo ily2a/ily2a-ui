@@ -86,6 +86,8 @@ extension PlaygroundTests {
         let app = open("carousel")
         let north = app.staticTexts["North"], west = app.staticTexts["West"]
         XCTAssert(north.waitForExistence(timeout: 20))
+        sleep(1)
+        XCTAssert(north.isHittable, "It doesn't open on its first slide")
         let back = app.buttons.matching(identifier: "Previous slide").element(boundBy: 2), on = app.buttons.matching(identifier: "Next slide").element(boundBy: 2)
         // Back from the first is the last, and on from there is the first again.
         back.tap()
@@ -151,6 +153,7 @@ extension PlaygroundTests {
         keep("mention-nobody")
     }
 
+    /// The bigger file fades in over the small copy: the edge of the sun goes from soft to sharp.
     func testZoomSharpens() {
         let app = open("zoom")
         let hills = any(app, "Hills that sharpen")
@@ -158,8 +161,19 @@ extension PlaygroundTests {
         keep("zoom-small")
         hills.tap()
         XCTAssert(app.buttons["Close"].waitForExistence(timeout: 20))
-        sleep(2)
+        sleep(1)
+        let picture = any(app, "Hills that sharpen").frame
+        let edge = CGRect(x: picture.minX + picture.width * 0.75 - 8, y: picture.minY + picture.height * 0.4 - 2, width: 16, height: 4)
+        // From one pixel to the next, the small copy's edge never goes past 0.04.
+        var step = 0.0
+        let until = Date.now + 20
+        while step < 0.15, Date.now < until {
+            let row = shades(XCUIScreen.main.screenshot(), edge, of: app.frame.width, across: 48)
+            step = zip(row, row.dropFirst()).map { abs($0 - $1) }.max() ?? 0
+            usleep(300_000)
+        }
         keep("zoom-sharp")
+        XCTAssertGreaterThan(step, 0.15, "the bigger file never showed")
     }
 
     /// The question goes to the top and stays there while the answer comes.

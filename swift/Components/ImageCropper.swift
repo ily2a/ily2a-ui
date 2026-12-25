@@ -100,6 +100,8 @@ struct ImageCropper: View {
             }
             .frame(width: window.width, height: window.height)
         }
+        // It follows the finger, and shows what's cut, so the side a language starts on changes nothing in it.
+        .environment(\.layoutDirection, .leftToRight)
         .aspectRatio(4 / 3, contentMode: .fit)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
         .clipShape(shape)

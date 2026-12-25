@@ -4,7 +4,8 @@ extension View {
     /// A panel over the screen, against this view: under it, or over it where there's more room. It grows out of it.
     /// - Parameters:
     ///   - width: The panel's. Without one, it's as wide as this view, from 320 to 400 points.
-    ///   - scrolls: Too tall for the screen, it scrolls.
+    ///   - scrolls: It stays beside this view, and scrolls when there's no room for all of it there. Without it, it stays whole
+    ///     as long as the screen has the room, over this view if it has to be, and scrolls only when it's taller than that.
     ///   - onClosed: Runs once it has left the screen, so what it opens next has room to open.
     func anchoredPanel(
         isOpen: Binding<Bool>, width: CGFloat? = nil, scrolls: Bool = false, onClosed: @escaping () -> Void = {},
@@ -76,8 +77,8 @@ private struct PanelStage<Content: View>: View {
             let below = screen.size.height - bottom - Self.margin
             let above = top - Self.margin
             let down = below >= height || below >= above
-            let tall = scrolls ? max(0, min(height, down ? below : above)) : height
-            // Whole on the screen, over the anchor if it has to be.
+            let tall = max(0, min(height, scrolls ? (down ? below : above) : screen.size.height - Self.margin * 2))
+            // On the screen, over the anchor if it has to be.
             let y = min(max(Self.margin, down ? bottom : top - tall), max(Self.margin, screen.size.height - tall - Self.margin))
             let wide = min(width ?? min(max(anchor.width, 320), 400), screen.size.width - Self.margin * 2)
             // One with a width of its own lines up with the nearer side of what it opened from.
@@ -120,18 +121,17 @@ private struct PanelStage<Content: View>: View {
         }
     }
 
-    @ViewBuilder private func inside(_ tall: CGFloat) -> some View {
-        let measured = content
-            .environment(\.layoutDirection, direction)
-            .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
-        if scrolls {
-            ScrollView { measured }
-                .scrollBounceBehavior(.basedOnSize)
-                .frame(height: tall)
-                .clipShape(RoundedRectangle(cornerRadius: theme.radius * 1.5))
-        } else {
-            measured
+    private func inside(_ tall: CGFloat) -> some View {
+        ScrollView {
+            content
+                .environment(\.layoutDirection, direction)
+                .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         }
+        .scrollBounceBehavior(.basedOnSize)
+        // Cut short, it says so once it has opened.
+        .scrollIndicatorsFlash(trigger: settled)
+        .frame(height: tall)
+        .clipShape(RoundedRectangle(cornerRadius: theme.radius * 1.5))
     }
 }

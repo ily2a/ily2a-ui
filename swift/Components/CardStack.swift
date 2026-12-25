@@ -11,6 +11,7 @@ nonisolated enum CardSide: Sendable { case left, right }
 struct CardStack<Item: Identifiable, Card: View>: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var direction
     /// How many have gone.
     @State private var gone = 0
     /// How far the top one is from its place.
@@ -70,6 +71,7 @@ struct CardStack<Item: Identifiable, Card: View>: View {
                 let place = CGFloat(depth) - (depth > 0 ? near : 0)
                 let isTop = depth == 0
                 card(item)
+                    .environment(\.layoutDirection, direction)
                     .frame(maxWidth: .infinity)
                     .scaleEffect(1 - 0.05 * place, anchor: .bottom)
                     .offset(x: isTop && !(reduceMotion && leaving) ? travel : 0, y: 12 * place)
@@ -88,6 +90,8 @@ struct CardStack<Item: Identifiable, Card: View>: View {
                     .accessibilityHidden(!isTop)
             }
         }
+        // Left is left for a finger, in a language that reads from the right too. The cards read as the language does.
+        .environment(\.layoutDirection, .leftToRight)
         // Room for the two that show under it.
         .padding(.bottom, 24)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }

@@ -61,46 +61,52 @@ struct Carousel<Content: View>: View {
         Group(subviews: content) { slides in
             let track = Track(count: slides.count, columns: columns, loops: loop && slides.count > columns)
             VStack(spacing: 16) {
-                ScrollView(.horizontal) {
-                    HStack(alignment: .top, spacing: Self.spacing) {
-                        ForEach(-track.spare..<slides.count + track.spare, id: \.self) { place in
-                            if (0..<slides.count).contains(place) {
-                                slides[place]
-                                    .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
-                                    .modifier(GoRound(count: track.loops ? slides.count : 0, columns: columns, spacing: Self.spacing))
-                                    .id(place)
-                                    .accessibilityElement(children: .contain)
-                                    .accessibilityLabel(Text("\(place + 1) of \(slides.count)"))
-                                    // Only what's on show, so VoiceOver steps to the next with the arrows or a scroll.
-                                    .accessibilityHidden(!shows(place, track))
-                            } else {
-                                Color.clear
-                                    .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
-                                    .frame(height: 1)
-                                    .id(place)
-                                    .accessibilityHidden(true)
+                ScrollViewReader { reader in
+                    ScrollView(.horizontal) {
+                        HStack(alignment: .top, spacing: Self.spacing) {
+                            ForEach(-track.spare..<slides.count + track.spare, id: \.self) { place in
+                                if (0..<slides.count).contains(place) {
+                                    slides[place]
+                                        .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
+                                        .modifier(GoRound(count: track.loops ? slides.count : 0, columns: columns, spacing: Self.spacing))
+                                        .id(place)
+                                        .accessibilityElement(children: .contain)
+                                        .accessibilityLabel(Text("\(place + 1) of \(slides.count)"))
+                                        // Only what's on show, so VoiceOver steps to the next with the arrows or a scroll.
+                                        .accessibilityHidden(!shows(place, track))
+                                } else {
+                                    Color.clear
+                                        .containerRelativeFrame(.horizontal, count: columns, spacing: Self.spacing)
+                                        .frame(height: 1)
+                                        .id(place)
+                                        .accessibilityHidden(true)
+                                }
                             }
                         }
+                        .scrollTargetLayout()
                     }
-                    .scrollTargetLayout()
-                }
-                .scrollIndicators(.hidden)
-                .scrollTargetBehavior(.viewAligned(limitBehavior: .always))
-                .scrollPosition(id: $page, anchor: .leading)
-                .clipShape(RoundedRectangle(cornerRadius: theme.radius * 1.5))
-                .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                    let step = (geometry.containerSize.width + Self.spacing) / CGFloat(columns)
-                    return step > 0 ? geometry.contentOffset.x / step : 0
-                } action: { _, place in
-                    at = track.loops ? place - CGFloat(track.spare) : min(max(0, place), CGFloat(track.last))
-                }
-                .onScrollPhaseChange { _, phase in
-                    touching = phase != .idle
-                    if phase == .idle { land(track) }
-                }
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                .accessibilityScrollAction { edge in
-                    if edge == .trailing { go(1, track) } else if edge == .leading { go(-1, track) }
+                    .scrollIndicators(.hidden)
+                    .scrollTargetBehavior(.viewAligned(limitBehavior: .always))
+                    .scrollPosition(id: $page, anchor: .leading)
+                    .clipShape(RoundedRectangle(cornerRadius: theme.radius * 1.5))
+                    .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                        let step = (geometry.containerSize.width + Self.spacing) / CGFloat(columns)
+                        return step > 0 ? geometry.contentOffset.x / step : 0
+                    } action: { _, place in
+                        at = track.loops ? place - CGFloat(track.spare) : min(max(0, place), CGFloat(track.last))
+                    }
+                    .onScrollPhaseChange { _, phase in
+                        touching = phase != .idle
+                        if phase == .idle { land(track) }
+                    }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+                    // SwiftUI opens the row at its very start, and loses the place when its slides change width, as the phone turns.
+                    .onScrollGeometryChange(for: [CGFloat].self) { [$0.containerSize.width, $0.contentSize.width] } action: { _, _ in
+                        reader.scrollTo(page ?? 0, anchor: .leading)
+                    }
+                    .accessibilityScrollAction { edge in
+                        if edge == .trailing { go(1, track) } else if edge == .leading { go(-1, track) }
+                    }
                 }
                 if track.last > 0 { controls(track) }
             }
@@ -172,14 +178,12 @@ struct Carousel<Content: View>: View {
                     .buttonStyle(StepFace(lean: 0))
                     .accessibilityLabel(paused ? Text("Play") : Text("Pause"))
             }
-            Button { go(-1, track) } label: { Glyph.left.icon(20) }
+            Button { go(-1, track) } label: { Glyph.left.icon(20).flipsForRightToLeftLayoutDirection(true) }
                 .buttonStyle(StepFace(lean: reduceMotion ? 0 : -2))
-                .flipsForRightToLeftLayoutDirection(true)
                 .disabled(!track.loops && current(track) == 0)
                 .accessibilityLabel(Text("Previous slide"))
-            Button { go(1, track) } label: { Glyph.right.icon(20) }
+            Button { go(1, track) } label: { Glyph.right.icon(20).flipsForRightToLeftLayoutDirection(true) }
                 .buttonStyle(StepFace(lean: reduceMotion ? 0 : 2))
-                .flipsForRightToLeftLayoutDirection(true)
                 .disabled(!track.loops && current(track) >= track.last)
                 .accessibilityLabel(Text("Next slide"))
         }

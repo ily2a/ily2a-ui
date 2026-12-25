@@ -18,7 +18,6 @@ struct Message<Above: View, Actions: View, Face: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// How many of its words are on show. Answers arrive in bursts: this hands them out evenly, a moment behind.
     @State private var count: Int
-    @State private var arrived = false
 
     private let sender: MessageSender
     private let text: String
@@ -182,6 +181,8 @@ struct Message<Above: View, Actions: View, Face: View>: View {
 
 /// Words that fade in as they join the end, behind the light.
 private struct WritingText: View {
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.multilineTextAlignment) private var alignment
     @State private var edge: CGFloat = 0
 
     let text: AttributedString
@@ -191,10 +192,11 @@ private struct WritingText: View {
 
     var body: some View {
         let length = CGFloat(text.characters.count)
+        let side: CGFloat = alignment == .center ? 0.5 : (alignment == .leading) == (direction == .leftToRight) ? 0 : 1
         Group {
             if live {
                 Text(text)
-                    .textRenderer(WritingRenderer(edge: reduceMotion ? length : edge, light: theme.primary, glow: theme.glow))
+                    .textRenderer(WritingRenderer(edge: reduceMotion ? length : edge, count: length, light: theme.primary, glow: theme.glow, side: side))
                     .onAppear { edge = length }
                     .onChange(of: length) { _, length in withAnimation(.easeOut(duration: 0.3)) { edge = length } }
             } else {
@@ -208,35 +210,75 @@ private struct WritingText: View {
 private nonisolated struct WritingRenderer: TextRenderer, Animatable {
     /// The letters before it are solid. The ones after it are still coming.
     var edge: CGFloat
+    let count: CGFloat
     let light: Color
     let glow: Color
+    /// Where its lines stand, from 0 on the left to 1 on the right.
+    let side: CGFloat
 
     var animatableData: CGFloat {
         get { edge }
         set { edge = newValue }
     }
 
-    var displayPadding: EdgeInsets { EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 24) }
+    /// Room for the light past the last letter, on the side the words end on.
+    var displayPadding: EdgeInsets { EdgeInsets(top: 8, leading: 24, bottom: 8, trailing: 24) }
 
     func draw(layout: Text.Layout, in context: inout GraphicsContext) {
+        // SwiftUI counts the room around the words in their width, so a line in the middle, or on the right, would be drawn past its place.
+        let past = side * (displayPadding.leading + displayPadding.trailing)
+        if layout.allSatisfy({ $0.typographicBounds.rect.minX > past - 1 }) { context.translateBy(x: -past, y: 0) }
         var index: CGFloat = 0
         var end: CGPoint?
-        for line in layout {
-            for run in line {
-                for glyph in run {
-                    var copy = context
-                    copy.opacity = min(1, max(0, (edge - index) / 6 + 1))
-                    copy.draw(glyph)
-                    index += 1
-                    let box = glyph.typographicBounds
-                    if index <= edge + 1 { end = CGPoint(x: box.rect.maxX, y: box.rect.midY) }
-                }
+        let letters = layout.flatMap(\.letters)
+        // Marks over and under a letter, like an Arabic vowel's, are drawn as letters, and don't count as characters.
+        let reach = edge * max(1, CGFloat(letters.count) / max(1, count))
+        for letter in letters {
+            var copy = context
+            copy.opacity = min(1, max(0, (reach - index) / 6 + 1))
+            letter.draw(in: copy)
+            index += 1
+            if index <= reach + 1 {
+                let box = letter.box
+                end = CGPoint(x: letter.fromRight ? box.minX - 8 : box.maxX + 8, y: box.midY)
             }
         }
         // It takes no room, so it never sends a word to the next line.
         guard let end else { return }
         var copy = context
         copy.addFilter(.shadow(color: glow, radius: 6))
-        copy.fill(Path(ellipseIn: CGRect(x: end.x + 4, y: end.y - 4, width: 8, height: 8)), with: .color(light))
+        copy.fill(Path(ellipseIn: CGRect(x: end.x - 4, y: end.y - 4, width: 8, height: 8)), with: .color(light))
+    }
+}
+
+/// A letter, with what's drawn apart from it: an Arabic one's dots have a glyph of their own.
+private nonisolated struct Letter {
+    let glyph: Text.Layout.RunSlice
+    var others: [Text.Layout.RunSlice] = []
+    var fromRight = false
+
+    var box: CGRect { others.reduce(glyph.typographicBounds.rect) { $0.union($1.typographicBounds.rect) } }
+
+    func draw(in context: GraphicsContext) {
+        context.draw(glyph)
+        for other in others { context.draw(other) }
+    }
+}
+
+private nonisolated extension Text.Layout.Line {
+    /// Its letters as they're read. The layout has its glyphs as they stand, from the left, which in Arabic is the wrong way round.
+    var letters: [Letter] {
+        guard contains(where: { $0.layoutDirection == .rightToLeft }) else { return flatMap { run in run.map { Letter(glyph: $0) } } }
+        let standing = flatMap { run in run.map { (glyph: $0, first: $0.characterIndices.min(), fromRight: run.layoutDirection == .rightToLeft) } }
+        let read = standing.sorted { one, other in
+            guard let next = other.first else { return false }
+            return one.first.map { $0 < next } ?? true
+        }
+        var letters: [Letter] = [], last: Text.Layout.CharacterIndex?
+        for (glyph, first, fromRight) in read {
+            if let first, first == last { letters[letters.count - 1].others.append(glyph) } else { letters.append(Letter(glyph: glyph, fromRight: fromRight)) }
+            last = first
+        }
+        return letters
     }
 }

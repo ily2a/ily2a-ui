@@ -67,6 +67,7 @@ private struct ZoomedImage: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.layoutDirection) private var direction
     @State private var shown = false
     @State private var scale: CGFloat = 1
     @State private var pan = CGSize.zero
@@ -134,6 +135,7 @@ private struct ZoomedImage: View {
                     .ily2aFont(14)
                     .foregroundStyle(theme.mutedForeground)
                     .multilineTextAlignment(.center)
+                    .environment(\.layoutDirection, direction)
                     .padding(.horizontal, 24)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                     .padding(.bottom, 24)
@@ -141,6 +143,8 @@ private struct ZoomedImage: View {
                     .allowsHitTesting(false)
             }
         }
+        // It places itself from the left, whatever side the language starts on, as the finger does.
+        .environment(\.layoutDirection, .leftToRight)
         .overlay(alignment: .topTrailing) {
             Button { isOpen = false } label: { Glyph.close.icon(20) }
                 .buttonStyle(.ily2a(.glass, size: .icon))

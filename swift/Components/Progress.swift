@@ -94,8 +94,6 @@ private struct ProgressBar: View {
                 }
             }
             .clipShape(Capsule())
-            // It fills from the left, where the offset counts from.
-            .environment(\.layoutDirection, .leftToRight)
     }
 }
 
@@ -114,6 +112,8 @@ private struct Sweep: View {
 
 /// Hugeicons' tick-02, a third bigger about its centre.
 private nonisolated struct Tick: Shape {
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     func path(in rect: CGRect) -> Path {
         let unit = rect.width / 24
         var path = Path()

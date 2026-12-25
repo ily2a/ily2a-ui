@@ -48,6 +48,7 @@ export interface ChartProps {
 }
 
 type Point = { x: number; y: number }
+type Size = { width: number; height: number }
 type Slice = { from: number; to: number }
 
 function niceTicks(min: number, max: number, count: number) {
@@ -163,6 +164,29 @@ function useArrival(ref: RefObject<HTMLElement | null>) {
     return () => observer.disconnect()
   }, [ref])
   return arrival
+}
+
+// The panel with the numbers. Where it has room depends on its own size, so it's measured, then placed, before the browser paints.
+function Tip({ at, glide, children }: { at: (size: Size) => Point; glide: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const place = at({ width: el.offsetWidth, height: el.offsetHeight })
+    el.style.transform = `translate(${place.x}px, ${place.y}px)`
+  })
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute top-0 left-0 z-10 flex min-w-32 flex-col gap-1.5 rounded-lg border border-(--glass-border) bg-popover px-3 py-2 text-popover-foreground shadow-[0_8px_32px_var(--shadow-deep)]",
+        glide && "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+      )}
+    >
+      {children}
+    </div>
+  )
 }
 
 const noop = () => () => {}
@@ -295,14 +319,26 @@ export function Chart({ type = "line", data, x, series, "aria-label": label, for
   const reading = current ?? rest
   const ready = mounted && width > 0 && height > 0 && !nothing
 
-  // Beside the point, on the side with more room. Beside a slice, past its outer edge, and kept inside the plot.
-  const tipAt = (index: number) => {
-    if (!round) return `translateX(${xAt(index)}px) translateX(${xAt(index) > (plot.left + plot.right) / 2 ? "calc(-100% - 12px)" : "12px"})`
+  // Beside the point, on the side with more room. Past a slice's outer edge, and always on the chart.
+  const tipAt = (index: number, tip: Size): Point => {
+    if (!round) {
+      const point = xAt(index)
+      return { x: point > (plot.left + plot.right) / 2 ? point - 12 - tip.width : point + 12, y: 0 }
+    }
     const mid = (slices[index]!.from + slices[index]!.to) / 2
     const edgeX = cx + outer * Math.sin(mid)
     const edgeY = cy - outer * Math.cos(mid)
-    const across = Math.sin(mid) >= 0 ? `${edgeX + 12}px` : `calc(${edgeX - 12}px - 100%)`
-    return `translate(clamp(0px, ${across}, calc(${width}px - 100%)), clamp(0px, calc(${edgeY}px - 50%), calc(${height}px - 100%)))`
+    const x = Math.max(0, Math.min(Math.sin(mid) >= 0 ? edgeX + 12 : edgeX - 12 - tip.width, width - tip.width))
+    const kept = (y: number) => Math.max(0, Math.min(y, height - tip.height))
+    const beside = kept(edgeY - tip.height / 2)
+    // Where there's no room for that beside a donut's total, it goes over it or under it. The total is about 44px tall.
+    const half = { width: Math.max(sum.length * 14, (measure?.label.length ?? 0) * 7.7) / 2, height: 22 }
+    const covers = (y: number, gap: number) =>
+      middle && Math.abs(x + tip.width / 2 - cx) < tip.width / 2 + half.width + gap && Math.abs(y + tip.height / 2 - cy) < tip.height / 2 + half.height + gap
+    if (!covers(beside, 6)) return { x, y: beside }
+    const over = kept(cy - half.height - 6 - tip.height)
+    const under = kept(cy + half.height + 6)
+    return { x, y: (edgeY < cy ? [over, under] : [under, over]).find((y) => !covers(y, 0)) ?? beside }
   }
   const tipRows = (index: number): { key: string; swatch?: string; value: string; label: string }[] =>
     round && measure
@@ -497,14 +533,7 @@ export function Chart({ type = "line", data, x, series, "aria-label": label, for
         )}
 
         {ready && current !== null && (
-          <div
-            aria-hidden="true"
-            style={{ transform: tipAt(current) }}
-            className={cn(
-              "pointer-events-none absolute top-0 left-0 z-10 flex min-w-32 flex-col gap-1.5 rounded-lg border border-(--glass-border) bg-popover px-3 py-2 text-popover-foreground shadow-[0_8px_32px_var(--shadow-deep)]",
-              active.glide && "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-            )}
-          >
+          <Tip at={(size) => tipAt(current, size)} glide={active.glide}>
             <span className="text-xs leading-normal text-muted-foreground">{labels[current]}</span>
             {tipRows(current).map((row) => (
               <span key={row.key} className="flex items-center gap-2 text-sm leading-normal whitespace-nowrap">
@@ -513,7 +542,7 @@ export function Chart({ type = "line", data, x, series, "aria-label": label, for
                 <span className="text-muted-foreground">{row.label}</span>
               </span>
             ))}
-          </div>
+          </Tip>
         )}
         {nothing && <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">{empty}</p>}
       </div>

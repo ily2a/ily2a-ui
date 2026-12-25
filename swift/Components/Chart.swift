@@ -28,6 +28,8 @@ struct Ily2aChart: View {
     /// How much of it is drawn. Nil until it's known whether it's on the screen.
     @State private var drawn: Double?
     @State private var tipSize = CGSize.zero
+    /// The total's, in a donut's hole. Zero when there's no room for it.
+    @State private var sumSize = CGSize.zero
     /// Between the axis and the right edge. The bars' width comes from it.
     @State private var plotWidth: CGFloat = 0
     /// How much larger than usual the reader's text is.
@@ -365,8 +367,9 @@ struct Ily2aChart: View {
             sum(write(total)).dynamicTypeSize(...DynamicTypeSize.accessibility1)
             sum(short).dynamicTypeSize(...DynamicTypeSize.accessibility1)
             sum(short).dynamicTypeSize(...DynamicTypeSize.large)
-            Color.clear
+            Color.clear.frame(width: 0, height: 0)
         }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { sumSize = $0 }
         .frame(width: max(0, room), height: max(0, room))
     }
 
@@ -393,12 +396,20 @@ struct Ily2aChart: View {
         return labels.indices.first { turn >= turns($0).from && turn < turns($0).to }
     }
 
-    /// Past the slice's outer edge, and always on the chart.
+    /// Past the slice's outer edge, and always on the chart. Where there's no room for that beside a donut's total, over or under it.
     private func tipPlace(_ index: Int, center: CGPoint, radius: CGFloat, in size: CGSize) -> CGPoint {
         let turn = turns(index), angle = (turn.from + turn.to) * Double.pi
         let edge = CGPoint(x: center.x + radius * CGFloat(sin(angle)), y: center.y - radius * CGFloat(cos(angle)))
         let left = sin(angle) >= 0 ? edge.x + 12 : edge.x - 12 - tipSize.width
-        return CGPoint(x: min(max(0, left), max(0, size.width - tipSize.width)), y: min(max(0, edge.y - tipSize.height / 2), max(0, size.height - tipSize.height)))
+        let x = min(max(0, left), max(0, size.width - tipSize.width))
+        func kept(_ y: CGFloat) -> CGFloat { min(max(0, y), max(0, size.height - tipSize.height)) }
+        let beside = kept(edge.y - tipSize.height / 2)
+        guard kind == .donut, sumSize.width > 0 else { return CGPoint(x: x, y: beside) }
+        let sum = CGRect(x: center.x - sumSize.width / 2, y: center.y - sumSize.height / 2, width: sumSize.width, height: sumSize.height)
+        func covers(_ sum: CGRect, at y: CGFloat) -> Bool { CGRect(origin: CGPoint(x: x, y: y), size: tipSize).intersects(sum) }
+        guard covers(sum.insetBy(dx: -6, dy: -6), at: beside) else { return CGPoint(x: x, y: beside) }
+        let over = kept(sum.minY - 6 - tipSize.height), under = kept(sum.maxY + 6)
+        return CGPoint(x: x, y: (edge.y < center.y ? [over, under] : [under, over]).first { !covers(sum, at: $0) } ?? beside)
     }
 
     // MARK: Words and numbers

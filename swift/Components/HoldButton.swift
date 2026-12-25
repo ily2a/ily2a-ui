@@ -84,7 +84,6 @@ private struct HoldFace: View {
     @Environment(\.ily2aFullWidth) private var fullWidth
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.layoutDirection) private var direction
     /// How full it is, from 0 to 1.
     @State private var full = 0.0
     @State private var done = false
@@ -108,7 +107,7 @@ private struct HoldFace: View {
             // The same words in the fill's colours, uncovered as it goes.
             words(onColour)
                 .background { shape.fill(colour) }
-                .mask { Rectangle().scaleEffect(x: full, anchor: direction == .rightToLeft ? .trailing : .leading) }
+                .mask { Rectangle().scaleEffect(x: full, anchor: .leading) }
         }
         .overlay { shape.strokeBorder(colour.opacity(0.5).underIncreasedContrast(colour)) }
         .clipShape(shape)

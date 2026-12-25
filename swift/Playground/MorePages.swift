@@ -80,17 +80,16 @@ struct MorePage: View {
     }
 }()
 
-/// The same picture as a small copy and as a file, for what loads the big one later.
+/// The same picture as a small copy and as a file, for what loads the big one later. The file's name is its own: File
+/// upload's page writes a `Hills.png`, and a Mac's disk takes `hills.png` for the same one.
 @MainActor let smallPhoto = photo.preparingThumbnail(of: CGSize(width: 120, height: 80)) ?? photo
 @MainActor let photoFile: URL = {
-    let file = FileManager.default.temporaryDirectory.appending(path: "hills.png")
+    let file = FileManager.default.temporaryDirectory.appending(path: "zoomed.png")
     try? photo.pngData()?.write(to: file)
     return file
 }()
 
 struct AvatarPage: View {
-    @State private var following = 1.0
-
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             Row {
@@ -202,16 +201,18 @@ struct DatePage: View {
 
 struct CarouselPage: View {
     @Environment(\.ily2aTheme) private var theme
+    /// `-pairs YES`: two at once, on a phone on its side.
+    private let perView = UserDefaults.standard.bool(forKey: "pairs") ? 2 : 1
 
     var body: some View {
         VStack(alignment: .leading, spacing: 40) {
-            Carousel("Projects") {
+            Carousel("Projects", perView: perView) {
                 ForEach(["Portfolio", "Library", "Notes", "Radio"], id: \.self) { slide($0) }
             }
             Carousel("Photos, on their own", autoplay: .seconds(3)) {
                 ForEach(["Morning", "Noon", "Night"], id: \.self) { slide($0) }
             }
-            Carousel("Round and round", loop: true) {
+            Carousel("Round and round", perView: perView, loop: true) {
                 ForEach(["North", "East", "South", "West"], id: \.self) { slide($0) }
             }
         }
@@ -379,14 +380,23 @@ struct ConversationPage: View {
     }
 }
 
+/// `-arabic YES`: the same words in a language that reads from the right, and in English.
+let inArabic = UserDefaults.standard.bool(forKey: "arabic")
+let bothWays = ["الضوء يجد الكلمات", "Light finds the words"]
+
 struct MessagePage: View {
     var body: some View {
         VStack(spacing: 32) {
-            Message("Does it follow my theme?", from: .user)
-            Message("Yes. It reads your colours, your corners, and the reader's text size.", from: .assistant)
-            Message("And without a connection?", from: .user)
-            Message("", from: .assistant, status: .failed("The connection dropped."), onRetry: {})
-            Message("", from: .assistant, status: .thinking)
+            if inArabic {
+                // Both still being written.
+                ForEach(bothWays, id: \.self) { Message($0, from: .assistant, status: .writing) }
+            } else {
+                Message("Does it follow my theme?", from: .user)
+                Message("Yes. It reads your colours, your corners, and the reader's text size.", from: .assistant)
+                Message("And without a connection?", from: .user)
+                Message("", from: .assistant, status: .failed("The connection dropped."), onRetry: {})
+                Message("", from: .assistant, status: .thinking)
+            }
         }
     }
 }
@@ -498,10 +508,17 @@ struct RevealPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            TextReveal("Light finds the words, one letter at a time.", lit: true).ily2aFont(32, weight: .bold).id(times)
-            TextReveal("Then it waits for the next line.", delay: 1.2).ily2aFont(16).id(times)
+            if inArabic {
+                // Slowly enough to look.
+                ForEach(bothWays, id: \.self) { TextReveal($0, duration: 3, lit: true).ily2aFont(32, weight: .bold).id(times) }
+            } else {
+                TextReveal("Light finds the words, one letter at a time.", lit: true).ily2aFont(32, weight: .bold).id(times)
+                TextReveal("Then it waits for the next line.", delay: 1.2).ily2aFont(16).id(times)
+            }
             Button("Play again") { times += 1 }.buttonStyle(.ily2a(.surface))
         }
+        // `-middle YES`: centred, as a page's title can be.
+        .multilineTextAlignment(UserDefaults.standard.bool(forKey: "middle") ? .center : .leading)
     }
 }
 

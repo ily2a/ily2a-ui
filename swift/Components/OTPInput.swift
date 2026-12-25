@@ -129,6 +129,8 @@ struct OTPInput: View {
                 box(index)
             }
         }
+        // A code reads from the left in every language.
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
     }
 

@@ -5,6 +5,8 @@ import XCTest
 final class PlaygroundTests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = true
+        // One that stops half-way can leave the phone on its side.
+        await MainActor.run { XCUIDevice.shared.orientation = .portrait }
     }
 
     func open(_ page: String, _ arguments: [String] = []) -> XCUIApplication {
@@ -424,6 +426,7 @@ final class PlaygroundTests: XCTestCase {
         code.tap()
         sleep(1)
         code.typeText("12")
+        sleep(1)
         keep("otp-typing")
         // Wrong: it says so, and empties itself, ready for another try.
         code.typeText("3999")

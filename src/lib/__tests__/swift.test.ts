@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { docsNav, isSwiftOnly, SWIFT_ONLY, SWIFT_REDIRECTS, swiftHref, SWIFT_PAGES, webHref } from "@/constants/swift"
 import { pageMarkdown } from "@/lib/docs-markdown"
@@ -39,6 +39,36 @@ describe("SwiftUI pages", () => {
     expect(swift).toContain(`ui.ily2a.net${web}.md`)
     expect(swift).toContain("```swift")
   })
+})
+
+describe("a SwiftUI component in a language that reads from the right", () => {
+  const files = readdirSync("swift/Components").map((file) => ({ file, code: readFileSync(`swift/Components/${file}`, "utf8").replace(/^\s*\/\/.*$/gm, "") }))
+  const count = (code: string, pattern: RegExp) => code.match(pattern)?.length ?? 0
+
+  it("turns an arrow's icon, and nothing larger", () => {
+    // SwiftUI places a button and a bar from the right by itself. A flip mirrors all that's in it, words too.
+    const larger = files.filter(({ code }) => count(code, /\.flipsForRight/g) !== count(code, /\.icon\(\d+\)\s*\.flipsForRight/g))
+    expect(larger.map(({ file }) => file)).toEqual([])
+  })
+
+  it("says which way it counts when it follows a finger or a place on the screen", () => {
+    // A Dialog only goes up and down, and SidewaysDrag hands on the finger's own distance.
+    const free = ["Dialog.swift", "SidewaysDrag.swift"]
+    const silent = files.filter(({ code }) => /SidewaysDrag\(|\.translation\b|location\.x|in: \.global/.test(code) && !code.includes("layoutDirection"))
+    expect(silent.map(({ file }) => file)).toEqual(free)
+  })
+
+  it("keeps its ticks as they are", () => {
+    const turned = files.filter(({ code }) => /struct \w*(Tick|Mark)\w*: Shape/.test(code) && !/layoutDirectionBehavior|\.layoutDirection, \.leftToRight/.test(code))
+    expect(turned.map(({ file }) => file)).toEqual([])
+  })
+})
+
+it("runs every UI test: each is in a row of the workflow, where our Mac script takes its lists", () => {
+  const run = new Set(readFileSync(".github/workflows/swift.yml", "utf8").match(/\btest[A-Z]\w+/g))
+  const written = readdirSync("swift/UITests").flatMap((file) => [...readFileSync(`swift/UITests/${file}`, "utf8").matchAll(/func (test\w+)\(\)/g)].map(([, name]) => name!))
+  expect(written.filter((name) => !run.has(name))).toEqual([])
+  expect([...run].filter((name) => !written.includes(name))).toEqual([])
 })
 
 describe("what a SwiftUI item installs", () => {

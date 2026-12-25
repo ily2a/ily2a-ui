@@ -41,7 +41,8 @@ describe("OTPInput", () => {
 
     await type(field(), "4242")
     await screen.findByText("Verified")
-    expect(screen.queryByText("That's not the code. Try again.")).toBeNull()
+    // Gone from the field. On a slow run, what screen readers were told is still in UI SDK's hidden line.
+    expect(screen.queryByText("That's not the code. Try again.", { ignore: "[data-ui-sdk-announcer]" })).toBeNull()
     await waitFor(() => expect(onVerified).toHaveBeenCalledOnce(), { timeout: 2000 })
     expect(onVerify.mock.calls).toEqual([["1111"], ["4242"]])
   })
@@ -51,6 +52,16 @@ describe("OTPInput", () => {
     await type(field(), "4242")
     await screen.findByText("That didn't go through. Try again.")
     expect(field().value).toBe("4242")
+  })
+
+  it("reads from the left on a page that reads from the right", () => {
+    render(
+      <div dir="rtl">
+        <OTPInput label="Code" length={4} />
+      </div>,
+    )
+    expect(field().closest("[dir]")!.getAttribute("dir")).toBe("ltr")
+    expect(screen.getByText("Code").closest("[dir]")!.getAttribute("dir")).toBe("rtl")
   })
 })
 

@@ -64,11 +64,12 @@ struct ActivityGrid: View {
                 Text(verbatim: reading(board)).ily2aFont(14).monospacedDigit().foregroundStyle(theme.mutedForeground)
             }
             .accessibilityHidden(true)
-            // It opens on the latest week.
+            // It opens on the latest week. Weeks run from left to right in every language.
             ScrollView(.horizontal) { grid(board) }
                 .defaultScrollAnchor(.trailing)
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                .environment(\.layoutDirection, .leftToRight)
             legend.frame(maxWidth: .infinity, alignment: .trailing)
         }
         .accessibilityElement(children: .ignore)
@@ -133,8 +134,6 @@ struct ActivityGrid: View {
             .sensoryFeedback(.selection, trigger: picked)
         }
         .padding(1)
-        // Weeks run from left to right in every language.
-        .environment(\.layoutDirection, .leftToRight)
     }
 
     private func square(_ index: Int) -> CGRect {

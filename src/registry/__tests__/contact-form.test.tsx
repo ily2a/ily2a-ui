@@ -35,7 +35,7 @@ describe("Contact form", () => {
     fill()
     await act(async () => send())
     expect(onSubmit.mock.calls).toEqual([[{ name: "Ily", email: "ily@ily2a.net", message: "Hello" }]])
-    expect(screen.getByRole("status").textContent).toBe("Sent.")
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Sent."))
     expect(field("Message").value).toBe("Hello")
     expect(readOnly()).toEqual([true, true, true])
     expect(button().getAttribute("aria-disabled")).toBe("true")

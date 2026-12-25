@@ -59,7 +59,6 @@ struct Meter: View {
                     }
                 }
                 .clipShape(Capsule())
-                .flipsForRightToLeftLayoutDirection(true)
         }
         .accessibilityElement()
         .accessibilityLabel(Text(label))

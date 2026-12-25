@@ -37,6 +37,7 @@ struct ContentView: View {
           <li>It&apos;s one element: VoiceOver reads the total, and swiping up or down goes through the days.</li>
           <li>The brightness isn&apos;t the only sign: a tapped day is written out above the grid.</li>
           <li>Weeks start on the reader&apos;s first day, and dates are in their language.</li>
+          <li>The weeks run from left to right in every language.</li>
         </>
       }
     />

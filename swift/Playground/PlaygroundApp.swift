@@ -328,7 +328,11 @@ struct SelectPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Select("Role", selection: $role, options: ["Designer", "Engineer", "Design engineer"], prompt: "Pick one", description: "What you do most days.")
+            HStack(alignment: .top, spacing: 16) {
+                Select("Role", selection: $role, options: ["Designer", "Engineer", "Design engineer"], prompt: "Pick one", description: "What you do most days.")
+                // `-beside YES`: the first one shares its row, so it isn't in the middle of the screen.
+                if UserDefaults.standard.bool(forKey: "beside") { Text(verbatim: "Beside it").ily2aFont(16).frame(width: 140) }
+            }
             Select("Plan", selection: $plan, groups: [
                 SelectGroup("For you", options: [SelectOption("Free", value: "free"), SelectOption("Pro", value: "pro")]),
                 SelectGroup("For a team", options: [SelectOption("Studio", value: "studio"), SelectOption("Enterprise", value: "enterprise", disabled: true)]),

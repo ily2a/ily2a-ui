@@ -35,6 +35,7 @@ struct TimeField: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.layoutDirection) private var direction
     @State private var isOpen = false
     /// What the wheels say. An empty field stays empty until they're turned, or Done is pressed.
     @State private var draft = ClockTime(9)
@@ -123,7 +124,9 @@ struct TimeField: View {
 
     private var panel: some View {
         VStack(spacing: 0) {
+            // The hours stand left of the minutes in every language, and AM or PM where the reading ends.
             HStack(spacing: 0) {
+                if direction == .rightToLeft { halves }
                 Picker(selection: hour) {
                     ForEach(0..<(twelve ? 12 : 24), id: \.self) { hour in
                         Text(verbatim: name(hour)).tag(hour)
@@ -132,13 +135,9 @@ struct TimeField: View {
                 Picker(selection: minute) {
                     ForEach(Array(stride(from: 0, to: 60, by: step)), id: \.self) { Text(verbatim: two($0)).tag($0) }
                 } label: { Text("Minute") }
-                if twelve {
-                    Picker(selection: half) {
-                        Text(verbatim: Calendar.current.amSymbol).tag(0)
-                        Text(verbatim: Calendar.current.pmSymbol).tag(12)
-                    } label: { Text("AM or PM") }
-                }
+                if direction == .leftToRight { halves }
             }
+            .environment(\.layoutDirection, .leftToRight)
             .pickerStyle(.wheel)
             .labelsHidden()
             .followsIly2aTheme()
@@ -162,6 +161,15 @@ struct TimeField: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(label))
+    }
+
+    @ViewBuilder private var halves: some View {
+        if twelve {
+            Picker(selection: half) {
+                Text(verbatim: Calendar.current.amSymbol).tag(0)
+                Text(verbatim: Calendar.current.pmSymbol).tag(12)
+            } label: { Text("AM or PM") }
+        }
     }
 
     private func two(_ number: Int) -> String { number.formatted(.number.precision(.integerLength(2)).locale(locale)) }

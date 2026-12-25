@@ -42,6 +42,8 @@ struct SearchBar: View {
                 .frame(width: size.glass, height: size.glass)
                 .scaleEffect(focused && !reduceMotion ? 1.1 : 1)
                 .rotationEffect(.degrees(focused && !reduceMotion ? -12 : 0))
+                // It's held the same way in every language.
+                .environment(\.layoutDirection, .leftToRight)
                 .accessibilityHidden(true)
             TextField(text: $text, prompt: Text(prompt ?? label).foregroundStyle(theme.mutedForeground)) { Text(label) }
                 .textFieldStyle(.plain)

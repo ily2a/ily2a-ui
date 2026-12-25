@@ -74,6 +74,7 @@ DateField("Birthday", selection: $birthday, in: Date.distantPast...Date.now, mon
           <li>The field is a button that reads its label, the date, and the description or the error.</li>
           <li>VoiceOver stays in the calendar while it&apos;s open, and the two-finger scrub closes it.</li>
           <li>An error is read out the moment it&apos;s set.</li>
+          <li>Too tall for the screen, as on a phone on its side, the calendar scrolls.</li>
           <li>With Reduce Motion on, the calendar fades instead of growing.</li>
         </>
       }

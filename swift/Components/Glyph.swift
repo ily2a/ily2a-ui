@@ -7,6 +7,10 @@ nonisolated struct Glyph: Shape {
 
     init(_ parts: String...) { drawing = Self.read(parts.joined(separator: " ")) }
 
+    /// Not mirrored where the reading goes from the right: a tick, a clock, and a file look the same there.
+    /// An arrow that points along the words does turn, with `.flipsForRightToLeftLayoutDirection(true)` on its icon.
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     func path(in rect: CGRect) -> Path {
         drawing.applying(CGAffineTransform(translationX: rect.minX, y: rect.minY).scaledBy(x: rect.width / 24, y: rect.height / 24))
     }

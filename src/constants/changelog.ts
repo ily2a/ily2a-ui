@@ -20,6 +20,20 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-12-25",
+    fixed: [
+      "Chart, on the web and in SwiftUI: a donut's tooltip stays off its total. Where there was no room beside it, as on a phone, it covered some of it. Now it goes above or below.",
+      "OTP input, on the web and in SwiftUI: a code reads from left to right in every language. In Arabic or Hebrew, its boxes ran from the right.",
+      "SwiftUI: a Carousel with `loop` opens on its first slide, where it opened on a later one. And every Carousel keeps its slide when the phone turns.",
+      "SwiftUI: Text reveal drew centred words 16 points past their place, and words on the right 32. In Arabic and Hebrew that was every line, and Message did it too. Both are fixed, and those letters come in the order they're read.",
+      "SwiftUI: on a phone on its side, the Date picker's calendar scrolls. Its shortcuts were past the edge of the screen. The fix is in `AnchoredPanel.swift`, so add `swift-anchored-panel` again, with `--overwrite`. Popover, Dropdown menu, Time input, and Color picker get it with the same file.",
+      "SwiftUI, in a language that reads from the right: Select's list opens on its field, and Image zoom's picture grows from where it was. Both could be off to the other side.",
+      "SwiftUI, in a language that reads from the right: a Toast, a card of the Card stack, an Item's row, a zoomed picture, and the photo in the Image cropper go where your finger goes, not the other way. The cropper saves what it shows, too.",
+      "SwiftUI, in a language that reads from the right: Progress and Hold to confirm fill from the right, the Activity grid opens on the latest week, and Time input's hours stand left of its minutes.",
+      "SwiftUI, in a language that reads from the right: ticks and icons aren't mirrored any more. For the icons, add `swift-glyph` again, with `--overwrite`.",
+    ],
+  },
+  {
     date: "2026-12-24",
     breaking: [
       {

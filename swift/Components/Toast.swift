@@ -132,6 +132,7 @@ private struct ToastCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.layoutDirection) private var direction
     @GestureState private var touching = false
     @State private var swipe = CGSize.zero
     @State private var thrown = false
@@ -159,6 +160,7 @@ private struct ToastCard: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: theme.radius * 1.5)
         content
+            .environment(\.layoutDirection, direction)
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured($0) }
             .frame(height: height, alignment: .top)
@@ -170,6 +172,8 @@ private struct ToastCard: View {
             .shadow(color: theme.shadow, radius: 16, y: 8)
             .contentShape(shape)
             .offset(swipe)
+            // It goes with the finger, whatever side the language starts on. Its words read as the language does.
+            .environment(\.layoutDirection, .leftToRight)
             .opacity(thrown ? 0 : 1)
             .gesture(throwAway)
             .onChange(of: touching) { _, touching in
@@ -336,6 +340,8 @@ private struct ToastGlyph: View {
 // Hugeicons, on their 24pt grid: tick-02 a third bigger about its centre, alert-02, information-circle, cancel-01.
 
 private nonisolated struct TickGlyph: Shape {
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     func path(in rect: CGRect) -> Path {
         var path = Path()
         path.move(to: CGPoint(x: 2.667, y: 14.667))

@@ -188,6 +188,7 @@ struct Select<Value: Hashable & Sendable>: View {
 private struct SelectList<Value: Hashable & Sendable>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var direction
     @State private var shown = false
     @State private var height: CGFloat = 0
 
@@ -220,6 +221,7 @@ private struct SelectList<Value: Hashable & Sendable>: View {
                 .onTapGesture { isOpen = false }
                 .accessibilityHidden(true)
             list(tall)
+                .environment(\.layoutDirection, direction)
                 .frame(width: field.width, height: tall)
                 .background { panel.fill(theme.card).shadow(color: theme.shadow, radius: 16, y: 8) }
                 .overlay { panel.strokeBorder(theme.fieldBorder) }
@@ -230,6 +232,8 @@ private struct SelectList<Value: Hashable & Sendable>: View {
                 .opacity(shown ? 1 : 0)
                 .offset(x: field.minX - origin.x, y: down ? bottom : top - tall)
         }
+        // It places itself from the left, whatever side the language starts on. What's in it reads as the language does.
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityAction(.escape) { isOpen = false }
         .onAppear { withAnimation(Ily2aMotion.ease) { shown = true } }
         .onChange(of: isOpen) { _, open in
@@ -327,6 +331,8 @@ private nonisolated struct Chevron: Shape {
 
 /// Hugeicons' tick-02, a third bigger about its centre.
 private nonisolated struct Tick: Shape {
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     func path(in rect: CGRect) -> Path {
         let unit = rect.width / 24
         var path = Path()

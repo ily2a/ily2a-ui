@@ -145,6 +145,9 @@ private nonisolated struct MarkShape: Shape {
     /// 0 is the tick, 1 the dash.
     var bend: CGFloat
 
+    /// A tick is the same where the reading goes from the right.
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     var animatableData: AnimatablePair<CGFloat, CGFloat> {
         get { AnimatablePair(drawn, bend) }
         set { (drawn, bend) = (newValue.first, newValue.second) }

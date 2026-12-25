@@ -1,13 +1,9 @@
 name: Swift
 
 # Builds the SwiftUI components on a Mac, uses them in a simulator, and keeps
-# screenshots and a video of it as the run's artifact.
-on:
-  push:
-    branches: [main]
-    paths: [swift/**, .github/workflows/swift.yml]
-  pull_request:
-    paths: [swift/**, .github/workflows/swift.yml]
+# screenshots and a video of it as the run's artifact. Only when it's started by
+# hand (Actions, Swift, Run workflow): a push doesn't, and AGENTS.md says where they're tested.
+on: workflow_dispatch
 
 permissions:
   contents: read
@@ -42,7 +38,8 @@ jobs:
           - { name: words, tests: testTimeline testReveal testQuestionnaire testCropper testConfirm testCode testMention testMentionLoads testChatLargeText }
           - { name: rows, tests: testTabBar testMenu testHeldMenu testHold testPull testPullLooks testItem testEmpty testMeter testMarker testNewLargeText testLightPhone testVoiceCall }
           - { name: gestures, tests: testTime testVoice testVoiceEar testCompare testStack testStackKeeps testColor testActivity testNewTint testScrollKeeps testTrackTaps }
-          - { name: latest, tests: testPopover testPopoverSettings testPopoverOpensItself testPopoverClosesAtOnce testPopoverTurns testUpload testUploadFails testUploadCovered testUploadPhotos testChart testChartRound testChartDrawsIn testLatestRightToLeft testLatestLargeText }
+          - { name: latest, tests: testPopover testPopoverSettings testPopoverOpensItself testPopoverClosesAtOnce testPopoverTurns testDateTurns testUpload testUploadFails testUploadCovered testUploadPhotos testChart testChartRound testChartTotalShows testChartDrawsIn testLatestRightToLeft testLatestLargeText }
+          - { name: right to left, tests: testRightPanels testRightZoom testRightItem testRightRating testRightPulls testRightCarousel testRightCarouselTurns testRightCropper testRightFills testRightOrder testRightWheels testRightMiddle testRightLetters }
     defaults:
       run:
         working-directory: swift
