@@ -1165,6 +1165,67 @@
           "target": "~/Ily2a/Chart.swift"
         }
       ]
+    },
+    {
+      "name": "swift-approval",
+      "type": "registry:item",
+      "title": "Approval",
+      "description": "An assistant asks before it acts: allow it once, always, or not at all. It folds into your answer.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-button.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-chat-light.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Approval.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Approval.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-diff",
+      "type": "registry:item",
+      "title": "Diff",
+      "description": "What changed in a file, from its two versions or a git patch, down to the words. The lines that stayed the same fold.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-code-block.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Diff.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Diff.swift"
+        },
+        {
+          "path": "Components/DiffLines.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/DiffLines.swift"
+        }
+      ]
+    },
+    {
+      "name": "swift-sources",
+      "type": "registry:item",
+      "title": "Sources",
+      "description": "Where an answer comes from: numbers in the text that open a preview of their page, and the whole list folded under it.",
+      "registryDependencies": [
+        "https://ui.ily2a.net/r/swift-theme.json",
+        "https://ui.ily2a.net/r/swift-button.json",
+        "https://ui.ily2a.net/r/swift-glyph.json",
+        "https://ui.ily2a.net/r/swift-anchored-panel.json"
+      ],
+      "files": [
+        {
+          "path": "Components/Sources.swift",
+          "type": "registry:file",
+          "target": "~/Ily2a/Sources.swift"
+        }
+      ]
     }
   ]
 }

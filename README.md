@@ -22,7 +22,7 @@ To update a component, add it again. The [Changelog](https://ui.ily2a.net/docs/c
 
 ### SwiftUI
 
-62 components come for iPhone and iPad, in SwiftUI, for iOS 27 and up. Most are the web's; a few, like the Tab bar and Pull to refresh, are made for iOS only. In the folder that holds your app's Swift files:
+65 components come for iPhone and iPad, in SwiftUI, for iOS 27 and up. Most are the web's; a few, like the Tab bar and Pull to refresh, are made for iOS only. In the folder that holds your app's Swift files:
 
 ```bash
 npx shadcn@latest add https://ui.ily2a.net/r/swift-button.json

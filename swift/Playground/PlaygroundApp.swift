@@ -31,6 +31,7 @@ enum Page: String, CaseIterable, Identifiable {
     case confirm, code, mention, sortable
     case tabbar, menu, hold, pull, time, item, empty, voice, compare, stack, meter, marker, color, activity
     case popover, upload, chart
+    case approval, diff, sources
 
     var id: Self { self }
     var title: String {

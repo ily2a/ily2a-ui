@@ -67,12 +67,13 @@ Message("It reads your colours, your", from: .assistant, status: .stopped, onRet
         { name: "above", type: "() -> some View", default: "–", description: "What sits over the words: a Trace, or the files you sent." },
         { name: "actions", type: "() -> some View", default: "–", description: "Buttons under the answer, once it has ended." },
         { name: "avatar", type: "() -> some View", default: "–", description: "Somebody's Avatar, beside the words." },
+        { name: "words", type: "(String) -> some View", default: "–", description: "Draws the words that have arrived so far your way, like a CitedText. They come in evenly, without the fade, and the light stays under them until the last one." },
         { name: "onRetry", type: "(() -> Void)?", default: "nil", description: "Offers another try after an error or a stop." },
       ]}
       differences={
         <>
           <li>The error is part of the status: <Code>.failed(&quot;Why&quot;)</Code>.</li>
-          <li><Code>markdown</Code> reads what&apos;s inside a line: bold, links, and code. For headings, lists, and code blocks, draw the answer yourself.</li>
+          <li><Code>markdown</Code> reads what&apos;s inside a line: bold, links, and code. For headings, lists, and code blocks, draw the answer yourself, in <Code>words</Code>.</li>
           <li>The words fade in with Markdown too, since they&apos;re its own.</li>
         </>
       }

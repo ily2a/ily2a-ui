@@ -65,11 +65,17 @@ final class PlaygroundTests: XCTestCase {
             if page == "cropper", [.dynamicType, .contrast].contains(issue.auditType), ["Zoom", "100%"].contains(issue.element?.label) { return true }
             // An answer that's a field, like the search bar's: a placeholder can't wrap.
             if page == "questionnaire", issue.auditType == .textClipped, issue.element?.elementType == .textField { return true }
-            // The dialog's buttons stack as they grow.
-            if page == "confirm", issue.auditType == .dynamicType, issue.element?.elementType == .button { return true }
+            // A dialog's buttons, and an Approval's, stack as they grow. testLargeText and testAnswersLargeText show them.
+            if ["confirm", "approval"].contains(page), issue.auditType == .dynamicType, issue.element?.elementType == .button { return true }
             // Code that scrolls is cut at its box's edge, and a file's name is its name.
             if page == "code", issue.auditType == .contrast, issue.element?.label.hasPrefix("Line ") == true { return true }
             if page == "code", issue.auditType == .sufficientElementDescription, issue.element?.label == "Hello.swift" { return true }
+            // The Approval's glass button, over 13:1. It doesn't always say which one it means, but alone on a page that's the only one it finds.
+            if issue.auditType == .contrast, page == "approval", issue.element == nil || issue.element?.label == "Always allow npm install" { return true }
+            // Code reads as it's written, and a file's name is its name.
+            if page == "diff", issue.auditType == .sufficientElementDescription, issue.element?.elementType == .staticText { return true }
+            // A minus is too thin for it, and a line with a marked word has two fills: 6.7:1, and 5.6:1 or more on both, in the screenshots.
+            if page == "diff", issue.auditType == .contrast, let words = issue.element?.label, words == "−" || words.contains("\"motion\": \"^1") || words.contains("Button(saved ?") { return true }
             // Glass again: 12:1 on the bar's page, 7:1 on the others, 15:1 on the meter's buttons. The words behind the bar are on their way under it.
             if issue.auditType == .contrast, page == "tabbar" { return true }
             if issue.auditType == .contrast, page == "meter", issue.element?.elementType == .button { return true }

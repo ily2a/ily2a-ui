@@ -48,6 +48,9 @@ struct MorePage: View {
         case .popover: PopoverPage()
         case .upload: UploadPage()
         case .chart: ChartPage()
+        case .approval: ApprovalPage()
+        case .diff: DiffPage()
+        case .sources: SourcesPage()
         default: EmptyView()
         }
     }

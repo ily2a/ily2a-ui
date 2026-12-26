@@ -21,6 +21,12 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     date: "2026-12-25",
+    breaking: [
+      {
+        change: "SwiftUI: the new Diff stands in the Code block's box, `CodePanel`, a new part of `CodeBlock.swift`. The Code block looks and works as it did.",
+        edit: "Nothing breaks until you add the Diff. Then add `swift-code-block` again too, with `--overwrite`. If you changed yours, copy `CodePanel` and `codeLines` over from the new one instead.",
+      },
+    ],
     added: [
       "Approval: an assistant asks before it acts, and you allow it once, always, or not at all. It never takes the focus, and folds into your answer.",
       "Diff: what changed in a file, from its two versions or a git patch, down to the words. The lines that stayed the same fold.",
@@ -30,6 +36,10 @@ export const CHANGELOG: Release[] = [
       "Activity grid: days as squares, brighter the more was done. The arrow keys go through them a day or a week at a time.",
       "Card stack: cards in a pile. Drag the top one away, or press a button, and the next comes up.",
       "Voice input: speak, and it's written down. It uses the browser's own speech recognition, or a service of yours.",
+      "SwiftUI, 3 more: Approval, Diff, and Sources. Nothing hovers on a phone, so a tap on a source's number opens the preview, with the link to its page in it.",
+    ],
+    changed: [
+      "SwiftUI: Message takes `words`, to draw an answer your way, like the new `CitedText`. The light stays under them until the last one.",
     ],
     fixed: [
       "Button: in Windows High Contrast, the filled looks have an edge. The system drops their fill, so they looked like plain text. CTA and sweep also get a plain background there, for when they stand on a picture. Everything built on it, like the Contact button, gets this with the same file.",
@@ -37,6 +47,7 @@ export const CHANGELOG: Release[] = [
       "GitHub link: in a light theme, a busy day is darker than a quiet one. It was nearly white. If you have it, change `--contribution-1` to `--contribution-4` in your CSS to the new ones in its `cssVars`: adding it again doesn't replace a variable you already have.",
       "Chart, on the web and in SwiftUI: a donut's tooltip stays off its total. Where there was no room beside it, as on a phone, it covered some of it. Now it goes above or below.",
       "OTP input, on the web and in SwiftUI: a code reads from left to right in every language. In Arabic or Hebrew, its boxes ran from the right.",
+      "SwiftUI: Apple's accessibility audit no longer takes a Code block with one line for a button that's too small.",
       "SwiftUI: a Carousel with `loop` opens on its first slide, where it opened on a later one. And every Carousel keeps its slide when the phone turns.",
       "SwiftUI: Text reveal drew centred words 16 points past their place, and words on the right 32. In Arabic and Hebrew that was every line, and Message did it too. Both are fixed, and those letters come in the order they're read.",
       "SwiftUI: on a phone on its side, the Date picker's calendar scrolls. Its shortcuts were past the edge of the screen. The fix is in `AnchoredPanel.swift`, so add `swift-anchored-panel` again, with `--overwrite`. Popover, Dropdown menu, Time input, and Color picker get it with the same file.",

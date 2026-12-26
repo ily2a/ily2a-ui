@@ -39,6 +39,7 @@ jobs:
           - { name: rows, tests: testTabBar testMenu testHeldMenu testHold testPull testPullLooks testItem testEmpty testMeter testMarker testNewLargeText testLightPhone testVoiceCall }
           - { name: gestures, tests: testTime testVoice testVoiceEar testCompare testStack testStackKeeps testColor testActivity testNewTint testScrollKeeps testTrackTaps }
           - { name: latest, tests: testPopover testPopoverSettings testPopoverOpensItself testPopoverClosesAtOnce testPopoverTurns testDateTurns testUpload testUploadFails testUploadCovered testUploadPhotos testChart testChartRound testChartTotalShows testChartDrawsIn testLatestRightToLeft testLatestLargeText }
+          - { name: answers, tests: testApproval testApprovalFails testApprovalElsewhere testDiff testDiffPatch testDiffLines testDiffReadsPatches testSources testSourcesWritten testAnswersRightToLeft testAnswersTint testAnswersLargeText }
           - { name: right to left, tests: testRightPanels testRightZoom testRightItem testRightRating testRightPulls testRightCarousel testRightCarouselTurns testRightCropper testRightFills testRightOrder testRightWheels testRightMiddle testRightLetters }
     defaults:
       run:

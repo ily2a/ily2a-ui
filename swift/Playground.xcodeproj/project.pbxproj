@@ -5,7 +5,8 @@
 	objectVersion = 77;
 	objects = {
 		A20000000000000000000001 /* Playground */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Playground; sourceTree = "<group>"; };
-		A20000000000000000000002 /* Components */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Components; sourceTree = "<group>"; };
+		A20000000000000000000002 /* Components */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A20000000000000000000016); path = Components; sourceTree = "<group>"; };
+		A20000000000000000000016 /* The tests read a Diff's lines themselves */ = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (DiffLines.swift); target = A2000000000000000000000F /* UITests */; };
 		A20000000000000000000003 /* UITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = UITests; sourceTree = "<group>"; };
 		A20000000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Playground.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };

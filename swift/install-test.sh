@@ -14,6 +14,8 @@ sed -i '' 's#https://ui.ily2a.net/r/#http://localhost:3199/#g' "$work"/r/*.json
 sleep 2
 
 cp -R Playground.xcodeproj "$work/app/"
+# The playground's tests read one of our files themselves. This app has none there.
+sed -i '' 's/exceptions = ([^)]*); //' "$work/app/Playground.xcodeproj/project.pbxproj"
 cat > "$work/app/Playground/App.swift" <<'SWIFT'
 import SwiftUI
 import UniformTypeIdentifiers
@@ -128,6 +130,9 @@ struct StockApp: App {
                         Popover("Invite") { PopoverClose("Done") } trigger: { Text("Open") }
                         FileUpload("Files", onUpload: { _, report in report(1) })
                         Ily2aChart("Visits", labels: ["Mon"], series: [ChartSeries("Web", values: [1])])
+                        Approval("Sure?") { Diff(before: "a", after: "b") } onAnswer: { _ in }
+                        Message("Yes [1].", from: .assistant, words: { CitedText($0, sources: [Source("Page", url: "https://example.com")]) })
+                        SourceList([Source("Page", url: "https://example.com")])
                         Text("\(page)")
                     }
                     .pullToRefresh {}
@@ -141,7 +146,7 @@ struct StockApp: App {
 SWIFT
 
 cd "$work/app/Playground"
-for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input sortable-list tab-bar dropdown-menu hold-button pull-to-refresh time-field item empty voice-input compare card-stack meter marker color-field activity-grid popover file-upload chart; do
+for item in button input toggle dialog checkbox switch slider select tabs toast textarea radio-group otp-input search-bar accordion progress avatar badge alert skeleton calendar date-field carousel combobox number-input rating steps tag-input image-zoom conversation message prompt-input attachment shimmer trace copy-button timeline text-reveal questionnaire image-cropper alert-dialog code-block mention-input sortable-list tab-bar dropdown-menu hold-button pull-to-refresh time-field item empty voice-input compare card-stack meter marker color-field activity-grid popover file-upload chart approval diff sources; do
   npx --yes shadcn@latest add "http://localhost:3199/swift-$item.json" --yes </dev/null
 done
 find . -type f | sort

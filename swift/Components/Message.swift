@@ -13,7 +13,7 @@ nonisolated enum MessageStatus: Equatable, Sendable {
 
 /// One message in a chat. Yours goes in a bubble at the end. The assistant's is plain text, the full width, and its
 /// words come in evenly, behind a small light. VoiceOver hears the whole answer once, when it ends.
-struct Message<Above: View, Actions: View, Face: View>: View {
+struct Message<Above: View, Actions: View, Face: View, Words: View>: View {
     @Environment(\.ily2aTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// How many of its words are on show. Answers arrive in bursts: this hands them out evenly, a moment behind.
@@ -27,26 +27,36 @@ struct Message<Above: View, Actions: View, Face: View>: View {
     private let above: Above
     private let actions: Actions
     private let avatar: Face
+    /// Without it, the words are drawn here.
+    private let own: ((String) -> Words)?
 
     /// - Parameters:
-    ///   - markdown: Reads bold, links, and `code` in it.
     ///   - above: What sits over the words: a Trace, or the files you sent.
     ///   - actions: Buttons under the answer, like a Copy button, once it has ended.
     ///   - avatar: Somebody's Avatar, beside the words.
+    ///   - words: Draws the words that have arrived so far your way, like a CitedText.
     ///   - onRetry: Offers another try after an error or a stop. (Last, or a Trace in braces would land in it.)
     init(
-        _ text: String, from sender: MessageSender, markdown: Bool = false, status: MessageStatus = .done,
+        _ text: String, from sender: MessageSender, status: MessageStatus = .done,
         @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() },
-        @ViewBuilder avatar: () -> Face = { EmptyView() }, onRetry: (() -> Void)? = nil
+        @ViewBuilder avatar: () -> Face = { EmptyView() }, @ViewBuilder words: @escaping (String) -> Words, onRetry: (() -> Void)? = nil
+    ) {
+        self.init(text, from: sender, markdown: false, status: status, above: above(), actions: actions(), avatar: avatar(), own: words, onRetry: onRetry)
+    }
+
+    private init(
+        _ text: String, from sender: MessageSender, markdown: Bool, status: MessageStatus, above: Above, actions: Actions, avatar: Face,
+        own: ((String) -> Words)?, onRetry: (() -> Void)?
     ) {
         self.text = text
         self.sender = sender
         self.markdown = markdown
         self.status = status
         self.onRetry = onRetry
-        self.above = above()
-        self.actions = actions()
-        self.avatar = avatar()
+        self.above = above
+        self.actions = actions
+        self.avatar = avatar
+        self.own = own
         // What's there at first is shown at once: it didn't just arrive.
         _count = State(initialValue: Self.words(text).count)
     }
@@ -99,13 +109,14 @@ struct Message<Above: View, Actions: View, Face: View>: View {
     private var column: some View {
         VStack(alignment: sender == .user ? .trailing : .leading, spacing: 12) {
             above
-            if !shown.isEmpty { words }
-            if isThinking, sender == .assistant {
+            if !shown.isEmpty { if let own { own(shown) } else { words } }
+            // Words drawn your way have no light of their own, so it stays under them until they've all come.
+            if isThinking || (own != nil && isLive), sender == .assistant {
                 ChatLight(breathes: true)
                     .frame(height: 26)
                     .padding(.leading, 4)
                     .accessibilityElement()
-                    .accessibilityLabel(Text("Thinking…"))
+                    .accessibilityLabel(isThinking ? Text("Thinking…") : Text("Writing…"))
                     .accessibilityAddTraits(.isStaticText)
             }
             if let note {
@@ -176,6 +187,22 @@ struct Message<Above: View, Actions: View, Face: View>: View {
         guard markdown else { return AttributedString(shown) }
         return (try? AttributedString(markdown: shown, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace, failurePolicy: .returnPartiallyParsedIfPossible)))
             ?? AttributedString(shown)
+    }
+}
+
+extension Message where Words == EmptyView {
+    /// - Parameters:
+    ///   - markdown: Reads bold, links, and `code` in it.
+    ///   - above: What sits over the words: a Trace, or the files you sent.
+    ///   - actions: Buttons under the answer, like a Copy button, once it has ended.
+    ///   - avatar: Somebody's Avatar, beside the words.
+    ///   - onRetry: Offers another try after an error or a stop. (Last, or a Trace in braces would land in it.)
+    init(
+        _ text: String, from sender: MessageSender, markdown: Bool = false, status: MessageStatus = .done,
+        @ViewBuilder above: () -> Above = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() },
+        @ViewBuilder avatar: () -> Face = { EmptyView() }, onRetry: (() -> Void)? = nil
+    ) {
+        self.init(text, from: sender, markdown: markdown, status: status, above: above(), actions: actions(), avatar: avatar(), own: nil, onRetry: onRetry)
     }
 }
 
