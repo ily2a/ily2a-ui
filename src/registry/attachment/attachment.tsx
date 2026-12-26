@@ -140,7 +140,7 @@ export function Attachment({
 /** The cross that takes a file away. */
 export function AttachmentRemove({ className, ...props }: ComponentProps<"button">) {
   return (
-    <button type="button" {...props} className={cn(SMALL_BUTTON, "text-muted-foreground after:absolute after:-inset-3 hover:text-foreground", className)}>
+    <button type="button" {...props} className={cn(SMALL_BUTTON, "text-muted-foreground after:absolute after:-inset-3 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground", className)}>
       <svg {...STROKE} aria-hidden="true" className="size-4.5">
         <path d="M19 5L5 19M5 5L19 19" />
       </svg>

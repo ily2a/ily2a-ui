@@ -297,4 +297,17 @@ describe("PasswordPage", () => {
     expect(onUnlock).toHaveBeenCalledOnce()
     expect(screen.getByText("Unlocked")).toBeTruthy()
   })
+
+  it("locks the field while it checks, and keeps the focus there", async () => {
+    let finish = (_ok: boolean) => {}
+    render(<PasswordPage onUnlock={() => new Promise((resolve) => { finish = resolve })} />)
+    field().focus()
+    send("please")
+    expect(field().readOnly).toBe(true)
+    expect(field().disabled).toBe(false)
+    expect(document.activeElement).toBe(field())
+    finish(false)
+    expect(await screen.findByText("Wrong password. Try again.")).toBeTruthy()
+    expect(field().readOnly).toBe(false)
+  })
 })

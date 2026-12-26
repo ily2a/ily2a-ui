@@ -16,7 +16,7 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var destructiveForeground = Color(hex: 0x0D1012)
     /// Edges and dividers. Under Increase Contrast they stand out, wherever they're drawn.
     var border = Ily2aTheme.edge
-    var shadow = Color.black.opacity(0.3)
+    var shadow = Color.black.opacity(0.3).underIncreasedContrast(.black.opacity(0.55))
     var field = Color(hex: 0x121619)
     /// The corner of a button or a field. Smaller and larger corners follow it.
     var radius: CGFloat = 8
@@ -34,7 +34,7 @@ nonisolated struct Ily2aTheme: Equatable, Sendable {
     var ctaEdge: Color { .white.opacity(0.3) }
     /// A line or a ring drawn over any picture or colour, and the thin dark edge that keeps it visible on a light one.
     var onPicture: Color { .white }
-    var onPictureEdge: Color { .black.opacity(0.4) }
+    var onPictureEdge: Color { .black.opacity(0.4).underIncreasedContrast(.black.opacity(0.7)) }
     var onPictureText: Color { .black }
     /// Behind initials, a file's glyph, or something that's loading.
     var quietFill: Color { foreground.opacity(0.08) }

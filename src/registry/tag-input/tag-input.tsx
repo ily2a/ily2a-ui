@@ -57,7 +57,7 @@ function Chip({ tag, nudge, removeLabel, fixed, transition }: { tag: string; nud
           <motion.span variants={CROSS} transition={transition} className="relative flex">
             <ComboboxChipRemove
               aria-label={removeLabel}
-              className="relative mx-1 grid size-6 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:text-foreground disabled:cursor-not-allowed pointer-coarse:after:-inset-2.5"
+              className="relative mx-1 grid size-6 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground disabled:cursor-not-allowed pointer-coarse:after:-inset-2.5"
             >
               {/* Hugeicons cancel-01. */}
               <svg aria-hidden="true" viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">

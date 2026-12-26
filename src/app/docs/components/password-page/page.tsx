@@ -49,6 +49,7 @@ export function Locked() {
       a11y={
         <>
           <li>A wrong password is announced, the field empties and focus goes back to it.</li>
+          <li>While it checks, the field locks and keeps the focus. The caret stays, and typing waits.</li>
           <li>The field keeps its show and hide toggle and its Caps Lock warning.</li>
           <li>Opening is announced too, since the tick is only a picture.</li>
           <li>With reduced motion on, the lock doesn&apos;t shake and the tick appears without drawing.</li>

@@ -20,7 +20,7 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
-    date: "2026-12-25",
+    date: "2026-12-26",
     breaking: [
       {
         change: "SwiftUI: the new Diff stands in the Code block's box, `CodePanel`, a new part of `CodeBlock.swift`. The Code block looks and works as it did.",
@@ -28,9 +28,6 @@ export const CHANGELOG: Release[] = [
       },
     ],
     added: [
-      "Approval: an assistant asks before it acts, and you allow it once, always, or not at all. It never takes the focus, and folds into your answer.",
-      "Diff: what changed in a file, from its two versions or a git patch, down to the words. The lines that stayed the same fold.",
-      "Sources: numbers in an answer that preview their page, and the whole list folded under it. `CitedText` turns the [1] a model writes into a link.",
       "Compare: two pictures of the same thing, and a line you drag between them, or move with the keys. It came to SwiftUI first, like the four below.",
       "Hold to confirm: a button that fills while you hold it, for what can't be undone. Screen readers and voices can't hold, so they press twice.",
       "Activity grid: days as squares, brighter the more was done. The arrow keys go through them a day or a week at a time.",
@@ -42,12 +39,26 @@ export const CHANGELOG: Release[] = [
       "SwiftUI: Message takes `words`, to draw an answer your way, like the new `CitedText`. The light stays under them until the last one.",
     ],
     fixed: [
-      "Button: in Windows High Contrast, the filled looks have an edge. The system drops their fill, so they looked like plain text. CTA and sweep also get a plain background there, for when they stand on a picture. Everything built on it, like the Contact button, gets this with the same file.",
+      "Password page: the field locks while the password is checked, and keeps the focus. It stayed open, so the caret and the keys still acted as if you could type.",
+      "Input, Combobox, Autocomplete, Search bar, Tag input, Toast, File upload, Attachment, Alert, Number input, Trace, Table of contents, Textarea, and Sortable list: a hover colour waits for a mouse or a trackpad. After a tap on a touch screen, it could stick.",
+      "SwiftUI: Increase Contrast strengthens `shadow` and `onPictureEdge` in `Theme.swift`. If you changed your Theme, copy those two over, or add `swift-theme` again with `--overwrite`.",
+      "Button: in Windows High Contrast, CTA and sweep get a plain background when they stand on a picture.",
       "Message and Questionnaire: from the keyboard, a ring shows where the focus went after Try again, and after Send. It was on the message, or on the card, but nothing showed it.",
       "GitHub link: in a light theme, a busy day is darker than a quiet one. It was nearly white. If you have it, change `--contribution-1` to `--contribution-4` in your CSS to the new ones in its `cssVars`: adding it again doesn't replace a variable you already have.",
+      "SwiftUI: Apple's accessibility audit no longer takes a Code block with one line for a button that's too small.",
+    ],
+  },
+  {
+    date: "2026-12-25",
+    added: [
+      "Approval: an assistant asks before it acts, and you allow it once, always, or not at all. It never takes the focus, and folds into your answer.",
+      "Diff: what changed in a file, from its two versions or a git patch, down to the words. The lines that stayed the same fold.",
+      "Sources: numbers in an answer that preview their page, and the whole list folded under it. `CitedText` turns the [1] a model writes into a link.",
+    ],
+    fixed: [
+      "Button: in Windows High Contrast, the filled looks have an edge. The system drops their fill, so they looked like plain text. Everything built on it, like the Contact button, gets this with the same file.",
       "Chart, on the web and in SwiftUI: a donut's tooltip stays off its total. Where there was no room beside it, as on a phone, it covered some of it. Now it goes above or below.",
       "OTP input, on the web and in SwiftUI: a code reads from left to right in every language. In Arabic or Hebrew, its boxes ran from the right.",
-      "SwiftUI: Apple's accessibility audit no longer takes a Code block with one line for a button that's too small.",
       "SwiftUI: a Carousel with `loop` opens on its first slide, where it opened on a later one. And every Carousel keeps its slide when the phone turns.",
       "SwiftUI: Text reveal drew centred words 16 points past their place, and words on the right 32. In Arabic and Hebrew that was every line, and Message did it too. Both are fixed, and those letters come in the order they're read.",
       "SwiftUI: on a phone on its side, the Date picker's calendar scrolls. Its shortcuts were past the edge of the screen. The fix is in `AnchoredPanel.swift`, so add `swift-anchored-panel` again, with `--overwrite`. Popover, Dropdown menu, Time input, and Color picker get it with the same file.",

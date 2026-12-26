@@ -193,7 +193,7 @@ export default function InputPage() {
         />
         <Subsection
           title="InputButton"
-          lead="A native <button> for end, styled like the password toggle: the icon alone, lighter on hover, a 44px tap area. type defaults to button so it never submits the form. Give it an aria-label."
+          lead="A native <button> for end, styled like the password toggle: the icon alone, lighter on hover with a mouse or trackpad, a 44px tap area. type defaults to button so it never submits the form. Give it an aria-label."
         />
         <Subsection title="PasswordInput" lead="Also takes UI SDK's Password Input props: value, onValueChange, visible, autoComplete, name, required…">
           <PropsTable rows={PASSWORD_PROPS} />
@@ -215,6 +215,7 @@ export default function InputPage() {
           <li>The description and any error describe the field, and an invalid field has aria-invalid.</li>
           <li>Your own error is announced when it appears.</li>
           <li>The password toggle is a button named &quot;Show password&quot;; aria-pressed says whether it&apos;s showing. Its tap area is 44px.</li>
+          <li>The password toggle and any end button lighten on hover only with a mouse or trackpad.</li>
           <li>The Caps Lock warning is announced when it appears.</li>
           <li>With reduced motion on, the label moves without animating.</li>
           <li>The text is 16px, so iOS doesn&apos;t zoom the page when the field takes focus.</li>

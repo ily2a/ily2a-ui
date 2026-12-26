@@ -175,7 +175,7 @@ export function SortableItem({ value, className, children, ...props }: SortableI
         strokeLinejoin="round"
         aria-hidden="true"
         // An SVG keeps its own colours in High Contrast, so the grip takes the system's text colour there.
-        className="size-4 shrink-0 text-muted-foreground group-hover/item:text-foreground group-aria-selected/item:text-foreground forced-colors:stroke-[CanvasText]"
+        className="size-4 shrink-0 text-muted-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:group-hover/item:text-foreground group-aria-selected/item:text-foreground forced-colors:stroke-[CanvasText]"
       >
         <path d="M16 6C16 6.55228 15.5523 7 15 7C14.4477 7 14 6.55228 14 6C14 5.44772 14.4477 5 15 5C15.5523 5 16 5.44772 16 6Z" />
         <path d="M10 6C10 6.55228 9.55228 7 9 7C8.44772 7 8 6.55228 8 6C8 5.44772 8.44772 5 9 5C9.55228 5 10 5.44772 10 6Z" />

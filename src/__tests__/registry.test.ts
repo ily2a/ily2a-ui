@@ -130,6 +130,13 @@ describe('docs pages', () => {
 describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path))))('$file.path', ({ item, file }) => {
   const source = readFileSync(path.join(ROOT, file.path), 'utf8')
 
+  it('waits for a mouse or a trackpad before a hover colour', () => {
+    // A tap can leave :hover stuck on a touch screen. hover:z-10 only lifts a stacked edge.
+    const tokens = source.match(/[^\s"'`]+/g) ?? []
+    const bare = tokens.filter(token => /(?:^|:)(?:group-)?hover:/.test(token) && !token.includes('any-hover:hover') && !token.endsWith('hover:z-10') && token !== 'hover:')
+    expect(bare).toEqual([])
+  })
+
   it('writes data-[selected]:, not data-selected:', () => {
     // shadcn/tailwind.css redefines these names as its own variants in every app
     // it sets up. Its data-selected only matches ="true"; UI SDK writes "".

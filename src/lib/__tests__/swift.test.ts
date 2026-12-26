@@ -71,6 +71,12 @@ it("runs every UI test: each is in a row of the workflow, where our Mac script t
   expect([...run].filter((name) => !written.includes(name))).toEqual([])
 })
 
+it("strengthens shadow and onPictureEdge under Increase Contrast", () => {
+  const theme = readFileSync("swift/Components/Theme.swift", "utf8")
+  expect(theme).toMatch(/var shadow = [^\n]*underIncreasedContrast/)
+  expect(theme).toMatch(/var onPictureEdge: Color \{ [^\n]*underIncreasedContrast/)
+})
+
 describe("what a SwiftUI item installs", () => {
   it("lists its files and the ones it brings, once each", () => {
     expect(swiftFiles("swift-button").map((file) => file.name)).toEqual(["Ily2a/Button.swift", "Ily2a/Theme.swift", "Ily2a/Spinner.swift"])

@@ -101,7 +101,7 @@ export function Autocomplete({
               {/* No box: a 24px button that takes no more room than its icon, with a 44px tap area around it. */}
               <AutocompleteClear
                 aria-label={clearLabel}
-                className="relative -m-0.75 cursor-pointer rounded-sm p-0.75 text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative -m-0.75 cursor-pointer rounded-sm p-0.75 text-muted-foreground outline-none after:absolute after:-inset-2.5 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <svg {...ICON} aria-hidden="true" className="size-4.5">
                   <path d="M19 5L5 19M5 5L19 19" />

@@ -65,7 +65,7 @@ export function Trace({ title, running = false, open, onOpenChange, defaultOpen,
       className={cn("group/trace flex w-full flex-col items-start text-sm leading-normal", className)}
     >
       <CollapsibleTrigger
-        className={cn(TRIGGER, "py-0.5 font-medium transition-colors after:-inset-y-2.5 hover:text-foreground", running ? "text-foreground" : "text-muted-foreground", EASE)}
+        className={cn(TRIGGER, "py-0.5 font-medium transition-colors after:-inset-y-2.5 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground", running ? "text-foreground" : "text-muted-foreground", EASE)}
       >
         <span className="min-w-0 truncate">{title}</span>
         {/* Once a step is running and in view, the light is beside it instead. */}

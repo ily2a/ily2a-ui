@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils"
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const ICON = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const
 // No box: a 24px button that takes no more room than its icon, with a 44px tap area around it.
-const ICON_BUTTON = "relative cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground"
+const ICON_BUTTON = "relative cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground"
 
 export type ComboboxOption = string | { value: string; label: string; disabled?: boolean; keywords?: string[] }
 export type ComboboxEntry =

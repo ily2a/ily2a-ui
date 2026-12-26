@@ -116,7 +116,7 @@ export function TableOfContents({ items, label = "On this page", offset = 96, cl
               // No transition: a pointer sweeping down the list shouldn't leave a trail.
               className={cn(
                 "block border-l border-(--glass-border) py-1.25 text-sm leading-[1.4] font-medium tracking-[-0.01em] text-muted-foreground no-underline",
-                "hover:border-(--border-hover) hover:text-foreground",
+                "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover) [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground",
                 "aria-[current=location]:border-primary aria-[current=location]:text-foreground forced-colors:aria-[current=location]:border-[Highlight]",
                 "focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-ring",
                 level === 3 ? "pl-6" : "pl-3",

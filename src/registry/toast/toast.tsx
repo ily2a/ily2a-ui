@@ -134,7 +134,7 @@ export function Toaster({ closeLabel = "Close", className, side = "bottom", alig
               {item.dismissible !== false && (
                 <ToastClose
                   aria-label={closeLabel}
-                  className="relative mt-0.75 shrink-0 rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative mt-0.75 shrink-0 rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M19 5L5 19M5 5L19 19" />

@@ -231,7 +231,7 @@ export function FileUpload({
                         : formatFileSize(file.size)}
                     </span>
                   )}
-                  <FileInputItemRemove className="relative shrink-0 cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+                  <FileInputItemRemove className="relative shrink-0 cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
                     <svg {...STROKE} aria-hidden="true" className="size-4.5">
                       <path d="M19 5L5 19M5 5L19 19" />
                     </svg>

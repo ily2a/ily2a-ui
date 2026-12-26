@@ -142,7 +142,7 @@ export default function ThemingPage() {
         <CodeBlock code={CODE.swift} lang="swift" label="MyApp.swift" />
         <Bullets>
           <li>The colours it starts with are for a dark screen. For a light one, set your own. Glass follows your background, not the phone&apos;s light or dark setting.</li>
-          <li>With Increase Contrast on, its edges and lines get stronger by themselves.</li>
+          <li>With Increase Contrast on, its edges, lines, and shadows get stronger by themselves.</li>
           <li>Text uses the phone&apos;s own font, and grows with the reader&apos;s text size.</li>
         </Bullets>
       </Section>

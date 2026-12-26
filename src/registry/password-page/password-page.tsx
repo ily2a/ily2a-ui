@@ -164,6 +164,7 @@ export function PasswordPage({
             name="password"
             autoComplete="off"
             value={password}
+            readOnly={status === "checking" || status === "unlocked"}
             onValueChange={(next) => {
               if (busy.current) return
               setPassword(next)

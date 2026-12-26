@@ -27,7 +27,7 @@ function Grip({ onHeight }: { onHeight: (height: number | undefined) => void }) 
     <span
       aria-hidden="true"
       data-slot="textarea-grip"
-      className="absolute right-1 bottom-1 size-3 cursor-ns-resize touch-none text-muted-foreground select-none after:absolute after:-top-4 after:-right-1 after:-bottom-3 after:-left-6 hover:text-foreground active:text-primary"
+      className="absolute right-1 bottom-1 size-3 cursor-ns-resize touch-none text-muted-foreground select-none after:absolute after:-top-4 after:-right-1 after:-bottom-3 after:-left-6 [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-foreground active:text-primary"
       // Keeps the focus where it is.
       onMouseDown={(event) => event.preventDefault()}
       onPointerDown={(event: PointerEvent<HTMLSpanElement>) => {
