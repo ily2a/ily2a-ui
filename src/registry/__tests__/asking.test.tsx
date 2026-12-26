@@ -40,6 +40,7 @@ describe("Questionnaire", () => {
     press("Send")
     expect(onDone).toHaveBeenCalledExactlyOnceWith({ where: ["sea"], bring: ["lunch", "dog"], when: ["early"] })
     expect(screen.queryByRole("button")).toBeNull()
+    expect((document.activeElement as HTMLElement).dataset.slot).toBe("questionnaire")
     expect(screen.getByText("The sea").tagName).toBe("DD")
   })
 

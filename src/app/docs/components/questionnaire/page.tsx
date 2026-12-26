@@ -69,6 +69,7 @@ export function DayOut({ onPlan }: { onPlan: (where: string, bring: string[]) =>
           <li>A tap moves to the next question by itself. From the keyboard, the arrow keys pick and Enter moves on, so you can look through the answers first.</li>
           <li>The last question always waits for Send, so a tap never sends anything.</li>
           <li>When the question changes, the focus goes to its first answer, or to the one you had picked. It never takes the focus when it appears.</li>
+          <li>Once it&apos;s sent, the focus goes to the card with your answers. After a key press, a ring shows it there.</li>
           <li>Each question is a radio group or a group of checkboxes, named by its title. Screen readers also hear where you are, like 2 of 3.</li>
           <li>With reduced motion on, nothing slides or draws.</li>
         </>

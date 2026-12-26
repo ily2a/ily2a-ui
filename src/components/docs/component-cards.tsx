@@ -13,6 +13,11 @@ import { CarouselDemo } from "@/components/demos/carousel-demo"
 import { CodeBlockDemo } from "@/components/demos/code-block-demo"
 import { ChatDemo } from "@/components/demos/chat-demo"
 import { QuestionnaireDemo } from "@/components/demos/questionnaire-demo"
+import { ActivityGridDemo } from "@/components/demos/activity-grid-demo"
+import { CardStackDemo } from "@/components/demos/card-stack-demo"
+import { CompareDemo } from "@/components/demos/compare-demo"
+import { HoldButtonDemo } from "@/components/demos/hold-button-demo"
+import { VoiceInputDemo } from "@/components/demos/voice-input-demo"
 import { ApprovalDemo } from "@/components/demos/approval-demo"
 import { DiffDemo } from "@/components/demos/diff-demo"
 import { SourcesDemo } from "@/components/demos/sources-demo"
@@ -116,6 +121,11 @@ const CARDS: Record<string, Card> = {
     box: "button",
     wide: true,
   },
+  "Hold to confirm": {
+    note: "A button that fills while you hold it, for what can't be undone.",
+    preview: <HoldButtonDemo />,
+    box: "button",
+  },
   Link: {
     note: "Text links in three kinds, and a GitHub link with your year of contributions on hover.",
     preview: <TextLink variant="action" render={<Link href="/docs/components/link" />}>Back home</TextLink>,
@@ -191,6 +201,11 @@ const CARDS: Record<string, Card> = {
     preview: <MentionInputDemo />,
     box: "[data-slot=token-input-editor]",
   },
+  "Voice input": {
+    note: "Speak, and the words come in over bars that follow your voice.",
+    preview: <VoiceInputDemo />,
+    box: "button",
+  },
   "Color picker": {
     note: "Drag to a colour, or type one. The thumb is a drop of it, and swells while you hold it.",
     swiftNote: "Drag to a colour, or type its hex code. On the page, or behind a swatch.",
@@ -230,6 +245,11 @@ const CARDS: Record<string, Card> = {
     note: "Slides you swipe, drag or step through, with a marker that follows your finger.",
     preview: <CarouselDemo className="max-w-64" />,
     parts: { slides: "[data-slot=carousel-viewport]", button: "button:not([role=tab])" },
+  },
+  "Card stack": {
+    note: "A pile of cards. Swipe the top one away and the next comes up.",
+    preview: <CardStackDemo />,
+    parts: { card: "[data-depth='0'] > *", button: "button" },
   },
   Select: {
     note: "One of a few options, from a list that unrolls from the field.",
@@ -314,6 +334,7 @@ const CARDS: Record<string, Card> = {
     note: "A site's main links in a bar, with panels that slide from one to the next.",
     preview: <NavigationMenuDemo />,
     parts: { trigger: "button" },
+    wide: true,
   },
   Sidebar: {
     note: "An app's links beside the page. It closes to its icons, and in a narrow layout it's a drawer.",
@@ -579,6 +600,13 @@ const CARDS: Record<string, Card> = {
     parts: { row: "[data-slot=waterfall-row]", bar: "[data-slot=waterfall-bar] > span" },
     wide: true,
   },
+  "Activity grid": {
+    note: "Days as squares, brighter the more was done. Point at one, or tap it, to read it.",
+    swiftNote: "Days as squares, brighter the more was done. Tap one to read it.",
+    preview: <ActivityGridDemo className="max-w-xl" />,
+    parts: { grid: ".grid-rows-7" },
+    wide: true,
+  },
   "Code block": {
     note: "Code, a command, or a tool's result, with a title and a copy button.",
     preview: <CodeBlockDemo />,
@@ -610,6 +638,12 @@ const CARDS: Record<string, Card> = {
     note: "A picture that opens to the whole screen from where it sits, and goes back there.",
     preview: <ImageZoomDemo />,
     box: "img",
+  },
+  Compare: {
+    note: "Two pictures, and a line you drag between them.",
+    preview: <CompareDemo />,
+    box: "[data-compare]",
+    wide: true,
   },
   "Device frame": {
     note: "A phone or browser window around a live screen, with a switch and full screen.",
@@ -733,16 +767,6 @@ const CARDS: Record<string, Card> = {
     wide: true,
   },
   // Made for iOS only.
-  "Hold to confirm": {
-    note: "A button that fills while you hold it, for what can't be undone.",
-    preview: <Recorded name="hold-button" height={252} />,
-    box: "img",
-  },
-  "Voice input": {
-    note: "Speak, and the words come in over bars that follow your voice.",
-    preview: <Recorded name="voice-input" height={486} />,
-    box: "img",
-  },
   "Tab bar": {
     note: "Your app's pages under a floating glass bar, with a thumb that glides.",
     preview: <Recorded name="tab-bar" height={1440} />,
@@ -751,21 +775,6 @@ const CARDS: Record<string, Card> = {
   "Pull to refresh": {
     note: "A light that stretches as you pull, lets go, and breathes while it loads.",
     preview: <Recorded name="pull-to-refresh" height={1440} />,
-    box: "img",
-  },
-  Compare: {
-    note: "Two pictures, and a line you drag between them.",
-    preview: <Recorded name="compare" height={846} />,
-    box: "img",
-  },
-  "Card stack": {
-    note: "A pile of cards. Swipe the top one away and the next comes up.",
-    preview: <Recorded name="card-stack" height={820} />,
-    box: "img",
-  },
-  "Activity grid": {
-    note: "Days as squares, brighter the more was done. Tap one to read it.",
-    preview: <Recorded name="activity-grid" height={900} />,
     box: "img",
   },
 }

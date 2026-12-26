@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Code } from "@/components/docs/doc-page"
 import { SwiftPage } from "@/components/docs/swift-page"
 
 const DESCRIPTION =
@@ -58,6 +59,13 @@ VoiceInput(text: $note, source: service)`,
         { name: "prompt", type: "LocalizedStringKey", default: "\"Press to speak\"", description: "Shown while it's waiting." },
         { name: "source", type: "VoiceSource", default: ".speech()", description: "What listens. Apple's own speech recognition, which stays on the phone where the language allows it." },
       ]}
+      differences={
+        <>
+          <li>It uses Apple&apos;s speech recognition, and the bars always follow how loud you are.</li>
+          <li>When the microphone is off, there&apos;s a button to Settings. A web page can&apos;t open the browser&apos;s.</li>
+          <li>The language goes with the source, in <Code>.speech(in:)</Code>.</li>
+        </>
+      }
       a11y={
         <>
           <li>The button is named Speak. While it listens, there&apos;s Cancel and Done.</li>

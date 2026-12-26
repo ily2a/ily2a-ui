@@ -33,6 +33,9 @@ import { TagInput } from "@/registry/tag-input/tag-input"
 import { Textarea } from "@/registry/textarea/textarea"
 import { TimeInput } from "@/registry/time-input/time-input"
 import { MentionInput } from "@/registry/mention-input/mention-input"
+import { CardStack } from "@/registry/card-stack/card-stack"
+import { Compare } from "@/registry/compare/compare"
+import { VoiceInput } from "@/registry/voice-input/voice-input"
 
 const motion = vi.hoisted(() => ({ reduced: false }))
 vi.mock("motion/react", async (original) => ({
@@ -49,6 +52,9 @@ const html = (ui: ReactNode, reduced: boolean) => {
 // same with it on or off, or React warns that the page doesn't match.
 describe("first render with reduced motion", () => {
   it.each<[string, ReactNode]>([
+    ["CardStack", <CardStack key="ui" aria-label="Tips"><p>One</p><p>Two</p></CardStack>],
+    ["Compare", <Compare key="ui" label="The room" before="Before" after="After" />],
+    ["VoiceInput", <VoiceInput key="ui" />],
     ["Chart", <Chart key="ui" aria-label="Visits" data={[{ month: "Jan", visits: 3 }, { month: "Feb", visits: 5 }]} x="month" series={[{ key: "visits", label: "Visits" }]} />],
     ["Chart, bars", <Chart key="ui" type="bar" aria-label="Visits" data={[{ month: "Jan", visits: 3 }]} x="month" series={[{ key: "visits", label: "Visits" }]} />],
     ["Chart, donut", <Chart key="ui" type="donut" aria-label="Visits" data={[{ source: "Search", visits: 3 }, { source: "Direct", visits: 5 }]} x="source" series={[{ key: "visits", label: "Visits" }]} />],

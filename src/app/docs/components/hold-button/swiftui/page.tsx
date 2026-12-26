@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Code } from "@/components/docs/doc-page"
 import { SwiftPage } from "@/components/docs/swift-page"
 
 const DESCRIPTION =
@@ -49,6 +50,13 @@ struct ContentView: View {
         { name: "seconds", type: "Double", default: "1.2", description: "How long to hold it." },
         { name: "action", type: "() -> Void", default: "–", description: "Runs once it's full." },
       ]}
+      differences={
+        <>
+          <li>It doesn&apos;t wait for your work: the tick comes as soon as it&apos;s full. On the web, a promise gets a spinner first.</li>
+          <li>It has one height, and <Code>tone</Code> in place of <Code>variant</Code>.</li>
+          <li>VoiceOver asks for the second tap out loud. On the web, the button shows it too.</li>
+        </>
+      }
       a11y={
         <>
           <li>With VoiceOver or Switch Control, there&apos;s no holding: the first tap asks to tap again, and the second acts.</li>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Code } from "@/components/docs/doc-page"
 import { SwiftPage } from "@/components/docs/swift-page"
 
 const DESCRIPTION =
@@ -32,6 +33,13 @@ struct ContentView: View {
         { name: "days", type: "[ActivityDay]", default: "–", description: "One for each day, in any order: ActivityDay(date, count:)." },
         { name: "count", type: "(Int) -> String", default: "the number", description: "Says a number in words." },
       ]}
+      differences={
+        <>
+          <li>A tap reads a day. There&apos;s no pointing at one, and there are no keys.</li>
+          <li>The line under the name is always the total until you tap: there&apos;s no <Code>summary</Code> of your own.</li>
+          <li>Weeks start where the reader&apos;s calendar does, with no <Code>weekStartsOn</Code>.</li>
+        </>
+      }
       a11y={
         <>
           <li>It&apos;s one element: VoiceOver reads the total, and swiping up or down goes through the days.</li>

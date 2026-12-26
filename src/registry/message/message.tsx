@@ -119,7 +119,7 @@ export function Message({
       data-from={from}
       data-status={phase}
       {...props}
-      className={cn("group/message flex w-full min-w-0 gap-3 text-base leading-relaxed text-foreground outline-none", from === "user" && "flex-row-reverse", ARRIVE, className)}
+      className={cn("group/message flex w-full min-w-0 gap-3 rounded-sm text-base leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring", from === "user" && "flex-row-reverse", ARRIVE, className)}
     >
       {avatar && <div className="shrink-0">{avatar}</div>}
       <div className={cn("flex min-w-0 flex-1 flex-col gap-3", from === "user" && "items-end", avatar && from === "assistant" && "pt-1")}>

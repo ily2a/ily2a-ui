@@ -184,6 +184,10 @@ export default async function Home() {
               <Cards.BackToTopCard />
             </Showcase>
 
+            <Showcase name="Hold to confirm" note="Fills while you hold it, for what can't be undone." href="/docs/components/hold-button" box="button">
+              <Cards.HoldButtonDemo />
+            </Showcase>
+
             <Showcase name="Text link" note="A way out, a link in copy, a nav link." href="/docs/components/link#text-link">
               <Cards.TextLinkCard />
             </Showcase>
@@ -240,6 +244,10 @@ export default async function Home() {
 
             <Showcase name="Mention input" note="Type @ for people or / for a command." href="/docs/components/mention-input" box="[data-slot=token-input-editor]" className="xl:col-span-2">
               <MentionInputDemo />
+            </Showcase>
+
+            <Showcase name="Voice input" space={142} note="Speak, and it's written down, over bars that follow your voice." href="/docs/components/voice-input" box="button">
+              <Cards.VoiceInputDemo />
             </Showcase>
 
             <Showcase name="Select" note="One of a few options, in a list that unrolls." href="/docs/components/select" box="button">
@@ -440,6 +448,10 @@ export default async function Home() {
               <WaterfallDemo className="max-w-3xl" />
             </Showcase>
 
+            <Showcase name="Activity grid" space={226} note="A year of days as squares, brighter the more was done." href="/docs/components/activity-grid" parts={{ grid: ".grid-rows-7" }} className="tab:col-span-2 xl:col-span-3">
+              <Cards.ActivityGridDemo className="max-w-240" />
+            </Showcase>
+
             <Showcase name="Code block" space={310} note="Code or a command, with a title and a copy button." href="/docs/components/code-block" box="[data-slot=code-block]" className="tab:col-span-2">
               <CodeBlockDemo />
             </Showcase>
@@ -535,6 +547,14 @@ export default async function Home() {
 
             <Showcase name="Image zoom" space={192} note="A picture that opens to the whole screen from where it sits." href="/docs/components/image-zoom" box="img">
               <ImageZoomDemo />
+            </Showcase>
+
+            <Showcase name="Compare" space={194} note="Two pictures, and a line you drag between them." href="/docs/components/compare" box="[data-compare]" className="tab:col-span-2 xl:col-span-1">
+              <Cards.CompareDemo />
+            </Showcase>
+
+            <Showcase name="Card stack" space={260} note="A pile of cards. Swipe the top one away." href="/docs/components/card-stack" parts={{ card: "[data-depth='0'] > *", button: "button" }}>
+              <Cards.CardStackDemo />
             </Showcase>
 
             <Showcase name="Color picker" space={352} note="Drag to a colour, or type one. The thumb is a drop of it." href="/docs/components/color-picker" parts={{ area: "[data-slot=color-picker-area]" }} className="tab:col-span-2">

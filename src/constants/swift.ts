@@ -66,15 +66,8 @@ export const SWIFT_PAGES = [
 
 /** Components with no web version, by the group they're listed in. Their only page is the SwiftUI one. */
 export const SWIFT_ONLY: Record<string, DocsNavItem[]> = {
-  Actions: [{ title: "Hold to confirm", href: "/docs/components/hold-button", keywords: ["long press", "delete", "destructive", "press and hold", "ios"] }],
-  Forms: [{ title: "Voice input", href: "/docs/components/voice-input", keywords: ["speech", "dictation", "microphone", "transcribe", "waveform", "ios"] }],
   Navigation: [{ title: "Tab bar", href: "/docs/components/tab-bar", keywords: ["bottom bar", "tabs", "tabview", "floating", "ios"] }],
   Feedback: [{ title: "Pull to refresh", href: "/docs/components/pull-to-refresh", keywords: ["refreshable", "reload", "swipe down", "ios"] }],
-  Content: [
-    { title: "Compare", href: "/docs/components/compare", keywords: ["before and after", "image comparison", "slider", "ios"] },
-    { title: "Card stack", href: "/docs/components/card-stack", keywords: ["swipe", "deck", "cards", "pile", "ios"] },
-    { title: "Activity grid", href: "/docs/components/activity-grid", keywords: ["heatmap", "contributions", "habit", "streak", "calendar", "ios"] },
-  ],
 }
 
 const ONLY = Object.values(SWIFT_ONLY).flat().map(({ href }) => href)

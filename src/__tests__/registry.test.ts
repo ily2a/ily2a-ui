@@ -184,6 +184,12 @@ describe.each(files.filter(({ file }) => existsSync(path.join(ROOT, file.path)))
     expect(both).toEqual([])
   })
 
+  // A box the code focuses once a button is gone (a sent Questionnaire, a retried Message) is where the keyboard now is.
+  it('shows the focus on a box that takes it by code', () => {
+    const boxes = source.split('tabIndex={-1}').slice(1).map(rest => rest.split(/\n\s*>\n/)[0]!)
+    expect(boxes.filter(box => !/focus-visible:(?:outline|ring)-2\b/.test(box))).toEqual([])
+  })
+
   // design.md › Motion rules: a press never shrinks below 0.95.
   it('never presses anything smaller than 95%', () => {
     const css = [...source.matchAll(/\S*active\S*:scale-(\d+)\b/g)].map(match => Number(match[1]) / 100)

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Code } from "@/components/docs/doc-page"
 import { SwiftPage } from "@/components/docs/swift-page"
 
 const DESCRIPTION =
@@ -63,6 +64,13 @@ struct ContentView: View {
         { name: "card", type: "(Item) -> some View", default: "–", description: "One card. Words and pictures: VoiceOver reads it whole, so it can't reach a button in it." },
         { name: "onSwipe", type: "((Item, CardSide) -> Void)?", default: "nil", description: "Runs when a card has gone, with the side: .left or .right." },
       ]}
+      differences={
+        <>
+          <li>There are no buttons under the pile, and no 1 of 5: you swipe it, and VoiceOver has both sides in its actions.</li>
+          <li>Nothing takes the pile&apos;s place when it&apos;s empty. Show your own words once <Code>onSwipe</Code> has the last card.</li>
+          <li><Code>onSwipe</Code> gives you the card&apos;s item, not its number.</li>
+        </>
+      }
       a11y={
         <>
           <li>VoiceOver reads the top card and its place, like 1 of 5. The two sides are in its actions, by their names.</li>

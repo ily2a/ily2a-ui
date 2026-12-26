@@ -45,6 +45,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 ### Actions
 
 - [Button](https://ui.ily2a.net/docs/components/button): Ten looks, every state, three heights, a press that gives, a spotlight.
+- [Hold to confirm](https://ui.ily2a.net/docs/components/hold-button): Fills while you hold it, for what can't be undone. Let go early and it empties.
 - [Contact button](https://ui.ily2a.net/docs/components/button#contact-button): An edge that sweeps round, or a ripple.
 - [Booking button](https://ui.ily2a.net/docs/components/button#booking-button): Your calendar in a dialog, not a new tab.
 - [Copy button](https://ui.ily2a.net/docs/components/button#copy-button): Copies, then says so, with a tick.
@@ -70,6 +71,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Autocomplete](https://ui.ily2a.net/docs/components/autocomplete): Suggests as you type, and keeps what you typed.
 - [Tag input](https://ui.ily2a.net/docs/components/tag-input): What you type closes into a tag.
 - [Mention input](https://ui.ily2a.net/docs/components/mention-input): Type @ for people or / for a command, and your pick lands as a chip.
+- [Voice input](https://ui.ily2a.net/docs/components/voice-input): Speak, and it's written down, with bars that follow your voice.
 - [Checkbox](https://ui.ily2a.net/docs/components/checkbox): On or off, a mixed state, and groups. The tick draws itself.
 - [Radio group](https://ui.ily2a.net/docs/components/radio-group): One choice out of a few.
 - [Switch](https://ui.ily2a.net/docs/components/switch): For a setting that's on or off.
@@ -129,6 +131,7 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Data table](https://ui.ily2a.net/docs/components/data-table): The Table, with columns that sort, a search, boxes to pick rows, and pages.
 - [Chart](https://ui.ily2a.net/docs/components/chart): Line, area, bar, pie, and donut charts in your theme's chart colours.
 - [Waterfall](https://ui.ily2a.net/docs/components/waterfall): Steps as bars on one time axis, with the steps each one started under it.
+- [Activity grid](https://ui.ily2a.net/docs/components/activity-grid): Days as squares, a column a week, brighter the more was done.
 - [Code block](https://ui.ily2a.net/docs/components/code-block): Code, a command, or a tool's result, with a title and a copy button.
 - [Diff](https://ui.ily2a.net/docs/components/diff): What changed in a file, from two versions or a git patch.
 - [Separator](https://ui.ily2a.net/docs/components/separator): A hairline between two groups.
@@ -141,7 +144,9 @@ Each component's docs also have an Agents tab with a prompt to copy, and every d
 - [Steps](https://ui.ily2a.net/docs/components/steps): Numbered steps, joined by a line that fills as each one is done, down or across. A Stepper makes them buttons you move between.
 - [Timeline](https://ui.ily2a.net/docs/components/timeline): What happened and when, down or across: a changelog, a CV, a project's milestones.
 - [Carousel](https://ui.ily2a.net/docs/components/carousel): Slides you swipe, drag, or step through.
+- [Card stack](https://ui.ily2a.net/docs/components/card-stack): Cards in a pile. Swipe the top one away and the next comes up.
 - [Image zoom](https://ui.ily2a.net/docs/components/image-zoom): A picture that opens to the whole screen from where it sits.
+- [Compare](https://ui.ily2a.net/docs/components/compare): Two pictures of the same thing, and a line you drag between them.
 - [Kbd](https://ui.ily2a.net/docs/components/kbd): Keys that go down when you press the real ones.
 - [Middle truncate](https://ui.ily2a.net/docs/components/middle-truncate): Keeps both ends of a long name: invoice-2026…final.pdf.
 - [Device frame](https://ui.ily2a.net/docs/components/device-frame): A live screen in a phone or a browser window.

@@ -47,7 +47,7 @@ export function Answer({ text, status }: { text: string; status: MessageStatus }
           <li>Screen readers hear &quot;Thinking…&quot;, then the whole answer once, when it ends. Not every word as it comes.</li>
           <li>An error or a stop is read out too, after the words that had arrived.</li>
           <li>Each message is an article named after who wrote it, so people can move from one to the next.</li>
-          <li>Try again moves the focus to its message, since the button goes away.</li>
+          <li>Try again moves the focus to its message, since the button goes away. After a key press, a ring shows it there.</li>
           <li>With reduced motion on, words appear without fading and the light holds still.</li>
         </>
       }

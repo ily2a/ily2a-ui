@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest"
-import { Button } from "../button"
+import { Button, type ButtonVariant } from "../button"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
@@ -23,6 +23,11 @@ beforeAll(() => {
 })
 
 afterEach(cleanup)
+
+// Every look, typed so that a new one has to be added here.
+const LOOKS = Object.keys({
+  primary: true, dark: true, cta: true, glass: true, surface: true, destructive: true, "back-to-top": true, sweep: true, ghost: true, close: true,
+} satisfies Record<ButtonVariant, true>) as ButtonVariant[]
 
 describe("Button", () => {
   it("renders a native button named by its text, and runs onClick", () => {
@@ -203,15 +208,23 @@ describe("Button", () => {
   })
 
   it("changes something on hover in every look", () => {
-    const looks = ["primary", "dark", "cta", "glass", "surface", "destructive", "back-to-top", "sweep", "ghost", "close"] as const
     // These move or recolour through Motion instead.
     const moving = new Set(["cta", "ghost", "close"])
-    for (const variant of looks) {
+    for (const variant of LOOKS) {
       const { unmount } = render(<Button variant={variant}>Go</Button>)
       const hover = screen.getByRole("button").className.includes(":hover:")
       expect(hover || moving.has(variant), variant).toBe(true)
       unmount()
     }
+  })
+
+  // Windows High Contrast drops fills and shadows: without a border, a filled button is only its words.
+  it.each(LOOKS)("%s has an edge in High Contrast", (variant) => {
+    render(<Button variant={variant}>Save</Button>)
+    const { className } = screen.getByRole("button", { name: "Save" })
+    expect(className).toMatch(/(?:^|\s)(?:forced-colors:)?border(?:-2)?(?:\s|$)/)
+    // A gradient leaves the system no colour to repaint: over a picture, the words would stand straight on it.
+    if (/linear/.test(className)) expect(className).toContain("forced-colors:bg-[Canvas]")
   })
 
   it("fills back-to-top from its own variables", () => {

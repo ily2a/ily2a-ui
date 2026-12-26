@@ -261,7 +261,7 @@ export function Questionnaire({
         event.stopPropagation()
         if (!done && answered) next()
       }}
-      className={cn("w-full overflow-clip rounded-xl border border-(--glass-border) bg-(--glass-bg) text-base leading-normal text-foreground outline-none transition-[height]", EASE, className)}
+      className={cn("w-full overflow-clip rounded-xl border border-(--glass-border) bg-(--glass-bg) text-base leading-normal text-foreground transition-[height] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", EASE, className)}
     >
       <div ref={inside} className="p-4">
         {done ? (

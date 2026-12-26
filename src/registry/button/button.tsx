@@ -54,15 +54,16 @@ const SWEEP = [
   "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-position-[100%_0%]",
   "[@media(any-hover:hover)_and_(any-pointer:fine)]:hover:text-(--on-sweep-button-hover)",
   "active:text-(--on-sweep-button)",
-  "forced-colors:border",
+  "forced-colors:border forced-colors:bg-[Canvas]",
 ].join(" ")
 
 // The hover colours are CSS, not Motion, which would leave the old theme's colour behind when the theme changes mid-hover.
-// Windows High Contrast drops every fill, so a look with no border of its own gets one there.
+// Windows High Contrast drops every fill, so a look with no border of its own gets one there. A gradient
+// leaves the system no colour to repaint, so cta and sweep bring a plate, for when they stand on a picture.
 const variants = {
   primary: "bg-primary text-primary-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-(--primary-hover) forced-colors:border",
   dark: "bg-(--spotlight-button-dark) text-(--on-spotlight-button-dark) [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:bg-(--spotlight-button-dark-hover) forced-colors:border",
-  cta: "bg-linear-to-b from-(--cta-1) to-(--cta-2) text-primary-foreground forced-colors:border",
+  cta: "bg-linear-to-b from-(--cta-1) to-(--cta-2) text-primary-foreground forced-colors:border forced-colors:bg-[Canvas]",
   glass: "border border-(--glass-border) bg-(--surface-blur) text-foreground backdrop-blur-md [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",
   surface: "border border-(--glass-border) bg-card text-card-foreground [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",
   destructive: "border border-(--color-clear) bg-destructive text-(--on-destructive) [@media(any-hover:hover)_and_(any-pointer:fine)]:hover:border-(--border-hover)",

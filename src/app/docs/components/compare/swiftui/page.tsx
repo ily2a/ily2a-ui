@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Code } from "@/components/docs/doc-page"
 import { SwiftPage } from "@/components/docs/swift-page"
 
 const DESCRIPTION =
@@ -50,6 +51,13 @@ struct ContentView: View {
         { name: "before", type: "() -> some View", default: "–", description: "The picture on the left." },
         { name: "after", type: "() -> some View", default: "–", description: "The picture on the right." },
       ]}
+      differences={
+        <>
+          <li><Code>start</Code> goes from 0 to 1, where the web&apos;s <Code>defaultValue</Code> is a percentage.</li>
+          <li>The line is its own: there&apos;s no <Code>value</Code> to set or to follow.</li>
+          <li>You feel a small tap when it reaches an edge.</li>
+        </>
+      }
       a11y={
         <>
           <li>VoiceOver reads the label and how much of the first picture shows. Swiping up or down moves the line a tenth at a time.</li>
